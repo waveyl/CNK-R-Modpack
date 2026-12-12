@@ -1,0 +1,228 @@
+import json
+import os
+from pathlib import Path
+from subprocess import CompletedProcess
+from unittest.mock import patch
+
+from modzh.catalog import match, term_key, validate
+from modzh.extract import Term, scan
+from modzh.files import encode
+from tests.shared import Workspace, fixture, row
+
+
+class Offline(Workspace):
+    def test_build_roundtrip(self):
+        def inputs():
+            return {
+                p: p.read_bytes()
+                for p in self.root.rglob("*")
+                if p.is_file() and "dist" not in p.parts
+            }
+
+        before = inputs()
+        self.cli("build", "--version", "2026-12-12-0708")
+        files = self.package()
+        expected = before[self.folder / "items.json"].replace(
+            b'"str": "acorn", "str_pl": "acorns"', '"str": "橡子", "str_pl": "橡子"'.encode()
+        )
+        self.assertEqual(files["mods/测试 Mod/items.json"], expected)
+        self.assertEqual(files["mods/测试 Mod/贴图.png"], bytes(range(256)))
+        self.assertEqual(files["适配版本.txt"], b"2026-12-12-0708\n")
+        self.assertEqual(
+            self.package("dist/translations.zip")["translations/测试 Mod.json"],
+            self.snapshot.read_bytes(),
+        )
+        report = self.data("dist/report.json")
+        self.assertEqual(report["mods"]["测试 Mod"]["coverage"], 0.75)
+        self.cli("build", "--version", "2026-12-12-0708")
+        self.assertEqual(report, self.data("dist/report.json"))
+        self.assertEqual(before, inputs())
+
+    def test_single_and_isolation(self):
+        fixture(self.root, "second")
+        (self.root / "translations/second.json").write_bytes(
+            encode([row("acorn", "种子", stage=3)])
+        )
+        self.cli("build")
+        items = json.loads(self.package()["mods/second/items.json"])
+        self.assertEqual(items[0]["name"], {"str": "种子", "str_pl": "acorns"})
+        self.cli("build", "--mod", "second")
+        self.assertFalse(
+            any("测试 Mod" in f for f in self.package("dist/CNK-R-Modpack-second.zip"))
+        )
+        self.cli("check", "--mod", "../translations", status=1)
+
+    def test_complex_fields(self):
+        objs = [
+            {
+                "type": "talk_topic",
+                "id": "T",
+                "dynamic_line": {
+                    "concatenate": [{"yes": "こんにちは", "no": ["Hello", "你好"]}, "<npcname>"]
+                },
+                "repeat_responses": [{"response": {"text": "Again", "topic": "T"}}],
+            },
+            {
+                "type": "effect_on_condition",
+                "id": "E",
+                "effect": [
+                    {"u_message": "Result %1$s"},
+                    {"u_message": "NO", "snippet": True},
+                    {"u_message": {"default_str": "Default", "global_val": "IGNORED"}},
+                ],
+            },
+            {
+                "type": "ITEM",
+                "id": "A",
+                "name": {"str_sp": "A"},
+                "description": {"str": "Ignore", "//~": "NO_I18N"},
+                "pocket_data": [{"name": "Pocket", "description": "Description"}],
+            },
+            {"type": "ITEM", "name": "Disabled", "//I18N": False},
+            {"type": "mutation", "name": "変身", "transform": {"target": "OTHER"}},
+            {"type": "NEW_EXPERIMENTAL_TYPE", "name": "Unknown"},
+        ]
+        (self.folder / "objects.Json").write_bytes(encode(objs))
+        expected = {
+            "こんにちは",
+            "Hello",
+            "你好",
+            "Again",
+            "Result %1$s",
+            "Default",
+            "A",
+            "Pocket",
+            "Description",
+            "変身",
+        }
+        with patch.dict(os.environ, GITHUB_REPOSITORY="owner/repo", GITHUB_SHA="a" * 40):
+            self.cli("extract")
+        rows = self.data("dist/extract/测试 Mod.json")
+        extra = {r["original"] for r in rows} - {"Test Mod", "Welcome", "acorn", "acorns"}
+        self.assertEqual(extra, expected)
+        response = next(r for r in rows if r["original"] == "Again")
+        self.assertIn("#/0/repeat_responses/0/response/text", response["context"])
+        self.assertIn("https://github.com/owner/repo/blob/", response["context"])
+        self.assertIn(
+            "NEW_EXPERIMENTAL_TYPE", self.data("dist/locations/测试 Mod.json")["warnings"][0]
+        )
+
+    def test_ctxt_and_repeated_strings(self):
+        objs = [
+            {"type": "ITEM", "id": scope, "name": {"str": "blue", "ctxt": scope}}
+            for scope in ["mood", "color"]
+        ]
+        objs.append({"type": "ITEM", "id": "x", "name": "x", "description": "x", "symbol": "x"})
+        (self.folder / "words.json").write_bytes(encode(objs))
+        rows = [
+            row("blue", t, key=term_key(Term("blue", s)), stage=3)
+            for s, t in [("color", "蓝色"), ("mood", "低落")]
+        ]
+        rows += [row("x", "字", stage=1), row("blue", "不应该使用", stage=5)]
+        self.snapshot.write_bytes(encode(rows))
+        self.cli("build")
+        blue, color, x = json.loads(self.package()["mods/测试 Mod/words.json"])
+        self.assertEqual((blue["name"]["str"], color["name"]["str"]), ("低落", "蓝色"))
+        self.assertEqual(
+            (x["id"], x["name"], x["symbol"], x["description"]), ("x", "字", "x", "字")
+        )
+        self.assertEqual(len(match(scan(self.folder), {}).mod.terms[Term("x")]), 2)
+
+    def test_drafts(self):
+        original = self.snapshot.read_bytes()
+        self.cli("pending")
+        drafts = self.data("dist/pending/测试 Mod.json")
+        self.assertEqual([r["original"] for r in drafts], ["Welcome"])
+        drafts[0]["translation"] = "欢迎"
+        path = self.root / "dist/pending/测试 Mod.json"
+        path.write_bytes(encode(drafts))
+        self.cli("check", "--drafts", "dist/pending")
+        new = self.data("dist/import/测试 Mod.json")
+        self.assertEqual(new[0]["stage"], 1)
+        self.assertNotIn("current", new[0])
+        self.cli("build", "--drafts", "dist/pending")
+        output = self.package("dist/preview/CNK-R-Modpack.zip")
+        self.assertEqual(json.loads(output["mods/测试 Mod/modinfo.json"])[0]["description"], "欢迎")
+        self.assertEqual(original, self.snapshot.read_bytes())
+        self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())
+        drafts[0]["key"] = "old-key"
+        drafts[0]["original"] = "acorn"
+        path.write_bytes(encode(drafts))
+        self.cli("check", "--drafts", "dist/pending", status=1)
+
+    def test_stage_and_unchanged_data(self):
+        self.snapshot.write_bytes(
+            encode(
+                [
+                    row("acorn", "隐藏", stage=-1),
+                    row("acorns", "争议", stage=2),
+                    row("Welcome", "锁定", stage=9),
+                ]
+            )
+        )
+        self.cli("build")
+        files = self.package()
+        self.assertEqual(
+            files["mods/测试 Mod/items.json"], (self.folder / "items.json").read_bytes()
+        )
+        self.assertEqual(json.loads(files["mods/测试 Mod/modinfo.json"])[0]["description"], "锁定")
+        self.assertEqual(self.data("dist/report.json")["mods"]["测试 Mod"]["hidden"], 1)
+
+    def test_format_failure_blocks_publish(self):
+        self.assertFalse(validate("%1$s %2$d %%", "%2$d %1$s %%"))
+        self.assertTrue(validate("%s %d", "%d %s"))
+        self.assertTrue(validate("<color_red>x</color>", "</color>x<color_red>"))
+        self.assertTrue(validate("<u_val:thing>", "<u_val：thing>"))
+        self.snapshot.write_bytes(encode([row("Welcome", "欢迎 %s", stage=5)]))
+        self.cli("build", status=1)
+        self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())
+        self.assertTrue(self.data("dist/report.json")["mods"]["测试 Mod"]["errors"])
+
+    def test_bad_inputs(self):
+        self.snapshot.write_bytes(b"bad")
+        self.cli("build", status=1)
+        self.assertEqual(self.snapshot.read_bytes(), b"bad")
+        self.snapshot.write_bytes(encode([row("A"), row("A")]))
+        self.cli("check", status=1)
+        (self.folder / "bad.json").write_bytes(b'{"id":"a","id":"b"}')
+        self.assertIn("JSON 键重复", self.cli("extract", status=1))
+
+    def test_game_checks_an_isolated_copy(self):
+        script = self.root / "game stub.exe"
+        script.write_bytes(b"stub")
+
+        def fake_run(command, **options):
+            self.assertEqual(command[0], str(script))
+            self.assertEqual(command[1], "--userdir")
+            self.assertEqual(command[3:], ["--check-mods", "测试 Mod"])
+            self.assertEqual(options["cwd"], script.parent)
+            copy = Path(command[2]) / "mods/测试 Mod/items.json"
+            self.assertNotEqual(copy, self.folder / "items.json")
+            self.assertIn("橡子", copy.read_text(encoding="utf-8-sig"))
+            return CompletedProcess(command, 1)
+
+        with (
+            patch("modzh.cli.source_link", return_value=""),
+            patch("modzh.build.subprocess.run", side_effect=fake_run) as run,
+        ):
+            self.cli("build", "--game", str(script), status=1)
+        run.assert_called_once()
+        self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())
+
+    def test_cannot_write_through_output_link(self):
+        (self.root / "dist").mkdir()
+        try:
+            (self.root / "dist/extract").symlink_to(
+                self.root / "translations", target_is_directory=True
+            )
+        except OSError:
+            self.skipTest("当前 Windows 用户不能创建符号链接")
+        old = self.snapshot.read_bytes()
+        self.cli("extract", status=1)
+        self.assertEqual(old, self.snapshot.read_bytes())
+
+    def test_key_collision_and_invalid_version(self):
+        self.cli("build", "--version", "wrong", status=1)
+        self.snapshot.write_bytes(encode([row("Other", key=term_key(Term("acorn")))]))
+        self.assertIn("冲突", self.cli("build", status=1))
+        self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())

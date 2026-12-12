@@ -1,0 +1,64 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.14'
+      - run: uv run --locked python -m unittest discover -s tests -v
+      - run: uv run --locked modzh check
+      - name: Hash sample and available mods
+        shell: bash
+        run: |
+          set -eo pipefail
+          uv run --locked python -m tests.fingerprint | tr -d '\r' > digest.txt
+          test -s digest.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: digest-${{ matrix.os }}
+          path: digest.txt
+      - name: Get PR base without any ParaTranz credentials
+        if: github.event_name == 'pull_request' && runner.os == 'Linux'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .cache/base
+          persist-credentials: false
+      - name: Preview source changes
+        if: github.event_name == 'pull_request' && runner.os == 'Linux'
+        run: uv run --locked modzh sync --dry-run --baseline .cache/base
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always() && runner.os == 'Linux'
+        with:
+          name: reports
+          path: dist/*.json
+          if-no-files-found: ignore
+
+  compare:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          pattern: digest-*
+      - run: diff -u digest-ubuntu-latest/digest.txt digest-windows-latest/digest.txt

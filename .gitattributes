@@ -1,0 +1,6 @@
+* text=auto eol=lf
+mods/** -text
+src/modzh/_vendor/** -text
+*.png binary
+*.mo binary
+*.zip binary
