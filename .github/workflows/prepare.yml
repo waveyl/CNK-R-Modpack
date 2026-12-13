@@ -25,11 +25,11 @@ permissions:
 
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     concurrency:
-      group: prepare-cdda-${{ inputs.version || 'latest' }}
+      group: prepare-cdda-${{ github.ref }}-${{ inputs.version || 'latest' }}
       cancel-in-progress: false
     outputs:
       version: ${{ steps.cdda.outputs.version }}

@@ -1,0 +1,123 @@
+// Compiled with the pinned game's own Catch test suite. These are player
+// actions in a disposable world, with no changes to the engine or game data.
+#include <algorithm>
+#include <string>
+#include <vector>
+
+#include "avatar.h"
+#include "calendar.h"
+#include "cata_catch.h"
+#include "character_id.h"
+#include "coordinates.h"
+#include "dialogue.h"
+#include "effect_on_condition.h"
+#include "event.h"
+#include "event_bus.h"
+#include "game.h"
+#include "global_vars.h"
+#include "item.h"
+#include "item_location.h"
+#include "magic.h"
+#include "map_helpers.h"
+#include "map_helpers_tests.h"
+#include "monster.h"
+#include "mutation.h"
+#include "npc.h"
+#include "player_helpers.h"
+#include "profession.h"
+#include "talker.h"
+#include "type_id.h"
+
+TEST_CASE( "cnkr_profession_loadouts", "[cnkr]" )
+{
+    // Generate real starting items, including nested groups, for both outfits.
+    for( const profession &prof : profession::get_all() ) {
+        if( prof.src.empty() ) {
+            continue;
+        }
+        const std::string origin = prof.src.back().second.str();
+        if( origin == "dda" || origin == "core" || origin == "test_data" ) {
+            continue;
+        }
+        CAPTURE( origin, prof.get_profession_id().str() );
+        std::vector<trait_id> traits;
+        for( const trait_and_var &entry : prof.get_locked_traits() ) {
+            traits.push_back( entry.trait );
+        }
+        for( const bool male : { false, true } ) {
+            for( const item &it : prof.items( male, traits ) ) {
+                REQUIRE_FALSE( it.is_null() );
+            }
+        }
+    }
+}
+
+TEST_CASE( "cnkr_VOICEROID_mod", "[cnkr]" )
+{
+    clear_avatar();
+    clear_map_without_vision();
+    avatar &u = get_avatar();
+    item_location bag = u.i_add( item( itype_id( "voiro_gobag_yukari" ), calendar::turn ) );
+    REQUIRE( bag );
+    u.invoke_item( bag, "effect_on_conditions" );
+    CHECK_FALSE( bag );
+    CHECK_FALSE( u.has_amount( itype_id( "voiro_gobag_yukari" ), 1 ) );
+}
+
+TEST_CASE( "cnkr_NPC_kiritan", "[cnkr]" )
+{
+    clear_avatar();
+    clear_map_without_vision();
+    avatar &u = get_avatar();
+    for( const std::string &name : { std::string( "KIRITAN" ), std::string( "ST_KIRITAN" ) } ) {
+        CAPTURE( name );
+        npc partner;
+        partner.load_npc_template( string_id<npc_template>( name ) );
+        dialogue d( get_talker_for( u ), get_talker_for( partner ) );
+        d.add_topic( name == "KIRITAN" ? "TALK_STRANGER_KIRITAN" : "TALK_LOVE_IS_OVER" );
+        CHECK_FALSE( d.dynamic_line( d.topic_stack.back() ).empty() );
+        d.gen_responses( d.topic_stack.back() );
+        CHECK_FALSE( d.responses.empty() );
+    }
+}
+
+TEST_CASE( "cnkr_Touhou", "[cnkr]" )
+{
+    clear_avatar();
+    clear_map_without_vision();
+    avatar &u = get_avatar();
+    SECTION( "Open Iku's spellbook and refresh the bonus" ) {
+        u.set_mutation( trait_id( "PROF_IKU" ) );
+        u.set_dex_base( 12 );
+        get_event_bus().send<event_type::opens_spellbook>( u.getID() );
+        CHECK( get_globals().get_global_value( "var_iku_bonus" ).dbl() == std::max( 0, u.get_dex() - 8 ) );
+    }
+    SECTION( "Pay for Nitori's camouflage, then turn it off" ) {
+        u.magic->set_mana( 50 );
+        dialogue d( get_talker_for( u ), nullptr );
+        const effect_on_condition_id toggle( "nitori_opticalcamouflage_eoc" );
+        const efftype_id camouflage( "nitori_camouflage" );
+        REQUIRE( toggle.is_valid() );
+        toggle->activate( d );
+        REQUIRE( u.has_effect( camouflage ) );
+        CHECK( u.magic->available_mana() == 48 );
+        toggle->activate( d );
+        CHECK_FALSE( u.has_effect( camouflage ) );
+    }
+}
+
+TEST_CASE( "cnkr_Touhou_expansion", "[cnkr]" )
+{
+    clear_avatar();
+    clear_map_without_vision();
+    avatar &u = get_avatar();
+    monster &rabbit = spawn_test_monster( "mon_rabbit", u.pos_bub() + tripoint_rel_ms( 3, 0, 0 ) );
+    const spell death( spell_id( "death_rabbit_touhou" ) );
+    const auto before = g->all_monsters().items.size();
+    // Fixed RNG seed in CI. Exercise the rare event, including the actual
+    // spawn, without requiring a save or an interactive session.
+    for( int attempt = 0; attempt < 2048 && g->all_monsters().items.size() == before; ++attempt ) {
+        death.cast_all_effects( rabbit, rabbit.pos_bub() );
+    }
+    CHECK( g->all_monsters().items.size() == before + 1 );
+}
