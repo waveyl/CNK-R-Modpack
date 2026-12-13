@@ -8,17 +8,48 @@
     "subtypes": [ "TOOL" ],
     "name": { "str_sp": "ポイポン8" },
     "description": "薄くて軽い、洗練されたデザイン。超高速ワイヤレス接続。そして豊富に揃ったアプリケーション。精細な地図の表示、苦しい家計の計算、そして世界征服。あなたがしたいと思うすべてのことを、驚くほどのスピードで、思いのままに。ポイポン8は、最高のパートナーです。",
+    "flags": [
+      "WATCH",
+      "WATER_BREAK",
+      "ALARMCLOCK",
+      "CALORIES_INTAKE",
+      "CAN_USE_IN_DARK",
+      "USE_UPS",
+      "NO_UNLOAD",
+      "NO_RELOAD"
+    ],
     "use_action": [
+      "E_FILE_DEVICE",
+      "EBOOKSAVE",
+      "CAMERA",
+      "CALORIES_INTAKE_TRACKER",
       {
         "type": "mp3",
         "activate": true,
         "message": "イヤホンを付けて音楽を聴き始めました。",
         "transform": "voiro_poipon8_music"
       },
-      "CAMERA",
-      "CALORIES_INTAKE_TRACKER",
       "PORTABLE_GAME",
-      { "type": "link_up", "cable_length": 3, "charge_rate": "20 W" }
+      { "type": "link_up", "cable_length": 3, "charge_rate": "20 W" },
+      {
+        "target": "voiro_poipon8_flashlight",
+        "msg": "You activate the flashlight app.",
+        "menu_text": "Turn on flashlight",
+        "need_charges": 1,
+        "need_charges_msg": "The smartphone's charge is too low.",
+        "type": "transform"
+      }
+    ],
+    "pocket_data": [
+      { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "battery": 50 } },
+      {
+        "pocket_type": "E_FILE_STORAGE",
+        "rigid": true,
+        "max_contains_volume": "1 ml",
+        "max_contains_weight": "1 g",
+        "weight_multiplier": 0.0,
+        "ememory_max": "256 GB"
+      }
     ]
   },
   {
@@ -72,13 +103,6 @@
       },
       "CALORIES_INTAKE_TRACKER",
       "PORTABLE_GAME",
-      {
-        "type": "effect_on_conditions",
-        "menu_text": "Dig into local files and logs",
-        "description": "You can take a look at the local files stored on this smartphone.",
-        "//need_charges_msg": "The smartphone's charge is too low.",
-        "effect_on_conditions": [ "EOC_READ_LOCAL_FILES" ]
-      },
       {
         "ammo_scale": 0,
         "target": "voiro_poipon8",
@@ -197,21 +221,35 @@
     "symbol": ";",
     "color": "light_green",
     "use_action": [
-      {
-        "target": "voiro_atomic_poipon_u92_flashlight",
-        "msg": "You activate the flashlight app.",
-        "type": "transform",
-        "menu_text": "ライトを付ける"
-      },
+      "E_FILE_DEVICE",
+      "EBOOKSAVE",
+      "CAMERA",
+      "CALORIES_INTAKE_TRACKER",
       {
         "type": "mp3",
         "transform": "voiro_atomic_poipon_u92_music",
         "message": "イヤホンを付けて音楽を聴き始めました。",
         "activate": true
       },
-      "CAMERA",
-      "CALORIES_INTAKE_TRACKER",
-      "PORTABLE_GAME"
+      "PORTABLE_GAME",
+      {
+        "target": "voiro_atomic_poipon_u92_flashlight",
+        "msg": "You activate the flashlight app.",
+        "menu_text": "Turn on flashlight",
+        "need_charges": 1,
+        "need_charges_msg": "The smartphone's charge is too low.",
+        "type": "transform"
+      }
+    ],
+    "pocket_data": [
+      {
+        "pocket_type": "E_FILE_STORAGE",
+        "rigid": true,
+        "max_contains_volume": "1 ml",
+        "max_contains_weight": "1 g",
+        "weight_multiplier": 0.0,
+        "ememory_max": "512 GB"
+      }
     ],
     "flags": [ "WATCH", "ALARMCLOCK", "NO_UNLOAD", "NO_RELOAD", "CALORIES_INTAKE" ]
   },

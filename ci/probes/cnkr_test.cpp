@@ -12,6 +12,7 @@
 #include "character_id.h"
 #include "coordinates.h"
 #include "dialogue.h"
+#include "dialogue_chatbin.h"
 #include "effect_on_condition.h"
 #include "event.h"
 #include "event_bus.h"
@@ -20,6 +21,7 @@
 #include "item.h"
 #include "item_location.h"
 #include "magic.h"
+#include "map.h"
 #include "map_helpers.h"
 #include "map_helpers_tests.h"
 #include "monster.h"
@@ -78,11 +80,43 @@ TEST_CASE( "cnkr_VOICEROID_mod", "[cnkr]" )
     clear_avatar();
     clear_map_without_vision();
     avatar &u = get_avatar();
-    item_location bag = u.i_add( item( itype_id( "voiro_gobag_yukari" ), calendar::turn ) );
-    REQUIRE( bag );
-    u.invoke_item( bag, "effect_on_conditions" );
-    CHECK_FALSE( bag );
-    CHECK_FALSE( u.has_amount( itype_id( "voiro_gobag_yukari" ), 1 ) );
+    SECTION( "Unpack the emergency bag once" ) {
+        item_location bag = u.i_add( item( itype_id( "voiro_gobag_yukari" ), calendar::turn ) );
+        REQUIRE( bag );
+        u.invoke_item( bag, "effect_on_conditions" );
+        CHECK_FALSE( bag );
+        CHECK_FALSE( u.has_amount( itype_id( "voiro_gobag_yukari" ), 1 ) );
+    }
+
+    // Exercise the actual topics saved by recruitment, including an older
+    // companion. The game accepts a misspelled topic ID at load time.
+    for( const char *name : { "whitecul", "ankomon", "no7", "mochiko" } ) {
+        DYNAMIC_SECTION( "Recruit and talk again to " << name ) {
+            const character_id id = get_map().place_npc( point_bub_ms( 25, 25 ),
+                                    string_id<npc_template>( name ) );
+            g->load_npcs();
+            npc *partner = g->find_npc( id );
+            REQUIRE( partner != nullptr );
+            dialogue meeting( get_talker_for( u ), get_talker_for( *partner ) );
+            meeting.add_topic( partner->chatbin.first_topic );
+            REQUIRE_FALSE( meeting.dynamic_line( meeting.topic_stack.back() ).empty() );
+            meeting.gen_responses( meeting.topic_stack.back() );
+            REQUIRE( meeting.responses.size() >= 2 );
+            meeting.add_topic( meeting.responses.front().success.apply( meeting ) );
+            REQUIRE_FALSE( meeting.dynamic_line( meeting.topic_stack.back() ).empty() );
+            meeting.gen_responses( meeting.topic_stack.back() );
+            REQUIRE_FALSE( meeting.responses.empty() );
+            meeting.responses.front().success.apply( meeting );
+            REQUIRE( partner->is_player_ally() );
+            REQUIRE( partner->chatbin.first_topic == "TALK_FRIEND" );
+
+            dialogue again( get_talker_for( u ), get_talker_for( *partner ) );
+            again.add_topic( partner->chatbin.first_topic );
+            again.gen_responses( again.topic_stack.back() );
+            CHECK_FALSE( again.responses.empty() );
+            g->remove_npc_follower( id );
+        }
+    }
 }
 
 TEST_CASE( "cnkr_NPC_kiritan", "[cnkr]" )
