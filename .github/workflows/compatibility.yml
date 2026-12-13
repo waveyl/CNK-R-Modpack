@@ -1,0 +1,61 @@
+name: Check CDDA compatibility
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mods/**'
+      - 'translations/**'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '实验版号 YYYY-MM-DD-HHMM，留空使用最新发布的实验版'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    uses: ./.github/workflows/prepare.yml
+    with:
+      version: ${{ inputs.version || '' }}
+
+  test:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [original, chinese]
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      REVISION: ${{ needs.prepare.outputs.commit }}
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: cdda-linux-${{ env.VERSION }}
+          path: .cache/kit
+      - name: Build Chinese ZIP from the committed snapshots
+        if: matrix.variant == 'chinese'
+        run: uv run --locked modzh build --version "$VERSION"
+      - name: Load each mod, build a shared world and test gameplay
+        run: uv run --locked python ci/compatibility.py "$VARIANT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: compatibility-${{ env.VARIANT }}-${{ env.VERSION }}
+          path: |
+            dist/compatibility/
+            dist/report.json
+          retention-days: 14
+          if-no-files-found: warn
+          overwrite: true

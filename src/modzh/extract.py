@@ -1,5 +1,6 @@
 """Map CDDA's gettext messages back to concrete JSON string locations."""
 
+import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -8,7 +9,7 @@ from urllib.parse import quote
 
 from ._vendor.string_extractor import message
 from ._vendor.string_extractor.parser import parsers
-from .files import Error, decode, encode, source_files
+from .files import Error, decode, source_files
 
 Location = tuple[str | int, ...]
 # Older local mods predate ITEM. The same upstream parser handles their fields.
@@ -46,6 +47,7 @@ class Hit:
     kind: str
     ident: str
     comment: str
+    plural: bool = False
 
     def describe(self, mod: str, link: str) -> str:
         name = f"mods/{mod}/{self.file}"
@@ -84,9 +86,9 @@ def _messages(parser, obj, label):
         parser(obj, label)
         for group in message.messages.values():
             for msg in group:
-                yield msg.text, msg.context, msg.comments
+                yield msg.text, msg.context, msg.comments, bool(msg.text_plural)
                 if msg.explicit_plural and msg.text_plural:
-                    yield msg.text_plural, msg.context, msg.comments
+                    yield msg.text_plural, msg.context, msg.comments, bool(msg.text_plural)
     except (KeyError, TypeError, IndexError, ValueError, AttributeError) as exc:
         raise Error(f"{label} — CDDA 提取器无法解析 {exc!r}") from exc
     finally:
@@ -95,7 +97,7 @@ def _messages(parser, obj, label):
         message.errors.clear()
 
 
-def _probe(parser, obj, path, label):
+def _probe(parser, obj, path, label, plural):
     # An interned string may also appear in an ID or condition. Probe one slot
     # at a time in memory. Never replace every occurrence of a matching string.
     container = parent(obj, path)
@@ -103,7 +105,10 @@ def _probe(parser, obj, path, label):
     marker = "__modzh_field_probe_34a40c__"
     try:
         container[path[-1]] = marker
-        return any(text == marker for text, _, _ in list(_messages(parser, obj, label)))
+        return any(
+            text == marker and has_plural == plural
+            for text, _, _, has_plural in list(_messages(parser, obj, label))
+        )
     finally:
         container[path[-1]] = original
 
@@ -140,7 +145,7 @@ def _scan_object(mod: Mod, file: str, obj: dict, prefix: Location):
         if not any(key in PROTECTED for key in path):
             by_identity[id(value)].append(path)
     fields = {}
-    for text, scope, comments in entries:
+    for text, scope, comments, plural in entries:
         if not isinstance(text, str) or not text.strip():
             continue
         paths = by_identity.get(id(text), [])
@@ -148,13 +153,13 @@ def _scan_object(mod: Mod, file: str, obj: dict, prefix: Location):
             # e.g. recipe categories computed by splitting an identifier.
             mod.warnings.append(f"{label} — 无可回填字段，跳过 {text[:80]!r}")
         for path in paths:
-            if len(paths) > 1 and not _probe(parser, obj, path, label):
+            if len(paths) > 1 and not _probe(parser, obj, path, label, plural):
                 continue
             # Gendered gettext variants may refer to one physical string.
             # A localized JSON field can carry only one translation.
             if path in fields and fields[path][0].scope != scope:
                 scope = ""
-            hit = Hit(file, prefix + path, kind, str(ident or "—"), " / ".join(comments))
+            hit = Hit(file, prefix + path, kind, str(ident or "—"), " / ".join(comments), plural)
             fields[path] = (Term(text, scope or ""), hit)
     for term, hit in fields.values():
         mod.terms[term].append(hit)
@@ -182,38 +187,112 @@ def scan(folder: Path) -> Mod:
     return mod
 
 
-# The source is already parsed. Locate string tokens without reformatting any
-# other fields, JSON whitespace, comments, numbers or line endings.
-_COLON = re.compile(rb"\s*:")
-_STRING = re.compile(rb'"(?:[^"\\]|\\.)*"')
+# English typography checks do not describe Chinese quotation marks or dialogue.
+# Preserve the translator's literal text via CDDA's per-string annotation.
+_STYLE = re.compile(r"""[“”‘’]|\.{3}|[ \t]+(?:$|[\n.!?,;:])""")
+_STYLE_KEY = "//NOLINT(cata-text-style)"
+_STYLE_NOTE = "Chinese punctuation"
+_CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]")
+_SPACE = re.compile(r"\s*")
 
 
-def render(data: bytes, edits: dict[Location, str], label: str) -> bytes:
+def _replacements(document, edits: dict[Hit, str]):
+    """Only translation fields may switch between CDDA's string/object forms."""
+    values = {}
+    plurals = set()
+    styled = set()
+    for hit, text in edits.items():
+        path = hit.path
+        container = parent(document, path)
+        if not isinstance(container[path[-1]], str):
+            raise Error(f"回填目标不是字符串 {pointer(path)}")
+        values[path] = text
+        structured = path[-1] in ("str", "str_pl", "str_sp")
+        if hit.plural:
+            if structured:
+                plurals.add(path[:-1])
+            elif _CJK.search(text):
+                values[path] = {"str_sp": text}
+        elif _STYLE.search(text):
+            if structured:
+                if _STYLE_KEY not in container:
+                    styled.add(path[:-1])
+            else:
+                value = {"str": text, _STYLE_KEY: _STYLE_NOTE}
+                # An object inside a snippet array is a weighted snippet, whose
+                # text member in turn takes a translation object.
+                if (
+                    hit.kind.lower() == "snippet"
+                    and isinstance(path[-1], int)
+                    and path[-2] == "text"
+                ):
+                    value = {"text": value}
+                values[path] = value
+
+    for path, text in values.items():
+        parent(document, path)[path[-1]] = text
+    for path in sorted(plurals | styled, key=pointer):
+        obj = parent(document, path)[path[-1]]
+        singular = obj.get("str")
+        if path in plurals:
+            if not singular or obj.get("str_pl", singular) != singular:
+                continue
+            if "str_pl" not in obj and not _CJK.search(singular):
+                continue
+            obj["str_sp"] = obj.pop("str")
+            obj.pop("str_pl", None)
+        if path in styled:
+            obj[_STYLE_KEY] = _STYLE_NOTE
+        for key in ("str", "str_pl", "str_sp"):
+            values.pop((*path, key), None)
+        values[path] = obj
+    return values
+
+
+def render(data: bytes, edits: dict[Hit, str], label: str) -> bytes:
+    """Replace only selected JSON values, retaining all surrounding source bytes."""
     if not edits:
         return data
     document = decode(data, label)
-    paths = iter(leaves(document))
-    result = bytearray()
+    values = _replacements(document, edits)
+    source = data.decode("utf-8")
+    decoder = json.JSONDecoder()
+    chunks = []
     offset = 0
     applied = 0
-    for match in _STRING.finditer(data):
-        if _COLON.match(data, match.end()):
-            continue
-        pair = next(paths, None)
-        if pair is None:
-            raise Error(f"{label} — 字符串位置与 JSON 结构不匹配")
-        path, old = pair
-        if path not in edits:
-            continue
-        if decode(match.group(), label) != old:
-            raise Error(f"{label} — 无法定位 {pointer(path)}")
-        result.extend(data[offset : match.start()])
-        result.extend(encode(edits[path]).rstrip(b"\n"))
-        offset = match.end()
-        applied += 1
-    result.extend(data[offset:])
-    for path, text in edits.items():
-        parent(document, path)[path[-1]] = text
-    if applied != len(edits) or decode(result, label) != document:
+
+    def skip(i):
+        return _SPACE.match(source, i).end()
+
+    def visit(i, value, path):
+        nonlocal offset, applied
+        if path in values:
+            _, end = decoder.raw_decode(source, i)
+            chunks.append(source[offset:i])
+            chunks.append(
+                json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(", ", ": "))
+            )
+            offset = end
+            applied += 1
+            return end
+        if not isinstance(value, (dict, list)):
+            return decoder.raw_decode(source, i)[1]
+        cursor = skip(i + 1)
+        entries = value.items() if isinstance(value, dict) else enumerate(value)
+        for index, (key, child) in enumerate(entries):
+            if index:
+                cursor = skip(cursor + 1)
+            if isinstance(value, dict):
+                found, cursor = decoder.raw_decode(source, cursor)
+                if found != key:
+                    raise Error(f"{label} — 无法定位 {pointer(path)}")
+                cursor = skip(skip(cursor) + 1)
+            cursor = skip(visit(cursor, child, (*path, key)))
+        return cursor + 1
+
+    visit(skip(int(source.startswith("\ufeff"))), document, ())
+    chunks.append(source[offset:])
+    result = "".join(chunks).encode("utf-8")
+    if applied != len(values) or decode(result, label) != document:
         raise Error(f"{label} — 回填后结构不一致")
-    return bytes(result)
+    return result
