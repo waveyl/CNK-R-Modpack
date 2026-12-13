@@ -27,7 +27,12 @@ jobs:
           python-version: '3.14'
       - run: uv run --locked python -m unittest discover -s tests
       - name: Add only new originals
-        run: uv run --locked modzh sync
+        run: |
+          if [[ -z "$PARATRANZ_TOKEN" && "$GITHUB_EVENT_NAME" == "push" ]]; then
+            echo "::warning::未配置 PARATRANZ_TOKEN，已跳过上传。配置 Translation 环境后可手动重试同步。"
+            exit 0
+          fi
+          uv run --locked modzh sync
         env:
           PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
       - if: always()
