@@ -159,6 +159,20 @@ TEST_CASE( "cnkr_Touhou", "[cnkr]" )
         toggle->activate( d );
         CHECK_FALSE( u.has_effect( camouflage ) );
     }
+    SECTION( "Cancel Aya's target selection with an earlier location saved" ) {
+        // A non-avatar actor leaves the selection unset, like cancelling the UI.
+        npc caster;
+        caster.magic->set_mana( 30 );
+        dialogue d( get_talker_for( caster ), nullptr );
+        const tripoint_abs_ms old_target = u.pos_abs() + tripoint_rel_ms( 1, 0, 0 );
+        get_globals().set_global_value( "var_aya_fanwind_loc", old_target );
+        const effect_on_condition_id wind( "aya_fanwind_eoc" );
+        REQUIRE( wind.is_valid() );
+        REQUIRE( wind->activate( d ) );
+        CHECK( caster.magic->available_mana() == 80 );
+        CHECK( get_globals().get_global_value( "var_aya_fanwind_loc" ).tripoint() == old_target );
+        get_globals().remove_global_value( "var_aya_fanwind_loc" );
+    }
 }
 
 TEST_CASE( "cnkr_Touhou_expansion", "[cnkr]" )
@@ -166,13 +180,41 @@ TEST_CASE( "cnkr_Touhou_expansion", "[cnkr]" )
     clear_avatar();
     clear_map_without_vision();
     avatar &u = get_avatar();
-    monster &rabbit = spawn_test_monster( "mon_rabbit", u.pos_bub() + tripoint_rel_ms( 3, 0, 0 ) );
-    const spell death( spell_id( "death_rabbit_touhou" ) );
-    const auto before = g->all_monsters().items.size();
-    // Fixed RNG seed in CI. Exercise the rare event, including the actual
-    // spawn, without requiring a save or an interactive session.
-    for( int attempt = 0; attempt < 2048 && g->all_monsters().items.size() == before; ++attempt ) {
-        death.cast_all_effects( rabbit, rabbit.pos_bub() );
+    SECTION( "Spawn the rare rabbit event" ) {
+        monster &rabbit = spawn_test_monster( "mon_rabbit", u.pos_bub() + tripoint_rel_ms( 3, 0, 0 ) );
+        const spell death( spell_id( "death_rabbit_touhou" ) );
+        const auto before = g->all_monsters().items.size();
+        // Fixed RNG seed in CI. Exercise the rare event, including the actual
+        // spawn, without requiring a save or an interactive session.
+        for( int attempt = 0; attempt < 2048 && g->all_monsters().items.size() == before; ++attempt ) {
+            death.cast_all_effects( rabbit, rabbit.pos_bub() );
+        }
+        CHECK( g->all_monsters().items.size() == before + 1 );
     }
-    CHECK( g->all_monsters().items.size() == before + 1 );
+    SECTION( "Commit gap coordinates only on successful selection" ) {
+        npc caster;
+        const tripoint_abs_ms old_target = u.pos_abs() + tripoint_rel_ms( 1, 0, 0 );
+        const tripoint_abs_ms selected = u.pos_abs() + tripoint_rel_ms( 2, 0, 0 );
+        const effect_on_condition_id place( "gap_generator_place_1_eoc" );
+        REQUIRE( place.is_valid() );
+        global_variables &vars = get_globals();
+        vars.set_global_value( "var_gap_generator_counter", 0 );
+        vars.set_global_value( "var_gap_generator_placed_1", 0 );
+        vars.set_global_value( "var_gap_generator_loc_1", old_target );
+        // Non-avatar queries leave the context untouched. Exercise both the
+        // absent value and a coordinate passed as if the picker returned it.
+        dialogue cancelled( get_talker_for( caster ), nullptr );
+        REQUIRE( place->activate( cancelled ) );
+        CHECK( vars.get_global_value( "var_gap_generator_loc_1" ).tripoint() == old_target );
+        CHECK( vars.get_global_value( "var_gap_generator_counter" ).dbl() == 0 );
+        dialogue confirmed( get_talker_for( caster ), nullptr );
+        confirmed.set_value( "touhou_pick_gap_generator_loc_1", selected );
+        REQUIRE( place->activate( confirmed ) );
+        CHECK( vars.get_global_value( "var_gap_generator_loc_1" ).tripoint() == selected );
+        CHECK( vars.get_global_value( "var_gap_generator_placed_1" ).dbl() == 1 );
+        CHECK( vars.get_global_value( "var_gap_generator_counter" ).dbl() == 1 );
+        vars.remove_global_value( "var_gap_generator_loc_1" );
+        vars.remove_global_value( "var_gap_generator_placed_1" );
+        vars.remove_global_value( "var_gap_generator_counter" );
+    }
 }

@@ -35,18 +35,18 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "message": "Select target", 
+        "message": "Select target",
         "range": 16,
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "temp_loc" }
+        "target_var": { "context_val": "touhou_pick_lavender_grimoire_loc" }
       },
       {
-        "if": { "math": [ "has_var(_temp_loc)" ] },
+        "if": { "math": [ "has_var(_touhou_pick_lavender_grimoire_loc)" ] },
         "then": [
-          { "math": [ "var_lavender_grimoire_loc = _temp_loc" ] },
+          { "copy_var": { "context_val": "touhou_pick_lavender_grimoire_loc" }, "target_var": { "global_val": "var_lavender_grimoire_loc" } },
           { "run_eocs": [ "lavender_grimoire_cast_eoc" ] }
         ],
-        "else": [ { "u_message": "Canceled.", "type": "mixed" } ]
+        "else": { "u_message": "Canceled" }
       }
     ],
     "//": "This is so the player can select a target without knowing which spell will be casted"
@@ -180,39 +180,39 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "message": "Select target", 
+        "message": "Select target",
         "range": 32,
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "temp_loc" }
+        "target_var": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
       },
       {
-        "if": { "math": [ "has_var(_temp_loc)" ] },
+        "if": { "math": [ "has_var(_touhou_pick_mini_hakkero_replica_loc)" ] },
         "then": [
-          { "math": [ "var_mini_hakkero_replica_loc = _temp_loc" ] },
+          { "copy_var": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }, "target_var": { "global_val": "var_mini_hakkero_replica_loc" } },
           { "math": [ "var_mini_hakkero_replica_rand", "=", "rand(19) + 1" ] },
           {
             "switch": { "math": [ "var_mini_hakkero_replica_rand" ] },
             "cases": [
-              { 
-                "case": 0, "effect": [ 
+              {
+                "case": 0, "effect": [
                   { "u_cast_spell": { "id": "mspark_electric" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
                   { "u_message": "The mini hakkero shoots a master spark replica!", "type": "mixed" }
                 ]
               },
-              { 
-                "case": 16, "effect": [ 
+              {
+                "case": 16, "effect": [
                   { "u_cast_spell": { "id": "mspark_cold" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
                   { "u_message": "The mini hakkero shoots a cold spark!", "type": "mixed" }
                 ]
               },
-              { 
-                "case": 18, "effect": [ 
+              {
+                "case": 18, "effect": [
                   { "u_cast_spell": { "id": "minispark_replica" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
                   { "u_message": "The mini hakkero fizzles, and shoots…  a strong light.", "type": "mixed" }
                 ]
               },
-              { 
-                "case": 20, "effect": [ 
+              {
+                "case": 20, "effect": [
                   { "u_cast_spell": { "id": "mspark_misfire" } },
                   { "u_message": "The mini hakkero fizzles.", "type": "mixed" }
                 ]
@@ -220,7 +220,7 @@
             ]
           }
         ],
-        "else": [ { "u_message": "Canceled.", "type": "mixed" } ]
+        "else": { "u_message": "Canceled" }
       }
     ],
     "false_effect": [ { "u_message": " ", "type": "mixed" } ],
@@ -231,39 +231,39 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "message": "Select target", 
+        "message": "Select target",
         "range": 32,
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "temp_loc" }
+        "target_var": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
       },
       {
-        "if": { "math": [ "has_var(_temp_loc)" ] },
+        "if": { "math": [ "has_var(_touhou_pick_mini_hakkero_replica_loc)" ] },
         "then": [
-          { "math": [ "var_mini_hakkero_replica_loc = _temp_loc" ] },
+          { "copy_var": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }, "target_var": { "global_val": "var_mini_hakkero_replica_loc" } },
           { "math": [ "var_mini_hakkero_replica_rand", "=", "rand(19) + 1" ] },
           {
             "switch": { "math": [ "var_mini_hakkero_replica_rand" ] },
             "cases": [
-              { 
-                "case": 0, "effect": [ 
+              {
+                "case": 0, "effect": [
                   { "u_cast_spell": { "id": "mmissile_electric" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
                   { "u_message": "The mini hakkero shoots electric missiles!", "type": "mixed" }
                 ]
               },
-              { 
-                "case": 16, "effect": [ 
+              {
+                "case": 16, "effect": [
                   { "u_cast_spell": { "id": "mmissile_flame" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
                   { "u_message": "The mini hakkero shoots fire missiles!", "type": "mixed" }
                 ]
               },
-              { 
-                "case": 18, "effect": [ 
+              {
+                "case": 18, "effect": [
                   { "u_cast_spell": { "id": "mmissile_cold" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
                   { "u_message": "The mini hakkero shoots ice missiles!", "type": "mixed" }
                 ]
               },
-              { 
-                "case": 19, "effect": [ 
+              {
+                "case": 19, "effect": [
                   { "u_cast_spell": { "id": "mmissile_misfire" } },
                   { "u_message": "The mini hakkero shoots… little trees?", "type": "mixed" }
                 ]
@@ -271,7 +271,7 @@
             ]
           }
         ],
-        "else": [ { "u_message": "Canceled.", "type": "mixed" } ]
+        "else": { "u_message": "Canceled" }
       }
     ],
     "false_effect": [ { "u_message": " ", "type": "mixed" } ],
