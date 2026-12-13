@@ -1,9 +1,12 @@
 import json
 import os
+import zipfile
+from io import BytesIO
 from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
 
+from modzh.build import archive
 from modzh.catalog import match, term_key, validate
 from modzh.extract import Term, scan
 from modzh.files import encode
@@ -37,6 +40,20 @@ class Offline(Workspace):
         self.cli("build", "--version", "2026-12-12-0708")
         self.assertEqual(report, self.data("dist/report.json"))
         self.assertEqual(before, inputs())
+
+    def test_archive_has_stable_order_metadata_and_standard_compression(self):
+        files = {"目录/测试.json": "内容".encode() * 200, "B": b"", "A": bytes(range(256))}
+        package = archive(files)
+        self.assertEqual(package, archive(dict(reversed(files.items()))))
+        with zipfile.ZipFile(BytesIO(package)) as z:
+            self.assertEqual(z.namelist(), sorted(files))
+            for info in z.infolist():
+                self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
+                self.assertEqual(info.compress_type, zipfile.ZIP_DEFLATED)
+                self.assertEqual(info.external_attr >> 16, 0o100644)
+                self.assertEqual(z.read(info), files[info.filename])
+        with zipfile.ZipFile(BytesIO(archive({}))) as empty:
+            self.assertEqual(empty.namelist(), [])
 
     def test_single_and_isolation(self):
         fixture(self.root, "second")
@@ -127,6 +144,32 @@ class Offline(Workspace):
             (x["id"], x["name"], x["symbol"], x["description"]), ("x", "字", "x", "字")
         )
         self.assertEqual(len(match(scan(self.folder), {}).mod.terms[Term("x")]), 2)
+
+    def test_legacy_newlines_require_matching_hash_and_context(self):
+        source = "日文\nEnglish"
+        original = source.replace("\n", r"\n")
+        legacy = "位于 /Kenan-Structured-Modpack/测试 Mod/items.json"
+        (self.folder / "lines.json").write_bytes(
+            encode([{"type": "ITEM", "id": "L", "name": source, "description": "details"}])
+        )
+        key = term_key(Term(source))
+        snapshot = [
+            {**row(original, r"译文\n第二行", key=key, stage=5), "context": legacy},
+            {**row("details", r"说明\n附注", stage=3), "context": legacy},
+            row("Welcome", r"C:\new", stage=3),
+        ]
+        self.snapshot.write_bytes(encode(snapshot))
+        self.cli("build")
+        package = self.package()
+        item = json.loads(package["mods/测试 Mod/lines.json"])[0]
+        self.assertEqual((item["name"], item["description"]), ("译文\n第二行", "说明\n附注"))
+        self.assertEqual(
+            json.loads(package["mods/测试 Mod/modinfo.json"])[0]["description"], r"C:\new"
+        )
+        self.assertEqual(self.snapshot.read_bytes(), encode(snapshot))
+        snapshot[0]["original"] = r"Other\nEnglish"
+        self.snapshot.write_bytes(encode(snapshot))
+        self.assertIn("冲突", self.cli("check", status=1))
 
     def test_drafts(self):
         original = self.snapshot.read_bytes()

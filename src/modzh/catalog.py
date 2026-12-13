@@ -50,6 +50,21 @@ def term_key(term: Term) -> str:
     return hashlib.md5(value.encode(), usedforsecurity=False).hexdigest()
 
 
+def _legacy_newlines(row: dict) -> dict:
+    # The 2240 importer escaped LF a second time, even in translator-added lines.
+    # Check the original digest before decoding. Keep literal backslashes in
+    # modern rows, unrelated catalogs, and source strings such as Windows paths.
+    if "/Kenan-Structured-Modpack/" not in (row.get("context") or ""):
+        return row
+    original = row["original"].replace(r"\n", "\n")
+    translation = row.get("translation", "").replace(r"\n", "\n")
+    if original == row["original"] and translation == row.get("translation", ""):
+        return row
+    if term_key(Term(original)) != row["key"]:
+        return row
+    return {**row, "original": original, "translation": translation}
+
+
 def describe(mod: Mod, term: Term, link: str) -> str:
     hits = mod.terms[term]
     lines = [f"Mod {mod.name} · {len(hits)} 处"]
@@ -92,6 +107,7 @@ class Catalog:
 
 def match(mod: Mod, source: Rows, link: str = "") -> Catalog:
     """Keep historical keys. A single old translation cannot disambiguate contexts."""
+    source = {key: _legacy_newlines(row) for key, row in source.items()}
     existing = defaultdict(list)
     for key, row in source.items():
         existing[row["original"]].append(key)

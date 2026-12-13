@@ -1,14 +1,16 @@
 """Offline builds. Neither the Mod inputs nor the catalogs are ever rewritten."""
 
 import hashlib
-import io
 import os
 import re
 import subprocess
 import tempfile
-import zipfile
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
+
+from stream_zip import ZIP_32, ZIP_64, ZipError, ZipOverflowError, stream_zip
+from zlib_ng import zlib_ng
 
 from . import CDDA_REVISION, CDDA_TAG
 from .catalog import Catalog, load_rows, validate
@@ -19,14 +21,25 @@ PACKAGE = "CNK-R-Modpack"
 
 
 def archive(files: dict[str, bytes]) -> bytes:
-    data = io.BytesIO()
-    with zipfile.ZipFile(data, "w") as package:
-        for name, content in sorted(files.items()):
-            entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            entry.create_system = 3
-            entry.external_attr = 0o100644 << 16
-            package.writestr(entry, content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-    return data.getvalue()
+    # System Python builds may use zlib or zlib-ng. Pin the raw DEFLATE
+    # implementation as well as entry order, attributes and timestamps.
+    def compressor():
+        return zlib_ng.compressobj(level=9, wbits=-15)
+
+    def pack(method):
+        entries = (
+            (name, datetime(1980, 1, 1), 0o100644, method, (data,))
+            for name, data in sorted(files.items())
+        )
+        return b"".join(stream_zip(entries, get_compressobj=compressor, extended_timestamps=False))
+
+    try:
+        try:
+            return pack(ZIP_32)
+        except ZipOverflowError:
+            return pack(ZIP_64)
+    except ZipError as exc:
+        raise Error(f"ZIP 打包失败 {type(exc).__name__}") from exc
 
 
 def _localized(catalog: Catalog, drafts: Path | None):

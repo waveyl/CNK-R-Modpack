@@ -15,8 +15,10 @@ def fingerprint():
     with open(os.devnull, "w") as silent, redirect_stdout(silent):
         if main(["build", "--version", "2026-12-12-0708"]):
             raise SystemExit(1)
-    package = Path("dist/CNK-R-Modpack.zip")
-    return hashlib.sha256(package.read_bytes()).hexdigest()
+    return " ".join(
+        f"{package}={hashlib.sha256(Path('dist', package).read_bytes()).hexdigest()}"
+        for package in ("CNK-R-Modpack.zip", "translations.zip")
+    )
 
 
 if __name__ == "__main__":
