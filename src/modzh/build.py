@@ -1,10 +1,7 @@
 """Offline builds. Neither the Mod inputs nor the catalogs are ever rewritten."""
 
 import hashlib
-import os
 import re
-import subprocess
-import tempfile
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -16,6 +13,7 @@ from . import CDDA_REVISION, CDDA_TAG
 from .catalog import Catalog, load_rows, validate
 from .extract import pointer, render
 from .files import Error, atomic_write, encode, output
+from .game import check_game, with_dependencies
 
 PACKAGE = "CNK-R-Modpack"
 
@@ -77,7 +75,7 @@ def _localized(catalog: Catalog, drafts: Path | None):
         translated += 1
         if text != row["original"]:
             for hit in hits:
-                edits[hit.file][hit.path] = text
+                edits[hit.file][hit] = text
     total = len(rows) - hidden
     report = {
         "id": mod.mod_id,
@@ -95,24 +93,6 @@ def _localized(catalog: Catalog, drafts: Path | None):
         for name, data in mod.files.items()
     }
     return files, report, changes
-
-
-def check_game(executable: Path, files: dict[str, bytes], ids: list[str]):
-    """Use a separate user directory, never copy into the player's game."""
-    game = executable.resolve(strict=True)
-    with tempfile.TemporaryDirectory(prefix="modzh-") as temp:
-        for name, data in files.items():
-            dest = Path(temp) / name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(data)
-        run = subprocess.run(
-            [str(game), "--userdir", temp + os.sep, "--check-mods", *ids],
-            cwd=game.parent,
-            timeout=600,
-            check=False,
-        )
-        if run.returncode:
-            raise Error(f"CDDA 加载检查失败，退出码 {run.returncode}")
 
 
 def build(
@@ -162,7 +142,11 @@ def build(
     if count:
         raise Error(f"{count} 条译文校验失败，详见 {report_path}")
     if game:
-        check_game(game, files, [c.mod.mod_id for c in catalogs])
+        check_game(
+            game,
+            with_dependencies(root, files) if single else files,
+            [c.mod.mod_id for c in catalogs],
+        )
     if drafts is not None:
         for name, changes in imports.items():
             atomic_write(output(root, "import", f"{name}.json"), encode(changes))

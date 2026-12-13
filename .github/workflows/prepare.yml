@@ -1,0 +1,132 @@
+name: Prepare CDDA experimental
+on:
+  schedule:
+    # 06:17 in Asia/Shanghai. The scheduler uses UTC.
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '实验版号 YYYY-MM-DD-HHMM，留空使用最新发布的实验版'
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        default: ''
+    outputs:
+      version:
+        value: ${{ jobs.prepare.outputs.version }}
+      commit:
+        value: ${{ jobs.prepare.outputs.commit }}
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    concurrency:
+      group: prepare-cdda-${{ github.ref }}-${{ inputs.version || 'latest' }}
+      cancel-in-progress: false
+    outputs:
+      version: ${{ steps.cdda.outputs.version }}
+      commit: ${{ steps.cdda.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Resolve a published experimental tag
+        id: cdda
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/experimental.py
+      - name: Restore a tested environment for this commit
+        id: kit
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/kit
+          key: cdda-ubuntu24-x64-${{ steps.cdda.outputs.version }}-${{ steps.cdda.outputs.commit }}-${{ hashFiles('ci/compile.sh', 'ci/experimental.py', 'ci/probes/*.cpp') }}
+      - name: Check out the exact CDDA revision
+        if: steps.kit.outputs.cache-hit != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: CleverRaven/Cataclysm-DDA
+          ref: ${{ steps.cdda.outputs.tag }}
+          path: .cache/engine
+          persist-credentials: false
+      - name: Restore compiler cache across experimental versions
+        if: steps.kit.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/ccache
+          key: cdda-clang18-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            cdda-clang18-v1-
+      - name: Compile the headless CDDA test executable
+        id: compile
+        if: steps.kit.outputs.cache-hit != 'true'
+        env:
+          REVISION: ${{ steps.cdda.outputs.commit }}
+          TAG: ${{ steps.cdda.outputs.tag }}
+        run: bash ci/compile.sh
+      - name: Keep compiled objects for the next update
+        if: "!cancelled() && steps.compile.outputs.started == 'true'"
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/ccache
+          key: cdda-clang18-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify runtime integrity and version
+        env:
+          VERSION: ${{ steps.cdda.outputs.version }}
+          REVISION: ${{ steps.cdda.outputs.commit }}
+        run: |
+          cd .cache/kit
+          sha256sum --check SHA256SUMS
+          test "$(cat COMMIT)" = "$REVISION"
+          test "$(cat VERSION)" = "cdda-experimental-$VERSION"
+      - name: Verify base game without the modpack
+        if: steps.kit.outputs.cache-hit != 'true' || github.event_name == 'schedule'
+        run: |
+          cd .cache/kit
+          mkdir -p ../verify
+          tar --zstd -xf runtime.tar.zst -C ../verify
+          cd ../verify
+          mkdir -p test_user
+          # Use the same world loader for the vanilla control and for mods.
+          # The curses main program currently initialises options twice with --check-mods.
+          timeout -k 5s 180s ./tests/cata_test --user-dir="$PWD/test_user/" --mods=dda --rng-seed 42 '[force_load_game]' 2>&1 | tee vanilla.log
+          grep -F 'Game data loaded' vanilla.log
+          if grep -Ei 'ERROR :|No test cases matched|No tests ran' vanilla.log; then exit 1; fi
+        shell: bash
+      - name: Cache only verified packages
+        if: steps.kit.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/kit
+          key: ${{ steps.kit.outputs.cache-primary-key }}
+      - name: Make the runtime available to downstream tests
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: cdda-linux-${{ steps.cdda.outputs.version }}
+          path: .cache/kit/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+      - name: Record the exact version and cache result
+        env:
+          VERSION: ${{ steps.cdda.outputs.version }}
+          SHA: ${{ steps.cdda.outputs.commit }}
+          HIT: ${{ steps.kit.outputs.cache-hit == 'true' }}
+        run: |
+          echo "### CDDA $VERSION · Linux x86-64" >> "$GITHUB_STEP_SUMMARY"
+          echo "源码 [$SHA](https://github.com/CleverRaven/Cataclysm-DDA/commit/$SHA)" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$HIT" = true ]]; then
+            echo "已复用通过纯游戏世界检查的环境，文件校验通过。" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "已编译并验证纯游戏世界。" >> "$GITHUB_STEP_SUMMARY"
+          fi

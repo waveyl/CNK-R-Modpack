@@ -26,7 +26,7 @@ class Offline(Workspace):
         self.cli("build", "--version", "2026-12-12-0708")
         files = self.package()
         expected = before[self.folder / "items.json"].replace(
-            b'"str": "acorn", "str_pl": "acorns"', '"str": "橡子", "str_pl": "橡子"'.encode()
+            b'{ "str": "acorn", "str_pl": "acorns" }', '{"str_sp": "橡子"}'.encode()
         )
         self.assertEqual(files["mods/测试 Mod/items.json"], expected)
         self.assertEqual(files["mods/测试 Mod/贴图.png"], bytes(range(256)))
@@ -124,6 +124,32 @@ class Offline(Workspace):
             "NEW_EXPERIMENTAL_TYPE", self.data("dist/locations/测试 Mod.json")["warnings"][0]
         )
 
+    def test_chinese_style_is_local_to_the_translated_string(self):
+        objs = [
+            {"type": "snippet", "category": "<story>", "text": ["Pause...", "Still here"]},
+            {
+                "type": "ITEM",
+                "id": "fruit",
+                "name": {"str": "fruit", "//~": "Food"},
+                "description": "Eat fruit",
+            },
+        ]
+        (self.folder / "words.json").write_bytes(encode(objs))
+        rows = [
+            row("fruit", "水果", stage=3),
+            row("Eat fruit", "“水果”", stage=3),
+            row("Pause...", "等等...", stage=3),
+        ]
+        self.snapshot.write_bytes(encode(rows))
+        self.cli("build")
+        snip, item = json.loads(self.package()["mods/测试 Mod/words.json"])
+        self.assertEqual(snip["text"][1], "Still here")
+        self.assertEqual(snip["text"][0]["text"]["str"], "等等...")
+        self.assertEqual(item["name"], {"str_sp": "水果", "//~": "Food"})
+        self.assertEqual(item["description"]["str"], "“水果”")
+        self.assertIn("//NOLINT(cata-text-style)", item["description"])
+        self.assertEqual(item["id"], "fruit")
+
     def test_ctxt_and_repeated_strings(self):
         objs = [
             {"type": "ITEM", "id": scope, "name": {"str": "blue", "ctxt": scope}}
@@ -139,9 +165,10 @@ class Offline(Workspace):
         self.snapshot.write_bytes(encode(rows))
         self.cli("build")
         blue, color, x = json.loads(self.package()["mods/测试 Mod/words.json"])
-        self.assertEqual((blue["name"]["str"], color["name"]["str"]), ("低落", "蓝色"))
+        self.assertEqual(blue["name"], {"str_sp": "低落", "ctxt": "mood"})
+        self.assertEqual(color["name"], {"str_sp": "蓝色", "ctxt": "color"})
         self.assertEqual(
-            (x["id"], x["name"], x["symbol"], x["description"]), ("x", "字", "x", "字")
+            (x["id"], x["name"], x["symbol"], x["description"]), ("x", {"str_sp": "字"}, "x", "字")
         )
         self.assertEqual(len(match(scan(self.folder), {}).mod.terms[Term("x")]), 2)
 
@@ -162,7 +189,9 @@ class Offline(Workspace):
         self.cli("build")
         package = self.package()
         item = json.loads(package["mods/测试 Mod/lines.json"])[0]
-        self.assertEqual((item["name"], item["description"]), ("译文\n第二行", "说明\n附注"))
+        self.assertEqual(
+            (item["name"], item["description"]), ({"str_sp": "译文\n第二行"}, "说明\n附注")
+        )
         self.assertEqual(
             json.loads(package["mods/测试 Mod/modinfo.json"])[0]["description"], r"C:\new"
         )
@@ -246,7 +275,7 @@ class Offline(Workspace):
 
         with (
             patch("modzh.cli.source_link", return_value=""),
-            patch("modzh.build.subprocess.run", side_effect=fake_run) as run,
+            patch("modzh.game.subprocess.run", side_effect=fake_run) as run,
         ):
             self.cli("build", "--game", str(script), status=1)
         run.assert_called_once()
