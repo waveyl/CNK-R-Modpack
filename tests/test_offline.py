@@ -1,9 +1,12 @@
 import json
 import os
+import zipfile
+from io import BytesIO
 from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
 
+from modzh.build import archive
 from modzh.catalog import match, term_key, validate
 from modzh.extract import Term, scan
 from modzh.files import encode
@@ -37,6 +40,20 @@ class Offline(Workspace):
         self.cli("build", "--version", "2026-12-12-0708")
         self.assertEqual(report, self.data("dist/report.json"))
         self.assertEqual(before, inputs())
+
+    def test_archive_has_stable_order_metadata_and_standard_compression(self):
+        files = {"目录/测试.json": "内容".encode() * 200, "B": b"", "A": bytes(range(256))}
+        package = archive(files)
+        self.assertEqual(package, archive(dict(reversed(files.items()))))
+        with zipfile.ZipFile(BytesIO(package)) as z:
+            self.assertEqual(z.namelist(), sorted(files))
+            for info in z.infolist():
+                self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
+                self.assertEqual(info.compress_type, zipfile.ZIP_DEFLATED)
+                self.assertEqual(info.external_attr >> 16, 0o100644)
+                self.assertEqual(z.read(info), files[info.filename])
+        with zipfile.ZipFile(BytesIO(archive({}))) as empty:
+            self.assertEqual(empty.namelist(), [])
 
     def test_single_and_isolation(self):
         fixture(self.root, "second")

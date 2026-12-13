@@ -3,7 +3,11 @@ name = "modzh"
 version = "0.1.0"
 description = "CDDA experimental 中文 Mod 合集工具"
 requires-python = ">=3.11"
-dependencies = ["httpx>=0.28.1,<1"]
+dependencies = [
+    "httpx>=0.28.1,<1",
+    "stream-zip==0.0.84",
+    "zlib-ng==1.1.0",
+]
 
 [project.scripts]
 modzh = "modzh.cli:main"
