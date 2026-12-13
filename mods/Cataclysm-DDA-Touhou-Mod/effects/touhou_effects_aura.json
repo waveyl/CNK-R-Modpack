@@ -1,0 +1,203 @@
+[
+  {
+    "id": "aura_fusionblade",
+    "type": "effect_type",
+    "name": [ "Fusion blade (aura)" ],
+    "desc": [ "A plume of white-hot plasma, emerging from the tip of your control rod." ],
+    "max_intensity": 1,
+    "max_effective_intensity": 1,
+    "rating": "good",
+    "apply_message": "A jet of plasma emerges from the end of your control rod.",
+    "enchantments": [
+      {
+        "condition": { "u_has_worn_with_flag": "UTSUHO_ROD_FLAG" },
+        "melee_damage_bonus": [
+          { "type": "bash", "add": { "math": [ "rng( ( u_skill('dodge') * 0.75 + 4.5 ), ( (u_skill('dodge') * 1.375 + 8.25 ) ) )" ] } },
+          { "type": "heat", "add": { "math": [ "rng( ( u_skill('dodge') * 0.75 + 4.5 ), ( (u_skill('dodge') * 1.375 + 8.25 ) ) )" ] } }
+        ],
+        "values": [ 
+          { "value": "LUMINATION", "add": 16 }
+        ]
+      }
+    ],
+    "//": "min dmg (6 - 12)*2 - max dmg (11 - 22)*2 ",
+    "//2": "The toggle OFF, mana drain and everything else at utsuho_fusionblade_eoc "
+  },
+  {
+    "id": "aura_reflectionslash",
+    "type": "effect_type",
+    "name": [ "Reflection slash (aura)" ],
+    "desc": [ "A barrier created by cutting air.  It looks refracted, very cool." ],
+    "max_intensity": 1,
+    "max_effective_intensity": 1,
+    "rating": "good",
+    "apply_message": "You cut the air around yourself, stopping incoming fast-moving proyectiles.",
+    "remove_message": "The air around you is restored.",
+    "enchantments": [ 
+      { 
+        "incoming_damage_mod": [  
+          { "type": "bullet", "add": -999 } 
+        ],
+        "//": "Value incoming_damage_mod add -n REDUCES incoming dmg for n value"
+      } 
+    ]
+  },
+  {
+    "id": "aura_stickleback",
+    "type": "effect_type",
+    "name": [ "Thundercloud Stickleback (aura)" ],
+    "desc": [ "A spiky, pulsating electric shell that seems eager to shock your enemies." ],
+    "max_intensity": 1,
+    "max_effective_intensity": 1,
+    "rating": "good",
+    "remove_message": "The shell disseminates.",
+    "enchantments": [
+      {
+        "hit_me_effect": [ { "id": "stickleback_shock" }, { "id": "stickleback_knockback" } ],
+        "values": [ { "value": "LUMINATION", "add": 12 } ]
+      }
+    ]
+  },
+  {
+    "id": "stickleback_shock",
+    "type": "SPELL",
+    "name": { "str": "Thundercloud Stickleback (shock)" },
+    "description": "Damage component for iku_thundercloud ",
+    "spell_class": "NONE",
+    "valid_targets": [ "ally", "hostile" ],
+    "effect": "attack",
+    "shape": "blast",
+    "damage_type": "electric",
+    "min_damage": { "math": [ "( ( (u_skill('speech') * 0.583 ) + (u_skill('dodge') * 0.583 ) + 2.33 ) * 0.5 )" ] },
+    "max_damage": { "math": [ "( ( (u_skill('speech') * 0.583 ) + (u_skill('dodge') * 0.583 ) + 2.33 ) * 1 )" ] },
+    "min_range": 1,
+    "max_range": 1,
+    "max_level": 1,
+    "difficulty": -11,
+    "base_casting_time": 0,
+    "base_energy_cost": 0,
+    "energy_source": "MANA",
+    "flags": [ "NO_PROJECTILE", "RANDOM_DAMAGE" ],
+    "//": "max dmg 7 - 14"
+  },
+  {
+    "id": "stickleback_knockback",
+    "type": "SPELL",
+    "name": { "str": "Thundercloud Stickleback (knockback)" },
+    "description": "Knockback component for iku_thundercloud ",
+    "spell_class": "NONE",
+    "valid_targets": [ "ally", "hostile" ],
+    "effect": "directed_push",
+    "shape": "blast",
+    "damage_type": "electric",
+    "min_damage": 1,
+    "max_damage": { "math": [ "( (u_skill('speech') * 0.25 ) + (u_skill('dodge') * 0.25 ) - 1 )" ] },
+    "min_range": 1,
+    "max_range": 1,
+    "max_level": 1,
+    "difficulty": -11,
+    "base_casting_time": 0,
+    "base_energy_cost": 0,
+    "energy_source": "MANA",
+    "flags": [ "NO_EXPLOSION_SFX", "NO_PROJECTILE", "RANDOM_DAMAGE" ],
+    "//": "max knockback 1 - 4"
+  },
+  {
+    "id": "aura_tigerrelease",
+    "type": "effect_type",
+    "name": [ "Tiger qi release (aura)" ],
+    "desc": [ "The physical manifestation of your Tiger qi." ],
+    "max_intensity": 1,
+    "max_effective_intensity": 1,
+    "rating": "good",
+    "apply_message": "You release your qi, a bright, flame-like energy covers your hands.",
+    "remove_message": "The Tiger qi goes away.",
+    "enchantments": [ 
+      {
+        "condition": { "not": "u_has_weapon" },
+        "melee_damage_bonus": [ 
+          { "type": "bash", "add": { "math": [ "( u_skill('swimming') * 1.546 + u_skill('melee') * 1.546 + u_skill('unarmed') * 1.546 - 8.34 ) * 0.5" ] } } 
+        ],
+        "values": [ 
+          { "value": "LUMINATION", "add": 8 },
+          { "value": "REGEN_MANA", "multiply": -9 }
+        ]
+      }
+    ],
+    "//": "Half bonus dmg here, the other half is always active at PROF_MEILING ",
+    "//2": "The toggle OFF and everything else at meiling_tigerrelease_eoc "
+  },
+  {
+    "id": "aura_vampiric",
+    "type": "effect_type",
+    "name": [ "Vampiric aura (aura)" ],
+    "desc": [ "Your unleashed vampiric essence." ],
+    "max_intensity": 1,
+    "max_effective_intensity": 1,
+    "rating": "good",
+    "apply_message": "You release a portion of your true essence, a red presence covers your hands.",
+    "enchantments": [ 
+      {
+        "condition": { "not": "u_has_weapon" },
+        "melee_damage_bonus": [
+          { "type": "cut", "add": { "math": [ "rng( ( (u_skill('stabbing') * 0.875 ) + (u_skill('melee') * 0.875 ) - 1.5 ), ( (u_skill('stabbing') * 1.75 ) + (u_skill('melee') * 1.75 ) - 3 ) )" ] } } 
+        ],
+        "incoming_damage_mod": [
+          { "type": "bash", "add": 2 },
+          { "type": "cut", "add": 2 },
+          { "type": "stab", "add": 2 },
+          { "type": "bullet", "add": 2 }
+        ],
+        "//": "Value incoming_damage_mod add +n ADDS incoming dmg for n value, this is intended here as the aura increases melee dmg while reducing defense"
+      }
+    ],
+    "//": "min dmg (5.5 - 11), max dmg (16 - 32), based on 25 - 75% of Gungnir's dmg",
+    "//2": "Heal effect at vampiric_drain_eoc ",
+    "//3": "Using this instead of hit_you_effect because that casts spells, which cannot miss, even if the player does miss the melee",
+    "//4": "Sadly, this means different monster species cannot be filtered out from the heal effect"
+  },
+  {
+    "id": "aura_windsickle",
+    "type": "effect_type",
+    "name": [ "Wind sickle veiling (aura)" ],
+    "desc": [ "A rapidly spinning wind shield protecting you from enemy attacks." ],
+    "max_intensity": 1,
+    "max_effective_intensity": 1,
+    "rating": "good",
+    "apply_message": "You cut the air around yourself, stopping incoming fast-moving proyectiles.",
+    "remove_message": "The air around you is restored.",
+    "enchantments": [ 
+      {
+        "condition": "ALWAYS",
+        "hit_me_effect": [ { "id": "windsickle_dmg" } ],
+        "incoming_damage_mod": [
+          { "type": "bash", "add": { "math": [ " - ( (u_skill('dodge') * 1.66 - 4.66 ) )" ] } },
+          { "type": "cut", "add": { "math": [ " - ( (u_skill('dodge') * 1.66 - 4.66 ) )" ] } }
+        ],
+        "//": "Value incoming_damage_mod add -n REDUCES incoming dmg for n value. This equals 2 - 12 bonus armor"
+      }
+    ]
+  },
+  {
+    "id": "windsickle_dmg",
+    "type": "SPELL",
+    "name": { "str": "Wind sickle (dmg)" },
+    "description": "Damage component for aya_windsickle ",
+    "spell_class": "NONE",
+    "valid_targets": [ "ally", "hostile" ],
+    "effect": "attack",
+    "shape": "blast",
+    "damage_type": "cut",
+    "min_damage": { "math": [ "( ( (u_skill('dodge') * 1.166 ) + 2.333 ) * 0.5 )" ] },
+    "max_damage": { "math": [ "( ( (u_skill('dodge') * 1.166 ) + 2.333 ) * 1 )" ] },
+    "min_range": 1,
+    "max_range": 1,
+    "max_level": 1,
+    "difficulty": -11,
+    "base_casting_time": 0,
+    "base_energy_cost": 0,
+    "energy_source": "MANA",
+    "flags": [ "NO_PROJECTILE", "RANDOM_DAMAGE" ],
+    "//": "max dmg 7 - 14"
+  }
+]

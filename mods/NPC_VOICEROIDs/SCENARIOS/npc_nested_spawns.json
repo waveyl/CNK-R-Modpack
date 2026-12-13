@@ -1,0 +1,88 @@
+[
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "scenario_spawn_voiro",
+    "object": {
+      "faction_owner": [ { "id": "your_followers", "x": [ 1, 23 ], "y": [ 1, 23 ] } ],
+      "place_npcs": [ 
+        { "class": "YUKARI", "x": 17, "y": 12 },
+        { "class": "TUMUGI", "x": 18, "y": 15 },
+        { "class": "KIRITAN", "x": 17, "y": 12 },
+        { "class": "IA", "x": 14, "y": 15 },
+        { "class": "AOI", "x": 15, "y": 13 },
+        { "class": "AKANE", "x": 14, "y": 14 },
+        { "class": "AKARI", "x": 16, "y": 12 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "scenario_spawn_ia",
+    "object": {
+      "faction_owner": [ { "id": "your_followers", "x": [ 1, 23 ], "y": [ 1, 23 ] } ],
+      "place_npcs": [ 
+        { "class": "ST_IA", "x": 17, "y": 12 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "scenario_spawn_aoi",
+    "object": {
+      "faction_owner": [ { "id": "your_followers", "x": [ 1, 23 ], "y": [ 1, 23 ] } ],
+      "place_npcs": [ 
+        { "class": "ST_AOI", "x": 17, "y": 12 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "scenario_spawn_akane",
+    "object": {
+      "faction_owner": [ { "id": "your_followers", "x": [ 1, 23 ], "y": [ 1, 23 ] } ],
+      "place_npcs": [ 
+        { "class": "ST_AKANE", "x": 17, "y": 12 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "scenario_spawn_akari",
+    "object": {
+      "faction_owner": [ { "id": "your_followers", "x": [ 1, 23 ], "y": [ 1, 23 ] } ],
+      "place_npcs": [ 
+        { "class": "ST_AKARI", "x": 17, "y": 12 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "scenario_spawn_kiritan",
+    "object": {
+      "faction_owner": [ { "id": "your_followers", "x": [ 1, 23 ], "y": [ 1, 23 ] } ],
+      "place_npcs": [ 
+        { "class": "ST_KIRITAN", "x": 17, "y": 12 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "scenario_spawn_tumugi",
+    "object": {
+      "faction_owner": [ { "id": "your_followers", "x": [ 1, 23 ], "y": [ 1, 23 ] } ],
+      "place_npcs": [ 
+        { "class": "ST_TUMUGI", "x": 17, "y": 12 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "scenario_spawn_yukari",
+    "object": {
+      "faction_owner": [ { "id": "your_followers", "x": [ 1, 23 ], "y": [ 1, 23 ] } ],
+      "place_npcs": [ 
+        { "class": "ST_YUKARI", "x": 17, "y": 12 }
+      ]
+    }
+  }
+]

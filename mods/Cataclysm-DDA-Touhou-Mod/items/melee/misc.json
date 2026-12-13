@@ -1,0 +1,18 @@
+[
+  {
+    "id": "bullwhip",
+    "type": "ITEM",
+    "name": { "str": "bullwhip" },
+    "copy-from": "bullwhip",
+    "melee_damage": { "cut": 6 },
+    "extend": { "weapon_category": [ "WHIPS" ] }
+  },
+  {
+    "id": "bullwhip_razor",
+    "type": "ITEM",
+    "name": { "str": "scourge" },
+    "copy-from": "bullwhip_razor",
+    "melee_damage": { "cut": 13 },
+    "extend": { "weapon_category": [ "WHIPS" ] }
+  }
+]

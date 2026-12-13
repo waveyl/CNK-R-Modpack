@@ -192,10 +192,10 @@ class Offline(Workspace):
         script.write_bytes(b"stub")
 
         def fake_run(command, **options):
-            self.assertEqual(command[0], str(script))
+            self.assertTrue(Path(command[0]).samefile(script))
             self.assertEqual(command[1], "--userdir")
             self.assertEqual(command[3:], ["--check-mods", "测试 Mod"])
-            self.assertEqual(options["cwd"], script.parent)
+            self.assertTrue(Path(options["cwd"]).samefile(script.parent))
             copy = Path(command[2]) / "mods/测试 Mod/items.json"
             self.assertNotEqual(copy, self.folder / "items.json")
             self.assertIn("橡子", copy.read_text(encoding="utf-8-sig"))

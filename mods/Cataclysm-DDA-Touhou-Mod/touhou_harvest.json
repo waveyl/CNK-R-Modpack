@@ -1,0 +1,20 @@
+[
+  {
+    "id": "human",
+    "//": "a monstrous horror, probably the most destructive entity you will ever see",
+    "type": "harvest",
+    "copy-from": "human",
+    "entries": [
+      { "drop": "touhou_human_eggs", "type": "wicked", "base_num": [ 0, 1 ] }
+    ]
+  },
+  {
+    "id": "zombie_humanoid",
+    "//": "your bog standard zombie",
+    "type": "harvest",
+    "copy-from": "zombie_humanoid",
+    "entries": [
+      { "drop": "touhou_human_eggs", "type": "wicked", "base_num": [ 0, 1 ] }
+    ]
+  }
+]
