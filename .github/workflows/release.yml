@@ -16,12 +16,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/prepare.yml
+    with:
+      version: ${{ inputs.version }}
+
   release:
+    needs: prepare
     if: github.ref == 'refs/heads/main'
     environment: Translation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     env:
-      VERSION: ${{ inputs.version }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      REVISION: ${{ needs.prepare.outputs.commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -30,12 +41,18 @@ jobs:
         with:
           python-version: '3.14'
       - run: uv run --locked python -m unittest discover -s tests
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: cdda-linux-${{ env.VERSION }}
+          path: .cache/kit
       - name: Download ParaTranz export
         run: uv run --locked modzh pull
         env:
           PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
       - name: Validate and package
         run: uv run --locked modzh build --version "$VERSION"
+      - name: Check the exact downloaded translations and packaged ZIP in CDDA
+        run: uv run --locked python ci/compatibility.py chinese
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
@@ -43,6 +60,7 @@ jobs:
           path: |
             dist/report.json
             dist/translations.zip
+            dist/compatibility/
           if-no-files-found: ignore
       - name: Publish the tested commit
         env:

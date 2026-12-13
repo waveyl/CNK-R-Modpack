@@ -79,13 +79,19 @@ jobs:
         with:
           path: .cache/ccache
           key: cdda-clang18-v1-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Verify base game without the modpack
+      - name: Verify runtime integrity and version
         env:
+          VERSION: ${{ steps.cdda.outputs.version }}
           REVISION: ${{ steps.cdda.outputs.commit }}
         run: |
           cd .cache/kit
           sha256sum --check SHA256SUMS
           test "$(cat COMMIT)" = "$REVISION"
+          test "$(cat VERSION)" = "cdda-experimental-$VERSION"
+      - name: Verify base game without the modpack
+        if: steps.kit.outputs.cache-hit != 'true' || github.event_name == 'schedule'
+        run: |
+          cd .cache/kit
           mkdir -p ../verify
           tar --zstd -xf runtime.tar.zst -C ../verify
           cd ../verify
@@ -119,4 +125,8 @@ jobs:
         run: |
           echo "### CDDA $VERSION · Linux x86-64" >> "$GITHUB_STEP_SUMMARY"
           echo "源码 [$SHA](https://github.com/CleverRaven/Cataclysm-DDA/commit/$SHA)" >> "$GITHUB_STEP_SUMMARY"
-          echo "已通过纯游戏世界加载检查。复用已编译环境 $HIT" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$HIT" = true ]]; then
+            echo "已复用通过纯游戏世界检查的环境，文件校验通过。" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "已编译并验证纯游戏世界。" >> "$GITHUB_STEP_SUMMARY"
+          fi
