@@ -19,11 +19,12 @@
 | 东方Project职业模组 | [Cataclysm-DDA-Touhou-Mod](mods/Cataclysm-DDA-Touhou-Mod/) | `Touhou` | 游戏本体 |
 | 东方Project职业模组扩展包 | [Cataclysm-DDA-Touhou-Expansion](mods/Cataclysm-DDA-Touhou-Expansion/) | `Touhou_expansion` | 东方Project职业模组 |
 
-### 四个 Mod 的适配说明
+### 上游仓库
 
-- VOICEROID 组沿用原职业和 NPC。个人应急包通过一次性事件发放原有物品组。旧太阳能背包按游戏迁移表接到折叠式太阳能板，充电方式跟随新版的部署操作。已撤下的两个实验室场景不再扩展，同一批职业仍可用于现行实验室场景。
-- 东方组保留主包与扩展的依赖关系。避难所开局使用新版布局参数，特殊植物通过增量配置加入新版地图。河童迷彩接回耗蓝和关闭流程，兔子特殊事件恢复原设定的 1% 触发条件。辐射侦测对 Magiclysm 和 No Hope 的支持放在可选联动目录。
-- 各 Mod 保留上游作者与原说明。hage 的 [NPC_VOICEROIDs 说明](mods/NPC_VOICEROIDs/read%20me.txt) 对修改和再分发有专门要求，列出的例外包括并入 VOICEROID+EX 与紧急修错。本次只处理该 Mod 的兼容性问题。
+- [YASUYASUYASUYASU/VOICEROID-Ex_mod](https://github.com/YASUYASUYASUYASU/VOICEROID-Ex_mod)
+- [hagetawashi/CDDA_NPC_VOICEROIDs](https://github.com/hagetawashi/CDDA_NPC_VOICEROIDs)
+- [RedMisao/Cataclysm-DDA-Touhou-Mod](https://github.com/RedMisao/Cataclysm-DDA-Touhou-Mod)
+- [RedMisao/Cataclysm-DDA-Touhou-Expansion](https://github.com/RedMisao/Cataclysm-DDA-Touhou-Expansion)
 
 ## 给维护者
 
