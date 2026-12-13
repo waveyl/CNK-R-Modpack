@@ -66,6 +66,24 @@ class Platform(Workspace):
         self.assertEqual([r["stage"] for r in current[:2]], [5, 9])
         self.assertEqual(current[0]["translation"], "已经二校")
 
+    def test_legacy_newlines_do_not_create_duplicates_or_mutate_remote(self):
+        (self.folder / "text.json").write_bytes(
+            encode([{"type": "ITEM", "name": "one\ntwo", "id": "t"}])
+        )
+        current = row("one\ntwo", r"一\n二", stage=5)
+        current.update(original=r"one\ntwo", context="位于 /Kenan-Structured-Modpack/test/a.json")
+        remote = [row("acorn"), row("acorns"), row("Test Mod"), row("Welcome"), current]
+
+        def service(req):
+            self.assertEqual(req.method, "GET")
+            if req.url.path.endswith("/files"):
+                return httpx.Response(200, json=[{"name": "测试 Mod.json", "id": 1}])
+            return httpx.Response(200, json={"pageCount": 1, "results": remote})
+
+        result = sync(self.root, [scan(self.folder)], link="", api=self.api(service), dry_run=False)
+        self.assertEqual(result["测试 Mod"]["new"], [])
+        self.assertEqual(result["测试 Mod"]["obsolete"], [])
+
     def test_new_mod_created_once(self):
         calls = []
 

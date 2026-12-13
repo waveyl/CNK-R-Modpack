@@ -128,6 +128,32 @@ class Offline(Workspace):
         )
         self.assertEqual(len(match(scan(self.folder), {}).mod.terms[Term("x")]), 2)
 
+    def test_legacy_newlines_require_matching_hash_and_context(self):
+        source = "日文\nEnglish"
+        original = source.replace("\n", r"\n")
+        legacy = "位于 /Kenan-Structured-Modpack/测试 Mod/items.json"
+        (self.folder / "lines.json").write_bytes(
+            encode([{"type": "ITEM", "id": "L", "name": source, "description": "details"}])
+        )
+        key = term_key(Term(source))
+        snapshot = [
+            {**row(original, r"译文\n第二行", key=key, stage=5), "context": legacy},
+            {**row("details", r"说明\n附注", stage=3), "context": legacy},
+            row("Welcome", r"C:\new", stage=3),
+        ]
+        self.snapshot.write_bytes(encode(snapshot))
+        self.cli("build")
+        package = self.package()
+        item = json.loads(package["mods/测试 Mod/lines.json"])[0]
+        self.assertEqual((item["name"], item["description"]), ("译文\n第二行", "说明\n附注"))
+        self.assertEqual(
+            json.loads(package["mods/测试 Mod/modinfo.json"])[0]["description"], r"C:\new"
+        )
+        self.assertEqual(self.snapshot.read_bytes(), encode(snapshot))
+        snapshot[0]["original"] = r"Other\nEnglish"
+        self.snapshot.write_bytes(encode(snapshot))
+        self.assertIn("冲突", self.cli("check", status=1))
+
     def test_drafts(self):
         original = self.snapshot.read_bytes()
         self.cli("pending")
