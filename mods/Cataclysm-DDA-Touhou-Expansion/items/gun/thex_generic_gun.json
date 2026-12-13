@@ -5,7 +5,7 @@
     "name": {
       "str": "Anzio 20mm rifle"
     },
-    "copy-from": "rifle_semi",
+    "copy-from": "gun_base_rifle_semi",
     "description": "A huge anti-materiel rifle, featuring a 20mm bore, basically \"hand\"held artillery - assuming you're strong enough to hold this 27 kilo monster it from the hip.",
     "volume": "15000 ml",
     "weight": "27 kg",
@@ -103,8 +103,7 @@
     "id": "aresfmg_unfolded",
     "type": "ITEM",
     "name": {
-      "str": "ARES FMG",
-      "str_pl": "ARES FMG"
+      "str_sp": "ARES FMG"
     },
     "description": "A very compact, unfolded SMG.  Made from steel, it's ready to shoot.",
     "volume": "1200 ml",
@@ -214,8 +213,7 @@
     "id": "aresfmg_folded",
     "type": "ITEM",
     "name": {
-      "str": "ARES FMG (folded)",
-      "str_pl": "ARES FMG (folded)"
+      "str_sp": "ARES FMG (folded)"
     },
     "description": "A very compact, folded SMG.  Made from steel, it's shaped like a box, compact enough to fit your pocket.",
     "volume": "1000 ml",
@@ -328,7 +326,7 @@
       "str": "CEAM Mòdele 1",
       "str_pl": "CEAM Mòdeles 1"
     },
-    "copy-from": "rifle_auto",
+    "copy-from": "gun_base_rifle_semi",
     "description": "A delayed blowback operated, prototype assault rifle.  The CEAM Modèle 1 was developed from the StG 45(M), also using the 7.92x33mm Kurz round.  Later chambered for .30 Carbine ammo, the weapon was never deployed, with the development cancelled due economic reasons.",
     "volume": "2200 ml",
     "weight": "4330 g",
@@ -466,10 +464,9 @@
     "id": "hk_g11",
     "type": "ITEM",
     "name": {
-      "str": "Heckler & Koch G11",
-      "str_pl": "Heckler & Koch G11s"
+      "str": "Heckler & Koch G11"
     },
-    "copy-from": "rifle_auto",
+    "copy-from": "gun_base_rifle_semi",
     "description": "A prototype, gas-operated, assault rifle.  Bulky and brick-shaped, it was designed to be more accurate than any weapon in use, requiring a complete redesign from (almost) the ground up.  It features the bullpup design to reduce its overall size, a floating barrel, a rotary breech, and most importantly, the use of caseless ammo.  This combination enables high precision and reliability.  Despite the breakthrough, failure to improve over the accuracy requirement of the M16A2 standard, and issues inherent to the ammo prevented its final adoption.  One of the rarest weapons ever made.",
     "//": "I'm not sure if the caseless ammo issues were gone during either the K1 or K2 prototypes",
     "volume": "4470 ml",
@@ -572,7 +569,7 @@
     "name": {
       "str": "Parker Hale IDW"
     },
-    "copy-from": "smg_base",
+    "copy-from": "gun_base_rifle_semi",
     "description": "A prototype that never saw light of day, the '90s IDW is (would've been) the smallest SMG in the world.  Made from machined steel, the weapon is heavier than it looks.  Using 9mm Parabellum bullets, it was supposed to be highly customizable, allowing attachments for the stock, sights, barrels, and even a bipod.  It also featured an electronic control mechanism to regulate the rate of fire to automatically limit the recoil.",
     "volume": "650 ml",
     "weight": "2150 g",
@@ -806,7 +803,7 @@
       "str": "Karabiner 98 kurz",
       "str_pl": "Karabinern 98 kurz"
     },
-    "copy-from": "rifle_manual",
+    "copy-from": "gun_base_rifle_manual",
     "description": "A famous bolt-action, internal magazine rifle.  Derived from the Standardmodell and Gewehr 98, the Kar98 inherited the well stablished, yet even more optimized Mauser action on a carbine design, fully Versailles '19 compliant.",
     "volume": "2800 ml",
     "weight": "3700 g",
@@ -922,7 +919,7 @@
       "str": "M1908 Mondragón",
       "str_pl": "M1908 Mondragones"
     },
-    "copy-from": "rifle_semi_vintage",
+    "copy-from": "gun_base_rifle_semi",
     "description": "A gas-operated, rotating bolt semi-automatic rifle.  Developed in 1904 and finished in 1908, the rifle features a (then) unusual mechanism, capable of self-loading while shooting.  It was serviced during the Mexican Revolution, and later by the German front in WWI, as it was considered an improvement over the Gewehr 98 and 9mm pistols.  Its last presence was in Switzerland, where it was modified to fit 7mm Mauser-derived ammo.",
     "//": "7.5x55 Swiss, but it is rare enough so I'm just pretending it's 7.65 so that can also be used for three weapons instead of two",
     "volume": "2780 ml",
@@ -1173,8 +1170,7 @@
     "id": "ots48",
     "type": "ITEM",
     "name": {
-      "str": "OTs-48",
-      "str_pl": "OTs-48"
+      "str_sp": "OTs-48"
     },
     "copy-from": "mosin91_30",
     "description": "A good old reliable, modernized to '00s standards by making use of the 1891/30 surplus.  The weapon received several upgrades and changes over the original: a modern stock, integrated bipod, action replacement, a side rail for sights, a wooden cheek pad, and an integrated flash hider.  The OTs-48 is sold as a hunting weapon.",
@@ -1278,8 +1274,7 @@
     "id": "ots48k",
     "type": "ITEM",
     "name": {
-      "str": "OTs-48K",
-      "str_pl": "OTs-48K"
+      "str_sp": "OTs-48K"
     },
     "copy-from": "ots48",
     "description": "A good old reliable, modernized to '00s standards by making use of the 1891/30 surplus.  The weapon received several upgrades and changes over the original: a modern stock, bullpup configuration for the action mechanism, custom pistol grip, a side rail for sights, a wooden cheek pad, and an underbarrel mount for bipods.  The OTs-48K is sold on order only, for the military.",
@@ -1370,10 +1365,9 @@
     "id": "pgm_hecate",
     "type": "ITEM",
     "name": {
-      "str": "PGM Hécate II",
-      "str_pl": "PGM Hécate II"
+      "str_sp": "PGM Hécate II"
     },
-    "copy-from": "rifle_manual",
+    "copy-from": "gun_base_rifle_manual",
     "description": "A gas-operated, bolt action sniper and anti-materiel rifle.  Tested in 1994 for use in the Yugoslav wars, the revised version was modified to fit .50 BMG ammo, thus the II designation.  It features an integrated muzzle brake, which greatly reduces the recoil of the powerful ammo, a special alloy for the barrel which dramatically increases its durability to thousands of shots, and a wooden finishing for the stock and handling.",
     "volume": "7200 ml",
     "weight": "13800 g",
@@ -1600,10 +1594,9 @@
     "id": "pp19v",
     "type": "ITEM",
     "name": {
-      "str": "PP-19 Vityaz",
-      "str_pl": "PP-19 Vityaz"
+      "str_sp": "PP-19 Vityaz"
     },
-    "copy-from": "smg_base",
+    "copy-from": "gun_base_rifle_semi",
     "description": "The PP-19 is a compact, gas-operated, subsonic SMG.  Despite looking like other \"spetsialnaya\" group weapons, the PP-19 is actually based on the AK design, in fact being developed from the PP-19 Bizon, and in line to it, it also uses 9mm Parabellum.",
     "volume": "2500 ml",
     "weight": "2900 g",
@@ -1709,7 +1702,7 @@
       "str": "SIG 550",
       "str_pl": "SIGs 550"
     },
-    "copy-from": "rifle_auto",
+    "copy-from": "gun_base_rifle_semi",
     "description": "Also known as SG 550, this weapon is a selective fire automatic rifle designed for the Swiss military.  This is an old iteration of the 550 series, heavier and bulkier.",
     "volume": "3200 ml",
     "weight": "4100 g",
@@ -1882,7 +1875,7 @@
       "str": "Spanish Model 1983",
       "str_pl": "Spanish Models 1983"
     },
-    "copy-from": "rifle_manual",
+    "copy-from": "gun_base_rifle_manual",
     "description": "A bolt-action, internal magazine rifle.  Developed at the end of the 19th century for the Spanish Army, it quickly became stablished and used in several fronts.  Its quality and early success led to the development of the Gewehr 98 and the M1903 Springfield, by proxy.",
     "volume": "3120 ml",
     "weight": "3991 g",
@@ -1995,7 +1988,7 @@
       "str": "SR-3MP",
       "str_pl": "SRs-3MP"
     },
-    "copy-from": "rifle_auto",
+    "copy-from": "gun_base_rifle_semi",
     "description": "The SR-3MP is a compact, gas-operated, subsonic assault rifle.  Belongs to the \"spetsialnaya\" group, which includes weapons such as the VSK-94 and the VSS.  The SR-3MP was intended to serve as a compact replacement for the AS Val: shorter, without the integrated supressor and featuring a folding stock, the weapon is prepared for concealed carry and urban combat.  Uses 9x39mm ammo.",
     "volume": "1600 ml",
     "weight": "2100 g",
@@ -2199,7 +2192,7 @@
       "str": "SVD-63",
       "str_pl": "SVDs-63"
     },
-    "copy-from": "rifle_semi",
+    "copy-from": "gun_base_rifle_semi",
     "description": "A famous semi-automatic, gas-operated, Soviet era DMR, using the old, trusty 7.62x54mmR, easily recognizable by the shape of the stock.  Widely known around the world with more than half a century of service, it has enough field testing to prove its reliability and effectiveness.",
     "volume": "3200 ml",
     "weight": "4300 g",
@@ -2541,7 +2534,7 @@
     "name": {
       "str": "Thompson Contender"
     },
-    "copy-from": "pistol_base",
+    "copy-from": "gun_base_handgun_manual",
     "description": "A break action, single shot pistol.  Highly customizable, the weapon design is fundamentally modular: the barrel can be removed and replaced for another with a different caliber, the hammer can be switched between rimfire or centerfire modes, and the adjustable trigger allows using a heavy pull or a hair trigger pull.",
     "weight": "2060 g",
     "volume": "1066 ml",
@@ -2796,10 +2789,9 @@
     "id": "vsk94",
     "type": "ITEM",
     "name": {
-      "str": "VSK-94",
-      "str_pl": "VSK-94"
+      "str_sp": "VSK-94"
     },
-    "copy-from": "rifle_auto",
+    "copy-from": "gun_base_rifle_semi",
     "description": "The VSK-94 is a compact, gas-operated, subsonic DMR featuring an integrated supressor.  Belongs to the \"spetsialnaya\" group, which includes weapons such as the SR-3MP and the VSS.  The VSK-94 can be considered the sniper variant of the 9A-91, featuring a few components made with polymer.  Uses 9x39mm ammo.",
     "volume": "2200 ml",
     "weight": "2800 g",
@@ -2892,10 +2884,9 @@
     "id": "vss",
     "type": "ITEM",
     "name": {
-      "str": "VSS Vintorez",
-      "str_pl": "VSS Vintorez"
+      "str_sp": "VSS Vintorez"
     },
-    "copy-from": "rifle_auto",
+    "copy-from": "gun_base_rifle_semi",
     "description": "The VSS is a compact, subsonic Soviet DMR featuring an integrated supressor and PSO-1 scope.  Designed alongside other \"spetsialnaya\" group Soviet era weapons such as the AS Val and the OTs-14 \"Groza\", in order to replace general use weapons, such as the AK-74.  Ironically enough, the Vintorez also lacks a niche: it can be used in stealth operations, as marksman rifle, as a pseudo-SMG, and as general use \"assault weapon\".  The only downsides are the relative low effective range and the pronunciated bullet drop, both due the properties of the 9x39mm.",
     "volume": "2000 ml",
     "weight": "2040 g",
@@ -2982,7 +2973,7 @@
     "name": {
       "str_sp": "Walther WA 2000"
     },
-    "copy-from": "rifle_semi",
+    "copy-from": "gun_base_rifle_semi",
     "description": "A gas-operated, semi-automatic bullpup sniper rifle.  The weapon was designed around reliability and precision, having a floating barrel, bullpup design to reduce total size, no iron sights, an integrated half flash-hider half compensator attachment, and an adjustable recoil dampening system.  One of the rarest weapons ever made.",
     "volume": "4600 ml",
     "weight": "6950 g",

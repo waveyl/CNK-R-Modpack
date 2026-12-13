@@ -2,7 +2,7 @@
   {
     "id": "473x33_TEST",
     "type": "ammo_effect",
-    "spell_data": { "id": "473x33_TEST_spell" },
+    "spell_data": [ { "id": "473x33_TEST_spell" } ],
     "always_cast_spell": true,
     "//": "This works as intended: bullet + spell dmg x2. Do not test this with the debug monster! It works properly with default zombies and deals the expected dmg"
   },
@@ -80,7 +80,11 @@
     "type": "effect_on_condition",
     "condition": { "math": [ "var_bousan_pump", "<", "3" ] },
     "effect": [
-      { "turn_cost": 0.25 },
+      { "math": [ "u_bousan_quarter_turns", "+=", "1" ] },
+      {
+        "if": { "math": [ "u_bousan_quarter_turns", ">=", "4" ] },
+        "then": [ { "turn_cost": "1 s" }, { "math": [ "u_bousan_quarter_turns", "=", "0" ] } ]
+      },
       { "math": [ "var_bousan_pump", "+=", "1" ] },
       { "u_message": "You pump the Bousan." }
     ],
@@ -88,23 +92,24 @@
       { "math": [ "var_bousan_pump", "=", "0" ] },
       { "u_message": "The vacuum defaults to atmospheric pressure.", "type": "mixed" }
     ],
-    "//WIP": "This has to be item-specific"
+    "//WIP": "This has to be item-specific",
+    "//": "turn_cost takes whole turns. Charge one turn for every four successful uses."
   },
   {
     "id": "ammo_lunar_bousan_effect",
     "type": "ammo_effect",
-    "aoe": {
-      "field_type": "fd_thex_dummy",
-      "intensity_min": 1,
-      "intensity_max": 1,
-      "radius": 0,
-      "radius_z": 0,
-      "chance": 100,
-      "size": 0,
-      "check_passable": false,
-      "check_sees": true,
-      "check_sees_radius": 0
-    },
+    "aoe": [
+      {
+        "field_type": "fd_thex_dummy",
+        "intensity_min": 1,
+        "intensity_max": 1,
+        "radius": 0,
+        "radius_z": 0,
+        "chance": 100,
+        "size": 0,
+        "check_passable": false
+      }
+    ],
     "eoc": [ "ammo_lunar_bousan_eoc" ]
   },
   {

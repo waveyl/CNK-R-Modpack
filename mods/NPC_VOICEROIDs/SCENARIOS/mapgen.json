@@ -1,7 +1,7 @@
 [
   {
     "type": "mapgen",
-    "om_terrain": [ "cabin_voiro" ],
+    "om_terrain": "cabin_voiro",
     "weight": 500,
     "object": {
       "fill_ter": "t_floor",

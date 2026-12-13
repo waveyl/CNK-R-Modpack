@@ -3,8 +3,7 @@
     "id": "ofuda_seal",
     "type": "ITEM",
     "name": {
-      "str": "ofuda earring",
-      "str_pl": "ofuda earrings"
+      "str": "ofuda earring"
     },
     "description": "A piece of paper, with intricate writing.",
     "volume": "1 ml",

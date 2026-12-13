@@ -125,7 +125,10 @@
     "name": {
       "str": "Corpse explosion (dmg) (heat) (chained)"
     },
-    "description": "Damage component of kaenbyou_corpseexplosion , chained",
+    "description": {
+      "str": "Damage component of kaenbyou_corpseexplosion , chained",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "effect": "attack",
     "valid_targets": [
@@ -171,7 +174,10 @@
     "name": {
       "str": "Corpse explosion (dmg) (bash) (chained)"
     },
-    "description": "Damage component of kaenbyou_corpseexplosion , chained",
+    "description": {
+      "str": "Damage component of kaenbyou_corpseexplosion , chained",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "effect": "attack",
     "valid_targets": [
@@ -1630,31 +1636,36 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_keystonecrash_loc"
-        },
         "message": "Set target",
-        "range": 6
+        "range": 6,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_keystonecrash_loc" }
       },
       {
-        "revert_location": {
-          "global_val": "var_keystonecrash_loc"
-        },
-        "time_in_future": {
-          "math": [
-            "( ( (u_skill('melee') * 240 ) + 960 ) / 100 )"
-          ]
-        },
-        "key": "var_keystone_key"
-      },
-      {
-        "u_cast_spell": {
-          "id": "tenko_keystonecrash2"
-        },
-        "loc": {
-          "global_val": "var_keystonecrash_loc"
-        }
+        "if": { "math": [ "has_var(_touhou_pick_keystonecrash_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_keystonecrash_loc" }, "target_var": { "global_val": "var_keystonecrash_loc" } },
+          {
+            "revert_location": {
+              "global_val": "var_keystonecrash_loc"
+            },
+            "time_in_future": {
+              "math": [
+                "( ( (u_skill('melee') * 240 ) + 960 ) / 100 )"
+              ]
+            },
+            "key": "var_keystone_key"
+          },
+          {
+            "u_cast_spell": {
+              "id": "tenko_keystonecrash2"
+            },
+            "loc": {
+              "global_val": "var_keystonecrash_loc"
+            }
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "100" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [
@@ -1678,31 +1689,36 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_keystonepillar_loc"
-        },
         "message": "Set target",
-        "range": 4
+        "range": 4,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_keystonepillar_loc" }
       },
       {
-        "revert_location": {
-          "global_val": "var_keystonepillar_loc"
-        },
-        "time_in_future": {
-          "math": [
-            "( ( (u_skill('melee') * 240 ) + 960 ) / 100 )"
-          ]
-        },
-        "key": "var_keystone_key"
-      },
-      {
-        "u_cast_spell": {
-          "id": "tenko_keystonepillar2"
-        },
-        "loc": {
-          "global_val": "var_keystonepillar_loc"
-        }
+        "if": { "math": [ "has_var(_touhou_pick_keystonepillar_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_keystonepillar_loc" }, "target_var": { "global_val": "var_keystonepillar_loc" } },
+          {
+            "revert_location": {
+              "global_val": "var_keystonepillar_loc"
+            },
+            "time_in_future": {
+              "math": [
+                "( ( (u_skill('melee') * 240 ) + 960 ) / 100 )"
+              ]
+            },
+            "key": "var_keystone_key"
+          },
+          {
+            "u_cast_spell": {
+              "id": "tenko_keystonepillar2"
+            },
+            "loc": {
+              "global_val": "var_keystonepillar_loc"
+            }
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "100" ] }, { "u_message": "Canceled" } ]
       }
     ]
   },

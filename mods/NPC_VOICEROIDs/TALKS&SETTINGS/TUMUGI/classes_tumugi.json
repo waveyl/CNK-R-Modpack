@@ -5,7 +5,7 @@
     "name_unique": "つむぎ",
     "class": "kasukabe",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "mission_offered": "MISSION_KILL_5_Z_TUMUGI",
     "chat": "TALK_STRANGER_TUMUGI",
     "gender": "female",

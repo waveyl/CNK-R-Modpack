@@ -462,7 +462,10 @@
     "id": "mokou_talons",
     "type": "SPELL",
     "name": { "str": "Fire talons" },
-    "description": "Create talons of fire to slash in front of you.  \n<color_yellow>Warning:</color> The fire ignites flammables.",
+    "description": {
+      "str": "Create talons of fire to slash in front of you.  \n<color_yellow>Warning:</color> The fire ignites flammables.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ally", "ground", "hostile" ],

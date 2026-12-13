@@ -85,7 +85,8 @@
       { "id": "mon_houso_1",  "type": "spell", "spell_data": { "id": "houso_slash" }, "cooldown": { "math": [ "2 + rand(2)" ] } }
     ],
     "death_function": { "corpse_type": "NO_CORPSE", "message": "" },
-    "delete": { "dissect": "dissect_feline_sample_small", "zombify_into": "mon_ziger" },
+    "dissect": "",
+    "zombify_into": "",
     "flags": [ 
       "ANIMAL", 
       "HEARS", 
@@ -126,7 +127,8 @@
       { "id": "mon_kanda_1",  "type": "spell", "spell_data": { "id": "kanda_zoom" }, "cooldown": { "math": [ "2 + rand(2)" ] } }
     ],
     "death_function": { "corpse_type": "NO_CORPSE", "message": "" },
-    "delete": { "dissect": "dissect_bird_sample_small", "zombify_into": "mon_meat_cocoon_small" },
+    "dissect": "",
+    "zombify_into": "",
     "flags": [ 
       "ANIMAL", 
       "FLIES",
@@ -289,7 +291,7 @@
   {
     "id": "mon_disgrace_seiga",
     "type": "MONSTER",
-    "name": { "str": "disgrace", "str_pl": "disgraces" },
+    "name": { "str": "disgrace" },
     "description": "This insult to nature is the result of trying to force a technique designed for humans into something else.  Whatever this was in life has fused with the self of nearby stray souls, turning into something that shouldn't exist.",
     "volume": "75 L",
     "weight": "75 kg",
@@ -538,7 +540,7 @@
   {
     "id": "mon_vengeful_chasm",
     "type": "MONSTER",
-    "name": { "str": "chasm", "str_pl": "chasms" },
+    "name": { "str": "chasm" },
     "description": "An amalgamation of two vengeful spirits into a single body.  Quite clumsy, it stutters after every action, as if both selves are not in complete agreement.",
     "volume": "94000 ml",
     "weight": "122250 g",
@@ -607,7 +609,7 @@
   {
     "id": "mon_vengeful_spirit",
     "type": "MONSTER",
-    "name": { "str": "vengeful spirit", "str_pl": "vengeful spirits" },
+    "name": { "str": "vengeful spirit" },
     "description": "A vengeful spirit.",
     "volume": "14000 ml",
     "weight": "100 g",
@@ -665,7 +667,7 @@
   {
     "id": "mon_vengeful_posessed",
     "type": "MONSTER",
-    "name": { "str": "vengeful posession", "str_pl": "vengeful posessions" },
+    "name": { "str": "vengeful posession" },
     "description": "A possessed corpse of your average (un)friendly zombie, now inhabited by a vengeful spirit.",
     "volume": "62500 ml",
     "weight": "81500 g",
@@ -718,7 +720,7 @@
   {
     "id": "mon_yoshika",
     "type": "MONSTER",
-    "name": { "str": "Yoshika", "str_pl": "Yoshikas" },
+    "name": { "str": "Yoshika" },
     "description": "Your trusty jiang shi companion.  Eager to help you, she will assist you in battle as long as her body allows her to.",
     "volume": "50000 ml",
     "weight": "61000 g",

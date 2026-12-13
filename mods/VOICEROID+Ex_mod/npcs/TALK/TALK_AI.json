@@ -16,7 +16,7 @@
       { 
         "text": "…",
         "effect": [ 
-          "follow", { "npc_first_topic": "    TALK_FRIEND" },
+          "follow", { "npc_first_topic": "TALK_FRIEND" },
           { "math": [ "n_val('age')", "=", "5" ] },
           { "math": [ "n_val('height')", "=", "100" ] }
         ], 

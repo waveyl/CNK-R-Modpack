@@ -211,7 +211,7 @@
         "time": [ "10 m", "20 m" ]
       }
     ],
-    "active_procgen_values": [ { "weight": 100, "spell_id": "AEA_darkness_spam" } ],
+    "active_procgen_values": [ { "weight": 100, "spell_id": "AO_DARKNESS_EFFECT" } ],
     "type_weights": [
       { "weight": 100, "value": "active_enchantment" }
     ]

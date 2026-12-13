@@ -2,7 +2,7 @@
   {
     "abstract": "mon_fairy_base",
     "type": "MONSTER",
-    "name": { "str": "fairy (base)", "str_pl": "fairy (base)" },
+    "name": { "str_sp": "fairy (base)" },
     "description": "A small humanoid, similar to a child.  Wearing clothes that make them look like dolls, they seem happy playing together, with little regard to their safety.",
     "volume": "25000 ml",
     "weight": "30000 g",
@@ -36,7 +36,7 @@
       "groups": [ [ "fairy_drops", 100 ] ]
     },
     "flags": [ "CLIMBS", "FLIES", "GROUP_MORALE", "HAS_MIND", "HEARS", "HIT_AND_RUN", "NOGIB", "PATH_AVOID_FIRE", "SEES", "SMALL_HIDER", "SWARMS", "WARM" ],
-	"//": "Template only"
+    "//": "Template only"
   },
   {
     "id": "mon_fairy1",
@@ -95,7 +95,7 @@
   {
     "abstract": "mon_fairy_blob_base",
     "type": "MONSTER",
-    "name": { "str": "fairy (zombie) (base)", "str_pl": "fairy (zombie) (base)" },
+    "name": { "str_sp": "fairy (zombie) (base)" },
     "copy-from": "mon_fairy_base",
     "description": "A fairy that seems to be cosplaying one of those weird outsiders *too* well.",
     "default_faction": "touhou_fairy_blob",
@@ -112,9 +112,9 @@
     "vision_day": 20,
     "vision_night": 8,
     "flags": [ "CLIMBS", "FLIES", "GROUP_MORALE", "HAS_MIND", "HEARS", "HIT_AND_RUN", "NOGIB", "PATH_AVOID_FIRE", "SEES", "SMALL_HIDER", "STUMBLES", "SWARMS", "WARM" ],
-	"//": "Template only, slightly reduced stats relative to mon_fairy_base ",
-	"//2": "Zombie as in cdda zombie, not the zombie fairies from th10",
-	"//3": "btw, and similar to all fairies below, these are merely cosplaying blob infestation, like the zombie fairies from th10 are cosplaying undeath. Or maybe not"
+    "//": "Template only, slightly reduced stats relative to mon_fairy_base ",
+    "//2": "Zombie as in cdda zombie, not the zombie fairies from th10",
+    "//3": "btw, and similar to all fairies below, these are merely cosplaying blob infestation, like the zombie fairies from th10 are cosplaying undeath. Or maybe not"
   },
   {
     "id": "mon_fairy_blob1",
@@ -143,7 +143,7 @@
   {
     "abstract": "mon_fairy_fungus_base",
     "type": "MONSTER",
-    "name": { "str": "fairy (fungal) (base)", "str_pl": "fairy (fungal) (base)" },
+    "name": { "str_sp": "fairy (fungal) (base)" },
     "copy-from": "mon_fairy_base",
     "description": "The average fairy, now assuming the identity of those funny smelling outsiders.  They look… sick?",
     "default_faction": "touhou_fairy_fungus",
@@ -158,7 +158,7 @@
     "armor": { "bash": 1, "cut": 1, "stab": 1, "bullet": 1, "acid": 1, "biological": 1, "cold": 1, "electric": 4, "heat": 1, "soul": 4 },
     "families": [ "prof_intro_biology", "prof_physiology", "prof_wp_fairy" ],
     "flags": [ "CLIMBS", "FLIES", "GROUP_MORALE", "HAS_MIND", "HEARS", "HIT_AND_RUN", "NOGIB", "PATH_AVOID_FIRE", "SEES", "SMALL_HIDER", "SWARMS", "WARM" ],
-	"//": "Template only, slightly reduced stats relative to mon_fairy_base "
+    "//": "Template only, slightly reduced stats relative to mon_fairy_base "
   },
   {
     "id": "mon_fairy_fungus1",
@@ -205,7 +205,7 @@
   {
     "abstract": "mon_fairy_urban_base",
     "type": "MONSTER",
-    "name": { "str": "fairy (urban)", "str_pl": "fairy (urban)" },
+    "name": { "str_sp": "fairy (urban)" },
     "copy-from": "mon_fairy_base",
     "description": "A fairy, fully adapted to the modern urban life of the outside world.",
     "hp": 40,
@@ -215,7 +215,7 @@
     "melee_damage": [ { "damage_type": "bash", "amount": 3 } ],
     "dodge": 5,
     "armor": { "bash": 1, "cut": 1, "stab": 1, "bullet": 1, "acid": 1, "biological": 1, "cold": 1, "electric": 1, "heat": 1, "soul": 4 },
-	"//": "Template only"
+    "//": "Template only"
   },
   {
     "id": "mon_fairy_urban1",

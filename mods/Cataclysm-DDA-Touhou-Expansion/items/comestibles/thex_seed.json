@@ -4,8 +4,7 @@
     "type": "ITEM",
     "copy-from": "seed",
     "name": {
-      "str": "satsumaimo seeds",
-      "str_pl": "satsumaimo seeds"
+      "str_sp": "satsumaimo seeds"
     },
     "description": "A bunch of satsumaimo seeds.  They're black and diminute.",
     "weight": "10 mg",
@@ -17,13 +16,19 @@
     "byproducts": [
       "withered"
     ],
-    "grow": "95 days",
     "flags": [
       "PLANTABLE_SEED"
     ],
     "subtypes": [
       "COMESTIBLE",
       "SEED"
+    ],
+    "growth_stages": [
+      { "GROWTH_SEED": "24 days" },
+      { "GROWTH_SEEDLING": "24 days" },
+      { "GROWTH_MATURE": "24 days" },
+      { "GROWTH_HARVEST": "23 days" },
+      { "GROWTH_OVERGROWN": "1 hour" }
     ]
   }
 ]

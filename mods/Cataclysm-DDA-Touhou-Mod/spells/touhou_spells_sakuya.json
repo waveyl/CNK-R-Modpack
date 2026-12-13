@@ -73,7 +73,10 @@
     "id": "sakuya_freezeknife",
     "type": "SPELL",
     "name": { "str": "Freeze knife" },
-    "description": "Throw a knife and freeze it in space and time, allowing its use as solid platform.  \n<color_yellow>Warning:</color> This permanently consumes the item.",
+    "description": {
+      "str": "Throw a knife and freeze it in space and time, allowing its use as solid platform.  \n<color_yellow>Warning:</color> This permanently consumes the item.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ground" ],
@@ -142,7 +145,10 @@
     "id": "sakuya_maidsecret",
     "type": "SPELL",
     "name": { "str": "Maid's secret" },
-    "description": "Employ your secret technique to keep the Mansion clean all the time, increasing your momentum and recovery rate.  Your concentration will be broken if you get tired, by enemies getting close, or if receiving damage.  \nActivation cost: <color_light_blue>50</color> mana.  Cast again to toggle.",
+    "description": {
+      "str": "Employ your secret technique to keep the Mansion clean all the time, increasing your momentum and recovery rate.  Your concentration will be broken if you get tired, by enemies getting close, or if receiving damage.  \nActivation cost: <color_light_blue>50</color> mana.  Cast again to toggle.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -228,7 +234,10 @@
     "id": "sakuya_timestop",
     "type": "SPELL",
     "name": { "str": "Time manipulation (Time stop)" },
-    "description": "Stop time around yourself.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mana after the <color_light_blue>third second</color>.  Cast again to toggle OFF.",
+    "description": {
+      "str": "Stop time around yourself.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mana after the <color_light_blue>third second</color>.  Cast again to toggle OFF.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -292,7 +301,10 @@
     "id": "sakuya_timestop_vfx",
     "type": "SPELL",
     "name": { "str": "Time manipulation (Time stop) (vfx)" },
-    "description": "Visual effect for sakuya_timestop , so the player is aware the timestop effect is active",
+    "description": {
+      "str": "Visual effect for sakuya_timestop , so the player is aware the timestop effect is active",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ground" ],

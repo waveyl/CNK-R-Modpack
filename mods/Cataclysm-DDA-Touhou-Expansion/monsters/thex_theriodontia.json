@@ -3,8 +3,7 @@
     "id": "mon_inostrancevia",
     "type": "MONSTER",
     "name": {
-      "str": "inostrancevia",
-      "str_pl": "inostrancevia"
+      "str_sp": "inostrancevia"
     },
     "description": "A dog-looking… beast, this animal looks like a mix between a big cat, a bear, a dinosaur and other animals you can't think at the moment.  The gait is simultaneously awkward yet agile.  The tail is thick and short, the limbs are robust, with the hind limbs shorter than the front limbs, each of them ends on paws with short claws, capable of rudimentary grappling.  The huge trapezoidal head displays saber-teeth like fangs.  Looking at it forces a primal bubble of fear from the depths of your mind come to the surface, ready to cavitate.",
     "volume": "325 L",
@@ -157,8 +156,7 @@
     "id": "mon_moschorhinus",
     "type": "MONSTER",
     "name": {
-      "str": "moschorhinus",
-      "str_pl": "moschorhinus"
+      "str_sp": "moschorhinus"
     },
     "description": "A dog-looking… beast, this animal mimics man's best friend and a saber tooth cat, with a thick and short tail.  The gait is almost agile, or better put, almost not awkward.  Each limb ends in small paws with short yet sharp claws.  The very robust, trapezoidal head, features sharp fangs showing well past the lips.  It hunts their prey as if they were toying with it.",
     "volume": "80 L",
@@ -311,8 +309,7 @@
     "id": "mon_nochnitsa",
     "type": "MONSTER",
     "name": {
-      "str": "nochnitsa",
-      "str_pl": "nochnitsa"
+      "str_sp": "nochnitsa"
     },
     "description": "A dog-looking… beast, this animal appears to be a mix between man's best friend, yet smaller than a cat.  The gait is somewhat awkward, but the animal seems fully adapted to it.  The tail is thick and short, the limbs almost sprawling at the sides.  The robust, trapezoidal head features a carnivore smile and a pair of big eyes.",
     "volume": "2500 ml",
@@ -454,8 +451,7 @@
     "id": "mon_pristerognathus",
     "type": "MONSTER",
     "name": {
-      "str": "pristerognathus",
-      "str_pl": "pristerognathus"
+      "str_sp": "pristerognathus"
     },
     "description": "A dog-looking… beast, this animal looks like a mix between man's best friend, a dinosaur and other animals you can't even think of.  The gait is simultaneously awkward yet agile.  The tail is thick and short, each limb ends on paws with short claws.  The robust, relatively big, flat trapezoidal head, features equally big fangs showing well past the lips.  You think, you know deep inside you a bite will really hurt.",
     "volume": "30 L",
@@ -593,8 +589,7 @@
     "id": "mon_viatkogorgon",
     "type": "MONSTER",
     "name": {
-      "str": "viatkogorgon",
-      "str_pl": "viatkogorgon"
+      "str_sp": "viatkogorgon"
     },
     "copy-from": "mon_pristerognathus",
     "description": "A dog-looking… beast, this animal takes after man's best friend, maybe a saber-tooth cat, and perhaps a crocodile.  The gait seem inefficient, almost reptilian.  The tail is thick and short, the limbs end in clawed paws.  The robust, relatively big, trapezoidal head, features a pair of big eyes.",

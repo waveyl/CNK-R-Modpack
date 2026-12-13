@@ -23,7 +23,10 @@
     "id": "udonge_warrierwave_vfx",
     "type": "SPELL",
     "name": { "str": "Barrier wave (vfx)" },
-    "description": "Visual effect for udonge_barrierwave , so the player is aware when she's hit",
+    "description": {
+      "str": "Visual effect for udonge_barrierwave , so the player is aware when she's hit",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "valid_targets": [ "ground", "self" ],
     "effect": "attack",
@@ -103,7 +106,10 @@
     "id": "udonge_gunwaveBLAST",
     "type": "SPELL",
     "name": { "str": "Gun-wave blast" },
-    "description": "Overcharge your weapon with expanding wavelengths, causing a short-range blast.  Point-blank targets receive additional damage and are knocked back.  \nRequires pistols to cast.",
+    "description": {
+      "str": "Overcharge your weapon with expanding wavelengths, causing a short-range blast.  Point-blank targets receive additional damage and are knocked back.  \nRequires pistols to cast.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -246,7 +252,10 @@
     "id": "udonge_waveinsight",
     "type": "SPELL",
     "name": { "str": "<color_pink>Wavelength manipulation</color> (Insight)" },
-    "description": "Normalize your mind waves to increase your brainpower.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mental energy while active.  Cast again to toggle OFF.",
+    "description": {
+      "str": "Normalize your mind waves to increase your brainpower.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mental energy while active.  Cast again to toggle OFF.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -264,7 +273,10 @@
     "id": "udonge_wavemfortitude",
     "type": "SPELL",
     "name": { "str": "<color_pink>Wavelength manipulation</color> (Mental fortitude)" },
-    "description": "Normalize your mind waves to clear existing mental impurities and resist them.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mental energy while active.  Cast again to toggle OFF.",
+    "description": {
+      "str": "Normalize your mind waves to clear existing mental impurities and resist them.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mental energy while active.  Cast again to toggle OFF.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -283,7 +295,10 @@
     "id": "udonge_waveperception",
     "type": "SPELL",
     "name": { "str": "<color_pink>Wavelength manipulation</color> (Perception)" },
-    "description": "Manipulate incoming electromagnetic waves to increase your perception for a short time.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mental energy while active.  Cast again to toggle OFF.",
+    "description": {
+      "str": "Manipulate incoming electromagnetic waves to increase your perception for a short time.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mental energy while active.  Cast again to toggle OFF.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -301,7 +316,10 @@
     "id": "udonge_wavestealth",
     "type": "SPELL",
     "name": { "str": "<color_pink>Wavelength manipulation</color> (Stealth)" },
-    "description": "Manipulate outgoing electromagnetic waves to turn yourself invisible for a short time.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mental energy while active.  Cast again to toggle OFF.",
+    "description": {
+      "str": "Manipulate outgoing electromagnetic waves to turn yourself invisible for a short time.  \nCosts <color_light_blue>33</color> mana to activate.  Drains mental energy while active.  Cast again to toggle OFF.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],

@@ -6,7 +6,10 @@
       "str_sp": "croc-like temnospondyl"
     },
     "copy-from": "mon_pseudosuchia_croc",
-    "description": "Template for all croc-type temnospondyli. Same assumptions as mon_pseudosuchia_croc ",
+    "description": {
+      "str": "Template for all croc-type temnospondyli. Same assumptions as mon_pseudosuchia_croc ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "default_faction": "touhou_amphibianancient_large",
     "bodytype": "gator",
     "species": [
@@ -91,8 +94,7 @@
     "id": "mon_diplocaulus",
     "type": "MONSTER",
     "name": {
-      "str": "diplocaulus",
-      "str_pl": "diplocaulus"
+      "str_sp": "diplocaulus"
     },
     "description": "A weird, boomerang-headed amphibian.  Despite it's appearance, it's quite docile.",
     "volume": "8 L",
@@ -193,8 +195,7 @@
     "id": "mon_diplocaulus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby diplocaulus",
-      "str_pl": "baby diplocaulus"
+      "str_sp": "baby diplocaulus"
     },
     "copy-from": "mon_diplocaulus",
     "description": "A Diplocaulus spawn.  Spoon-headed.  For now.",
@@ -225,8 +226,7 @@
     "id": "mon_eryops",
     "type": "MONSTER",
     "name": {
-      "str": "eryops",
-      "str_pl": "eryops"
+      "str_sp": "eryops"
     },
     "description": "A smug, large frog-like creature.  It crawls looking for nearby prey, anything it can stuff inside its disproportionately large jaws.  Don't let its fat appearance deceive you, it's a surprisingly agile predator.",
     "volume": "155 L",
@@ -331,8 +331,7 @@
     "id": "mon_eryops_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby eryops",
-      "str_pl": "baby eryops"
+      "str_sp": "baby eryops"
     },
     "copy-from": "mon_eryops",
     "description": "A baby Eryops.  Several times larger than a large frog, and several times as hungry.",
@@ -363,8 +362,7 @@
     "id": "mon_pederpes",
     "type": "MONSTER",
     "name": {
-      "str": "pederpes",
-      "str_pl": "pederpes"
+      "str_sp": "pederpes"
     },
     "description": "A long tailed amphibian.  Other than it's vaguely lizard-like appearance, this long toad is quite unremarkable.",
     "volume": "5 L",
@@ -468,8 +466,7 @@
     "id": "mon_pederpes_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby pederpes",
-      "str_pl": "baby pederpes"
+      "str_sp": "baby pederpes"
     },
     "copy-from": "mon_pederpes",
     "description": "A Pederpes spawn.  Looks like a giant walking tadpole.",
@@ -500,8 +497,7 @@
     "id": "mon_pholiderpeton",
     "type": "MONSTER",
     "name": {
-      "str": "pholiderpeton",
-      "str_pl": "pholiderpetons"
+      "str": "pholiderpeton"
     },
     "copy-from": "mon_temnospondyl_croc",
     "description": "An alligator-looking beast.  The head is somewhat large and blunt, prepared to crush prey.  The long amphibian body is streamlined to swim, with disproportionally small limbs.",
@@ -630,8 +626,7 @@
     "id": "mon_pholiderpeton_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby pholiderpeton",
-      "str_pl": "baby pholiderpetons"
+      "str": "baby pholiderpeton"
     },
     "copy-from": "mon_pholiderpeton",
     "description": "A baby Pholiderpeton.  Looks like a crocodile but not really.",
@@ -661,8 +656,7 @@
     "id": "mon_platyoposaurus",
     "type": "MONSTER",
     "name": {
-      "str": "platyoposaurus",
-      "str_pl": "platyoposaurus"
+      "str_sp": "platyoposaurus"
     },
     "copy-from": "mon_temnospondyl_croc",
     "description": "An alligator-looking beast.  The head is triangular, prepared to catch fish.  The large amphibian body looks as if it was reinforced with the concept of crocodilians.  The animal lurks and waits for prey to get closer.",
@@ -806,8 +800,7 @@
     "id": "mon_platyoposaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby platyoposaurus",
-      "str_pl": "baby platyoposaurus"
+      "str_sp": "baby platyoposaurus"
     },
     "copy-from": "mon_platyoposaurus",
     "description": "A baby Platyoposaurus.  Likes the taste of fish and ankles.",
@@ -838,8 +831,7 @@
     "id": "mon_prionosuchus",
     "type": "MONSTER",
     "name": {
-      "str": "prionosuchus",
-      "str_pl": "prionosuchus"
+      "str_sp": "prionosuchus"
     },
     "copy-from": "mon_temnospondyl_croc",
     "description": "An alligator-looking beast, around twice larger than a crocodile.  The triangular head is adapted to catch fish, large enough to expand the definition of fish quite a bit.  The massive body is covered in some sort of hardened leather, looking like proto-scales.",
@@ -984,8 +976,7 @@
     "id": "mon_prionosuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby prionosuchus",
-      "str_pl": "baby prionosuchus"
+      "str_sp": "baby prionosuchus"
     },
     "copy-from": "mon_prionosuchus",
     "description": "A \"small\" Prionosuchus.  It will grow, and keep growing",

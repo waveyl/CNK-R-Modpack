@@ -3,8 +3,7 @@
     "id": "aa_blank",
     "type": "ITEM",
     "name": {
-      "str": "BLANK",
-      "str_pl": "BLANK"
+      "str_sp": "BLANK"
     },
     "copy-from": "flesh",
     "description": "Used for the recipe values only",
@@ -47,8 +46,7 @@
     "id": "ab_blank",
     "type": "ITEM",
     "name": {
-      "str": "BLANK",
-      "str_pl": "BLANK"
+      "str_sp": "BLANK"
     },
     "copy-from": "flesh",
     "description": "Used for the recipe values only",
@@ -158,7 +156,6 @@
       "flesh",
       "wheat"
     ],
-    "primary_material": "flesh",
     "symbol": "%",
     "color": "brown",
     "calories": 476,
@@ -191,7 +188,6 @@
       "wheat",
       "veggy"
     ],
-    "primary_material": "flesh",
     "symbol": "%",
     "color": "brown",
     "calories": 700,
@@ -222,7 +218,6 @@
       "flesh",
       "veggy"
     ],
-    "primary_material": "flesh",
     "symbol": "~",
     "color": "red",
     "looks_like": "water",
@@ -257,7 +252,6 @@
       "veggy",
       "wheat"
     ],
-    "primary_material": "veggy",
     "color": "green",
     "symbol": "%",
     "looks_like": "veggy_salad",
@@ -304,7 +298,6 @@
       "wheat",
       "milk"
     ],
-    "primary_material": "processed_food",
     "symbol": "%",
     "looks_like": "cheeseburger",
     "color": "brown",
@@ -351,7 +344,6 @@
       "wheat",
       "wood"
     ],
-    "primary_material": "wheat",
     "symbol": "%",
     "color": "white",
     "calories": 250,
@@ -390,7 +382,6 @@
       "wheat",
       "wood"
     ],
-    "primary_material": "wheat",
     "symbol": "%",
     "color": "white",
     "calories": 200,
@@ -432,7 +423,6 @@
       "veggy",
       "tomato"
     ],
-    "primary_material": "processed_food",
     "calories": 500,
     "fun": 7,
     "vitamins": [
@@ -506,7 +496,6 @@
       "flesh",
       "wheat"
     ],
-    "primary_material": "processed_food",
     "symbol": "%",
     "color": "brown",
     "looks_like": "hamburger",
@@ -551,7 +540,6 @@
       "flesh",
       "junk"
     ],
-    "primary_material": "flesh",
     "symbol": "%",
     "color": "yellow",
     "stack_size": 4,
@@ -621,7 +609,6 @@
       "flesh",
       "junk"
     ],
-    "primary_material": "junk",
     "symbol": "%",
     "color": "brown",
     "comestible_type": "FOOD",
@@ -651,7 +638,6 @@
       "flesh",
       "veggy"
     ],
-    "primary_material": "flesh",
     "symbol": "~",
     "color": "yellow",
     "calories": 450,
@@ -693,7 +679,6 @@
       "flesh",
       "veggy"
     ],
-    "primary_material": "flesh",
     "symbol": "%",
     "color": "yellow",
     "calories": 442,
@@ -855,7 +840,6 @@
       "junk",
       "milk"
     ],
-    "primary_material": "junk",
     "symbol": "%",
     "color": "yellow",
     "calories": 340,
@@ -933,7 +917,6 @@
       "wheat",
       "veggy"
     ],
-    "primary_material": "veggy",
     "symbol": "%",
     "color": "yellow",
     "calories": 1800,
@@ -965,7 +948,6 @@
       "flesh",
       "junk"
     ],
-    "primary_material": "junk",
     "symbol": "%",
     "color": "brown",
     "comestible_type": "FOOD",
@@ -1112,7 +1094,6 @@
       "flesh",
       "wood"
     ],
-    "primary_material": "flesh",
     "symbol": "%",
     "color": "red",
     "calories": 400,
@@ -1166,7 +1147,6 @@
       "flesh",
       "wood"
     ],
-    "primary_material": "flesh",
     "symbol": "%",
     "color": "red",
     "calories": 400,
@@ -1220,7 +1200,6 @@
       "flesh",
       "wood"
     ],
-    "primary_material": "flesh",
     "symbol": "%",
     "color": "red",
     "calories": 400,

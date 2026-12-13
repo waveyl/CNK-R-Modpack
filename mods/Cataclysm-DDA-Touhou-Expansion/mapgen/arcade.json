@@ -28,9 +28,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [
-      "s_arcade"
-    ],
+    "om_terrain": "s_arcade",
     "weight": 250,
     "object": {
       "fill_ter": "t_floor",
@@ -171,7 +169,7 @@
       ],
       "place_items": [
         {
-          "item": "roof_trash",
+          "item": "SUS_trash_roof",
           "x": [
             3,
             20

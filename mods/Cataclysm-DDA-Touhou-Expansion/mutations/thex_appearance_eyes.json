@@ -3,13 +3,16 @@
     "id": "eye_color",
     "type": "mutation",
     "name": { "str": "Eye color" },
-	"copy-from": "eye_color",
-    "extend": { 
-      "variants": [
-        { "id": "black", "name": { "str": "Eye color: black" }, "description": "You have black eyes.", "weight": 1 }
-      ]
-	},
-	"//": "This extends black eyes to the standard eye color selection selection, because brown is not black"
+    "copy-from": "eye_color",
+    "//": "This extends black eyes to the standard eye color selection selection, because brown is not black",
+    "variants": [
+      {
+        "id": "black",
+        "name": { "str": "Eye color: black" },
+        "description": "You have black eyes.",
+        "weight": 1
+      }
+    ]
   },
   {
     "id": "eye_dark_purple_touhou",

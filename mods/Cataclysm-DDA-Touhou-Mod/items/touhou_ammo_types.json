@@ -30,12 +30,6 @@
     "default": "chasm_ammo_ammo"
   },
   {
-    "id": "magic_fuel_ammo",
-    "type": "ammunition_type",
-    "name": "magic fuel",
-    "default": "mana_fuel"
-  },
-  {
     "id": "myon_bullet",
     "type": "ammunition_type",
     "name": "danmaku",

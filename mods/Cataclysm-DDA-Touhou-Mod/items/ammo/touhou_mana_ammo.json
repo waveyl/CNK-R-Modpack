@@ -60,7 +60,6 @@
   {
     "id": "mana_fuel",
     "type": "ITEM",
-    "subtypes": [ "AMMO" ],
     "category": "chems",
     "name": "mana fuel",
     "description": "Mana fuel for magical vehicles",
@@ -70,9 +69,8 @@
     "material": [ "magic_fuel_mat" ],
     "symbol": "?",
     "color": "white",
-    "ammo_type": "magic_fuel_ammo",
-    "count": 1,
     "phase": "solid",
-    "flags": [ "PERPETUAL", "PSEUDO" ]
+    "flags": [ "PERPETUAL", "PSEUDO" ],
+    "stackable": true
   }
 ]

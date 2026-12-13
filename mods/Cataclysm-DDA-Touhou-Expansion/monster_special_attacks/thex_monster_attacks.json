@@ -68,7 +68,6 @@
     "cooldown": 11,
     "move_cost": 100,
     "damage_max_instance": [ { "damage_type": "cut", "amount": 12 } ],
-    "body_parts": [ [ "torso", 10 ] ],
     "hit_dmg_u": "The %1$s focuses a strike at your torso!",
     "hit_dmg_npc": "The %1$s attacks <npcname>'s upper body!",
     "miss_msg_u": "The %s focuses a strike at your torso!  You dodge!",
@@ -76,7 +75,8 @@
     "no_dmg_msg_u": "The %1$s strikes your torso, but your armor protects!",
     "no_dmg_msg_npc": "The %1$s strikes at <npcname>, but it's not enough!",
     "dodgeable": true,
-    "blockable": true
+    "blockable": true,
+    "body_part_types": [ [ "torso", 10 ] ]
   },
   {
     "id": "hug_33",
@@ -128,18 +128,6 @@
     "damage_max_instance": [ { "damage_type": "bash", "amount": 100 } ],
     "min_mul": 0.18,
     "max_mul": 0.36,
-    "body_parts": [
-      [ "arm_l", 20 ],
-      [ "arm_r", 20 ],
-      [ "foot_l", 20 ],
-      [ "foot_r", 20 ],
-      [ "hand_l", 20 ],
-      [ "hand_r", 20 ],
-      [ "head", 10 ],
-      [ "leg_l", 20 ],
-      [ "leg_r", 20 ],
-      [ "torso", 15 ]
-    ],
     "hit_dmg_u": "The %1$s smash at your %2$s!",
     "hit_dmg_npc": "The %1$s smashes <npcname> %2$s!",
     "miss_msg_u": "The %1$s tries to smash you, but you dodge!",
@@ -147,7 +135,8 @@
     "no_dmg_msg_u": "The %1$s hits your %2$s, but the armor holds!",
     "no_dmg_msg_npc": "The %1$s hits <npcname>, but their armor holds!",
     "dodgeable": true,
-    "blockable": true
+    "blockable": true,
+    "body_part_types": [ [ "arm", 20 ], [ "foot", 20 ], [ "hand", 20 ], [ "head", 10 ], [ "leg", 20 ], [ "torso", 15 ] ]
   },
   {
     "id": "oni_SMASH_46",
@@ -159,18 +148,6 @@
     "damage_max_instance": [ { "damage_type": "bash", "amount": 100 } ],
     "min_mul": 0.23,
     "max_mul": 0.46,
-    "body_parts": [
-      [ "arm_l", 20 ],
-      [ "arm_r", 20 ],
-      [ "foot_l", 15 ],
-      [ "foot_r", 15 ],
-      [ "hand_l", 15 ],
-      [ "hand_r", 15 ],
-      [ "head", 20 ],
-      [ "leg_l", 11 ],
-      [ "leg_r", 11 ],
-      [ "torso", 25 ]
-    ],
     "hit_dmg_u": "The %1$s smash at your %2$s!",
     "hit_dmg_npc": "The %1$s smashes <npcname> %2$s!",
     "miss_msg_u": "The %1$s tries to smash you, but you dodge!",
@@ -178,7 +155,8 @@
     "no_dmg_msg_u": "The %1$s hits your %2$s, but the armor holds!",
     "no_dmg_msg_npc": "The %1$s hits <npcname>, but their armor holds!",
     "dodgeable": true,
-    "blockable": true
+    "blockable": true,
+    "body_part_types": [ [ "arm", 20 ], [ "foot", 15 ], [ "hand", 15 ], [ "head", 20 ], [ "leg", 11 ], [ "torso", 25 ] ]
   },
   {
     "id": "shock_11",

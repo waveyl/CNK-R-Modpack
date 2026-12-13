@@ -4,7 +4,10 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": "lunatic holster",
-    "description": "A customized holster worn on the leg for holding any small gun. Activate to holster/draw a gun.",
+    "description": {
+      "str": "A customized holster worn on the leg for holding any small gun. Activate to holster/draw a gun.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "1500 ml",
     "weight": "250 g",
     "price": "9000 cent",
@@ -66,7 +69,7 @@
           "art_dagger",
           "knife_butter", "knife_huge", "knife_small", "knife_large", "knife_cleaver",
           "knife_folding", "knife_combat_marine", "knife_combat_army", "knife_combat", "knife_hunting", "knife_KABAR", "knife_rambo", "ch_knife_rambo",
-          "hc_knife_rambo", "lc_knife_rambo", "mc_knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "mc_knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "mc_kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
+          "hc_knife_rambo", "lc_knife_rambo", "knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
           "throwing_knife",
           "copper_knife", "bronze_knife", "diveknife", "primitive_knife",
           "switchblade", "bone_knife", "blade", "scalpel", "office_letter_opener", "multitool", "xacto", "pockknife", "boxcutter"
@@ -85,7 +88,7 @@
           "art_dagger",
           "knife_butter", "knife_huge", "knife_small", "knife_large", "knife_cleaver",
           "knife_folding", "knife_combat_marine", "knife_combat_army", "knife_combat", "knife_hunting", "knife_KABAR", "knife_rambo", "ch_knife_rambo",
-          "hc_knife_rambo", "lc_knife_rambo", "mc_knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "mc_knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "mc_kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
+          "hc_knife_rambo", "lc_knife_rambo", "knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
           "throwing_knife",
           "copper_knife", "bronze_knife", "diveknife", "primitive_knife",
           "switchblade", "bone_knife", "blade", "scalpel", "office_letter_opener", "multitool", "xacto", "pockknife", "boxcutter"
@@ -103,7 +106,7 @@
           "art_dagger",
           "knife_butter", "knife_huge", "knife_small", "knife_large", "knife_cleaver",
           "knife_folding", "knife_combat_marine", "knife_combat_army", "knife_combat", "knife_hunting", "knife_KABAR", "knife_rambo", "ch_knife_rambo",
-          "hc_knife_rambo", "lc_knife_rambo", "mc_knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "mc_knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "mc_kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
+          "hc_knife_rambo", "lc_knife_rambo", "knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
           "throwing_knife",
           "copper_knife", "bronze_knife", "diveknife", "primitive_knife",
           "switchblade", "bone_knife", "blade", "scalpel", "office_letter_opener", "multitool", "xacto", "pockknife", "boxcutter"
@@ -121,7 +124,7 @@
           "art_dagger",
           "knife_butter", "knife_huge", "knife_small", "knife_large", "knife_cleaver",
           "knife_folding", "knife_combat_marine", "knife_combat_army", "knife_combat", "knife_hunting", "knife_KABAR", "knife_rambo", "ch_knife_rambo",
-          "hc_knife_rambo", "lc_knife_rambo", "mc_knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "mc_knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "mc_kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
+          "hc_knife_rambo", "lc_knife_rambo", "knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
           "throwing_knife",
           "copper_knife", "bronze_knife", "diveknife", "primitive_knife",
           "switchblade", "bone_knife", "blade", "scalpel", "office_letter_opener", "multitool", "xacto", "pockknife", "boxcutter"
@@ -139,7 +142,7 @@
           "art_dagger",
           "knife_butter", "knife_huge", "knife_small", "knife_large", "knife_cleaver",
           "knife_folding", "knife_combat_marine", "knife_combat_army", "knife_combat", "knife_hunting", "knife_KABAR", "knife_rambo", "ch_knife_rambo",
-          "hc_knife_rambo", "lc_knife_rambo", "mc_knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "mc_knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "mc_kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
+          "hc_knife_rambo", "lc_knife_rambo", "knife_rambo", "qt_knife_rambo", "knife_rm42", "knife_swissarmy", "knife_trench", "ch_knife_trench", "hc_knife_trench", "lc_knife_trench", "knife_trench", "qt_knife_trench", "makeshift_knife",  "knife_baselard", "kris", "kris_fake", "kukri", "ch_kukri", "hc_kukri", "lc_kukri", "kukri", "qt_kukri", "tanto", "tanto_inferior", "tanto_fake", "karambit", "kirpan", "enfield_bayonet",
           "throwing_knife",
           "copper_knife", "bronze_knife", "diveknife", "primitive_knife",
           "switchblade", "bone_knife", "blade", "scalpel", "office_letter_opener", "multitool", "xacto", "pockknife", "boxcutter"

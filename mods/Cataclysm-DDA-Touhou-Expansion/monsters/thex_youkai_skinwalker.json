@@ -3,8 +3,7 @@
     "id": "mon_skinwalker_rabbit",
     "type": "MONSTER",
     "name": {
-      "str": "skinwalker",
-      "str_pl": "skinwalkers"
+      "str": "skinwalker"
     },
     "description": "An unnatural abomination.  A very large, clawed rabbit, it's angry.  <color_red>Very</color> angry.",
     "volume": "666 L",
@@ -118,8 +117,7 @@
     "id": "mon_skinwalker_twig",
     "type": "MONSTER",
     "name": {
-      "str": "skinwalker",
-      "str_pl": "skinwalkers"
+      "str": "skinwalker"
     },
     "description": "An unnatural beast.  Vaguely shaped like a human walking on all fours, the face is covered, no, fused to an animal's skull, with twig-like black horns growing from the back, and locked on a semi-closed position.  The bizarrely long, thin limbs end with large, equally thin clawed extremities.  The arched back forces the head downwards, and is covered by what look like black twigs.",
     "volume": "65000 ml",
@@ -236,8 +234,7 @@
     "id": "mon_skinwalker_wendigo",
     "type": "MONSTER",
     "name": {
-      "str": "wendigo",
-      "str_pl": "wendigos"
+      "str": "wendigo"
     },
     "description": "A half-man, half-deer being.  Standing taller than an adult human, the… entity walks upright, sometimes using the unnaturally long arms as front legs.  The mishappen antlers are as bloody as the carnivorous, bloody smile, which randomly mimicks human laugh and broken speech.  You notice the thorax lacks protective tissue, displaying the bony ribs on the upper side, and spilt guts beneath.",
     "volume": "95000 ml",
@@ -366,8 +363,7 @@
     "id": "mon_skinwalker_witch",
     "type": "MONSTER",
     "name": {
-      "str": "human",
-      "str_pl": "humans"
+      "str": "human"
     },
     "description": "A living human.  Looking somewhat unkept, they're wearing aboriginal clothes, alongside tribal accesories on the upper body, and are covered by an animal's pelt.",
     "volume": "62500 ml",
@@ -523,8 +519,7 @@
     "id": "mon_skinwalker_witch_bear",
     "type": "MONSTER",
     "name": {
-      "str": "skinwalker",
-      "str_pl": "skinwalkers"
+      "str": "skinwalker"
     },
     "description": "A transformed skinwalker, taking the shape of a bear.  With a mix of both human and ursine anatomy, it is somewhat lean, walking upright leaving the muscular arms free.  The face displays a carnivorous smile, with weirdly human eyes.  It still carries around the tribal accesories it had while on human form.",
     "volume": "150 L",
@@ -666,8 +661,7 @@
     "id": "mon_skinwalker_witch_cow",
     "type": "MONSTER",
     "name": {
-      "str": "skinwalker",
-      "str_pl": "skinwalkers"
+      "str": "skinwalker"
     },
     "description": "A transformed skinwalker, taking the shape of a cow.  With a mix of both human and bovine anatomy, it looks emaciated, the hooved legs support the body while the mishappen hands are free.  Canine teeth show past the lips, large and vaguely humanoid eyes positioned frontwards, as the large, sharp horns.  It still carries around the tribal accesories it had while on human form.",
     "volume": "300 L",
@@ -797,8 +791,7 @@
     "id": "mon_skinwalker_witch_deer",
     "type": "MONSTER",
     "name": {
-      "str": "skinwalker",
-      "str_pl": "skinwalkers"
+      "str": "skinwalker"
     },
     "description": "A transformed skinwalker, taking the shape of a deer.  With a mix of both human and cervid anatomy, it moves quite fast, the hooved legs support the body while the hands ends in oversized claws.  A sardonic smile shows large, sharp teeth, while the sadistic gaze searches for prey.  It still carries around the tribal accesories it had while on human form.",
     "volume": "95 L",
@@ -921,8 +914,7 @@
     "id": "mon_skinwalker_witch_goat",
     "type": "MONSTER",
     "name": {
-      "str": "skinwalker",
-      "str_pl": "skinwalkers"
+      "str": "skinwalker"
     },
     "description": "A transformed skinwalker, taking the shape of a goat.  With a mix of both human and caprine anatomy, it looks solidly built, the stout hooved legs support the body, leaving the human-shaped hands free.  The vaguely humanoid face has a pair of horns curving backwards, which alongside the overall appearance make it look quite demonic.  It still carries around the tribal accesories it had while on human form.",
     "volume": "62500 ml",
@@ -1044,8 +1036,7 @@
     "id": "mon_skinwalker_witch_wolf",
     "type": "MONSTER",
     "name": {
-      "str": "skinwalker",
-      "str_pl": "skinwalkers"
+      "str": "skinwalker"
     },
     "description": "A transformed skinwalker, mimicking the shape of a wolf.  With a mix of both human and lupine anatomy, it looks deformed, with abnormaly long limbs.  Despite the bipedal posture, it walks on a hunckbacked position, sometimes supported by alternating either front limb.  Parts of the body seem fused with the pelt covering it, giving it a surreal appearance.  It still carries around the tribal accesories it had while on human form.",
     "volume": "62500 ml",

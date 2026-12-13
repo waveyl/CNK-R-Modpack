@@ -5,7 +5,7 @@
     "name_unique": "ゆかり",
     "class": "yukari",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "mission_offered": "MISSION_KILL_5_Z_YUKARI",
     "chat": "TALK_STRANGER_YUKARI",
     "gender": "female",

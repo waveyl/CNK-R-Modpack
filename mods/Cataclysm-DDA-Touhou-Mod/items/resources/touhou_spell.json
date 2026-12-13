@@ -2,10 +2,8 @@
   {
     "id": "human_egg",
     "type": "ITEM",
-    "subtypes": [ "AMMO" ],
     "category": "spare_parts",
-    "name": { "str": "egg cells" },
-    "copy-from": "sheet_cotton",
+    "name": { "str_sp": "egg cells" },
     "description": "Clumps of human egg cells.  While extremely lurid, these can be used for substitutes in certain dark Taoist techniques.",
     "weight": "3 g",
     "volume": "3 ml",
@@ -13,9 +11,6 @@
     "price_postapoc": "0 cent",
     "material": [ "flesh" ],
     "symbol": "ɵ",
-    "color": "dark_gray",
-    "ammo_type": "components",
-    "count": 1,
-    "stack_size": 200
+    "color": "dark_gray"
   }
 ]

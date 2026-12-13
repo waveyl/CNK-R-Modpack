@@ -3,7 +3,10 @@
     "id": "seiga_charm",
     "type": "SPELL",
     "name": { "str": "Mèihuò rénxíng" },
-    "description": "A dark taoist technique that allows the user to charm humans (*), working better the worse state the target is.  \n \n(*) Should work for beings that are close enough too, right?",
+    "description": {
+      "str": "A dark taoist technique that allows the user to charm humans (*), working better the worse state the target is.  \n \n(*) Should work for beings that are close enough too, right?",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ally", "hostile" ],
@@ -73,7 +76,10 @@
     "id": "seiga_chidrain2",
     "type": "SPELL",
     "name": { "str": "Xiè qì (heal effect)" },
-    "description": "Adds the heal effect of seiga_chidrain , which intermitently casts the spell below (each 1 s)",
+    "description": {
+      "str": "Adds the heal effect of seiga_chidrain , which intermitently casts the spell below (each 1 s)",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "valid_targets": [ "self" ],
     "affected_body_parts": [ "arm_l", "arm_r", "head", "leg_l", "leg_r", "torso" ],
@@ -445,7 +451,10 @@
     "id": "seiga_shikaisenritual",
     "type": "SPELL",
     "name": { "str": "Ritual: Shikaisen" },
-    "description": "Perform the Body Substitution ritual, allowing you to escape the (quite literal) grasp of Death.  \nRequires: a bed, something that works as your replacement, and sheets to cover it.  Similar components may work too.  \nThe ritual lasts for five minutes until it's complete, but the duration of its effects last until you receive fatal wounds.",
+    "description": {
+      "str": "Perform the Body Substitution ritual, allowing you to escape the (quite literal) grasp of Death.  \nRequires: a bed, something that works as your replacement, and sheets to cover it.  Similar components may work too.  \nThe ritual lasts for five minutes until it's complete, but the duration of its effects last until you receive fatal wounds.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -482,7 +491,10 @@
     "id": "seiga_shikaisenritual3",
     "type": "SPELL",
     "name": { "str": "Ritual: Shikaisen (transform) (remove)" },
-    "description": "Transform component of seiga_shikaisenritual , to destroy f_bed_shikaisen ",
+    "description": {
+      "str": "Transform component of seiga_shikaisenritual , to destroy f_bed_shikaisen ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "valid_targets": [ "ground", "item", "self" ],
     "effect": "ter_transform",
@@ -538,7 +550,10 @@
     "id": "seiga_yoshika_summon",
     "type": "SPELL",
     "name": { "str": "Summon: Yoshika" },
-    "description": "Summon your trusty Yoshika back from your Senkai.  Her talisman protects her, returning her in case she receives lethal (?) damage.  \nCosts <color_light_blue>200</color> mana.  Cast again at no cost to move her to your location.",
+    "description": {
+      "str": "Summon your trusty Yoshika back from your Senkai.  Her talisman protects her, returning her in case she receives lethal (?) damage.  \nCosts <color_light_blue>200</color> mana.  Cast again at no cost to move her to your location.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],

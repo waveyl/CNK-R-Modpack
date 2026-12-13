@@ -5,7 +5,7 @@
     "name_unique": "きりたん",
     "class": "tohoku",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "mission_offered": "MISSION_KILL_10_Z",
     "chat": "TALK_STRANGER_KIRITAN",
     "gender": "female",

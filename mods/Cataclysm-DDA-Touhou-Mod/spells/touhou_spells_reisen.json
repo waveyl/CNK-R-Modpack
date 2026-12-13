@@ -110,7 +110,10 @@
     "id": "reisen_uncertaintybox",
     "type": "SPELL",
     "name": { "str": "Uncertainty box" },
-    "description": "Trigger a collapse, causing any creature caught in the area to randomly teleport away.  \n<color_yellow>Warning:</color> this is less safe than it sounds.",
+    "description": {
+      "str": "Trigger a collapse, causing any creature caught in the area to randomly teleport away.  \n<color_yellow>Warning:</color> this is less safe than it sounds.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ally", "hostile", "self" ],

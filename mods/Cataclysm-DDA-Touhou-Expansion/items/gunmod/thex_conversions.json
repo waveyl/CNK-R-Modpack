@@ -3,7 +3,8 @@
     "id": "retool_308_dmr",
     "type": "ITEM",
     "name": {
-      "str": ".308 Winchester conversion kit (DMR)"
+      "str": ".308 Winchester conversion kit (DMR)",
+      "str_pl": ".308 Winchester conversion kits (DMR)"
     },
     "description": "A complete assembly and barrel, designed to fit .308 Winchester ammo.",
     "volume": "500 ml",
@@ -94,7 +95,8 @@
     "id": "retool_308_rifle_bolt",
     "type": "ITEM",
     "name": {
-      "str": ".308 Winchester conversion kit (rifle, bolt-action)"
+      "str": ".308 Winchester conversion kit (rifle, bolt-action)",
+      "str_pl": ".308 Winchester conversion kits (rifle, bolt-action)"
     },
     "description": "A complete assembly and barrel, designed to fit .308 Winchester ammo.",
     "volume": "500 ml",
@@ -141,7 +143,8 @@
     "id": "retool_308_rifle_semi",
     "type": "ITEM",
     "name": {
-      "str": ".308 Winchester conversion kit (rifle, semi-auto)"
+      "str": ".308 Winchester conversion kit (rifle, semi-auto)",
+      "str_pl": ".308 Winchester conversion kits (rifle, semi-auto)"
     },
     "description": "A complete assembly and barrel, designed to fit .308 Winchester ammo.",
     "volume": "500 ml",
@@ -221,7 +224,8 @@
     "id": "retool_3006_dmr",
     "type": "ITEM",
     "name": {
-      "str": ".30-06 Springfield conversion kit (DMR)"
+      "str": ".30-06 Springfield conversion kit (DMR)",
+      "str_pl": ".30-06 Springfield conversion kits (DMR)"
     },
     "description": "A complete assembly and barrel, designed to fit .30-06 Springfield ammo.",
     "volume": "500 ml",
@@ -279,7 +283,8 @@
     "id": "retool_762R_dmr",
     "type": "ITEM",
     "name": {
-      "str": "7.62x54mmR conversion kit (DMR)"
+      "str": "7.62x54mmR conversion kit (DMR)",
+      "str_pl": "7.62x54mmR conversion kits (DMR)"
     },
     "description": "A complete assembly and barrel, designed to fit 7.62x54mmR ammo.",
     "volume": "500 ml",
@@ -335,7 +340,8 @@
     "id": "retool_792x33_rifle_bolt",
     "type": "ITEM",
     "name": {
-      "str": "7.92x33mm Kurz conversion kit (rifle, bolt-action)"
+      "str": "7.92x33mm Kurz conversion kit (rifle, bolt-action)",
+      "str_pl": "7.92x33mm Kurz conversion kits (rifle, bolt-action)"
     },
     "description": "A complete action, designed to fit 7.92x33mm Kurz ammo.",
     "volume": "500 ml",
@@ -381,7 +387,8 @@
     "id": "retool_792x33_fn_fal_semi",
     "type": "ITEM",
     "name": {
-      "str": "7.92x33mm Kurz conversion kit for the FN FAL"
+      "str": "7.92x33mm Kurz conversion kit for the FN FAL",
+      "str_pl": "7.92x33mm Kurz conversion kits for the FN FAL"
     },
     "description": "An old, complete FN FAL assembly and barrel, designed to fit 7.92x33mm Kurz ammo.",
     "volume": "500 ml",
@@ -436,7 +443,8 @@
     "id": "retool_792x57_rifle_bolt",
     "type": "ITEM",
     "name": {
-      "str": "7.92x57mm Mauser conversion kit (rifle, bolt-action)"
+      "str": "7.92x57mm Mauser conversion kit (rifle, bolt-action)",
+      "str_pl": "7.92x57mm Mauser conversion kits (rifle, bolt-action)"
     },
     "description": "A complete assembly and barrel, designed to fit 7.92x57mm Mauser ammo.",
     "volume": "500 ml",
@@ -490,7 +498,8 @@
     "id": "retool_792x57_rifle_revolver",
     "type": "ITEM",
     "name": {
-      "str": "7.92x57mm Mauser conversion (rifle, revolver)"
+      "str": "7.92x57mm Mauser conversion (rifle, revolver)",
+      "str_pl": "7.92x57mm Mauser conversions (rifle, revolver)"
     },
     "description": "A complete assembly and barrel, designed to fit 7.92x57mm Mauser ammo.",
     "volume": "500 ml",
@@ -537,7 +546,8 @@
     "id": "retool_30carbine_ceamm1",
     "type": "ITEM",
     "name": {
-      "str": ".30 Carbine conversion kit for the CEAM Mòdele 1"
+      "str": ".30 Carbine conversion kit for the CEAM Mòdele 1",
+      "str_pl": ".30 Carbine conversion kits for the CEAM Mòdele 1"
     },
     "description": "A complete CEAM Mòdele 1 assembly and barrel, designed to fit .30 Carbine ammo.",
     "volume": "500 ml",
@@ -593,7 +603,8 @@
     "id": "retool_50_anzio20mm",
     "type": "ITEM",
     "name": {
-      "str": ".50 BMG conversion kit for the Anzio 20mm rifle"
+      "str": ".50 BMG conversion kit for the Anzio 20mm rifle",
+      "str_pl": ".50 BMG conversion kits for the Anzio 20mm rifle"
     },
     "description": "A complete Anzio 20mm rifle assembly and barrel, designed to fit .50 BMG ammo.",
     "volume": "500 ml",
@@ -645,7 +656,8 @@
     "id": "retool_thompson_contender_22",
     "type": "ITEM",
     "name": {
-      "str": ".22 LR barrel for the Thompson Contender"
+      "str": ".22 LR barrel for the Thompson Contender",
+      "str_pl": ".22 LR barrels for the Thompson Contender"
     },
     "description": "A barrel for the Thompson Contender, designed for the .22 LR caliber.",
     "volume": "500 ml",
@@ -690,7 +702,8 @@
     "id": "retool_thompson_contender_3006",
     "type": "ITEM",
     "name": {
-      "str": ".30-06 Springfield conversion kit for the Thompson Contender"
+      "str": ".30-06 Springfield conversion kit for the Thompson Contender",
+      "str_pl": ".30-06 Springfield conversion kits for the Thompson Contender"
     },
     "description": "A barrel for the Thompson Contender, designed for the .30-06 Springfield caliber.",
     "volume": "500 ml",
@@ -735,7 +748,8 @@
     "id": "retool_thompson_contender_357",
     "type": "ITEM",
     "name": {
-      "str": ".357 Magnum conversion kit for the Thompson Contender"
+      "str": ".357 Magnum conversion kit for the Thompson Contender",
+      "str_pl": ".357 Magnum conversion kits for the Thompson Contender"
     },
     "description": "A barrel for the Thompson Contender, designed for the .357 Magnum caliber.",
     "volume": "500 ml",
@@ -780,7 +794,8 @@
     "id": "retool_thompson_contender_44",
     "type": "ITEM",
     "name": {
-      "str": ".44 Magnum conversion kit for the Thompson Contender"
+      "str": ".44 Magnum conversion kit for the Thompson Contender",
+      "str_pl": ".44 Magnum conversion kits for the Thompson Contender"
     },
     "description": "A barrel for the Thompson Contender, designed for the .44 Magnum caliber.",
     "volume": "500 ml",
@@ -825,7 +840,8 @@
     "id": "retool_thompson_contender_45",
     "type": "ITEM",
     "name": {
-      "str": ".45 Colt conversion kit for the Thompson Contender"
+      "str": ".45 Colt conversion kit for the Thompson Contender",
+      "str_pl": ".45 Colt conversion kits for the Thompson Contender"
     },
     "description": "A barrel for the Thompson Contender, designed for the .45 Colt caliber.",
     "volume": "500 ml",
@@ -870,7 +886,8 @@
     "id": "retool_thompson_contender_4570",
     "type": "ITEM",
     "name": {
-      "str": ".45-70 Government conversion kit for the Thompson Contender"
+      "str": ".45-70 Government conversion kit for the Thompson Contender",
+      "str_pl": ".45-70 Government conversion kits for the Thompson Contender"
     },
     "description": "A barrel for the Thompson Contender, designed for the .45-70 Government caliber.",
     "volume": "500 ml",

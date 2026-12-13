@@ -27,7 +27,7 @@
         "effect": [
           "follow",
           { "math": [ "n_counter_var_love_points_love_point", "+=", "3" ] },
-
+          { "math": [ "n_calories('dont_affect_weariness': true)", "=", "60000" ] },
           { "npc_add_var": "voiro_flag_uniqe_friend", "value": "yes" }
         ],
         "opinion": { "trust": 1, "value": 1, "fear": -1, "anger": -1 },
@@ -46,7 +46,7 @@
         "effect": [
           "follow",
           { "math": [ "n_counter_var_love_points_love_point", "+=", "3" ] },
-
+          { "math": [ "n_calories('dont_affect_weariness': true)", "=", "60000" ] },
           { "npc_add_var": "voiro_flag_uniqe_friend", "value": "yes" }
         ],
         "opinion": { "trust": 2, "value": 2, "fear": -2, "anger": -2 },

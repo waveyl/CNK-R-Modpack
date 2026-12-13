@@ -4,31 +4,36 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_dash_kokoro_loc"
-        },
         "message": "Set target",
-        "range": 4
+        "range": 4,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_dash_kokoro_loc" }
       },
       {
-        "u_cast_spell": {
-          "id": "dash_basic_levitate",
-          "hit_self": true
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_kokoro2"
-        },
-        "loc": {
-          "global_val": "var_dash_kokoro_loc"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_kokoro3"
-        }
+        "if": { "math": [ "has_var(_touhou_pick_dash_kokoro_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_dash_kokoro_loc" }, "target_var": { "global_val": "var_dash_kokoro_loc" } },
+          {
+            "u_cast_spell": {
+              "id": "dash_basic_levitate",
+              "hit_self": true
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_kokoro2"
+            },
+            "loc": {
+              "global_val": "var_dash_kokoro_loc"
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_kokoro3"
+            }
+          }
+        ],
+        "else": [ { "math": [ "u_val('stamina')", "+=", "2000" ] }, { "u_message": "Canceled" } ]
       }
     ]
   },
@@ -37,62 +42,67 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_dash_meiling_loc"
-        },
         "message": "Set target",
-        "range": 5
+        "range": 5,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_dash_meiling_loc" }
       },
       {
-        "math": [
-          "var_dash_meiling_distance",
-          "=",
-          "( distance('u', var_dash_meiling_loc) )"
-        ]
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_basic_levitate",
-          "hit_self": true
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_meiling3"
-        },
-        "loc": {
-          "global_val": "var_dash_meiling_loc"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_meiling4"
-        },
-        "loc": {
-          "global_val": "var_dash_meiling_loc"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_meiling5"
-        },
-        "loc": {
-          "global_val": "var_dash_meiling_loc"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_meiling2"
-        },
-        "loc": {
-          "global_val": "var_dash_meiling_loc"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_meiling6"
-        }
+        "if": { "math": [ "has_var(_touhou_pick_dash_meiling_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_dash_meiling_loc" }, "target_var": { "global_val": "var_dash_meiling_loc" } },
+          {
+            "math": [
+              "var_dash_meiling_distance",
+              "=",
+              "( distance('u', var_dash_meiling_loc) )"
+            ]
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_basic_levitate",
+              "hit_self": true
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_meiling3"
+            },
+            "loc": {
+              "global_val": "var_dash_meiling_loc"
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_meiling4"
+            },
+            "loc": {
+              "global_val": "var_dash_meiling_loc"
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_meiling5"
+            },
+            "loc": {
+              "global_val": "var_dash_meiling_loc"
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_meiling2"
+            },
+            "loc": {
+              "global_val": "var_dash_meiling_loc"
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_meiling6"
+            }
+          }
+        ],
+        "else": [ { "math": [ "u_val('stamina')", "+=", "2000" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "//": "This dash marks a location, and then does the following: sets distance to the location, adds the LEVITATION effect for Meiling (by the spell)",
@@ -124,31 +134,36 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_dash_mokou_loc"
-        },
         "message": "Set target",
-        "range": 5
+        "range": 5,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_dash_mokou_loc" }
       },
       {
-        "u_cast_spell": {
-          "id": "dash_basic_levitate",
-          "hit_self": true
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_mokou3"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_mokou2"
-        },
-        "loc": {
-          "global_val": "var_dash_mokou_loc"
-        }
+        "if": { "math": [ "has_var(_touhou_pick_dash_mokou_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_dash_mokou_loc" }, "target_var": { "global_val": "var_dash_mokou_loc" } },
+          {
+            "u_cast_spell": {
+              "id": "dash_basic_levitate",
+              "hit_self": true
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_mokou3"
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_mokou2"
+            },
+            "loc": {
+              "global_val": "var_dash_mokou_loc"
+            }
+          }
+        ],
+        "else": [ { "math": [ "u_val('stamina')", "+=", "2000" ] }, { "u_message": "Canceled" } ]
       }
     ]
   },
@@ -187,43 +202,53 @@
         }
       },
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_dash_youmu_end_loc"
-        },
         "message": "Set target",
-        "range": 4
+        "range": 4,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_dash_youmu_end_loc" }
       },
       {
-        "u_teleport": {
-          "global_val": "var_dash_youmu_end_loc"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "dash_youmu2"
-        },
-        "loc": {
-          "global_val": "var_youmu_dash_start_loc"
-        }
+        "if": { "math": [ "has_var(_touhou_pick_dash_youmu_end_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_dash_youmu_end_loc" }, "target_var": { "global_val": "var_dash_youmu_end_loc" } },
+          {
+            "u_teleport": {
+              "global_val": "var_dash_youmu_end_loc"
+            }
+          },
+          {
+            "u_cast_spell": {
+              "id": "dash_youmu2"
+            },
+            "loc": {
+              "global_val": "var_youmu_dash_start_loc"
+            }
+          }
+        ],
+        "else": [ { "math": [ "u_val('stamina')", "+=", "2000" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_dash_youmu_end_loc"
-        },
         "message": "Set target",
-        "range": 4
+        "range": 4,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_dash_youmu_end_loc" }
       },
       {
-        "u_cast_spell": {
-          "id": "dash_youmu3"
-        },
-        "loc": {
-          "global_val": "var_dash_youmu_end_loc"
-        }
+        "if": { "math": [ "has_var(_touhou_pick_dash_youmu_end_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_dash_youmu_end_loc" }, "target_var": { "global_val": "var_dash_youmu_end_loc" } },
+          {
+            "u_cast_spell": {
+              "id": "dash_youmu3"
+            },
+            "loc": {
+              "global_val": "var_dash_youmu_end_loc"
+            }
+          }
+        ],
+        "else": [ { "math": [ "u_val('stamina')", "+=", "2000" ] }, { "u_message": "Canceled" } ]
       }
     ]
   },
@@ -436,33 +461,38 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_aya_fanwind_loc"
-        },
         "message": "Set target",
-        "range": 8
+        "range": 8,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_aya_fanwind_loc" }
       },
       {
-        "math": [
-          "var_ayafanwind_dur",
-          "=",
-          "( ( (u_skill('dodge') * 100 ) + 200 ) - 100 )"
-        ]
-      },
-      {
-        "u_cast_spell": {
-          "id": "aya_fanwind3"
-        },
-        "loc": {
-          "global_val": "var_aya_fanwind_loc"
-        }
-      },
-      {
-        "run_eocs": "aya_fanwind_delay_eoc",
-        "variables": {
-          "aya_fanwind_loc": "var_aya_fanwind_loc"
-        }
+        "if": { "math": [ "has_var(_touhou_pick_aya_fanwind_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_aya_fanwind_loc" }, "target_var": { "global_val": "var_aya_fanwind_loc" } },
+          {
+            "math": [
+              "var_ayafanwind_dur",
+              "=",
+              "( ( (u_skill('dodge') * 100 ) + 200 ) - 100 )"
+            ]
+          },
+          {
+            "u_cast_spell": {
+              "id": "aya_fanwind3"
+            },
+            "loc": {
+              "global_val": "var_aya_fanwind_loc"
+            }
+          },
+          {
+            "run_eocs": "aya_fanwind_delay_eoc",
+            "variables": {
+              "aya_fanwind_loc": "var_aya_fanwind_loc"
+            }
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "50" ] }, { "u_message": "Canceled" } ]
       }
     ]
   },
@@ -848,19 +878,24 @@
     },
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_kaenbyou_blazingwheel_loc"
-        },
         "message": "Set target",
-        "range": 12
+        "range": 12,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_kaenbyou_blazingwheel_loc" }
       },
       {
-        "run_eocs": "kaenbyou_blazingwheel_delay_eoc",
-        "variables": {
-          "kaenbyou_blazingwheel_loc": "var_kaenbyou_blazingwheel_loc"
-        },
-        "time_in_future": "1 s"
+        "if": { "math": [ "has_var(_touhou_pick_kaenbyou_blazingwheel_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_kaenbyou_blazingwheel_loc" }, "target_var": { "global_val": "var_kaenbyou_blazingwheel_loc" } },
+          {
+            "run_eocs": "kaenbyou_blazingwheel_delay_eoc",
+            "variables": {
+              "kaenbyou_blazingwheel_loc": "var_kaenbyou_blazingwheel_loc"
+            },
+            "time_in_future": "1 s"
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "150" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [
@@ -902,104 +937,109 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_corpseexplosion_loc"
-        },
         "message": "Select target",
-        "range": 8
+        "range": 8,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_corpseexplosion_loc" }
       },
       {
-        "u_map_run_item_eocs": "all",
-        "search_data": [
+        "if": { "math": [ "has_var(_touhou_pick_corpseexplosion_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_corpseexplosion_loc" }, "target_var": { "global_val": "var_corpseexplosion_loc" } },
           {
-            "id": "corpse"
-          },
-          {
-            "id": "corpse_generic_human"
-          },
-          {
-            "id": "corpse_generic_male"
-          },
-          {
-            "id": "corpse_generic_female"
-          },
-          {
-            "id": "corpse_generic_boy"
-          },
-          {
-            "id": "corpse_generic_girl"
-          }
-        ],
-        "loc": {
-          "global_val": "var_corpseexplosion_loc"
-        },
-        "min_radius": 0,
-        "max_radius": 0,
-        "true_eocs": [
-          {
-            "id": "kaenbyou_corpseexplosion_explode",
-            "effect": [
+            "u_map_run_item_eocs": "all",
+            "search_data": [
               {
-                "math": [
-                  "var_corpseexplosion_dmg",
-                  "=",
-                  "( ( ( n_weight() / 1000000 ) / 2 ) * 100 * rng( 0.75, 1.25 ) )"
+                "id": "corpse"
+              },
+              {
+                "id": "corpse_generic_human"
+              },
+              {
+                "id": "corpse_generic_male"
+              },
+              {
+                "id": "corpse_generic_female"
+              },
+              {
+                "id": "corpse_generic_boy"
+              },
+              {
+                "id": "corpse_generic_girl"
+              }
+            ],
+            "loc": {
+              "global_val": "var_corpseexplosion_loc"
+            },
+            "min_radius": 0,
+            "max_radius": 0,
+            "true_eocs": [
+              {
+                "id": "kaenbyou_corpseexplosion_explode",
+                "effect": [
+                  {
+                    "math": [
+                      "var_corpseexplosion_dmg",
+                      "=",
+                      "( ( ( n_weight() / 1000000 ) / 2 ) * 100 * rng( 0.75, 1.25 ) )"
+                    ]
+                  },
+                  "npc_die",
+                  {
+                    "math": [
+                      "var_corpseexplosion_aoe",
+                      "=",
+                      "1 + rand(1)"
+                    ]
+                  },
+                  {
+                    "u_cast_spell": {
+                      "id": "kaenbyou_corpseexplosion2"
+                    },
+                    "loc": {
+                      "global_val": "var_corpseexplosion_loc"
+                    }
+                  },
+                  {
+                    "u_cast_spell": {
+                      "id": "kaenbyou_corpseexplosion3"
+                    },
+                    "loc": {
+                      "global_val": "var_corpseexplosion_loc"
+                    }
+                  },
+                  {
+                    "u_cast_spell": {
+                      "id": "death_blood4"
+                    },
+                    "loc": {
+                      "global_val": "var_corpseexplosion_loc"
+                    }
+                  }
                 ]
-              },
-              "npc_die",
+              }
+            ],
+            "false_eocs": [
               {
-                "math": [
-                  "var_corpseexplosion_aoe",
-                  "=",
-                  "1 + rand(1)"
+                "id": "kaenbyou_corpseexplosion_nocorpse",
+                "effect": [
+                  {
+                    "math": [
+                      "u_val('mana')",
+                      "+=",
+                      "75"
+                    ]
+                  },
+                  {
+                    "u_message": "There is no suitable corpse at the location.",
+                    "type": "mixed"
+                  }
                 ]
-              },
-              {
-                "u_cast_spell": {
-                  "id": "kaenbyou_corpseexplosion2"
-                },
-                "loc": {
-                  "global_val": "var_corpseexplosion_loc"
-                }
-              },
-              {
-                "u_cast_spell": {
-                  "id": "kaenbyou_corpseexplosion3"
-                },
-                "loc": {
-                  "global_val": "var_corpseexplosion_loc"
-                }
-              },
-              {
-                "u_cast_spell": {
-                  "id": "death_blood4"
-                },
-                "loc": {
-                  "global_val": "var_corpseexplosion_loc"
-                }
               }
             ]
           }
         ],
-        "false_eocs": [
-          {
-            "id": "kaenbyou_corpseexplosion_nocorpse",
-            "effect": [
-              {
-                "math": [
-                  "u_val('mana')",
-                  "+=",
-                  "75"
-                ]
-              },
-              {
-                "u_message": "There is no suitable corpse at the location.",
-                "type": "mixed"
-              }
-            ]
-          }
-        ]
+        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "//": "This asks for the player to select a location, checks if there's any corpse (fresh-ish)",
@@ -1540,18 +1580,15 @@
         "set_string_var": "Exit point 1",
         "string_input": {
           "title": {
-            "i18n": true,
             "str": "Input exit point name:"
           },
           "description": {
-            "i18n": true,
             "str": "Exit point 1 name:"
           },
           "//default_text": {
             "i18n": true,
             "str": "First exit"
           },
-          "width": 35,
           "identifier": ""
         },
         "target_var": {
@@ -1592,18 +1629,15 @@
         "set_string_var": "Exit point 2",
         "string_input": {
           "title": {
-            "i18n": true,
             "str": "Input exit point name:"
           },
           "description": {
-            "i18n": true,
             "str": "Exit point 2 name:"
           },
           "//default_text": {
             "i18n": true,
             "str": "Second exit"
           },
-          "width": 35,
           "identifier": ""
         },
         "target_var": {
@@ -1643,18 +1677,15 @@
         "set_string_var": "Exit point 3",
         "string_input": {
           "title": {
-            "i18n": true,
             "str": "Input exit point name:"
           },
           "description": {
-            "i18n": true,
             "str": "Exit point 3 name:"
           },
           "//default_text": {
             "i18n": true,
             "str": "Third exit"
           },
-          "width": 35,
           "identifier": ""
         },
         "target_var": {
@@ -1815,41 +1846,46 @@
     },
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_kasen_rainboworb_loc"
-        },
         "message": "Set target",
-        "range": 5
+        "range": 5,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_kasen_rainboworb_loc" }
       },
       {
-        "u_cast_spell": {
-          "id": "kasen_rainboworb2"
-        },
-        "loc": {
-          "global_val": "var_kasen_rainboworb_loc"
-        }
-      },
-      {
-        "run_eocs": "kasen_rainboworb_delay",
-        "variables": {
-          "rainboworb_loc": "var_kasen_rainboworb_loc"
-        },
-        "time_in_future": "2 s"
-      },
-      {
-        "run_eocs": "kasen_rainboworb_delay",
-        "variables": {
-          "rainboworb_loc": "var_kasen_rainboworb_loc"
-        },
-        "time_in_future": "3 s"
-      },
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "100"
-        ]
+        "if": { "math": [ "has_var(_touhou_pick_kasen_rainboworb_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_kasen_rainboworb_loc" }, "target_var": { "global_val": "var_kasen_rainboworb_loc" } },
+          {
+            "u_cast_spell": {
+              "id": "kasen_rainboworb2"
+            },
+            "loc": {
+              "global_val": "var_kasen_rainboworb_loc"
+            }
+          },
+          {
+            "run_eocs": "kasen_rainboworb_delay",
+            "variables": {
+              "rainboworb_loc": "var_kasen_rainboworb_loc"
+            },
+            "time_in_future": "2 s"
+          },
+          {
+            "run_eocs": "kasen_rainboworb_delay",
+            "variables": {
+              "rainboworb_loc": "var_kasen_rainboworb_loc"
+            },
+            "time_in_future": "3 s"
+          },
+          {
+            "math": [
+              "u_val('mana')",
+              "-=",
+              "100"
+            ]
+          }
+        ],
+        "else": { "u_message": "Canceled" }
       }
     ],
     "false_effect": [
@@ -1915,17 +1951,22 @@
     },
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_kasen_summon_pet_loc"
-        },
         "message": "Set target",
-        "range": 5
+        "range": 5,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_kasen_summon_pet_loc" }
       },
       {
-        "run_eocs": [
-          "kasen_summon_pet_check_repeater"
-        ]
+        "if": { "math": [ "has_var(_touhou_pick_kasen_summon_pet_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_kasen_summon_pet_loc" }, "target_var": { "global_val": "var_kasen_summon_pet_loc" } },
+          {
+            "run_eocs": [
+              "kasen_summon_pet_check_repeater"
+            ]
+          }
+        ],
+        "else": { "u_message": "Canceled" }
       }
     ],
     "false_effect": [
@@ -2463,21 +2504,22 @@
     "condition": "u_has_weapon",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_kokoro_throw_weapon_loc"
-        },
         "message": "Set target",
-        "range": {
-          "math": [
-            "( min( ( max( u_skill('melee'), u_skill('dodge'), u_skill('throw') ) * 2 ), 24 ) * var_kokoro_deter_aoe_mod )"
-          ]
-        }
+        "range": { "math": [ "( min( ( max( u_skill('melee'), u_skill('dodge'), u_skill('throw') ) * 2 ), 24 ) * var_kokoro_deter_aoe_mod )" ] },
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_kokoro_throw_weapon_loc" }
       },
       {
-        "run_eocs": [
-          "kokoro_throw_weapon_check_eoc"
-        ]
+        "if": { "math": [ "has_var(_touhou_pick_kokoro_throw_weapon_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_kokoro_throw_weapon_loc" }, "target_var": { "global_val": "var_kokoro_throw_weapon_loc" } },
+          {
+            "run_eocs": [
+              "kokoro_throw_weapon_check_eoc"
+            ]
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [
@@ -3275,40 +3317,45 @@
     },
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_nitori_atorpedo_loc"
-        },
         "message": "Set target",
-        "range": 20
+        "range": 20,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_nitori_atorpedo_loc" }
       },
       {
-        "run_eocs": "nitori_aerialtorpedoes_impact",
-        "variables": {
-          "atorpedo_loc": "var_nitori_atorpedo_loc"
-        },
-        "time_in_future": "3 s"
-      },
-      {
-        "run_eocs": "nitori_aerialtorpedoes_impact2",
-        "variables": {
-          "atorpedo_loc": "var_nitori_atorpedo_loc"
-        },
-        "time_in_future": "5 s"
-      },
-      {
-        "run_eocs": "nitori_aerialtorpedoes_impact3",
-        "variables": {
-          "atorpedo_loc": "var_nitori_atorpedo_loc"
-        },
-        "time_in_future": "7 s"
-      },
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "100"
-        ]
+        "if": { "math": [ "has_var(_touhou_pick_nitori_atorpedo_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_nitori_atorpedo_loc" }, "target_var": { "global_val": "var_nitori_atorpedo_loc" } },
+          {
+            "run_eocs": "nitori_aerialtorpedoes_impact",
+            "variables": {
+              "atorpedo_loc": "var_nitori_atorpedo_loc"
+            },
+            "time_in_future": "3 s"
+          },
+          {
+            "run_eocs": "nitori_aerialtorpedoes_impact2",
+            "variables": {
+              "atorpedo_loc": "var_nitori_atorpedo_loc"
+            },
+            "time_in_future": "5 s"
+          },
+          {
+            "run_eocs": "nitori_aerialtorpedoes_impact3",
+            "variables": {
+              "atorpedo_loc": "var_nitori_atorpedo_loc"
+            },
+            "time_in_future": "7 s"
+          },
+          {
+            "math": [
+              "u_val('mana')",
+              "-=",
+              "100"
+            ]
+          }
+        ],
+        "else": { "u_message": "Canceled" }
       }
     ],
     "false_effect": [
@@ -3383,31 +3430,32 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_extendo_arm_loc"
-        },
         "message": "Set target",
-        "range": {
-          "math": [
-            "( u_skill('mechanics') + 1 )"
-          ]
-        }
+        "range": { "math": [ "( u_skill('mechanics') + 1 )" ] },
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_extendo_arm_loc" }
       },
       {
-        "run_eocs": [
-          "nitori_extendo_arm_creature_check"
-        ]
-      },
-      {
-        "run_eocs": [
-          "nitori_extendo_arm_item_check"
-        ]
-      },
-      {
-        "run_eocs": [
-          "nitori_extendo_arm_refund_check"
-        ]
+        "if": { "math": [ "has_var(_touhou_pick_extendo_arm_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_extendo_arm_loc" }, "target_var": { "global_val": "var_extendo_arm_loc" } },
+          {
+            "run_eocs": [
+              "nitori_extendo_arm_creature_check"
+            ]
+          },
+          {
+            "run_eocs": [
+              "nitori_extendo_arm_item_check"
+            ]
+          },
+          {
+            "run_eocs": [
+              "nitori_extendo_arm_refund_check"
+            ]
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "//": "This first saves the target's location, then sequentially checks for creatures (NPCs, monsters), and then another to check for items"
@@ -3635,7 +3683,7 @@
       },
       {
         "run_eocs": [
-          "nitori_opticalcamouflage_start_eoc"
+          "nitori_opticalcamouflage_cycle3"
         ]
       }
     ],
@@ -3686,14 +3734,14 @@
     "effect": [
       {
         "run_eocs": [
-          "nitori_opticalcamouflage_cycle3"
+          "nitori_opticalcamouflage_fail_check_eoc"
         ]
       }
     ],
     "false_effect": [
       {
         "run_eocs": [
-          "nitori_opticalcamouflage_fail_check_eoc"
+          "nitori_opticalcamouflage_cycle3"
         ]
       }
     ],
@@ -4483,7 +4531,7 @@
             "id": "lc_knife_rambo"
           },
           {
-            "id": "mc_knife_rambo"
+            "id": "knife_rambo"
           },
           {
             "id": "qt_knife_rambo"
@@ -4507,7 +4555,7 @@
             "id": "lc_knife_trench"
           },
           {
-            "id": "mc_knife_trench"
+            "id": "knife_trench"
           },
           {
             "id": "qt_knife_trench"
@@ -4537,7 +4585,7 @@
             "id": "lc_kukri"
           },
           {
-            "id": "mc_kukri"
+            "id": "kukri"
           },
           {
             "id": "qt_kukri"
@@ -5523,53 +5571,57 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "around",
-        "target_var": {
-          "global_val": "var_wallwalk_loc"
-        },
+        "u_choose_adjacent_highlight": { "context_val": "touhou_pick_wallwalk_loc" },
         "message": "Select wall"
       },
       {
-        "if": {
-          "map_terrain_with_flag": "WALL",
-          "loc": {
-            "global_val": "var_wallwalk_loc"
-          }
-        },
+        "if": { "math": [ "has_var(_touhou_pick_wallwalk_loc)" ] },
         "then": [
+          { "copy_var": { "context_val": "touhou_pick_wallwalk_loc" }, "target_var": { "global_val": "var_wallwalk_loc" } },
           {
-            "revert_location": {
-              "global_val": "var_wallwalk_loc"
+            "if": {
+              "map_terrain_with_flag": "WALL",
+              "loc": {
+                "global_val": "var_wallwalk_loc"
+              }
             },
-            "time_in_future": "3 s",
-            "key": "var_wallwalk_key"
-          },
-          {
-            "u_cast_spell": {
-              "id": "seiga_wallwalk2"
-            },
-            "loc": {
-              "global_val": "var_wallwalk_loc"
-            }
-          },
-          {
-            "u_message": "You open a hole in the wall.",
-            "type": "mixed"
+            "then": [
+              {
+                "revert_location": {
+                  "global_val": "var_wallwalk_loc"
+                },
+                "time_in_future": "3 s",
+                "key": "var_wallwalk_key"
+              },
+              {
+                "u_cast_spell": {
+                  "id": "seiga_wallwalk2"
+                },
+                "loc": {
+                  "global_val": "var_wallwalk_loc"
+                }
+              },
+              {
+                "u_message": "You open a hole in the wall.",
+                "type": "mixed"
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "u_val('mana')",
+                  "+=",
+                  "rand(33)"
+                ]
+              },
+              {
+                "u_message": "There's no suitable wall at the location.",
+                "type": "mixed"
+              }
+            ]
           }
         ],
-        "else": [
-          {
-            "math": [
-              "u_val('mana')",
-              "+=",
-              "rand(33)"
-            ]
-          },
-          {
-            "u_message": "There's no suitable wall at the location.",
-            "type": "mixed"
-          }
-        ]
+        "else": [ { "math": [ "u_val('mana')", "+=", "rand(33)" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "//": "This asks for the player to select a location, checks if there's any wall",
@@ -7267,7 +7319,10 @@
     },
     "effect": [
       {
-        "u_message": "You ran out of energy! The fusion blade is extinguished.",
+        "u_message": {
+          "str": "You ran out of energy! The fusion blade is extinguished.",
+          "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+        },
         "type": "bad"
       },
       {
@@ -7362,19 +7417,24 @@
     },
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_utsuho_nuke_loc"
-        },
         "message": "Set target",
-        "range": 32
+        "range": 32,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_utsuho_nuke_loc" }
       },
       {
-        "run_eocs": "utsuho_nuke_delay_eoc",
-        "variables": {
-          "utsuho_nuke_loc": "var_utsuho_nuke_loc"
-        },
-        "time_in_future": "3 s"
+        "if": { "math": [ "has_var(_touhou_pick_utsuho_nuke_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_utsuho_nuke_loc" }, "target_var": { "global_val": "var_utsuho_nuke_loc" } },
+          {
+            "run_eocs": "utsuho_nuke_delay_eoc",
+            "variables": {
+              "utsuho_nuke_loc": "var_utsuho_nuke_loc"
+            },
+            "time_in_future": "3 s"
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "750" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [
@@ -7419,39 +7479,49 @@
     },
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_utsuho_ugeyser_loc"
-        },
         "message": "Set target",
-        "range": 8
+        "range": 8,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_utsuho_ugeyser_loc" }
       },
       {
-        "run_eocs": "utsuho_ugeyser_delay_1",
-        "variables": {
-          "utsuho_ugeyser_loc": "var_utsuho_ugeyser_loc"
-        },
-        "time_in_future": "3 s"
+        "if": { "math": [ "has_var(_touhou_pick_utsuho_ugeyser_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_utsuho_ugeyser_loc" }, "target_var": { "global_val": "var_utsuho_ugeyser_loc" } },
+          {
+            "run_eocs": "utsuho_ugeyser_delay_1",
+            "variables": {
+              "utsuho_ugeyser_loc": "var_utsuho_ugeyser_loc"
+            },
+            "time_in_future": "3 s"
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_utsuho_ugeyser_loc"
-        },
         "message": "Set target",
-        "range": 8
+        "range": 8,
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_utsuho_ugeyser_loc" }
       },
       {
-        "run_eocs": "utsuho_ugeyser_delay_2",
-        "variables": {
-          "utsuho_ugeyser_loc": "var_utsuho_ugeyser_loc"
-        },
-        "time_in_future": [
-          "2 s",
-          "5 s"
-        ]
+        "if": { "math": [ "has_var(_touhou_pick_utsuho_ugeyser_loc)" ] },
+        "then": [
+          { "copy_var": { "context_val": "touhou_pick_utsuho_ugeyser_loc" }, "target_var": { "global_val": "var_utsuho_ugeyser_loc" } },
+          {
+            "run_eocs": "utsuho_ugeyser_delay_2",
+            "variables": {
+              "utsuho_ugeyser_loc": "var_utsuho_ugeyser_loc"
+            },
+            "time_in_future": [
+              "2 s",
+              "5 s"
+            ]
+          }
+        ],
+        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
       }
     ]
   },
@@ -7596,68 +7666,69 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_query_tile": "line_of_sight",
-        "target_var": {
-          "global_val": "var_damnedrope_loc"
-        },
         "message": "Set target",
-        "range": {
-          "math": [
-            "var_damnedrope_range"
-          ]
-        }
+        "range": { "math": [ "var_damnedrope_range" ] },
+        "u_query_tile": "line_of_sight",
+        "target_var": { "context_val": "touhou_pick_damnedrope_loc" }
       },
       {
-        "if": {
-          "u_has_trait": "TSUCHIGUMO_SPECIES_active"
-        },
+        "if": { "math": [ "has_var(_touhou_pick_damnedrope_loc)" ] },
         "then": [
+          { "copy_var": { "context_val": "touhou_pick_damnedrope_loc" }, "target_var": { "global_val": "var_damnedrope_loc" } },
           {
-            "math": [
-              "var_yamame_as_youkai",
-              "=",
-              "1"
+            "if": {
+              "u_has_trait": "TSUCHIGUMO_SPECIES_active"
+            },
+            "then": [
+              {
+                "math": [
+                  "var_yamame_as_youkai",
+                  "=",
+                  "1"
+                ]
+              },
+              {
+                "math": [
+                  "var_yamame_as_human",
+                  "=",
+                  "0"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "var_yamame_as_youkai",
+                  "=",
+                  "0"
+                ]
+              },
+              {
+                "math": [
+                  "var_yamame_as_human",
+                  "=",
+                  "1"
+                ]
+              }
             ]
           },
           {
-            "math": [
-              "var_yamame_as_human",
-              "=",
-              "0"
+            "run_eocs": [
+              "yamame_damnedrope_check_creature_eoc"
+            ]
+          },
+          {
+            "run_eocs": [
+              "yamame_damnedrope_check_item_eoc"
+            ]
+          },
+          {
+            "run_eocs": [
+              "yamame_damnedrope_self_pull_to_location_eoc"
             ]
           }
         ],
-        "else": [
-          {
-            "math": [
-              "var_yamame_as_youkai",
-              "=",
-              "0"
-            ]
-          },
-          {
-            "math": [
-              "var_yamame_as_human",
-              "=",
-              "1"
-            ]
-          }
-        ]
-      },
-      {
-        "run_eocs": [
-          "yamame_damnedrope_check_creature_eoc"
-        ]
-      },
-      {
-        "run_eocs": [
-          "yamame_damnedrope_check_item_eoc"
-        ]
-      },
-      {
-        "run_eocs": [
-          "yamame_damnedrope_self_pull_to_location_eoc"
-        ]
+        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
       }
     ],
     "//": "Based on nitori_extendo_arm_eoc ",

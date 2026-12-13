@@ -3,10 +3,12 @@
     "id": "sphere_of_darkness",
     "type": "ITEM",
     "name": {
-      "str": "sphere of darkness",
-      "str_pl": "sphere of darkness"
+      "str_sp": "sphere of darkness"
     },
-    "description": "A spherical blob of… darkness? Handling it around makes it appear to spread.",
+    "description": {
+      "str": "A spherical blob of… darkness? Handling it around makes it appear to spread.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "500 ml",
     "weight": "50 g",
     "longest_side": "5 cm",

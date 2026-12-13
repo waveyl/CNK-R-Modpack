@@ -119,9 +119,6 @@
       ]
     },
     "delete": {
-      "effects": [
-        "NEVER_MISFIRES"
-      ],
       "flags": [
         "IRREPLACEABLE_CONSUMABLE"
       ]

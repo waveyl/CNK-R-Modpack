@@ -4,8 +4,7 @@
     "type": "ITEM",
     "category": "tools",
     "name": {
-      "str": "neuralyser",
-      "str_pl": "neuralyser"
+      "str_sp": "neuralyser"
     },
     "description": "A cigar-shaped, metal thing.  It has two buttons, one of which seems to prepare the instrument for activation, and the second which emits a flash of light.  Maybe you shouldn't look at it.",
     "volume": "150 ml",

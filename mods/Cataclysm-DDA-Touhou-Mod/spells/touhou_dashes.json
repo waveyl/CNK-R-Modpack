@@ -340,7 +340,10 @@
     "id": "dash_reisen",
     "type": "SPELL",
     "name": { "str": "<color_light_cyan>[Unknown ability]</color>" },
-    "description": "Use your <color_light_cyan>[Unknown ability]</color> to blink between positions.  Or vanish and reappear? For you, it's just natural.",
+    "description": {
+      "str": "Use your <color_light_cyan>[Unknown ability]</color> to blink between positions.  Or vanish and reappear? For you, it's just natural.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ground" ],
@@ -503,7 +506,10 @@
     "id": "dash_youmu",
     "type": "SPELL",
     "name": { "str": "<color_light_red>Sakura slash</color>" },
-    "description": "Move quickly towards a nearby position.  You can dash <color_light_blue>through targets</color>, slashing them in the process.  \nRequires a sword.",
+    "description": {
+      "str": "Move quickly towards a nearby position.  You can dash <color_light_blue>through targets</color>, slashing them in the process.  \nRequires a sword.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],

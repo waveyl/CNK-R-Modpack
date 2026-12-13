@@ -3,7 +3,10 @@
     "id": "aa_notewip",
     "type": "SPELL",
     "name": "Note",
-    "description": "Stuff stored here technically works but not like I want, so replacements are used in the mod instead. I'm saving them here because they're missing a single critical component",
+    "description": {
+      "str": "Stuff stored here technically works but not like I want, so replacements are used in the mod instead. I'm saving them here because they're missing a single critical component",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "valid_targets": [ "none" ],
     "effect": "attack",
@@ -33,7 +36,7 @@
     "opposite_part": "arm_stub_l",
     "hit_size": 1,
     "hit_difficulty": 0.3,
-    "limb_type": "arm",
+    "limb_types": "arm",
     "limb_scores": [ [ "manip", 0 ], [ "lift", 0 ], [ "balance", 0 ], [ "block", 0 ], [ "swim", 0 ], [ "crawl", 0 ] ],
     "side": "right",
     "hot_morale_mod": 0,

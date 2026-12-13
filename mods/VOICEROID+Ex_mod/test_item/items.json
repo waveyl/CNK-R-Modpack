@@ -3,7 +3,7 @@
     "id": "nikki_1",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(月読アイ)",
+    "name": { "str_sp": "★日記(月読アイ)" },
     "copy-from": "leather_journal",
     "description": "誰かの日記のようです。使用すると…?",
     "volume": "300 ml",
@@ -22,7 +22,7 @@
     "id": "nikki_2",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(月読ショウタ)",
+    "name": { "str_sp": "★日記(月読ショウタ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": {
@@ -37,7 +37,7 @@
     "id": "nikki_3",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(吉田)",
+    "name": { "str_sp": "★日記(吉田)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -54,7 +54,7 @@
     "id": "nikki_4",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(弦巻マキ)",
+    "name": { "str_sp": "★日記(弦巻マキ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -71,7 +71,7 @@
     "id": "nikki_5",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(結月ゆかり)",
+    "name": { "str_sp": "★日記(結月ゆかり)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -88,7 +88,7 @@
     "id": "nikki_6",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(東北ずん子)",
+    "name": { "str_sp": "★日記(東北ずん子)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -105,7 +105,7 @@
     "id": "nikki_7",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(さとうささら)",
+    "name": { "str_sp": "★日記(さとうささら)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -122,7 +122,7 @@
     "id": "nikki_8",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(すずきつづみ)",
+    "name": { "str_sp": "★日記(すずきつづみ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -139,7 +139,7 @@
     "id": "nikki_9",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(タカハシ)",
+    "name": { "str_sp": "★日記(タカハシ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -156,7 +156,7 @@
     "id": "nikki_10",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(琴葉茜)",
+    "name": { "str_sp": "★日記(琴葉茜)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -173,7 +173,7 @@
     "id": "nikki_11",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(琴葉葵)",
+    "name": { "str_sp": "★日記(琴葉葵)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -190,7 +190,7 @@
     "id": "nikki_12",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(ギャラ子)",
+    "name": { "str_sp": "★日記(ギャラ子)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -207,7 +207,7 @@
     "id": "nikki_13",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(ONE)",
+    "name": { "str_sp": "★日記(ONE)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -224,7 +224,7 @@
     "id": "nikki_14",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(IA)",
+    "name": { "str_sp": "★日記(IA)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -241,7 +241,7 @@
     "id": "nikki_15",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(水奈瀬コウ)",
+    "name": { "str_sp": "★日記(水奈瀬コウ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -258,7 +258,7 @@
     "id": "nikki_16",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(京町セイカ)",
+    "name": { "str_sp": "★日記(京町セイカ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -275,7 +275,7 @@
     "id": "nikki_17",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(東北きりたん)",
+    "name": { "str_sp": "★日記(東北きりたん)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -292,7 +292,7 @@
     "id": "nikki_18",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(音街ウナ)",
+    "name": { "str_sp": "★日記(音街ウナ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -309,7 +309,7 @@
     "id": "nikki_19",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(紲星あかり)",
+    "name": { "str_sp": "★日記(紲星あかり)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -326,7 +326,7 @@
     "id": "nikki_20",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(桜乃そら)",
+    "name": { "str_sp": "★日記(桜乃そら)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -343,7 +343,7 @@
     "id": "nikki_21",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(東北イタコ)",
+    "name": { "str_sp": "★日記(東北イタコ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -360,7 +360,7 @@
     "id": "nikki_22",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(鳴花ヒメ)",
+    "name": { "str_sp": "★日記(鳴花ヒメ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -377,7 +377,7 @@
     "id": "nikki_23",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(鳴花ミコト)",
+    "name": { "str_sp": "★日記(鳴花ミコト)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -394,7 +394,7 @@
     "id": "nikki_24",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(えんのついな)",
+    "name": { "str_sp": "★日記(えんのついな)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -411,7 +411,7 @@
     "id": "nikki_25",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(のぞみ)",
+    "name": { "str_sp": "★日記(のぞみ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -428,7 +428,7 @@
     "id": "nikki_26",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(伊織弓鶴)",
+    "name": { "str_sp": "★日記(伊織弓鶴)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -445,7 +445,7 @@
     "id": "nikki_27",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(flower)",
+    "name": { "str_sp": "★日記(flower)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -462,7 +462,7 @@
     "id": "nikki_28",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(初音ミク)",
+    "name": { "str_sp": "★日記(初音ミク)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -479,7 +479,7 @@
     "id": "nikki_29",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(ずんだもん)",
+    "name": { "str_sp": "★日記(ずんだもん)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -496,7 +496,7 @@
     "id": "nikki_30",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(四国めたん)",
+    "name": { "str_sp": "★日記(四国めたん)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -513,7 +513,7 @@
     "id": "nikki_31",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(春日部つむぎ)",
+    "name": { "str_sp": "★日記(春日部つむぎ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -530,7 +530,7 @@
     "id": "nikki_32",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(雨晴はう)",
+    "name": { "str_sp": "★日記(雨晴はう)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -547,7 +547,7 @@
     "id": "nikki_33",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(波音リツ)",
+    "name": { "str_sp": "★日記(波音リツ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -564,7 +564,7 @@
     "id": "nikki_34",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(冥鳴ひまり)",
+    "name": { "str_sp": "★日記(冥鳴ひまり)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -581,7 +581,7 @@
     "id": "nikki_35",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(九州そら)",
+    "name": { "str_sp": "★日記(九州そら)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -598,7 +598,7 @@
     "id": "nikki_36",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(小春六花)",
+    "name": { "str_sp": "★日記(小春六花)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
@@ -615,13 +615,64 @@
     "id": "nikki_37",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "★日記(モチノ・キョウコ)",
+    "name": { "str_sp": "★日記(モチノ・キョウコ)" },
     "copy-from": "nikki_1",
     "description": "誰かの日記のようです。使用すると…?",
     "use_action": [
       {
         "type": "place_npc",
         "npc_class_id": "mochiko",
+        "summon_msg": "日記を読むと突然何かが現れました！",
+        "place_randomly": false,
+        "moves": 50
+      }
+    ]
+  },
+  {
+    "id": "nikki_38",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "name": { "str_sp": "★日記(WhiteCUL)" },
+    "copy-from": "nikki_1",
+    "description": "誰かの日記のようです。使用すると…?",
+    "use_action": [
+      {
+        "type": "place_npc",
+        "npc_class_id": "whitecul",
+        "summon_msg": "日記を読むと突然何かが現れました！",
+        "place_randomly": false,
+        "moves": 50
+      }
+    ]
+  },
+  {
+    "id": "nikki_39",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "name": { "str_sp": "★日記(あんこもん)" },
+    "copy-from": "nikki_1",
+    "description": "誰かの日記のようです。使用すると…?",
+    "use_action": [
+      {
+        "type": "place_npc",
+        "npc_class_id": "ankomon",
+        "summon_msg": "日記を読むと突然何かが現れました！",
+        "place_randomly": false,
+        "moves": 50
+      }
+    ]
+  },
+  {
+    "id": "nikki_40",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "name": { "str_sp": "★日記(No.7)" },
+    "copy-from": "nikki_1",
+    "description": "誰かの日記のようです。使用すると…?",
+    "use_action": [
+      {
+        "type": "place_npc",
+        "npc_class_id": "no7",
         "summon_msg": "日記を読むと突然何かが現れました！",
         "place_randomly": false,
         "moves": 50

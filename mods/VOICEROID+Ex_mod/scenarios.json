@@ -41,151 +41,13 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "bad_day"
-  },
-  {
-    "copy-from": "lab_chal",
-    "type": "scenario",
-    "extend": { 
-      "professions": [ 
-        "voiro_tsukuyomi_ai",
-        "voiro_tsukuyomi_shota",
-        "voiro_yoshida_justice_katsuwo",
-        "voiro_tsurumaki_maki",
-        "voiro_yuzuki_yukari",
-        "voiro_touhoku_junko",
-        "voiro_sato_sasara",
-        "voiro_suzuki_tsuzumi",
-        "voiro_takahashi",
-        "voiro_kotonoha_akane",
-        "voiro_kotonoha_aoi",
-        "voiro_one",
-        "voiro_minase_kou",
-        "voiro_kyomachi_seika",
-        "voiro_warui_touhoku_kiritan",
-        "voiro_ia",
-        "voiro_otomachi_una",
-        "voiro_kizuna_akari",
-        "voiro_haruno_sora",
-        "voiro_touhoku_itako",
-        "voiro_meika_hime",
-        "voiro_meika_mikoto",
-        "voiro_kisaragi_tuina",
-        "voiro_nozomi",
-        "voiro_iori_yuzuru",
-        "voiro_v_flower",
-        "voiro_koharu_rikka",
-        "voiro_captain_yukamillan",
-        "voiro_warui_yuzuki_yukari",
-        "voiro_hatsune_miku",
-        "voiro_zundamon",
-        "voiro_metan",
-        "voiro_tumugi",
-        "voiro_hau",
-        "voiro_rithu",
-        "voiro_himari",
-        "voiro_sora",
-        "voiro_mochiko"
-      ] 
-    },
-    "id": "lab_chal"
-  },
-  {
-    "copy-from": "lab_staff",
-    "type": "scenario",
-    "extend": { 
-      "professions": [ 
-        "voiro_tsukuyomi_ai",
-        "voiro_tsukuyomi_shota",
-        "voiro_yoshida_justice_katsuwo",
-        "voiro_tsurumaki_maki",
-        "voiro_yuzuki_yukari",
-        "voiro_touhoku_junko",
-        "voiro_sato_sasara",
-        "voiro_suzuki_tsuzumi",
-        "voiro_takahashi",
-        "voiro_kotonoha_akane",
-        "voiro_kotonoha_aoi",
-        "voiro_one",
-        "voiro_minase_kou",
-        "voiro_kyomachi_seika",
-        "voiro_warui_touhoku_kiritan",
-        "voiro_ia",
-        "voiro_otomachi_una",
-        "voiro_kizuna_akari",
-        "voiro_haruno_sora",
-        "voiro_touhoku_itako",
-        "voiro_meika_hime",
-        "voiro_meika_mikoto",
-        "voiro_kisaragi_tuina",
-        "voiro_nozomi",
-        "voiro_iori_yuzuru",
-        "voiro_v_flower",
-        "voiro_koharu_rikka",
-        "voiro_captain_yukamillan",
-        "voiro_warui_yuzuki_yukari",
-        "voiro_hatsune_miku",
-        "voiro_zundamon",
-        "voiro_metan",
-        "voiro_tumugi",
-        "voiro_hau",
-        "voiro_rithu",
-        "voiro_himari",
-        "voiro_sora",
-        "voiro_mochiko"
-      ] 
-    },
-    "id": "lab_staff"
-  },
-  {
-    "copy-from": "lab_cargo_staff_1",
-    "type": "scenario",
-    "extend": { 
-      "professions": [ 
-        "voiro_tsukuyomi_ai",
-        "voiro_tsukuyomi_shota",
-        "voiro_yoshida_justice_katsuwo",
-        "voiro_tsurumaki_maki",
-        "voiro_yuzuki_yukari",
-        "voiro_touhoku_junko",
-        "voiro_sato_sasara",
-        "voiro_suzuki_tsuzumi",
-        "voiro_takahashi",
-        "voiro_kotonoha_akane",
-        "voiro_kotonoha_aoi",
-        "voiro_one",
-        "voiro_minase_kou",
-        "voiro_kyomachi_seika",
-        "voiro_warui_touhoku_kiritan",
-        "voiro_ia",
-        "voiro_otomachi_una",
-        "voiro_kizuna_akari",
-        "voiro_haruno_sora",
-        "voiro_touhoku_itako",
-        "voiro_meika_hime",
-        "voiro_meika_mikoto",
-        "voiro_kisaragi_tuina",
-        "voiro_nozomi",
-        "voiro_iori_yuzuru",
-        "voiro_v_flower",
-        "voiro_koharu_rikka",
-        "voiro_captain_yukamillan",
-        "voiro_warui_yuzuki_yukari",
-        "voiro_hatsune_miku",
-        "voiro_zundamon",
-        "voiro_metan",
-        "voiro_tumugi",
-        "voiro_hau",
-        "voiro_rithu",
-        "voiro_himari",
-        "voiro_sora",
-        "voiro_mochiko"
-      ] 
-    },
-    "id": "lab_cargo_staff_1"
   },
   {
     "copy-from": "ambushed",
@@ -229,7 +91,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "ambushed"
@@ -276,7 +141,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "summer_advanced_start"
@@ -323,7 +191,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "alone"
@@ -370,7 +241,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "patient"
@@ -417,7 +291,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "prisonbreak"
@@ -464,7 +341,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "alcatraz"
@@ -511,7 +391,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "migo_prisoner"
@@ -558,7 +441,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "mutant"
@@ -605,7 +491,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "foodplace"
@@ -652,7 +541,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "last_delivery"
@@ -699,7 +591,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "last_flight"
@@ -746,7 +641,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "heli_crash"
@@ -793,7 +691,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "Mine_bottom"
@@ -840,7 +741,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "overrun"
@@ -887,7 +791,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "presort"
@@ -934,7 +841,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "Mansion"
@@ -981,7 +891,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "portal_dependent"
@@ -1028,7 +941,10 @@
         "voiro_rithu",
         "voiro_himari",
         "voiro_sora",
-        "voiro_mochiko"
+        "voiro_mochiko",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "aircraft_carrier_start"
@@ -1074,7 +990,10 @@
         "voiro_hau",
         "voiro_rithu",
         "voiro_himari",
-        "voiro_sora"
+        "voiro_sora",
+        "voiro_whitecul",
+        "voiro_ankomon",
+        "voiro_no7"
       ] 
     },
     "id": "nuclear_plant_start"

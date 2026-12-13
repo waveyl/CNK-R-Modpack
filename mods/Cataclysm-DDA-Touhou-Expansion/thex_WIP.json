@@ -3,8 +3,7 @@
     "id": "gap_generator_OLD",
     "type": "ITEM",
     "name": {
-      "str": "gap generator",
-      "str_pl": "gap generators"
+      "str": "gap generator"
     },
     "description": "A… black blob that bends light inside it.  You feel weirder by having it around.",
     "volume": "900 ml",
@@ -46,16 +45,10 @@
         "type": "transform",
         "target": "gap_generator2_OLD",
         "menu_text": "Turn inside out",
-        "msg": "You turn the gap generator inside out.",
-        "active": true
+        "msg": "You turn the gap generator inside out."
       }
     ],
-    "flags": [
-      "NO_RELOAD",
-      "NO_UNLOAD",
-      "TRADER_AVOID",
-      "UNBREAKABLE"
-    ],
+    "flags": [ "NO_RELOAD", "NO_UNLOAD", "TRADER_AVOID", "UNBREAKABLE", "SPAWN_ACTIVE" ],
     "//": "Yes, this is too similar to Aftershock's translocator spell. No, that wasn't inteded, ideally the deploy_furn and cast_spell ranges should be inverted: deploy gap_2 at long range and move into gap_1 at short range, creating max two gaps that stay active for some time",
     "//2": "This works as intended, I just don't like that the placed gap has to be `a`ctivated before use, and the activation message is hardcoded",
     "subtypes": [
@@ -96,8 +89,7 @@
     "id": "gap_generator2_OLD",
     "type": "ITEM",
     "name": {
-      "str": "gap generator",
-      "str_pl": "gap generators"
+      "str": "gap generator"
     },
     "description": "A… black blob that bends light outside it.  You feel weirder by having it around.",
     "volume": "900 ml",
@@ -139,15 +131,10 @@
         "type": "transform",
         "target": "gap_generator_OLD",
         "menu_text": "Turn outside in",
-        "msg": "You turn the gap generator outside in.",
-        "active": true
+        "msg": "You turn the gap generator outside in."
       }
     ],
-    "flags": [
-      "NO_RELOAD",
-      "NO_UNLOAD",
-      "UNBREAKABLE"
-    ],
+    "flags": [ "NO_RELOAD", "NO_UNLOAD", "UNBREAKABLE", "SPAWN_ACTIVE" ],
     "subtypes": [
       "TOOL",
       "ARTIFACT"

@@ -32,7 +32,10 @@
     "id": "CELESTIAL_CONSTITUTION",
     "type": "mutation",
     "name": { "str": "Celestial constitution" },
-    "description": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+    "description": {
+      "str": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "player_display": false,
     "purifiable": false,
@@ -120,7 +123,10 @@
     "id": "GYOKUTO_CONSTITUTION",
     "type": "mutation",
     "name": { "str": "Gyokuto constitution" },
-    "description": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+    "description": {
+      "str": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "player_display": false,
     "purifiable": false,
@@ -283,7 +289,10 @@
     "id": "HERMIT_CONSTITUTION",
     "type": "mutation",
     "name": { "str": "Hermit constitution" },
-    "description": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+    "description": {
+      "str": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "player_display": false,
     "purifiable": false,
@@ -354,7 +363,10 @@
     "id": "HUMAN_CONSTITUTION",
     "type": "mutation",
     "name": { "str": "Human constitution" },
-    "description": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+    "description": {
+      "str": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "player_display": false,
     "purifiable": false,
@@ -806,7 +818,10 @@
     "id": "YOUKAI_CONSTITUTION",
     "type": "mutation",
     "name": { "str": "Youkai constitution" },
-    "description": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+    "description": {
+      "str": "Reduced pain penalties go here instead of the base mutation. Pasive pain reduction at pain_removal_eoc ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "player_display": false,
     "purifiable": false,
@@ -888,7 +903,10 @@
     "id": "WINGS_TOUHOU_VAMPIRE",
     "type": "mutation",
     "name": { "str": "Vampire shapeshifting" },
-    "description": "Your nature allows you to shapeshift between humanoid and bat forms.  Activating this trait allows you to switch back and forth, enabling flight.  \nSwitch cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
+    "description": {
+      "str": "Your nature allows you to shapeshift between humanoid and bat forms.  Activating this trait allows you to switch back and forth, enabling flight.  \nSwitch cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "profession": true,
     "purifiable": false,
@@ -930,7 +948,10 @@
     "id": "WINGS_TOUHOU_HELLRAVEN",
     "type": "mutation",
     "name": { "str": "Hell raven wings" },
-    "description": "You have a pair of large raven wings.  Activating this trait allows you to spread and close your wings, enabling flight.  \nActivation cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
+    "description": {
+      "str": "You have a pair of large raven wings.  Activating this trait allows you to spread and close your wings, enabling flight.  \nActivation cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "profession": true,
     "purifiable": false,
@@ -947,7 +968,10 @@
     "id": "WINGS_TOUHOU_TENGUCROW",
     "type": "mutation",
     "name": { "str": "Crow wings" },
-    "description": "You have a pair of relatively small crow wings.  Activating this trait allows you to spread and close your wings, enabling flight.  \nActivation cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
+    "description": {
+      "str": "You have a pair of relatively small crow wings.  Activating this trait allows you to spread and close your wings, enabling flight.  \nActivation cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "profession": true,
     "purifiable": false,
@@ -1248,7 +1272,10 @@
     "id": "MOKOU_STANCE",
     "type": "mutation",
     "name": { "str": "Combat stance" },
-    "description": "You have a very high pain tolerance… until you reach your limit.  You can switch between two stances: Belay and Release.  \n<color_light_red>Belay</color> stance has greatly increased pain resistances, and a minor pain-scaling bonus modifier to all damaging abilities.  \n<color_light_red>Release</color> stance has minor pain resistances, a large pain-scaling bonus modifier to all damaging abilities, and drains pain after every attack.  \nReaching your <color_red>pain limit</color> disables stance passives until you fully recover.  \nActivate to toggle between stances.",
+    "description": {
+      "str": "You have a very high pain tolerance… until you reach your limit.  You can switch between two stances: Belay and Release.  \n<color_light_red>Belay</color> stance has greatly increased pain resistances, and a minor pain-scaling bonus modifier to all damaging abilities.  \n<color_light_red>Release</color> stance has minor pain resistances, a large pain-scaling bonus modifier to all damaging abilities, and drains pain after every attack.  \nReaching your <color_red>pain limit</color> disables stance passives until you fully recover.  \nActivate to toggle between stances.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "player_display": true,
     "purifiable": false,
@@ -1361,7 +1388,10 @@
     "id": "PROF_NITORI",
     "type": "mutation",
     "name": { "str": "Underwater Engineer" },
-    "description": "WIP. You're a kappa, somewhat shy around humans, but you don't really mind them very much.",
+    "description": {
+      "str": "WIP. You're a kappa, somewhat shy around humans, but you don't really mind them very much.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "profession": true,
     "purifiable": false,
@@ -1414,8 +1444,7 @@
         "condition": "ALWAYS",
         "mutations": [ "SQUEAMISH", "TABLEMANNERS" ]
       }
-    ],
-    "cancels": [ "STYLISH" ]
+    ]
   },
   {
     "id": "PROF_SAKUYA",

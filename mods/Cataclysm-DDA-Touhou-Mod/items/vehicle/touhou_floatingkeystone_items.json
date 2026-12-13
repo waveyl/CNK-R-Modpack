@@ -3,7 +3,7 @@
     "id": "controls_keystone",
     "type": "ITEM",
     "category": "veh_parts",
-    "name": { "str": "keystone controls" },
+    "name": { "str_sp": "keystone controls" },
     "copy-from": "vehicle_controls",
     "description": "Floating keystone controls.",
     "price": "0 cent",

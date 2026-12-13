@@ -3,8 +3,7 @@
     "id": "spider_charm",
     "type": "ITEM",
     "name": {
-      "str": "spider charm",
-      "str_pl": "spider charms"
+      "str": "spider charm"
     },
     "description": "A spider-shaped charm.  You feel… healthier just by having it around.",
     "volume": "5 ml",

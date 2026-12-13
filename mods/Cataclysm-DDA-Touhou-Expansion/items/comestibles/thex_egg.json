@@ -124,7 +124,7 @@
     "id": "egg_arthropod_aquatic_small",
     "type": "ITEM",
     "name": {
-      "str": "ancient arthropod eggs"
+      "str_sp": "ancient arthropod eggs"
     },
     "copy-from": "egg_anomalocaris",
     "description": "A clump of ancient arthropod eggs.",
@@ -546,7 +546,7 @@
     "id": "egg_eurypterid_small",
     "type": "ITEM",
     "name": {
-      "str": "eurypterid eggs"
+      "str_sp": "eurypterid eggs"
     },
     "copy-from": "egg_eurypterid",
     "description": "A clump of Eurypterid eggs.",
@@ -872,7 +872,7 @@
     "id": "egg_mollusk_large",
     "type": "ITEM",
     "name": {
-      "str": "ancient mollusk eggs"
+      "str_sp": "ancient mollusk eggs"
     },
     "copy-from": "egg_mollusk_small",
     "description": "A clump of ancient mollusk eggs.",
@@ -892,7 +892,7 @@
     "id": "egg_mollusk_small",
     "type": "ITEM",
     "name": {
-      "str": "ancient mollusk eggs"
+      "str_sp": "ancient mollusk eggs"
     },
     "copy-from": "egg_anomalocaris",
     "description": "A clump of ancient mollusk eggs.",

@@ -139,7 +139,7 @@
     "id": "tank_corpsecart2",
     "type": "ITEM",
     "category": "veh_parts",
-    "name": { "str": "corpse reactor \"tank\" (disassembled)", "str_pl": "corpse reactor \"tank\" (disassembled)" },
+    "name": { "str_sp": "corpse reactor \"tank\" (disassembled)" },
     "description": "The \"tank\" of the corpse reactor.  It's a small box made of metal and wood.",
     "volume": "75 L",
     "weight": "20 kg",

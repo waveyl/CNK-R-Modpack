@@ -3,7 +3,7 @@
     "id": "aa_note_tool",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": { "str": " " },
+    "name": { "str_sp": " " },
     "description": "These are copied here just to add weapon categories",
     "weight": "1 g",
     "volume": "1 ml",

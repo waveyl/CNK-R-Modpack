@@ -106,8 +106,7 @@
     "id": "mon_coccosteus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby coccosteus",
-      "str_pl": "baby coccosteus"
+      "str_sp": "baby coccosteus"
     },
     "copy-from": "mon_coccosteus",
     "description": "An ancient baby fish.",
@@ -137,8 +136,7 @@
     "id": "mon_dipterus",
     "type": "MONSTER",
     "name": {
-      "str": "dipterus",
-      "str_pl": "dipterus"
+      "str_sp": "dipterus"
     },
     "description": "An ancient lungfish.  Would be uninteresting, if it weren't for the lack of teeth, having bony plates to fulfill the same function.",
     "volume": "1200 ml",
@@ -225,8 +223,7 @@
     "id": "mon_dipterus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby dipterus",
-      "str_pl": "baby dipterus"
+      "str_sp": "baby dipterus"
     },
     "copy-from": "mon_dipterus",
     "description": "An ancient baby fish.",
@@ -358,8 +355,7 @@
     "id": "mon_dunkleosteus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby ichthyosaurus",
-      "str_pl": "baby ichthyosaurus"
+      "str_sp": "baby ichthyosaurus"
     },
     "copy-from": "mon_dunkleosteus",
     "description": "A smaller Dunkleosteus, this almost looks cute snapping smaller fish.  Almost.",
@@ -481,8 +477,7 @@
     "id": "mon_holoptychius_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby holoptychius",
-      "str_pl": "baby holoptychius"
+      "str_sp": "baby holoptychius"
     },
     "copy-from": "mon_holoptychius",
     "description": "An ancient baby fish.",
@@ -512,8 +507,7 @@
     "id": "mon_lamprey",
     "type": "MONSTER",
     "name": {
-      "str": "lamprey eel",
-      "str_pl": "lamprey eels"
+      "str": "lamprey eel"
     },
     "description": "This ugly thing may look like a snake or oversized worm, but it's just a long tubular (not a compliment in this case) fish with unnoticeable fins.  It swims around, waiting for fish-looking fish to pass nearby, after which the lamprey attaches to it to feed from its blood.  Legends say it's good for your vision.",
     "volume": "420 ml",
@@ -588,8 +582,7 @@
     "id": "mon_megamastax",
     "type": "MONSTER",
     "name": {
-      "str": "megamastax",
-      "str_pl": "megamastax"
+      "str_sp": "megamastax"
     },
     "description": "An armored fish.  The head is protected with thick scales reminiscent of armor, and the scales around the body seem hardened too.  The question is why would a fish so large would need that much protection?",
     "volume": "60 L",
@@ -683,8 +676,7 @@
     "id": "mon_megamastax_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby megamastax",
-      "str_pl": "baby megamastax"
+      "str_sp": "baby megamastax"
     },
     "copy-from": "mon_megamastax",
     "description": "An ancient baby fish.",
@@ -714,8 +706,7 @@
     "id": "mon_saurichthys",
     "type": "MONSTER",
     "name": {
-      "str": "saurichthys",
-      "str_pl": "saurichthys"
+      "str_sp": "saurichthys"
     },
     "description": "An elongated fish.  The entire body is streamlined, with the head reaching close to one third of the total length.  Swimming fast, it's highly adapted to catch smaller prey.",
     "volume": "8 L",
@@ -799,8 +790,7 @@
     "id": "mon_saurichthys_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby saurichthys",
-      "str_pl": "baby saurichthys"
+      "str_sp": "baby saurichthys"
     },
     "copy-from": "mon_saurichthys",
     "description": "An ancient baby fish.",

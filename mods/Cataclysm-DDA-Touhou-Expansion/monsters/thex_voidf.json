@@ -3,7 +3,10 @@
     "id": "mon_xdimen_insect",
     "type": "MONSTER",
     "name": { "str": "bug" },
-    "description": "A large, insect-looking bug thing.  The multiple pairs? of legs, shifting in and out from each other, and even out of thin air and into nothing, have convinced you it's unrelated to anything from Earth.",
+    "description": {
+      "str": "A large, insect-looking bug thing.  The multiple pairs? of legs, shifting in and out from each other, and even out of thin air and into nothing, have convinced you it's unrelated to anything from Earth.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "100 ml",
     "weight": "100 g",
     "default_faction": "nether",

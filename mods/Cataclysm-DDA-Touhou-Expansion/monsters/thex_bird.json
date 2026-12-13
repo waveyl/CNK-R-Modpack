@@ -15,7 +15,10 @@
     "name": {
       "str": "dodo"
     },
-    "description": "A very famous bird, being less funny looking than you expected.  It's mostly light gray with the feathers turning darker at the limbs,  some individuals having brown loins.  The head is bald, with the eyes looking like those of a pidgeon, which are frightened now that you focus on them  (but not by much).  The beak is uncharacteristic, it is big enough and becomes thicker at the front.  The taste is up to debate.",
+    "description": {
+      "str": "A very famous bird, being less funny looking than you expected.  It's mostly light gray with the feathers turning darker at the limbs,  some individuals having brown loins.  The head is bald, with the eyes looking like those of a pidgeon, which are frightened now that you focus on them  (but not by much).  The beak is uncharacteristic, it is big enough and becomes thicker at the front.  The taste is up to debate.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "25 L",
     "weight": "23 g",
     "default_faction": "small_animal",
@@ -286,7 +289,7 @@
     "id": "mon_garganornis",
     "type": "MONSTER",
     "name": {
-      "str": "garganornis"
+      "str_sp": "garganornis"
     },
     "description": "A giant, ancient bird.  Looks like a robust goose, with a shorter neck and smaller wings that don't seem able to support flight.",
     "volume": "25000 ml",
@@ -423,7 +426,7 @@
     "id": "mon_icadyptes",
     "type": "MONSTER",
     "name": {
-      "str": "icadyptes"
+      "str_sp": "icadyptes"
     },
     "description": "A big penguin.  Rather unremarkable except for it's height, standing one and a half meters tall, and the flexible neck.",
     "volume": "62 L",

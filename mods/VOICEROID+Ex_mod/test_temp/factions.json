@@ -21,7 +21,6 @@
         "knows your voice": true
       }
     },
-    "mon_faction": "player",
     "epilogues": [ { "power_min": 0, "id": "epilogue_faction_your_followers_0" } ],
     "description": "The survivors who have entrusted you with their well-being.  If morale drops, poor performance and mutiny may become issues."
   }

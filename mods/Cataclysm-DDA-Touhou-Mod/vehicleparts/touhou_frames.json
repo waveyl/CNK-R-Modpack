@@ -39,7 +39,7 @@
     "fuel_options": [ "mana_fuel" ],
     "m2c": 65,
     "noise_factor": 1,
-    "power": 200,
+    "power": "200 kW",
     "contact_area": 50,
     "wheel_offroad_rating": 1,
     "rolling_resistance": 0.45,

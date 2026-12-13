@@ -41,7 +41,9 @@
     "text": [
       "冷コ欲しいなぁ…なんて",
       "ただの水でも文句はゆえへんよなぁ…",
-      "あ”ー、美味い！"
+      {
+        "text": { "str": "あ”ー、美味い！", "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks." }
+      }
     ]
   },
   {
@@ -625,8 +627,18 @@
     "category": "<snip_give_weapon_weak_akane>",
     "//": "NPCに武器を渡そうとしたが、現在所持している武器の方が強く装備することを拒否する場合のセリフです。なら投げるな捨てるな",
     "text": [
-      "うーん、おおきにやけどこっちの方がええかな？ \n`",
-      "むむむむ…この勝負、ウチの相棒の勝利やな \n`"
+      {
+        "text": {
+          "str": "うーん、おおきにやけどこっちの方がええかな？ \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      },
+      {
+        "text": {
+          "str": "むむむむ…この勝負、ウチの相棒の勝利やな \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      }
     ]
   },
   {

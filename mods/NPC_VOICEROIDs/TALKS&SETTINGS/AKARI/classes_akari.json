@@ -5,7 +5,7 @@
     "name_unique": "あかり",
     "class": "akari",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "mission_offered": "MISSION_KILL_5_Z_AKARI",
     "chat": "TALK_STRANGER_AKARI",
     "gender": "female",

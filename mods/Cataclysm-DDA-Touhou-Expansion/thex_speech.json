@@ -86,7 +86,10 @@
   {
     "speaker": "mon_gyokuto_base",
     "type": "speech",
-    "sound": "\"Stay back! I'm warning you!\"",
+    "sound": {
+      "str": "\"Stay back! I'm warning you!\"",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": 20
   },
   {
@@ -182,7 +185,7 @@
   {
     "speaker": "mon_lallorona",
     "type": "speech",
-    "sound": "Ay! Mis hijos!",
+    "sound": { "str": "Ay! Mis hijos!", "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key." },
     "volume": 20
   },
   {

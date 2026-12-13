@@ -4,7 +4,12 @@
     "type": "snippet",
     "text": [
       "You hear faint, eerie music, coming from not so far away, slowly getting closer as it increases in volume.  It makes you uncomfortable.",
-      "You hear… drums? beating on the distance.  Their spectral sound is getting closer to you.",
+      {
+        "text": {
+          "str": "You hear… drums? beating on the distance.  Their spectral sound is getting closer to you.",
+          "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+        }
+      },
       "This night is somehow darker than usual.  You notice shadows quickly getting darker and… longer?",
       "Suddenly, you notice a faint rythm, coming from outside.  Somehow, the shadows seem alive, and taunting you.",
       "Darkness become thicker before your very eyes, as you realize there's something off this night.",
@@ -16,7 +21,12 @@
     "type": "snippet",
     "text": [
       "You hear faint, eerie music, coming from not so far away, slowly getting closer as it increases in volume.",
-      "You hear… drums? beating on the distance.  Their spectral sound is getting closer to you.",
+      {
+        "text": {
+          "str": "You hear… drums? beating on the distance.  Their spectral sound is getting closer to you.",
+          "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+        }
+      },
       "This night is somehow darker than usual.  You notice shadows quickly getting darker and… longer?",
       "Suddenly, you notice a faint rythm, coming from outside.  Somehow, the shadows seem alive, and taunting you.",
       "Darkness become thicker before your very eyes, as you realize there's something off this night.",
@@ -44,7 +54,12 @@
     "type": "snippet",
     "text": [
       "You hear faint, otherworldly music, coming from not so far away, slowly getting closer as it increases in volume.",
-      "You hear… drums? beating on the distance.  Their preternatural sound is getting closer to you.",
+      {
+        "text": {
+          "str": "You hear… drums? beating on the distance.  Their preternatural sound is getting closer to you.",
+          "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+        }
+      },
       "This night is somehow darker than usual.  You notice shadows quickly getting darker and… longer?",
       "Suddenly, you notice a faint rythm, coming from outside.  Somehow, the shadows seem alive, and mock you.",
       "Darkness become thicker before your very eyes, as you realize there's something off this night.",

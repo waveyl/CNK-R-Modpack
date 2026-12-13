@@ -45,7 +45,10 @@
     "type": "ITEM",
     "subtypes": [ "GUN" ],
     "name": "lunar rifle",
-    "description": "A standard UPS-powered bolt-action rifle with an integrated bayonet used by the Lunar Defense Corps. Lunarian technology has made this rifle's power usage more efficient than a human-made laser rifle. A crescent moon has been painted on the stock.",
+    "description": {
+      "str": "A standard UPS-powered bolt-action rifle with an integrated bayonet used by the Lunar Defense Corps. Lunarian technology has made this rifle's power usage more efficient than a human-made laser rifle. A crescent moon has been painted on the stock.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "weight": "3790 g",
     "volume": "3 L",
     "longest_side": "1258 mm",

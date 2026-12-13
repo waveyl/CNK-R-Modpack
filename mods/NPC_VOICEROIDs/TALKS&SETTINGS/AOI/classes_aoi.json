@@ -5,7 +5,7 @@
     "name_unique": "葵",
     "class": "aoi",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "mission_offered": "MISSION_KILL_5_Z_AOI",
     "chat": "TALK_STRANGER_AOI",
     "gender": "female",

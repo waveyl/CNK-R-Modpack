@@ -3,7 +3,7 @@
     "id": "mini_hakkero_replica",
     "type": "ITEM",
     "name": {
-      "str": "mini hakkero (replica)"
+      "str_sp": "mini hakkero (replica)"
     },
     "description": "A small wooden magical furnace.  This one's evidently a replica though, \"improved\" with modern materials.",
     "volume": "500 ml",
@@ -48,7 +48,6 @@
         "target": "mini_hakkero_replica_on",
         "menu_text": "Turn on",
         "msg": "You use the mini hakkero as a light source.",
-        "active": true,
         "ammo_scale": 0
       },
       {
@@ -83,7 +82,7 @@
     "id": "mini_hakkero_replica_on",
     "type": "ITEM",
     "name": {
-      "str": "mini hakkero (replica) (ON)"
+      "str_sp": "mini hakkero (replica) (ON)"
     },
     "copy-from": "mini_hakkero_replica",
     "description": "A small wooden magical furnace.  This one's evidently a replica though, \"improved\" with modern materials.  It's currently working as a light source.",
@@ -100,14 +99,15 @@
     ],
     "extend": {
       "flags": [
-        "LIGHT_32"
+        "SPAWN_ACTIVE"
       ]
     },
     "//": "1 battery = 1000 J. (1000 J / 0.277 W) = ~3600 s",
     "//2": "Buuut it recharges. 600 mW with (60 * 60) / 2 = 1800 s recharge time equals ~1 h and 15 min or so of light",
     "subtypes": [
       "TOOL"
-    ]
+    ],
+    "light": 32
   },
   {
     "id": "mspark_misfire",

@@ -5,7 +5,10 @@
     "subtypes": [ "ARMOR", "TOOL" ],
     "category": "clothing",
     "name": { "str": "oarfish scarf", "str_pl": "oarfish scarves" },
-    "description": "A really long, frilly scarf, worn over the mouth for warmth.  It's long enough to handle nonstandard facial features, accommodate your hands, and whip people to death.  Use it to loosen it if you get too warm. Seems to be a reference to something.",
+    "description": {
+      "str": "A really long, frilly scarf, worn over the mouth for warmth.  It's long enough to handle nonstandard facial features, accommodate your hands, and whip people to death.  Use it to loosen it if you get too warm. Seems to be a reference to something.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "repairs_like": "scarf_long",
     "weight": "300 g",
     "volume": "1000 ml",
@@ -31,7 +34,10 @@
     "subtypes": [ "ARMOR", "TOOL" ],
     "category": "clothing",
     "name": { "str": "oarfish scarf (loose)", "str_pl": "oarfish scarves (loose)" },
-    "description": "A really long, frilly scarf, worn over the mouth for warmth.  It's long enough to handle nonstandard facial features, accommodate your hands, and whip people to death.  Use it to wear it tighter if you get too cold. Seems to be a reference to something.",
+    "description": {
+      "str": "A really long, frilly scarf, worn over the mouth for warmth.  It's long enough to handle nonstandard facial features, accommodate your hands, and whip people to death.  Use it to wear it tighter if you get too cold. Seems to be a reference to something.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "repairs_like": "scarf_long",
     "weight": "300 g",
     "volume": "1000 ml",
@@ -56,7 +62,7 @@
     "id": "kappa_crowbar",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": { "str": "kappa crowbar", "str_pl": "kappa crowbars" },
+    "name": { "str": "kappa crowbar" },
     "copy-from": "crowbar",
     "description": "A crowbar, made with kappa technology.  Now that you give it a closer inspection, you're not sure if you're able to tell the difference…",
     "repairs_like": "crowbar",
@@ -67,7 +73,10 @@
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "kappa wrench", "str_pl": "kappa wrenches" },
-    "description": "An unnaturally large adjustable wrench, made from rust-proof steel.   Despite looking oversize, the mechanism with a long handle and jaws that widen over two inches.  This could easily turn most bolts, and should even work on wheel lug nuts.",
+    "description": {
+      "str": "An unnaturally large adjustable wrench, made from rust-proof steel.   Despite looking oversize, the mechanism with a long handle and jaws that widen over two inches.  This could easily turn most bolts, and should even work on wheel lug nuts.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "repairs_like": "wrench_large",
     "volume": "400 ml",
     "weight": "2200 g",
@@ -114,7 +123,7 @@
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
-    "name": { "str": "Tengu fan", "str_pl": "Tengu fans" },
+    "name": { "str": "Tengu fan" },
     "description": "A big maple leaf attached to a wooden handle.  It can be used to cool yourself down, or to send strong gales towards your enemies.",
     "repairs_like": "billet_wood",
     "volume": "600 ml",
@@ -135,7 +144,10 @@
     "subtypes": [ "TOOL" ],
     "category": "weapons",
     "name": { "str": "sword of hisou (dismissed)", "str_pl": "swords of hisou (dismissed)" },
-    "description": "A golden, shape-shifting jian that is spiritually summoned into battle, allowing it to be stored without taking up a significant amount of space or weighing the user down. Activate to summon it.",
+    "description": {
+      "str": "A golden, shape-shifting jian that is spiritually summoned into battle, allowing it to be stored without taking up a significant amount of space or weighing the user down. Activate to summon it.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "//": "Touhou Wiki states that it's a golden Chinese jian, the sword is shape shifting, and that the sword is probably spiritually summoned into battle.",
     "repairs_like": "mc_jian",
     "volume": "80 ml",
@@ -159,7 +171,10 @@
     "subtypes": [ "TOOL" ],
     "category": "weapons",
     "name": { "str": "sword of hisou (summoned)", "str_pl": "swords of hisou (summoned)" },
-    "description": "A golden, shape-shifting jian that is spiritually summoned into battle, allowing it to be stored without taking up a significant amount of space or weighing the user down. Activate to dismiss it.",
+    "description": {
+      "str": "A golden, shape-shifting jian that is spiritually summoned into battle, allowing it to be stored without taking up a significant amount of space or weighing the user down. Activate to dismiss it.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "//": "Touhou Wiki states that it's a golden Chinese jian, the sword is shape shifting, and that the sword is probably spiritually summoned into battle.",
     "repairs_like": "mc_jian",
     "volume": "1300 ml",
@@ -176,7 +191,8 @@
     "techniques": [ "WBLOCK_2" ],
     "weapon_category": [ "MEDIUM_SWORDS" ],
     "use_action": { "menu_text": "Dismiss Sword", "type": "transform", "target": "tenshi_jian", "msg": "You dismiss your sword.", "need_wielding": true },
-    "flags": [ "DURABLE_MELEE", "LIGHT_16", "MAGIC_FOCUS", "SHEATH_SWORD", "STURDY", "TRADER_AVOID" ]
+    "flags": [ "DURABLE_MELEE", "MAGIC_FOCUS", "SHEATH_SWORD", "STURDY", "TRADER_AVOID" ],
+    "light": 16
   },
   {
     "id": "youmu_hakurouken",

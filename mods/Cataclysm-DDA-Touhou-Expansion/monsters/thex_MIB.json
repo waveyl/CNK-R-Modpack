@@ -119,8 +119,11 @@
   {
     "id": "mon_mib_shadow",
     "type": "MONSTER",
-    "name": { "str": "shadow figure", "str_pl": "shadow figures" },
-    "description": "A black patch of… darkness? It has a vaguely human shape, much taller than one and fuzzy on the edges.  There are no perceible details, it is as if the shadow swallows light around its space.",
+    "name": { "str": "shadow figure" },
+    "description": {
+      "str": "A black patch of… darkness? It has a vaguely human shape, much taller than one and fuzzy on the edges.  There are no perceible details, it is as if the shadow swallows light around its space.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "120000 ml",
     "weight": "12000 g",
     "default_faction": "touhou_mib",
@@ -218,7 +221,7 @@
   {
     "id": "mon_mib_agent",
     "type": "MONSTER",
-    "name": { "str": "agent", "str_pl": "agents" },
+    "name": { "str": "agent" },
     "description": "Something is taking over the operative.  It's stern face gives no emotion, any previous wounds are gone, as if overwritten.",
     "volume": "80000 ml",
     "weight": "80000 g",

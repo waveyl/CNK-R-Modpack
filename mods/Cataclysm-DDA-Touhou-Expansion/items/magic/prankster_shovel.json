@@ -3,8 +3,7 @@
     "id": "prankster_shovel",
     "type": "ITEM",
     "name": {
-      "str": "prankster's shovel",
-      "str_pl": "prankster's shovels"
+      "str": "prankster's shovel"
     },
     "description": "A small, robust spade.  Holding it makes you want to prank someone.",
     "volume": "1 L",

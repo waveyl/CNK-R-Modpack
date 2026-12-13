@@ -3,8 +3,7 @@
     "id": "sunflower_pin",
     "type": "ITEM",
     "name": {
-      "str": "sunflower pin",
-      "str_pl": "sunflower pins"
+      "str": "sunflower pin"
     },
     "description": "A small, sunflower-shaped metal pin.  Touching it makes you focus on the surrounding soil.",
     "volume": "5 ml",

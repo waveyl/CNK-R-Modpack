@@ -805,7 +805,10 @@
       {
         "id": "buff_youmu_onpause",
         "name": "Half-phantom rest",
-        "description": "Pause, clear your mind, and prepare yourself for what follows, increasing accuracy and greatly increasing crit chance.  Ever heard about the concept of emptiness, though? Way harder than it sounds, like trying to think about no thing.",
+        "description": {
+          "str": "Pause, clear your mind, and prepare yourself for what follows, increasing accuracy and greatly increasing crit chance.  Ever heard about the concept of emptiness, though? Way harder than it sounds, like trying to think about no thing.",
+          "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+        },
         "melee_allowed": true,
         "buff_duration": 2,
         "max_stacks": 1,

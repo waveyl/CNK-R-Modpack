@@ -3,8 +3,7 @@
     "id": "lucky_charm",
     "type": "ITEM",
     "name": {
-      "str": "lucky charm",
-      "str_pl": "lucky charms"
+      "str": "lucky charm"
     },
     "description": "A small charm, looking and painted like a carrot.  You feel luckier by just having it.",
     "volume": "5 ml",

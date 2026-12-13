@@ -1,0 +1,8 @@
+[
+  {
+    "type": "SPELL",
+    "id": "utsuho_detectrad2",
+    "copy-from": "utsuho_detectrad2",
+    "extend": { "targeted_monster_ids": [ "mon_feral_radiation_mage" ] }
+  }
+]

@@ -3,7 +3,10 @@
     "id": "yamame_curedisease",
     "type": "SPELL",
     "name": { "str": "Cure disease" },
-    "description": "Remove all diseases from the target.  \nHas reduced effectiviness for your <color_green>diseases</color>.",
+    "description": {
+      "str": "Remove all diseases from the target.  \nHas reduced effectiviness for your <color_green>diseases</color>.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ally", "self" ],
@@ -189,7 +192,10 @@
     "id": "yamame_disease_scarletplague3",
     "type": "SPELL",
     "name": { "str": "Disease: Scarlet plague (epidemic)" },
-    "description": "Epidemic version of yamame_disease_scarletplague. This is forced to be casted by those affected by yamame_miasmaepidemic ",
+    "description": {
+      "str": "Epidemic version of yamame_disease_scarletplague. This is forced to be casted by those affected by yamame_miasmaepidemic ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "valid_targets": [ "ally" ],
     "ignored_monster_species": [ "ROBOT" ],
@@ -331,7 +337,10 @@
     "id": "yamame_miasmaburst",
     "type": "SPELL",
     "name": { "str": "<color_magenta>Miasma</color> burst" },
-    "description": "Release the damage accumulated by your <color_green>diseases</color> on the target.  \nDeals damage upfront, but consumes the stored damage.  The stored damage is slowly reduced over time.",
+    "description": {
+      "str": "Release the damage accumulated by your <color_green>diseases</color> on the target.  \nDeals damage upfront, but consumes the stored damage.  The stored damage is slowly reduced over time.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ally", "hostile" ],
