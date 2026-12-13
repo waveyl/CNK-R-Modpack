@@ -27,6 +27,7 @@
 #include "monster.h"
 #include "mutation.h"
 #include "npc.h"
+#include "options_helpers.h"
 #include "player_helpers.h"
 #include "profession.h"
 #include "talker.h"
@@ -132,7 +133,19 @@ TEST_CASE( "cnkr_NPC_kiritan", "[cnkr]" )
         d.add_topic( name == "KIRITAN" ? "TALK_STRANGER_KIRITAN" : "TALK_LOVE_IS_OVER" );
         CHECK_FALSE( d.dynamic_line( d.topic_stack.back() ).empty() );
         d.gen_responses( d.topic_stack.back() );
-        CHECK_FALSE( d.responses.empty() );
+        REQUIRE_FALSE( d.responses.empty() );
+        if( name == "KIRITAN" ) {
+            override_option needs( "NO_NPC_FOOD", "false" );
+            partner.set_stored_kcal( 42000 );
+            d.add_topic( d.responses.front().success.apply( d ) );
+            REQUIRE( d.topic_stack.back().id == "TALK_STRANGER2_KIRITAN" );
+            d.gen_responses( d.topic_stack.back() );
+            REQUIRE_FALSE( d.responses.empty() );
+            d.responses.front().success.apply( d );
+            CHECK( partner.is_player_ally() );
+            CHECK( partner.get_stored_kcal() == 60000 );
+            g->remove_npc_follower( partner.getID() );
+        }
     }
 }
 
