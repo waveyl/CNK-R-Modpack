@@ -26,7 +26,8 @@ strip --strip-debug tests/cata_test
 mkdir -p ../kit
 echo "$REVISION" > ../kit/COMMIT
 echo "$TAG" > ../kit/VERSION
-tar --zstd -cf ../kit/runtime.tar.zst cataclysm tests/cata_test data LICENSE.txt
+# The headless options manager also reads gfx/*/tileset.txt.
+tar --zstd -cf ../kit/runtime.tar.zst cataclysm tests/cata_test tests/data data gfx LICENSE.txt
 cd ../kit
 sha256sum runtime.tar.zst COMMIT VERSION > SHA256SUMS
 du -h runtime.tar.zst

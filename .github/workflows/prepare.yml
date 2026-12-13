@@ -89,7 +89,10 @@ jobs:
           mkdir -p ../verify
           tar --zstd -xf runtime.tar.zst -C ../verify
           cd ../verify
-          mkdir -p scratch/{config,mods,save,cache}
+          export TERM=xterm
+          mkdir -p scratch/{config,mods,save,cache} test_user
+          echo '[{"name":"USE_LANG","value":"en"}]' > scratch/config/options.json
+          trap 'tail -n 100 scratch/config/debug.log test_user/config/debug.log 2>/dev/null || true' ERR
           timeout 300 ./cataclysm --userdir "$PWD/scratch/" --check-mods dda 2>&1 | tee base.log
           grep -F '[dda]' base.log
           test -f scratch/config/debug.log
