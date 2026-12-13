@@ -92,8 +92,9 @@ jobs:
           mkdir -p test_user
           # Use the same world loader for the vanilla control and for mods.
           # The curses main program currently initialises options twice with --check-mods.
-          timeout -k 5s 180s ./tests/cata_test --user-dir="$PWD/test_user/" --mods=dda --rng-seed 42 '[force_load_game]' | tee vanilla.log
-          grep -Ei '1 test case|1 test passed|[Pp]assed.*1 test' vanilla.log
+          timeout -k 5s 180s ./tests/cata_test --user-dir="$PWD/test_user/" --mods=dda --rng-seed 42 '[force_load_game]' 2>&1 | tee vanilla.log
+          grep -F 'Game data loaded' vanilla.log
+          if grep -Ei 'ERROR :|No test cases matched|No tests ran' vanilla.log; then exit 1; fi
         shell: bash
       - name: Cache only verified packages
         if: steps.kit.outputs.cache-hit != 'true'
