@@ -69,11 +69,12 @@
     "reversible": true,
     "autolearn": false,
     "qualities": [ { "id": "SEW", "level": 2 } ],
-    "using": [ [ "sewing_standard", 10 ], [ "button", 5 ], [ "lunarian_cloth", 6 ] ],
+    "using": [ [ "sewing_standard", 10 ], [ "lunarian_cloth", 6 ] ],
     "//": " 'components' should go here containing button and lunarian_cloth but I can't figure out how to make use of the component field without getting errors.",
     "proficiencies": [ { "proficiency": "prof_closures", "required": true } ],
     "flags": [ "BLIND_HARD" ],
-    "//2": "Note: these come from data/json/recipes/armor/torso.json "
+    "//2": "Note: these come from data/json/recipes/armor/torso.json ",
+    "components": [ [ [ "button_plastic", 5 ] ] ]
   },
   {
     "result": "ldc_suit",
@@ -88,10 +89,11 @@
     "reversible": true,
     "autolearn": false,
     "qualities": [ { "id": "SEW", "level": 2 } ],
-    "using": [ [ "sewing_standard", 20 ], [ "button", 4 ], [ "lunarian_cloth", 20 ] ],
+    "using": [ [ "sewing_standard", 20 ], [ "lunarian_cloth", 20 ] ],
     "//": " 'components' should go here containing button and lunarian_cloth but I can't figure out how to make use of the component field without getting errors.",
     "proficiencies": [ { "proficiency": "prof_closures" } ],
-    "flags": [ "BLIND_HARD" ]
+    "flags": [ "BLIND_HARD" ],
+    "components": [ [ [ "button_plastic", 4 ] ] ]
   },
   {
     "result": "ldc_tie",

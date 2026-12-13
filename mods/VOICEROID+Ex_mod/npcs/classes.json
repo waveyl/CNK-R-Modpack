@@ -10,7 +10,7 @@
     "height": 106,
     "class": "NC_VOIRO_AI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_AI_SAN_1",
     "faction": "no_faction"
   },
@@ -38,7 +38,7 @@
     "height": 119,
     "class": "NC_VOIRO_SHOTA",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_SHOTA_SAN_1",
     "faction": "no_faction"
   },
@@ -61,7 +61,7 @@
     "height": 175,
     "class": "NC_VOIRO_KATUWO",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_KATUWO_SAN_1",
     "faction": "no_faction"
   },
@@ -84,7 +84,7 @@
     "height": 160,
     "class": "NC_VOIRO_MAKI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_MAKI_SAN_1",
     "faction": "no_faction"
   },
@@ -107,7 +107,7 @@
     "height": 159,
     "class": "NC_VOIRO_YUKARI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_YUKARISAN_1",
     "faction": "no_faction"
   },
@@ -130,7 +130,7 @@
     "height": 157,
     "class": "NC_VOIRO_ZUNKO",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_ZUNKO_SAN_1",
     "faction": "no_faction"
   },
@@ -153,7 +153,7 @@
     "height": 159,
     "class": "NC_VOIRO_SASARA",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_SASARA_SAN_1",
     "faction": "no_faction"
   },
@@ -176,7 +176,7 @@
     "height": 160,
     "class": "NC_VOIRO_TSUZUMI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_TUZUMI_SAN_1",
     "faction": "no_faction"
   },
@@ -199,7 +199,7 @@
     "height": 182,
     "class": "NC_VOIRO_TAKAHASHI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_TAKAHASHI_SAN_1",
     "faction": "no_faction"
   },
@@ -222,7 +222,7 @@
     "height": 158,
     "class": "NC_VOIRO_AKANE",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_AKANESAN_1",
     "faction": "no_faction"
   },
@@ -245,7 +245,7 @@
     "height": 158,
     "class": "NC_VOIRO_AOI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_AOI_SAN_1",
     "faction": "no_faction"
   },
@@ -268,7 +268,7 @@
     "height": 158,
     "class": "NC_VOIRO_GALACO",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_GALACO_SAN_1",
     "faction": "no_faction"
   },
@@ -291,7 +291,7 @@
     "height": 160,
     "class": "NC_VOIRO_ONE",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_ONE_SAN_1",
     "faction": "no_faction"
   },
@@ -314,7 +314,7 @@
     "height": 160,
     "class": "NC_VOIRO_IA",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_IA_SAN_1",
     "faction": "no_faction"
   },
@@ -337,7 +337,7 @@
     "height": 175,
     "class": "NC_VOIRO_KOU",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_KOU_SAN_1",
     "faction": "no_faction"
   },
@@ -360,7 +360,7 @@
     "height": 151,
     "class": "NC_VOIRO_SEIKA",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_SEIKA_SAN_1",
     "faction": "no_faction"
   },
@@ -383,7 +383,7 @@
     "height": 135,
     "class": "NC_VOIRO_KIRITAN",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_KIRITAN_SAN_1",
     "faction": "no_faction"
   },
@@ -406,7 +406,7 @@
     "height": 135,
     "class": "NC_VOIRO_UNA",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_UNA_SAN_1",
     "faction": "no_faction"
   },
@@ -429,7 +429,7 @@
     "height": 135,
     "class": "NC_VOIRO_AKARI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_AKARI_SAN_1",
     "faction": "no_faction"
   },
@@ -452,7 +452,7 @@
     "height": 165,
     "class": "NC_VOIRO_SORA",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_SORA_SAN_1",
     "faction": "no_faction"
   },
@@ -475,7 +475,7 @@
     "height": 160,
     "class": "NC_VOIRO_ITAKO",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_ITAKO_SAN_1",
     "faction": "no_faction"
   },
@@ -498,7 +498,7 @@
     "height": 135,
     "class": "NC_VOIRO_HIME",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_HIME_SAN_1",
     "faction": "no_faction"
   },
@@ -521,7 +521,7 @@
     "height": 135,
     "class": "NC_VOIRO_MIKOTO",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_MIKOTO_SAN_1",
     "faction": "no_faction"
   },
@@ -544,7 +544,7 @@
     "height": 139,
     "class": "NC_VOIRO_TUINA",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_TUINA_SAN_1",
     "faction": "no_faction"
   },
@@ -567,7 +567,7 @@
     "height": 160,
     "class": "NC_VOIRO_NOZOMI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_NOZOMI_SAN_1",
     "faction": "no_faction"
   },
@@ -590,7 +590,7 @@
     "height": 160,
     "class": "NC_VOIRO_YUZURU",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_YUZURU_SAN_1",
     "faction": "no_faction"
   },
@@ -613,7 +613,7 @@
     "height": 160,
     "class": "NC_VOIRO_FLOWER",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_FLOWER_SAN_1",
     "faction": "no_faction"
   },
@@ -636,7 +636,7 @@
     "height": 158,
     "class": "NC_VOIRO_MIKU",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_MIKU_SAN_1",
     "faction": "no_faction"
   },
@@ -659,7 +659,7 @@
     "height": 150,
     "class": "NC_VOIRO_ZUNDAMON",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_ZUNDAMON_SAN_1",
     "faction": "no_faction"
   },
@@ -682,7 +682,7 @@
     "height": 150,
     "class": "NC_VOIRO_METAN",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_METAN_SAN_1",
     "faction": "no_faction"
   },
@@ -705,7 +705,7 @@
     "height": 155,
     "class": "NC_VOIRO_TUMUGI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_TUMUGI_SAN_1",
     "faction": "no_faction"
   },
@@ -728,7 +728,7 @@
     "height": 152,
     "class": "NC_VOIRO_HAU",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_HAU_SAN_1",
     "faction": "no_faction"
   },
@@ -751,7 +751,7 @@
     "height": 160,
     "class": "NC_VOIRO_RITHU",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_RITHU_SAN_1",
     "faction": "no_faction"
   },
@@ -774,7 +774,7 @@
     "height": 150,
     "class": "NC_VOIRO_HIMARI",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_HIMARI_SAN_1",
     "faction": "no_faction"
   },
@@ -797,7 +797,7 @@
     "height": 165,
     "class": "NC_VOIRO_SORA_2",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_SORA_2_SAN_1",
     "faction": "no_faction"
   },
@@ -820,7 +820,7 @@
     "height": 160,
     "class": "NC_VOIRO_RIKKA",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_RIKKA_SAN_1",
     "faction": "no_faction"
   },
@@ -843,7 +843,7 @@
     "height": 142,
     "class": "NC_VOIRO_MOCHIKO",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "chat": "TALK_MOCHIKO_SAN_1",
     "faction": "no_faction"
   },

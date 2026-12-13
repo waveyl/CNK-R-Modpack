@@ -6,7 +6,10 @@
       "str_sp": "croc-like pseudosuchia"
     },
     "copy-from": "mon_pseudosuchia_runner",
-    "description": "Template for all croc-type pseudosuchia. mon_gator plus Carnufex plus a saltwater croc of the same size have been used as reference. Do note that modern crocs in general scale weight by the square cubed law, so +1 m long equals x2 weight. Stats for a 3 m long animal",
+    "description": {
+      "str": "Template for all croc-type pseudosuchia. mon_gator plus Carnufex plus a saltwater croc of the same size have been used as reference. Do note that modern crocs in general scale weight by the square cubed law, so +1 m long equals x2 weight. Stats for a 3 m long animal",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "bodytype": "gator",
     "speed": 135,
     "symbol": "ͻ",
@@ -68,7 +71,10 @@
     "name": {
       "str_sp": "runner-like pseudosuchia"
     },
-    "description": "Template for all runner-like pseudosuchia. mon_gator plus Carnufex plus a saltwater croc of the same size have been used as reference. Do note that modern crocs in general scale weight by the square cubed law, so +1 m long equals x2 weight. Stats for a 3 m long animal",
+    "description": {
+      "str": "Template for all runner-like pseudosuchia. mon_gator plus Carnufex plus a saltwater croc of the same size have been used as reference. Do note that modern crocs in general scale weight by the square cubed law, so +1 m long equals x2 weight. Stats for a 3 m long animal",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "135 L",
     "weight": "150 kg",
     "default_faction": "touhou_crocodilelike_large",
@@ -161,8 +167,7 @@
     "id": "mon_anatosuchus",
     "type": "MONSTER",
     "name": {
-      "str": "anatosuchus",
-      "str_pl": "anatosuchus"
+      "str_sp": "anatosuchus"
     },
     "description": "A crocoduck!",
     "volume": "9 L",
@@ -266,8 +271,7 @@
     "id": "mon_anatosuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby anatosuchus",
-      "str_pl": "baby anatosuchus"
+      "str_sp": "baby anatosuchus"
     },
     "copy-from": "mon_anatosuchus",
     "description": "A small Anatosuchus.  Doesn't quack either.",
@@ -298,8 +302,7 @@
     "id": "mon_barinasuchus",
     "type": "MONSTER",
     "name": {
-      "str": "barinasuchus",
-      "str_pl": "barinasuchus"
+      "str_sp": "barinasuchus"
     },
     "copy-from": "mon_pseudosuchia_runner",
     "description": "An very large, crocodile-looking beast.  With the frame of an oversized gator, except for the long legs that support its body well above the ground, it wanders around with a primal hunger for smaller, slower creatures.",
@@ -449,8 +452,7 @@
     "id": "mon_barinasuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby barinasuchus",
-      "str_pl": "baby barinasuchus"
+      "str_sp": "baby barinasuchus"
     },
     "copy-from": "mon_barinasuchus",
     "description": "A baby Barinasuchus.  You can pet these.  Once, mayyybe twice.",
@@ -487,8 +489,7 @@
     "id": "mon_belodon",
     "type": "MONSTER",
     "name": {
-      "str": "belodon",
-      "str_pl": "belodon"
+      "str_sp": "belodon"
     },
     "copy-from": "mon_pseudosuchia_croc",
     "description": "A bizarre, crocodile-like animal.  The long snout is curved in such a way that makes it look \"big nosed\".  The stubby legs, look almost unable to allow movement, yet the beast moves quicker than one would expect.  The back of the animal is protected by osteoderm, starting from where the shoulders would be to the end of the fat and thick tail.  Doesn't look friendly.",
@@ -644,8 +645,7 @@
     "id": "mon_belodon_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby belodon",
-      "str_pl": "baby belodon"
+      "str_sp": "baby belodon"
     },
     "copy-from": "mon_belodon",
     "description": "A baby Belodon.  Literally the same animal but downsized.  How original.",
@@ -676,8 +676,7 @@
     "id": "mon_boverisuchus",
     "type": "MONSTER",
     "name": {
-      "str": "boverisuchus",
-      "str_pl": "boverisuchus"
+      "str_sp": "boverisuchus"
     },
     "copy-from": "mon_pseudosuchia_runner",
     "description": "A large crocodile-looking animal.  It proudly stands over the ground, supported by strong legs that end in hooves.  Unlike modern crocodiles, this is perfectly capable of running not so short distances.",
@@ -760,8 +759,7 @@
     "id": "mon_boverisuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby boverisuchus",
-      "str_pl": "baby boverisuchus"
+      "str_sp": "baby boverisuchus"
     },
     "copy-from": "mon_boverisuchus",
     "description": "A baby Boverisuchus.  You can swear you hear them mooing softly.",
@@ -792,8 +790,7 @@
     "id": "mon_carbonemys",
     "type": "MONSTER",
     "name": {
-      "str": "carbonemys",
-      "str_pl": "carbonemys"
+      "str_sp": "carbonemys"
     },
     "description": "A very large tortoise.  Moving slowly in search of nourishment, it pays no attention to the world around it.  Although that doesn't mean it wouldn't retaliate if necessary.",
     "volume": "1000 L",
@@ -898,8 +895,7 @@
     "id": "mon_carbonemys_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby carbonemys",
-      "str_pl": "baby carbonemys"
+      "str_sp": "baby carbonemys"
     },
     "copy-from": "mon_carbonemys",
     "description": "A baby Carbonemys.  You have to stop yourself from sitting on it.",
@@ -935,8 +931,7 @@
     "id": "mon_carnufex",
     "type": "MONSTER",
     "name": {
-      "str": "carnufex",
-      "str_pl": "carnufex"
+      "str_sp": "carnufex"
     },
     "copy-from": "mon_pseudosuchia_runner",
     "description": "This curious animal looks like a crocodile, but it's leaner, bipedal and it can run.  It also has two functional, if short, arms to hold prey while it takes chunks from it.",
@@ -1007,11 +1002,13 @@
     "id": "mon_carnufex_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby carnufex",
-      "str_pl": "baby carnufex"
+      "str_sp": "baby carnufex"
     },
     "copy-from": "mon_carnufex",
-    "description": "What's cuter than tiny crocodiles? Tiny crocodiles that can run and take chunks of your ankles.",
+    "description": {
+      "str": "What's cuter than tiny crocodiles? Tiny crocodiles that can run and take chunks of your ankles.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "color": "dark_gray",
     "proportional": {
       "volume": 0.2,
@@ -1039,8 +1036,7 @@
     "id": "mon_erythrosuchus",
     "type": "MONSTER",
     "name": {
-      "str": "erythrosuchus",
-      "str_pl": "erythrosuchus"
+      "str_sp": "erythrosuchus"
     },
     "copy-from": "mon_pseudosuchia_runner",
     "description": "A bizarre-looking crocodilian.  The head, which takes a third of the whole body, looks very sturdy, and very eager to crunch stuff for consumption.",
@@ -1128,8 +1124,7 @@
     "id": "mon_erythrosuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby erythrosuchus",
-      "str_pl": "baby erythrosuchus"
+      "str_sp": "baby erythrosuchus"
     },
     "copy-from": "mon_erythrosuchus",
     "description": "A baby Erythrosuchus.  They will love libraries.",
@@ -1160,8 +1155,7 @@
     "id": "mon_fasolasuchus",
     "type": "MONSTER",
     "name": {
-      "str": "fasolasuchus",
-      "str_pl": "fasolasuchus"
+      "str_sp": "fasolasuchus"
     },
     "copy-from": "mon_pseudosuchia_runner",
     "description": "A very large, crocodile-looking beast.  Despite appearing very similar to a now outdated conception of theropods, its frame is crocodilesque once you focus on the details, with very notable differences.  For example, it can walk upright.  It is also adapted to hunt, instead of stalking for prey.  And last, but not least important, it can run.",
@@ -1247,8 +1241,7 @@
     "id": "mon_fasolasuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby fasolasuchus",
-      "str_pl": "baby fasolasuchus"
+      "str_sp": "baby fasolasuchus"
     },
     "copy-from": "mon_fasolasuchus",
     "description": "A baby Fasolasuchus.  They're not medicinal.",
@@ -1279,8 +1272,7 @@
     "id": "mon_hesperosuchus",
     "type": "MONSTER",
     "name": {
-      "str": "hesperosuchus",
-      "str_pl": "hesperosuchus"
+      "str_sp": "hesperosuchus"
     },
     "copy-from": "mon_pseudosuchia_runner",
     "description": "A small, lean, long-legged crocodile-like animal.  It walks like a quadruped, relying only on the muscular hind limbs to sprint to catch it's prey.",
@@ -1373,8 +1365,7 @@
     "id": "mon_hesperosuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby hesperosuchus",
-      "str_pl": "baby hesperosuchus"
+      "str_sp": "baby hesperosuchus"
     },
     "copy-from": "mon_hesperosuchus",
     "description": "A small Hesperosuchus.  Actually looks like a long-legged baby crocodile.",
@@ -1405,8 +1396,7 @@
     "id": "mon_ichthyosaurus",
     "type": "MONSTER",
     "name": {
-      "str": "ichthyosaurus",
-      "str_pl": "ichthyosaurus"
+      "str_sp": "ichthyosaurus"
     },
     "description": "An animal you could mistake for a dolphin if it wasn't for some key differences.  The first one are the eyes, huge, piercing eyes coverered by sclerotic rings you feel are tracking several things at once, you included.  The second are the serrated jaws, reminding you of crocodiles and the stereotypical dinosaur.  The third are the fins, with the caudal fin being vertical, and the dorsal fin being somewhat small.",
     "volume": "165 L",
@@ -1524,8 +1514,7 @@
     "id": "mon_ichthyosaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby ichthyosaurus",
-      "str_pl": "baby ichthyosaurus"
+      "str_sp": "baby ichthyosaurus"
     },
     "copy-from": "mon_ichthyosaurus",
     "description": "A smaller Ichthyosaurus.  This would be a curious animal to keep in a big fish tank in the hall, if you were the plotting villain of a movie.",
@@ -1556,8 +1545,7 @@
     "id": "mon_lotosaurus",
     "type": "MONSTER",
     "name": {
-      "str": "lotosaurus",
-      "str_pl": "lotosaurus"
+      "str_sp": "lotosaurus"
     },
     "description": "A bizarre-looking animal.  Around the size of a pig, this reptile not just features a beak, but also a somewhat short sail on its back.  As if that were not enough, the front claws are prensile and able to grasp.",
     "volume": "330 L",
@@ -1654,8 +1642,7 @@
     "id": "mon_lotosaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby lotosaurus",
-      "str_pl": "baby lotosaurus"
+      "str_sp": "baby lotosaurus"
     },
     "copy-from": "mon_lotosaurus",
     "description": "A Lotosaurus calf.  Sail in development.",
@@ -1685,8 +1672,7 @@
     "id": "mon_phytosaurus",
     "type": "MONSTER",
     "name": {
-      "str": "phytosaurus",
-      "str_pl": "phytosaurus"
+      "str_sp": "phytosaurus"
     },
     "copy-from": "mon_pseudosuchia_croc",
     "description": "A crocodile-looking animal, around twice longer than an alligator.  The long snout has a bump in front of the eyes, revealing the position of the nostrils, and the curious shape of the bite features a bunch of oversized front teeth to hold the doomed prey.  The base of the tail looks somewhat fat, adapted to serve as a giant paddle to impulse the animal through water, hopefully not towards yourself.",
@@ -1815,8 +1801,7 @@
     "id": "mon_phytosaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby phytosaurus",
-      "str_pl": "baby phytosaurus"
+      "str_sp": "baby phytosaurus"
     },
     "copy-from": "mon_phytosaurus",
     "description": "A baby Phytosaurus.  This *does* seem to be eating plants…",
@@ -1847,8 +1832,7 @@
     "id": "mon_plesiosaurus",
     "type": "MONSTER",
     "name": {
-      "str": "plesiosaurus",
-      "str_pl": "plesiosaurus"
+      "str_sp": "plesiosaurus"
     },
     "description": "An animal that looks like certain Scottish cryptid.  It has a characteristic long neck with a small head.  The animal paddles through water as it moves its head side to side to catch fish.  The overall aspect and size are somewhat disappointing.",
     "volume": "150 L",
@@ -1950,8 +1934,7 @@
     "id": "mon_plesiosaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby plesiosaurus",
-      "str_pl": "baby plesiosaurus"
+      "str_sp": "baby plesiosaurus"
     },
     "copy-from": "mon_plesiosaurus",
     "description": "A small Nessie.",
@@ -1982,8 +1965,7 @@
     "id": "mon_prestosuchus",
     "type": "MONSTER",
     "name": {
-      "str": "prestosuchus",
-      "str_pl": "prestosuchus"
+      "str_sp": "prestosuchus"
     },
     "copy-from": "mon_pseudosuchia_runner",
     "description": "An imponent, crocodile-looking beast.  Large enough to be confused with a saur, it walks upright, unlike its modern counterparts.  Worse for you, it looks very capable of running.",
@@ -2063,8 +2045,7 @@
     "id": "mon_prestosuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby prestosuchus",
-      "str_pl": "baby prestosuchus"
+      "str_sp": "baby prestosuchus"
     },
     "copy-from": "mon_prestosuchus",
     "description": "A baby Prestosuchus.  Young enough to not shave.",
@@ -2095,8 +2076,7 @@
     "id": "mon_redondasaurus",
     "type": "MONSTER",
     "name": {
-      "str": "redondasaurus",
-      "str_pl": "redondasaurus"
+      "str_sp": "redondasaurus"
     },
     "copy-from": "mon_pseudosuchia_croc",
     "description": "A crocodile-looking animal, much longer than an alligator.  The very long snout has a bump in front of the eyes, revealing the position of the nostrils, and the curious shape of the bite features a bunch of oversized front teeth to hold the doomed prey.  The base of the tail looks somewhat fat, adapted to serve as a giant paddle to impulse the animal through water, hopefully not towards yourself.",
@@ -2242,8 +2222,7 @@
     "id": "mon_redondasaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby redondasaurus",
-      "str_pl": "baby redondasaurus"
+      "str_sp": "baby redondasaurus"
     },
     "copy-from": "mon_redondasaurus",
     "description": "A \"small\" Redondasaurus, the size of a big dog.  Isn't that round.",
@@ -2274,8 +2253,7 @@
     "id": "mon_scutosaurus",
     "type": "MONSTER",
     "name": {
-      "str": "scutosaurus",
-      "str_pl": "scutosaurus"
+      "str_sp": "scutosaurus"
     },
     "description": "A big, muscular looking reptile.  The head features a bunch of horns, growing from the cheeks and pointing forwards.  The body is also covered, by smaller protective scales.  The upright posture is supported by the stout limbs, in contrast with the short tail, almost stub-like.",
     "volume": "1000 L",
@@ -2369,8 +2347,7 @@
     "id": "mon_scutosaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby scutosaurus",
-      "str_pl": "baby scutosaurus"
+      "str_sp": "baby scutosaurus"
     },
     "copy-from": "mon_scutosaurus",
     "description": "A Scutosaurus calf.  Could probably lift you.",
@@ -2407,8 +2384,7 @@
     "id": "mon_simosuchus",
     "type": "MONSTER",
     "name": {
-      "str": "simosuchus",
-      "str_pl": "simosuchus"
+      "str_sp": "simosuchus"
     },
     "copy-from": "mon_pseudosuchia_runner",
     "description": "A small crocodile-like animal.  Its size, around that of a dog or a large cat, alongside its short snout makes it look quite unthreatening.",
@@ -2490,8 +2466,7 @@
     "id": "mon_simosuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby simosuchus",
-      "str_pl": "baby simosuchus"
+      "str_sp": "baby simosuchus"
     },
     "copy-from": "mon_simosuchus",
     "description": "A small Simosuchus.  It's like a croco-rat.",
@@ -2522,8 +2497,7 @@
     "id": "mon_smilosuchus",
     "type": "MONSTER",
     "name": {
-      "str": "smilosuchus",
-      "str_pl": "smilosuchus"
+      "str_sp": "smilosuchus"
     },
     "copy-from": "mon_pseudosuchia_croc",
     "description": "A crocodile-looking animal, around twice longer than an alligator.  The long snout has a bump in front of the eyes, revealing the position of the nostrils, and the curious shape of the bite features a bunch of oversized front teeth to hold the doomed prey.  The base of the tail looks somewhat fat, adapted to serve as a giant paddle to impulse the animal through water, hopefully not towards yourself.",
@@ -2679,8 +2653,7 @@
     "id": "mon_smilosuchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby smilosuchus",
-      "str_pl": "baby smilosuchus"
+      "str_sp": "baby smilosuchus"
     },
     "copy-from": "mon_smilosuchus",
     "description": "A \"small\" Smilosuchus, the size of a big dog.  Like the adult version, this doesn't actually make you smile.",
@@ -2715,8 +2688,7 @@
     "id": "mon_typothorax",
     "type": "MONSTER",
     "name": {
-      "str": "typothorax",
-      "str_pl": "typothorax"
+      "str_sp": "typothorax"
     },
     "description": "A bizarre-looking animal.  The whole wide body is protected by osteoderm that goes from the neck to the end of the tail, which is even more armored.  The back limbs are twice as large as the front limbs, giving it a permanently sloped walk.  The disproportionally small, conical head is somewhat flattened towards the snout.  The neck features one large bony horn at each side, which is unlikely to serve as protection.",
     "volume": "120 L",
@@ -2815,8 +2787,7 @@
     "id": "mon_typothorax_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby typothorax",
-      "str_pl": "baby typothorax"
+      "str_sp": "baby typothorax"
     },
     "copy-from": "mon_typothorax",
     "description": "A Typothorax calf.  Will widen in a few months.",
@@ -2847,8 +2818,7 @@
     "id": "mon_weigeltisaurus",
     "type": "MONSTER",
     "name": {
-      "str": "weigeltisaurus",
-      "str_pl": "weigeltisaurus"
+      "str_sp": "weigeltisaurus"
     },
     "description": "A flying lizard-looking creature, with two twists.  First, the wings extend from the sides of the animal, instead of the arms, which leaves them free, and give it a curious appearance mid flight.  Second, it actually doesn't fly, but glides.",
     "volume": "600 ml",
@@ -2937,8 +2907,7 @@
     "id": "mon_weigeltisaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby weigeltisaurus",
-      "str_pl": "baby weigeltisaurus"
+      "str_sp": "baby weigeltisaurus"
     },
     "copy-from": "mon_weigeltisaurus",
     "description": "A small Weigeltisaurus.  The way it flaps around is cute.",

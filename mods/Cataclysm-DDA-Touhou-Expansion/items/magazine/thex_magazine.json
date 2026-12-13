@@ -297,7 +297,7 @@
     "name": {
       "str": "IDW 20-round magazine"
     },
-    "copy-from": "tec9mag_20rd",
+    "copy-from": "glock17_22",
     "description": "A compact 20-round magazine for the IDW, made of machined steel.",
     "volume": "280 ml",
     "weight": "160 g",
@@ -619,7 +619,7 @@
     "id": "stg44mag25",
     "type": "ITEM",
     "name": {
-      "str": "StG 25-round \"Bananenmagazin\" "
+      "str_sp": "StG 25-round \"Bananenmagazin\" "
     },
     "description": "25-round magazine for the StG 44, made of stamped steel.  Nicknamed \"banana magazine\" for evident reasons.",
     "volume": "287 ml",
@@ -656,7 +656,7 @@
     "id": "stg44mag30",
     "type": "ITEM",
     "name": {
-      "str": "StG 30-round \"Bananenmagazin\" "
+      "str_sp": "StG 30-round \"Bananenmagazin\" "
     },
     "description": "30-round magazine for the StG 44, made of stamped steel.  Nicknamed \"banana magazine\" for evident reasons.",
     "volume": "379 ml",

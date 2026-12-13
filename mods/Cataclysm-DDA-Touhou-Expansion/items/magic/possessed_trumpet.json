@@ -3,8 +3,7 @@
     "id": "possessed_trumpet",
     "type": "ITEM",
     "name": {
-      "str": "possessed trumpet",
-      "str_pl": "possessed trumpets"
+      "str": "possessed trumpet"
     },
     "description": "A brass trumpet.  Looks undemarkable, except for faint, blueish flames around it at times.",
     "volume": "2500 ml",

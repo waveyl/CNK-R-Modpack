@@ -2,7 +2,7 @@
   {
     "id": "mon_computer_possessed",
     "type": "MONSTER",
-    "name": { "str": "animated computer", "str_pl": "animated computers" },
+    "name": { "str": "animated computer" },
     "description": "A normal computer, if it wasn't for the fact that's \"walking\" with help of wires and other unidentified pieces of hardware.",
     "volume": "35000 ml",
     "weight": "20000 g",
@@ -31,7 +31,7 @@
     "vision_day": 20,
     "vision_night": 24,
     "path_settings": { "max_dist": 32 },
-	"grab_strength": 16,
+    "grab_strength": 16,
     "special_attacks": [ 
       [ "shock_15", { "math": [ "1 + rand(2)" ] } ], 
       { 
@@ -54,7 +54,7 @@
   {
     "id": "mon_computer_laptop_possessed",
     "type": "MONSTER",
-    "name": { "str": "possessed laptop", "str_pl": "possessed laptops" },
+    "name": { "str": "possessed laptop" },
     "copy-from": "mon_computer_possessed",
     "description": "A small, personal, portable computer with replaceable batteries.  It's too portable however, standing on its own.",
     "default_faction": "touhou_youkai_neutral",
@@ -190,8 +190,11 @@
   {
     "id": "mon_tsukumogami_seat_airplane_1",
     "type": "MONSTER",
-    "name": { "str": "animated seat", "str_pl": "animated seats" },
-    "description": "A cheaply upholstered folding airplane seat, it has a simple across-the-lap seatbelt. It moves like a dog.",
+    "name": { "str": "animated seat" },
+    "description": {
+      "str": "A cheaply upholstered folding airplane seat, it has a simple across-the-lap seatbelt. It moves like a dog.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "14560 ml",
     "weight": "24356 g",
     "default_faction": "touhou_youkai_neutral",
@@ -222,7 +225,7 @@
   {
     "id": "mon_tsukumogami_armchair_1",
     "type": "MONSTER",
-    "name": { "str": "animated armchair", "str_pl": "animated armchairs" },
+    "name": { "str": "animated armchair" },
     "description": "A simple upholstered chair with armrests.  It looks eager.",
     "volume": "13000 ml",
     "weight": "8000 g",
@@ -254,7 +257,7 @@
   {
     "id": "mon_tsukumogami_seat_chair_1",
     "type": "MONSTER",
-    "name": { "str": "animated chair", "str_pl": "animated chairs" },
+    "name": { "str": "animated chair" },
     "description": "A simple wooden chair, with four legs, a seat, and a back.  It twitches and moves around.",
     "volume": "19600 ml",
     "weight": "10432 g",
@@ -286,7 +289,7 @@
   {
     "id": "mon_tsukumogami_seat_stool_1",
     "type": "MONSTER",
-    "name": { "str": "animated stool", "str_pl": "animated stools" },
+    "name": { "str": "animated stool" },
     "description": "An animated wooden stool.  It rattles and makes short jumps interwoven with rigid-looking steps.",
     "volume": "14700 ml",
     "weight": "7824 g",
@@ -318,7 +321,7 @@
   {
     "id": "mon_tsukumogami_table_1",
     "type": "MONSTER",
-    "name": { "str": "animated table", "str_pl": "animated tables" },
+    "name": { "str": "animated table" },
     "description": "An animated wooden chair.  Seems to shift slightly every time you glance at it.",
     "volume": "35000 ml",
     "weight": "22500 g",
@@ -350,7 +353,7 @@
   {
     "id": "mon_tsukumogami_talking_doll_1",
     "type": "MONSTER",
-    "name": { "str": "animated doll", "str_pl": "animated dolls" },
+    "name": { "str": "animated doll" },
     "description": "This is a talking doll, meant for children.  You're pretty sure it shouldn't be moving like that.",
     "volume": "750 ml",
     "weight": "907 g",
@@ -378,13 +381,13 @@
     "vision_night": 24,
     "path_settings": { "max_dist": 32 },
     "anger_triggers": [ "FRIEND_DIED", "HURT", "PLAYER_CLOSE", "STALK" ],
-	"upgrades": { "half_life": 42, "into_group": "GROUP_TSUKUMOGAMI_TALKINGDOLL_UPGRADE" },
+    "upgrades": { "half_life": 42, "into_group": "GROUP_TSUKUMOGAMI_TALKINGDOLL_UPGRADE" },
     "flags": [ "HARDTOSHOOT", "HEARS", "NOGIB", "NO_BREATHE", "SEES", "SMALL_HIDER" ]
   },
   {
     "id": "mon_tsukumogami_talking_doll_2",
     "type": "MONSTER",
-    "name": { "str": "possessed doll", "str_pl": "possessed dolls" },
+    "name": { "str": "possessed doll" },
     "description": "This is a talking doll, meant for children.  There's something wrong about this doll.",
     "volume": "750 ml",
     "weight": "907 g",
@@ -417,7 +420,7 @@
   {
     "id": "mon_tsukumogami_talking_doll_3",
     "type": "MONSTER",
-    "name": { "str": "haunted doll", "str_pl": "haunted dolls" },
+    "name": { "str": "haunted doll" },
     "description": "This was a talking doll, meant for children.  Something has taken control of it, warping it beyond its original form.",
     "volume": "1500 ml",
     "weight": "2000 g",

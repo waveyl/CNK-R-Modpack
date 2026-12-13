@@ -2,7 +2,6 @@
   {
     "id": "lunarian_cloth",
     "type": "ITEM",
-    "subtypes": [ "AMMO" ],
     "category": "spare_parts",
     "name": { "str": "Lunarian cloth" },
     "copy-from": "sheet_cotton",
@@ -14,14 +13,11 @@
     "material": [ "cotton" ],
     "symbol": "=",
     "color": "dark_gray",
-    "ammo_type": "components",
-    "count": 100,
     "//": "These come from data/json/items/resources"
   },
   {
     "id": "lunarian_leather",
     "type": "ITEM",
-    "subtypes": [ "AMMO" ],
     "category": "spare_parts",
     "name": { "str": "Lunarian leather" },
     "description": "A sheet of Lunarian leather.  Where do they get their hides?.",
@@ -31,8 +27,6 @@
     "price_postapoc": "500 cent",
     "material": [ "wool" ],
     "symbol": "=",
-    "color": "dark_gray",
-    "ammo_type": "components",
-    "count": 100
+    "color": "dark_gray"
   }
 ]

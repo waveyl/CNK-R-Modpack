@@ -642,7 +642,12 @@
     "//": "NPCに信頼が低い場合拒否される食べ物を渡し、拒否された場合のセリフです。そうだね、プロテインバーだね。",
     "text": [
       "私のこと残飯入れか何かだと思ってませんか！？",
-      "う”っ…た、食べませんよ？こんなのたべませんから！",
+      {
+        "text": {
+          "str": "う”っ…た、食べませんよ？こんなのたべませんから！",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      },
       "これは…ちょっと…いやかなりいりません！"
     ]
   },
@@ -786,7 +791,17 @@
     "type": "snippet",
     "category": "<snip_give_weapon_weak_akari>",
     "//": "NPCに武器を渡そうとしたが、現在所持している武器の方が強く装備することを拒否する場合のセリフです。なら投げるな捨てるな",
-    "text": [ "こっちの方がかっこいいので嫌です！ \n`", "ダサイからやだ！ \n`" ]
+    "text": [ {
+        "text": {
+          "str": "こっちの方がかっこいいので嫌です！ \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      }, {
+        "text": {
+          "str": "ダサイからやだ！ \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      } ]
   },
   {
     "type": "snippet",

@@ -110,7 +110,10 @@
     "id": "tenko_keystonecrash",
     "type": "SPELL",
     "name": { "str": "<color_dark_gray>Keystone</color> crash" },
-    "description": "Call upon a <color_dark_gray>keystone</color> crashing down.  \nDeals bonus damage to the main target.  Must be outside to cast.",
+    "description": {
+      "str": "Call upon a <color_dark_gray>keystone</color> crashing down.  \nDeals bonus damage to the main target.  Must be outside to cast.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],

@@ -3,8 +3,7 @@
     "id": "mon_agoniatites",
     "type": "MONSTER",
     "name": {
-      "str": "agoniatites",
-      "str_pl": "agoniatites"
+      "str_sp": "agoniatites"
     },
     "description": "A living ammonite, this ancient plate-sized mollusk is covered by a soft and round, helical shell.  It happily swims around, long tentacles squirming in front of what would be its face.",
     "volume": "2000 ml",
@@ -86,8 +85,7 @@
     "id": "mon_agoniatites_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby agoniatites",
-      "str_pl": "baby agoniatites"
+      "str_sp": "baby agoniatites"
     },
     "copy-from": "mon_agoniatites",
     "description": "A small Agoniatites.  Alternatively, a swimming snail.",
@@ -118,8 +116,7 @@
     "id": "mon_cleoniceras",
     "type": "MONSTER",
     "name": {
-      "str": "cleoniceras",
-      "str_pl": "cleoniceras"
+      "str_sp": "cleoniceras"
     },
     "description": "A living ammonite, this ancient plate-sized mollusk is covered by a slightly bumpy and round, helical shell.  It happily swims around, long tentacles squirming in front of what would be its face.",
     "volume": "4300 ml",
@@ -211,8 +208,7 @@
     "id": "mon_cleoniceras_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby cleoniceras",
-      "str_pl": "baby cleoniceras"
+      "str_sp": "baby cleoniceras"
     },
     "copy-from": "mon_cleoniceras",
     "description": "A small Cleoniceras.  Bentic mollusks look at it with envy.",
@@ -243,8 +239,7 @@
     "id": "mon_endoceras",
     "type": "MONSTER",
     "name": {
-      "str": "endoceras",
-      "str_pl": "endoceras"
+      "str_sp": "endoceras"
     },
     "description": "A living ammonite, this ancient, very large mollusk is protected by a long and straight conical shell.  It's even longer than it appears to be at first glance, given by the fact it can extend and retract its tentacles at will.",
     "volume": "1000 L",
@@ -353,8 +348,7 @@
     "id": "mon_endoceras_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby endoceras",
-      "str_pl": "baby endoceras"
+      "str_sp": "baby endoceras"
     },
     "copy-from": "mon_endoceras",
     "description": "A small Endoceras.  Pranks fish by poking them in their eyes.",
@@ -385,8 +379,7 @@
     "id": "mon_michelinoceras",
     "type": "MONSTER",
     "name": {
-      "str": "michelinoceras",
-      "str_pl": "michelinoceras"
+      "str_sp": "michelinoceras"
     },
     "description": "A living ammonite, this ancient, large mollusk is protected by a long and straight conical shell.  The long tentacles extend more than half the shell's length.",
     "volume": "12 L",
@@ -495,8 +488,7 @@
     "id": "mon_michelinoceras_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby michelinoceras",
-      "str_pl": "baby michelinoceras"
+      "str_sp": "baby michelinoceras"
     },
     "copy-from": "mon_michelinoceras",
     "description": "A small Michelinoceras.  Looks like a swimming ice cream cone.",
@@ -527,8 +519,7 @@
     "id": "mon_paracoroniceras",
     "type": "MONSTER",
     "name": {
-      "str": "paracoroniceras",
-      "str_pl": "paracoroniceras"
+      "str_sp": "paracoroniceras"
     },
     "description": "A living ammonite, this ancient tire-sized mollusk is covered by a wide and round, septed helical shell.  It happily swims around, long tentacles squirming in front of what would be its face.",
     "volume": "30 L",
@@ -637,8 +628,7 @@
     "id": "mon_paracoroniceras_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby paracoroniceras",
-      "str_pl": "baby paracoroniceras"
+      "str_sp": "baby paracoroniceras"
     },
     "copy-from": "mon_paracoroniceras",
     "description": "A small Paracoroniceras.  Will one day turn into a diving tire.",
@@ -669,8 +659,7 @@
     "id": "mon_parapuzosia",
     "type": "MONSTER",
     "name": {
-      "str": "parapuzosia",
-      "str_pl": "parapuzosia"
+      "str_sp": "parapuzosia"
     },
     "description": "A living ammonite, this gigantic ancient mollusk is covered by an equally large, round, bumpy helical shell.  It swims around looking for prey, anything smaller that can be caught by the adult-sized tentacles.",
     "volume": "1400 L",
@@ -779,8 +768,7 @@
     "id": "mon_parapuzosia_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby agoniatites",
-      "str_pl": "baby agoniatites"
+      "str_sp": "baby agoniatites"
     },
     "copy-from": "mon_parapuzosia",
     "description": "A small Parapuzosia.  Nautilus-sized.",

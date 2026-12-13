@@ -4,7 +4,12 @@
     "category": "<band_talk_answer>",
     "//": "@さんの応答選択肢のバリエーション",
     "text": [
-      "うん、うん。そうだな...",
+      {
+        "text": {
+          "str": "うん、うん。そうだな...",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      },
       "なるほど、そんなことを考えていたのか",
       "そうか、それもいいな"
     ]

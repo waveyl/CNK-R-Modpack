@@ -2,7 +2,7 @@
   {
     "id": "mon_impurity_mine",
     "type": "MONSTER",
-    "name": { "str": "impurity mine", "str_pl": "impurity mines" },
+    "name": { "str": "impurity mine" },
     "description": "A roughly spherical element, surrounded by smaller spheres.  The main body is a Yin-Yang object, covered by a transparent shell that bends light around it.  The encircling spheres rotate over the outer surface in an ordered fashion, independently, yet never bumping between the others.",
     "volume": "11132 ml",
     "weight": "1000 g",

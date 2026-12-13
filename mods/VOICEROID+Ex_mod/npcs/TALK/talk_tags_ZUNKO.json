@@ -587,10 +587,15 @@
     "category":"<snip_bleeding_zunko>",
     "//": "NPCがなんらかの原因で出血した場合に発するセリフです。",
     "text": [
-        "いたた…%sから血が…",
-        "やっちゃいました、%sに怪我しちゃったみたいです",
-        "ｳ”ｱ”ｱ”ｱ”ｱ”……！"
-            ]
+      "いたた…%sから血が…",
+      "やっちゃいました、%sに怪我しちゃったみたいです",
+      {
+        "text": {
+          "str": "ｳ”ｱ”ｱ”ｱ”ｱ”……！",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      }
+    ]
   },
   {
     "type":"snippet",
@@ -813,9 +818,19 @@
     "category":"<snip_give_weapon_weak_zunko>",
     "//": "NPCに武器を渡そうとしたが、現在所持している武器の方が強く装備することを拒否する場合のセリフです。なら投げるな捨てるな",
     "text": [
-        "むむむっ…今持ってる方が強い…でしょうか？ \n`",
-        "うーん今のやつがいいでしょうかね？ \n`"
-            ]
+      {
+        "text": {
+          "str": "むむむっ…今持ってる方が強い…でしょうか？ \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      },
+      {
+        "text": {
+          "str": "うーん今のやつがいいでしょうかね？ \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      }
+    ]
   },
   {
     "type":"snippet",
@@ -843,11 +858,16 @@
     "category":"<snip_radiation_sickness_zunko>",
     "//": "NPCが放射線障害により衰弱している場合に発するセリフです。炭鉱のカナリア的な使い道ありそう。",
     "text": [
-        "さっき放射線が浴びたからかな…体がおかしい",
-        "さっき放射線が浴びたからかな…ずんだで中和しなきゃ",
-        "なんだか苦しい…まさか、さっきの放射性物質で…？",
-        "ｳ”ｱ”ｱ”ｱ”ｱ”……！"
-            ]
+      "さっき放射線が浴びたからかな…体がおかしい",
+      "さっき放射線が浴びたからかな…ずんだで中和しなきゃ",
+      "なんだか苦しい…まさか、さっきの放射性物質で…？",
+      {
+        "text": {
+          "str": "ｳ”ｱ”ｱ”ｱ”ｱ”……！",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      }
+    ]
   },
   {
     "type":"snippet",

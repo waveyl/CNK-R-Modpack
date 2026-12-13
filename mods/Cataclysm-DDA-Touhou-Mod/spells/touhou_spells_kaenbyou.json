@@ -204,7 +204,10 @@
     "id": "kaenbyou_blazingwheel",
     "type": "SPELL",
     "name": "Blazing wheel: Cataclysm",
-    "description": "Channel for a short time, blasting the target location with a circle of <color_red>h</color><color_magenta>ell</color><color_red>fire</color>, dealing damage after a delay and heavily burning them over time.  \nConsumes <color_magenta>2</color> <color_pink>s</color><color_magenta>oulshards</color>.",
+    "description": {
+      "str": "Channel for a short time, blasting the target location with a circle of <color_red>h</color><color_magenta>ell</color><color_red>fire</color>, dealing damage after a delay and heavily burning them over time.  \nConsumes <color_magenta>2</color> <color_pink>s</color><color_magenta>oulshards</color>.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -273,7 +276,10 @@
     "id": "kaenbyou_consume_soulshard_2",
     "type": "SPELL",
     "name": { "str": "Consume 2 soulshards" },
-    "description": "Reduces the number of soulshards by 2 *after* casting the spell. The aoe is required as this is casted at the location, not by Kaenbyou",
+    "description": {
+      "str": "Reduces the number of soulshards by 2 *after* casting the spell. The aoe is required as this is casted at the location, not by Kaenbyou",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "valid_targets": [ "self" ],
     "effect": "effect_on_condition",
@@ -292,7 +298,10 @@
     "id": "kaenbyou_soulfire",
     "type": "SPELL",
     "name": "Soulfire",
-    "description": "Hurl a mass of unholy fire towards a target, which explodes burning their soul, and damaging any enemy nearby.  \nConsumes <color_magenta>1</color> <color_pink>s</color><color_magenta>oulshard</color>.",
+    "description": {
+      "str": "Hurl a mass of unholy fire towards a target, which explodes burning their soul, and damaging any enemy nearby.  \nConsumes <color_magenta>1</color> <color_pink>s</color><color_magenta>oulshard</color>.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -337,7 +346,10 @@
     "id": "kaenbyou_consume_soulshard",
     "type": "SPELL",
     "name": { "str": "Consume 1 soulshard" },
-    "description": "Reduces the number of soulshards by 1 *after* casting the spell. The aoe is required as this is casted at the location, not by Kaenbyou",
+    "description": {
+      "str": "Reduces the number of soulshards by 1 *after* casting the spell. The aoe is required as this is casted at the location, not by Kaenbyou",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "valid_targets": [ "self" ],
     "effect": "effect_on_condition",
@@ -356,7 +368,10 @@
     "id": "kaenbyou_soulshard_fuel",
     "type": "SPELL",
     "name": { "str": "Soulshard to fuel" },
-    "description": "Merge <color_pink>s</color><color_magenta>oulshards</color> into fuel for your cart.  \nConsumes <color_magenta>8</color> <color_pink>s</color><color_magenta>oulshards</color>.",
+    "description": {
+      "str": "Merge <color_pink>s</color><color_magenta>oulshards</color> into fuel for your cart.  \nConsumes <color_magenta>8</color> <color_pink>s</color><color_magenta>oulshards</color>.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -393,7 +408,10 @@
     "id": "kaenbyou_consume_soulshard_8",
     "type": "SPELL",
     "name": { "str": "Consume 8 soulshard" },
-    "description": "Reduces the number of soulshards by 8 *after* casting the spell. The aoe is required as this is casted at the location, not by Kaenbyou",
+    "description": {
+      "str": "Reduces the number of soulshards by 8 *after* casting the spell. The aoe is required as this is casted at the location, not by Kaenbyou",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "valid_targets": [ "self" ],
     "effect": "effect_on_condition",
@@ -412,7 +430,10 @@
     "id": "kaenbyou_soulshatter",
     "type": "SPELL",
     "name": { "str": "Soulshatter" },
-    "description": "Break a <color_pink>s</color><color_magenta>oulshard</color> to tamper with the senses of nearby creatures for a brief moment.  \nConsumes <color_magenta>1</color> <color_pink>s</color><color_magenta>oulshards</color>.",
+    "description": {
+      "str": "Break a <color_pink>s</color><color_magenta>oulshard</color> to tamper with the senses of nearby creatures for a brief moment.  \nConsumes <color_magenta>1</color> <color_pink>s</color><color_magenta>oulshards</color>.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -604,7 +625,10 @@
     "id": "kaenbyou_zz_soulshard",
     "type": "SPELL",
     "name": "<color_pink>S</color><color_magenta>oulshards</color>",
-    "description": "You gain <color_pink>s</color><color_magenta>oulshards</color> by killing humanoids, which you can use to fuel some of your spells.  \n<color_light_blue>Casting Cost</color> displays how many you currently have.  Max <color_magenta>16</color> <color_pink>s</color><color_magenta>oulshards</color>.",
+    "description": {
+      "str": "You gain <color_pink>s</color><color_magenta>oulshards</color> by killing humanoids, which you can use to fuel some of your spells.  \n<color_light_blue>Casting Cost</color> displays how many you currently have.  Max <color_magenta>16</color> <color_pink>s</color><color_magenta>oulshards</color>.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "none" ],

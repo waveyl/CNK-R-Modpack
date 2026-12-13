@@ -201,27 +201,20 @@
     "type": "SPELL",
     "name": { "str": "Skinwalker transform" },
     "description": "Subspell to transform into a rabbit skinwalker",
-    "valid_targets": [ "self" ],
-    "effect": "targeted_polymorph",
-    "effect_str": "mon_skinwalker_rabbit",
+    "valid_targets": [ "ground" ],
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_TOUHOU_RABBIT_EMERGES",
     "shape": "blast",
-    "min_damage": 999,
-    "max_damage": 999,
-    "min_aoe": 1,
-    "max_aoe": 2,
-    "max_level": 1,
-    "field_id": "fd_blood3",
-    "field_chance": 3,
-    "min_field_intensity": 1,
-    "max_field_intensity": 4,
-    "message": "The rabbit explodes into gore and something large emerges from the tiny corpse!",
-    "flags": [ "RANDOM_AOE" ]
+    "max_level": 1
   },
   {
     "id": "death_monster_touhou_none",
     "type": "SPELL",
     "name": "Normal death",
-    "description": "Default Touhou Mod monster death. DO NOT DELETE",
+    "description": {
+      "str": "Default Touhou Mod monster death. DO NOT DELETE",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "valid_targets": [ "ground", "self" ],
     "effect": "attack",
     "shape": "blast",
@@ -800,7 +793,10 @@
     "id": "skinwalker_transform_none",
     "type": "SPELL",
     "name": { "str": "Skinwalker no transform" },
-    "description": "Does nothing. The effect is required to remove the one that allows printing the message, due issues with the spell cooldown",
+    "description": {
+      "str": "Does nothing. The effect is required to remove the one that allows printing the message, due issues with the spell cooldown",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "valid_targets": [ "self" ],
     "effect": "attack",
     "effect_str": "skinwalker_message_remove_effect",

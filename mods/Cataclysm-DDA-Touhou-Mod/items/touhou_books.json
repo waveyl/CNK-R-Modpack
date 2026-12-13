@@ -3,7 +3,7 @@
     "id": "aya_notes",
     "type": "ITEM",
     "subtypes": [ "BOOK" ],
-    "name": { "str": "gossip notes", "str_pl": "gossip notes" },
+    "name": { "str_sp": "gossip notes" },
     "description": "A small notebook, half full of the latest unpublished scoops.",
     "volume": "600 ml",
     "weight": "250 g",

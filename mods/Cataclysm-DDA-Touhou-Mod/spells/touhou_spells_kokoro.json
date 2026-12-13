@@ -488,7 +488,10 @@
     "id": "kokoro_throw_weapon",
     "type": "SPELL",
     "name": { "str": "Throw weapon" },
-    "description": "<color_light_gray>Throw your wielded weapon at the target.  Weapon here being a broad term. \n<color_yellow>Warning:</color> Don't throw valuable or otherwise important items.</color>",
+    "description": {
+      "str": "<color_light_gray>Throw your wielded weapon at the target.  Weapon here being a broad term. \n<color_yellow>Warning:</color> Don't throw valuable or otherwise important items.</color>",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],

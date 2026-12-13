@@ -3,8 +3,7 @@
     "id": "strong_ice",
     "type": "ITEM",
     "name": {
-      "str": "strong ice",
-      "str_pl": "strong ices"
+      "str": "strong ice"
     },
     "description": "A chunk of ice that doesn't seem to melt.  You feel the strongest by just having it around.",
     "volume": "500 ml",

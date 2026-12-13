@@ -3,8 +3,7 @@
     "id": "botomless_laddle",
     "type": "ITEM",
     "name": {
-      "str": "<color_pink>bottomless laddle</color>",
-      "str_pl": "<color_pink>bottomless laddle</color>"
+      "str_sp": "<color_pink>bottomless laddle</color>"
     },
     "description": "A wooden laddle, with no bottom.  Despite that, it keeps dripping water.",
     "volume": "350 ml",

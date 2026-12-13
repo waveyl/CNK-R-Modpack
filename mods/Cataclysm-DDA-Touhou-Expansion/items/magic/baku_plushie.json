@@ -3,8 +3,7 @@
     "id": "baku_plushie",
     "type": "ITEM",
     "name": {
-      "str": "baku plushie",
-      "str_pl": "baku plushies"
+      "str": "baku plushie"
     },
     "description": "A plushie, featuring a horned sheep mecha… thing?  It emanates a smug aura.",
     "volume": "3 L",

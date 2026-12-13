@@ -2,7 +2,7 @@
   {
     "id": "mon_ball_lightning",
     "type": "MONSTER",
-    "name": { "str": "ball lightning", "str_pl": "ball lightning" },
+    "name": { "str_sp": "ball lightning" },
     "description": "A floating, vaguely spherical blob of electricity.",
     "volume": "11132 ml",
     "weight": "1000 g",
@@ -80,8 +80,11 @@
   {
     "abstract": "mon_rod_th",
     "type": "MONSTER",
-    "name": { "str": "rod", "str_pl": "rods" },
-    "description": "A floating entity.  Small \"legs\" or stubs grow perpendicular to the otherwise featurless main body. It seems to vibrate and shift to propel itself through air.",
+    "name": { "str": "rod" },
+    "description": {
+      "str": "A floating entity.  Small \"legs\" or stubs grow perpendicular to the otherwise featurless main body. It seems to vibrate and shift to propel itself through air.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "50 ml",
     "weight": "25 g",
     "default_faction": "touhou_fortean",
@@ -151,28 +154,28 @@
   {
     "id": "mon_rod_th_1",
     "type": "MONSTER",
-    "name": { "str": "rod", "str_pl": "rods" },
+    "name": { "str": "rod" },
     "copy-from": "mon_rod_th",
     "symbol": "-"
   },
   {
     "id": "mon_rod_th_2",
     "type": "MONSTER",
-    "name": { "str": "rod", "str_pl": "rods" },
+    "name": { "str": "rod" },
     "copy-from": "mon_rod_th",
     "symbol": "|"
   },
   {
     "id": "mon_rod_th_3",
     "type": "MONSTER",
-    "name": { "str": "rod", "str_pl": "rods" },
+    "name": { "str": "rod" },
     "copy-from": "mon_rod_th",
     "symbol": "="
   },
   {
     "id": "mon_rod_th_4",
     "type": "MONSTER",
-    "name": { "str": "rod", "str_pl": "rods" },
+    "name": { "str": "rod" },
     "copy-from": "mon_rod_th",
     "symbol": "/"
   }

@@ -96,7 +96,10 @@
     "id": "youmu_doublewheel",
     "type": "SPELL",
     "name": { "str": "<color_white>Double wheel</color>" },
-    "description": "Materialize your <color_light_gray>half-phantom</color> self, who aids you by attacking nearby enemies for a short time.  \nCosts <color_light_blue>100</color> mana.  Cast again at no cost to move your other half to your location.",
+    "description": {
+      "str": "Materialize your <color_light_gray>half-phantom</color> self, who aids you by attacking nearby enemies for a short time.  \nCosts <color_light_blue>100</color> mana.  Cast again at no cost to move your other half to your location.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -141,7 +144,10 @@
     "id": "youmu_halfbody",
     "type": "SPELL",
     "name": { "str": "<color_white>Half-body</color>" },
-    "description": "Send your <color_light_gray>half-phantom</color> self, who aids you by shooting nearby enemies for a short time.  \nCosts <color_light_blue>100</color> mana.  Cast again at no cost to move your other half to your location.",
+    "description": {
+      "str": "Send your <color_light_gray>half-phantom</color> self, who aids you by shooting nearby enemies for a short time.  \nCosts <color_light_blue>100</color> mana.  Cast again at no cost to move your other half to your location.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -294,7 +300,10 @@
     "id": "youmu_reflectionslash",
     "type": "SPELL",
     "name": { "str": "Reflection slash" },
-    "description": "Cut the air, materializing a barrier that protects you from high speed proyectiles for a short time.  \nRequires a sword.",
+    "description": {
+      "str": "Cut the air, materializing a barrier that protects you from high speed proyectiles for a short time.  \nRequires a sword.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -336,7 +345,10 @@
     "id": "youmu_slasheternal",
     "type": "SPELL",
     "name": { "str": "Slash of the eternal future" },
-    "description": "Slash repeatedly and very quickly in front of you.  \nRequires a sword.",
+    "description": {
+      "str": "Slash repeatedly and very quickly in front of you.  \nRequires a sword.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -473,7 +485,10 @@
     "id": "youmu_slashnether",
     "type": "SPELL",
     "name": { "str": "Slash of nether meditation" },
-    "description": "Canalize your spirit, empowering your weapon to deal heavy damage over a distance.  \nRequires a sword.",
+    "description": {
+      "str": "Canalize your spirit, empowering your weapon to deal heavy damage over a distance.  \nRequires a sword.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],

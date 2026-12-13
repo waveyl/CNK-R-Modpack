@@ -6,8 +6,7 @@
       "TOOL"
     ],
     "name": {
-      "str": "old-fashioned camera",
-      "str_pl": "old-fashioned cameras"
+      "str": "old-fashioned camera"
     },
     "description": "A relatively old-looking photo camera.  You can look at your photos on the screen.  Uses conventional batteries.",
     "volume": "650 ml",

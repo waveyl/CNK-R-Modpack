@@ -37,8 +37,7 @@
     "id": "art_cricket_pin",
     "type": "ITEM",
     "name": {
-      "str": "cricket pin",
-      "str_pl": "cricket pins"
+      "str": "cricket pin"
     },
     "description": "A small, cricket-shaped metal pin.  Touching it makes your surroundings somewhat calmer.",
     "volume": "5 ml",
@@ -75,8 +74,7 @@
     "id": "art_death_coin",
     "type": "ITEM",
     "name": {
-      "str": "death coin",
-      "str_pl": "death coins"
+      "str": "death coin"
     },
     "description": "A circle of metal, the size of a coin.  Touching it makes you want to procrastinate.",
     "volume": "1 ml",
@@ -152,8 +150,7 @@
     "id": "art_esper_cloak",
     "type": "ITEM",
     "name": {
-      "str": "esper's cloak",
-      "str_pl": "esper's cloaks"
+      "str": "esper's cloak"
     },
     "description": "A high collared cloak.  Black on the outside, the inside is colored red and has several imprinted runes.  You feel more determined by just touching it.",
     "volume": "3 L",
@@ -235,8 +232,10 @@
         "target": "art_lampad_torch_lit",
         "type": "transform",
         "menu_text": "Light torch",
-        "msg": "You light the torch. ",
-        "active": true,
+        "msg": {
+          "str": "You light the torch. ",
+          "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+        },
         "need_fire": 0
       }
     ],
@@ -258,7 +257,10 @@
       "str": "lampad torch (lit)",
       "str_pl": "lampad torches (lit)"
     },
-    "description": "A stick made from some kind of eiree wood , you feel angry just by holding it.  It is currently lit, the dancing flames! Something in your headd, concen;trate least darkness   BACK˙ ",
+    "description": {
+      "str": "A stick made from some kind of eiree wood , you feel angry just by holding it.  It is currently lit, the dancing flames! Something in your headd, concen;trate least darkness   BACK˙ ",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "500 ml",
     "weight": "500 g",
     "longest_side": "25 cm",
@@ -293,30 +295,29 @@
         "target": "art_lampad_torch",
         "type": "transform",
         "menu_text": "Extinguish",
-        "msg": "THE torch is extinguished…",
-        "active": false
+        "msg": "THE torch is extinguished…"
       }
     ],
     "flags": [
       "BURNOUT",
       "FIRE",
       "FLAMING",
-      "LIGHT_40",
       "NO_RELOAD",
       "NO_UNLOAD",
       "TRADER_AVOID",
-      "UNBREAKABLE"
+      "UNBREAKABLE",
+      "SPAWN_ACTIVE"
     ],
     "subtypes": [
       "TOOL"
-    ]
+    ],
+    "light": 40
   },
   {
     "id": "art_lucky_charm",
     "type": "ITEM",
     "name": {
-      "str": "lucky charm",
-      "str_pl": "lucky charms"
+      "str": "lucky charm"
     },
     "description": "A small charm, looking and painted like a carrot.  You feel luckier by just having it.",
     "volume": "5 ml",
@@ -350,8 +351,7 @@
     "id": "art_oni_gourd",
     "type": "ITEM",
     "name": {
-      "str": "oni gourd",
-      "str_pl": "oni gourds"
+      "str": "oni gourd"
     },
     "description": "A small, purple colored gourd, reeking of alcohol.  It keeps sloshing, no matter how hard you try to empty it.",
     "volume": "500 ml",
@@ -388,8 +388,7 @@
     "id": "art_possessed_trumpet",
     "type": "ITEM",
     "name": {
-      "str": "possessed trumpet",
-      "str_pl": "possessed trumpets"
+      "str": "possessed trumpet"
     },
     "description": "A brass trumpet.  Looks undemarkable, except for faint, blueish flames around it at times.",
     "volume": "2500 ml",
@@ -426,8 +425,7 @@
     "id": "art_prankster_shovel",
     "type": "ITEM",
     "name": {
-      "str": "prankster's shovel",
-      "str_pl": "prankster's shovels"
+      "str": "prankster's shovel"
     },
     "description": "A small, robust spade.  Holding it makes you want to prank someone.",
     "volume": "1 L",
@@ -543,10 +541,12 @@
     "id": "art_sphere_of_darkness",
     "type": "ITEM",
     "name": {
-      "str": "sphere of darkness",
-      "str_pl": "sphere of darkness"
+      "str_sp": "sphere of darkness"
     },
-    "description": "A spherical blob of… darkness? Handling it around makes it appear to spread.",
+    "description": {
+      "str": "A spherical blob of… darkness? Handling it around makes it appear to spread.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "500 ml",
     "weight": "50 g",
     "longest_side": "5 cm",
@@ -580,8 +580,7 @@
     "id": "art_spider_charm",
     "type": "ITEM",
     "name": {
-      "str": "spider charm",
-      "str_pl": "spider charms"
+      "str": "spider charm"
     },
     "description": "A spider-shaped charm.  You feel… healthier just by having it around.",
     "volume": "5 ml",
@@ -615,8 +614,7 @@
     "id": "art_strong_ice",
     "type": "ITEM",
     "name": {
-      "str": "strong ice",
-      "str_pl": "strong ices"
+      "str": "strong ice"
     },
     "description": "A chunk of ice that doesn't seem to melt.  You feel different by just having it around.",
     "volume": "500 ml",
@@ -653,8 +651,7 @@
     "id": "art_sunflower_pin",
     "type": "ITEM",
     "name": {
-      "str": "sunflower pin",
-      "str_pl": "sunflower pins"
+      "str": "sunflower pin"
     },
     "description": "A small, sunflower-shaped metal pin.  Touching it makes you focus on the surrounding soil.",
     "volume": "5 ml",
@@ -691,8 +688,7 @@
     "id": "art_wind_priestess_charm",
     "type": "ITEM",
     "name": {
-      "str": "wind priestess charm",
-      "str_pl": "wind priestess charms"
+      "str": "wind priestess charm"
     },
     "description": "A frog-shaped hair clip.  You feel more confident by holding it.",
     "volume": "5 ml",

@@ -30,7 +30,6 @@
     "volume": "86 ml",
     "weight": "80 g",
     "price_postapoc": "100 cent",
-    "primary_material": "cured_meat",
     "color": "light_gray",
     "quench": -3,
     "spoils_in": "360 days",
@@ -62,8 +61,7 @@
     "id": "arthropod_meat",
     "type": "ITEM",
     "name": {
-      "str": "arthropod meat",
-      "str_pl": "arthropod meat"
+      "str_sp": "arthropod meat"
     },
     "copy-from": "flesh",
     "description": "Pieces of arthropod meat.  Yikes.",
@@ -96,10 +94,7 @@
         1
       ]
     ],
-    "flags": [
-      "RAW",
-      "SMOKABLE"
-    ],
+    "flags": [ "RAW" ],
     "//": " from 10.1038/ejcn.2015.149 used as reference, using cricket values",
     "//2": "B12 values for cricket flour are 24 ug vs 2.2 ug (per 100 g) from beef. Yeah",
     "subtypes": [
@@ -110,7 +105,7 @@
     "id": "arthropod_organs",
     "type": "ITEM",
     "name": {
-      "str": "raw arthropod organs"
+      "str_sp": "raw arthropod organs"
     },
     "copy-from": "arthropod_meat",
     "description": "Unidentified bug organs (do bugs even have organs?).  For when bug meat isn't disgusting enough.",
@@ -120,26 +115,13 @@
       "parasites": 2.0
     },
     "relative": {
-      "vitamins": [
-        [
-          "vitA",
-          2
-        ],
-        [
-          "iron",
-          2
-        ]
-      ],
       "fun": -10
-    },
-    "delete": {
-      "flags": [
-        "SMOKABLE"
-      ]
     },
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "vitamins": [ [ "calcium", 20 ], [ "iron", 35 ], [ "vitA", 11 ], [ "vitB", 80 ], [ "vitC", 1 ] ],
+    "smoking_result": "null"
   },
   {
     "id": "arthropod_organs_cooked",
@@ -173,11 +155,6 @@
     "price_postapoc": "90 cent",
     "color": "light_gray",
     "fun": 2,
-    "delete": {
-      "flags": [
-        "NUTRIENT_OVERRIDE"
-      ]
-    },
     "subtypes": [
       "COMESTIBLE"
     ]
@@ -192,19 +169,10 @@
     "description": "Bug meat that has been heavily smoked for long term preservation, yuck.  It could be further smoked to dehydrate it completely.",
     "price_postapoc": "150 cent",
     "color": "dark_gray",
-    "delete": {
-      "use_action": [
-        "POISON"
-      ]
-    },
     "fun": 6,
     "smoking_result": "arthropod_dry",
     "spoils_in": "24 days",
-    "flags": [
-      "EATEN_HOT",
-      "SMOKED",
-      "SMOKABLE"
-    ],
+    "flags": [ "EATEN_HOT", "SMOKED" ],
     "subtypes": [
       "COMESTIBLE"
     ]
@@ -226,8 +194,7 @@
     "id": "bird_leg_tiny",
     "type": "ITEM",
     "name": {
-      "str": "tiny bird leg",
-      "str_pl": "tiny bird legs"
+      "str": "tiny bird leg"
     },
     "copy-from": "bird_leg_small",
     "description": "A tiny bird leg.  Unsafe to eat raw.",
@@ -263,10 +230,7 @@
         0
       ]
     ],
-    "flags": [
-      "RAW",
-      "SMOKABLE"
-    ],
+    "flags": [ "RAW" ],
     "//": "Taking a 500 g bird as reference",
     "subtypes": [
       "COMESTIBLE"
@@ -276,8 +240,7 @@
     "id": "bird_leg_small",
     "type": "ITEM",
     "name": {
-      "str": "small bird leg",
-      "str_pl": "small bird legs"
+      "str": "small bird leg"
     },
     "copy-from": "poultry",
     "description": "A small bird leg.  Unsafe to eat raw.",
@@ -314,13 +277,7 @@
         1
       ]
     ],
-    "flags": [
-      "RAW",
-      "SMOKABLE"
-    ],
-    "delete": {
-      "smoking_result": "bird_smoked"
-    },
+    "flags": [ "RAW" ],
     "//": "Taking a 3500 g chicken as reference",
     "subtypes": [
       "COMESTIBLE"
@@ -330,8 +287,7 @@
     "id": "bird_leg_large",
     "type": "ITEM",
     "name": {
-      "str": "large bird leg",
-      "str_pl": "large bird legs"
+      "str": "large bird leg"
     },
     "copy-from": "bird_leg_small",
     "description": "A large bird leg.  Unsafe to eat raw.",
@@ -366,10 +322,7 @@
         2
       ]
     ],
-    "flags": [
-      "RAW",
-      "SMOKABLE"
-    ],
+    "flags": [ "RAW" ],
     "//": "Taking a 15 kg bird as reference",
     "subtypes": [
       "COMESTIBLE"
@@ -379,8 +332,7 @@
     "id": "bird_leg_larger",
     "type": "ITEM",
     "name": {
-      "str": "big bird leg",
-      "str_pl": "big bird legs"
+      "str": "big bird leg"
     },
     "copy-from": "bird_leg_small",
     "description": "A big bird leg.  Unsafe to eat raw.",
@@ -415,10 +367,7 @@
         10
       ]
     ],
-    "flags": [
-      "RAW",
-      "SMOKABLE"
-    ],
+    "flags": [ "RAW" ],
     "//": "Taking a 60 kg bird as reference",
     "subtypes": [
       "COMESTIBLE"
@@ -428,8 +377,7 @@
     "id": "bird_leg_largest",
     "type": "ITEM",
     "name": {
-      "str": "huge bird leg",
-      "str_pl": "huge bird legs"
+      "str": "huge bird leg"
     },
     "copy-from": "bird_leg_small",
     "description": "A huge bird leg.  Unsafe to eat raw.",
@@ -464,10 +412,7 @@
         28
       ]
     ],
-    "flags": [
-      "RAW",
-      "SMOKABLE"
-    ],
+    "flags": [ "RAW" ],
     "//": "Taking a 138 kg bird as reference",
     "subtypes": [
       "COMESTIBLE"
@@ -507,7 +452,6 @@
     "weight": "80 g",
     "price": "500 cent",
     "price_postapoc": "250 cent",
-    "primary_material": "cured_meat",
     "color": "light_gray",
     "quench": -3,
     "spoils_in": "360 days",
@@ -559,10 +503,7 @@
     ],
     "//": "Nutrition values based on a generic lamprey, from slism dot com. That page and 'Vitamin B12 Fact Sheet for Health Professionals' at NIH have matching values for beef's B12",
     "//2": "vitA value should be 1889 taking carrots as reference. Something's wrong somewhere",
-    "flags": [
-      "RAW",
-      "SMOKABLE"
-    ],
+    "flags": [ "RAW" ],
     "subtypes": [
       "COMESTIBLE"
     ]
@@ -579,11 +520,6 @@
     "price_postapoc": "90 cent",
     "color": "pink",
     "fun": 2,
-    "delete": {
-      "flags": [
-        "NUTRIENT_OVERRIDE"
-      ]
-    },
     "subtypes": [
       "COMESTIBLE"
     ]
@@ -601,11 +537,7 @@
     "fun": 4,
     "spoils_in": "24 days",
     "smoking_result": "lamprey_dry",
-    "flags": [
-      "EATEN_HOT",
-      "SMOKED",
-      "SMOKABLE"
-    ],
+    "flags": [ "EATEN_HOT", "SMOKED" ],
     "subtypes": [
       "COMESTIBLE"
     ]
@@ -642,7 +574,6 @@
     "volume": "102 ml",
     "weight": "80 g",
     "price_postapoc": "350 cent",
-    "primary_material": "cured_meat",
     "color": "dark_gray",
     "quench": -3,
     "spoils_in": "360 days",
@@ -657,8 +588,7 @@
     "id": "shrimplike_meat",
     "type": "ITEM",
     "name": {
-      "str": "shrimplike meat",
-      "str_pl": "shrimplike meat"
+      "str_sp": "shrimplike meat"
     },
     "copy-from": "flesh",
     "description": "Pieces of meat that would pass as shrimp if it weren't for the size and sometimes color.",
@@ -691,10 +621,7 @@
         0
       ]
     ],
-    "flags": [
-      "RAW",
-      "SMOKABLE"
-    ],
+    "flags": [ "RAW" ],
     "//": "Nutrition values based on Tiger prawn, from slism dot com",
     "subtypes": [
       "COMESTIBLE"
@@ -712,11 +639,6 @@
     "price_postapoc": "90 cent",
     "color": "pink",
     "fun": 2,
-    "delete": {
-      "flags": [
-        "NUTRIENT_OVERRIDE"
-      ]
-    },
     "subtypes": [
       "COMESTIBLE"
     ]
@@ -734,11 +656,7 @@
     "fun": 6,
     "spoils_in": "24 days",
     "smoking_result": "shrimplike_dry",
-    "flags": [
-      "EATEN_HOT",
-      "SMOKED",
-      "SMOKABLE"
-    ],
+    "flags": [ "EATEN_HOT", "SMOKED" ],
     "subtypes": [
       "COMESTIBLE"
     ]

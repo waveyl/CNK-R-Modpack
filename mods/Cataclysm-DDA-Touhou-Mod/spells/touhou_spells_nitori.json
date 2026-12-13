@@ -3,7 +3,10 @@
     "id": "nitori_repair_spell",
     "type": "SPELL",
     "name": { "str": "Repair (spell)" },
-    "description": "This is a hidden spell that runs from nitori_melee_attack_eoc when Nitori attacks a turret. It <color_light_green>heals</color> the turret in function of her weapon dmg at the moment",
+    "description": {
+      "str": "This is a hidden spell that runs from nitori_melee_attack_eoc when Nitori attacks a turret. It <color_light_green>heals</color> the turret in function of her weapon dmg at the moment",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "valid_targets": [ "self" ],
     "shape": "blast",
     "effect": "attack",
@@ -24,7 +27,10 @@
     "id": "nitori_aerialtorpedoes",
     "type": "SPELL",
     "name": { "str": "Aerial torpedoes" },
-    "description": "Fire a bunch of aerial torpedoes over the targeted area.  The arc is high, so they land after some delay.  \nCosts <color_light_blue>100</color> mana.",
+    "description": {
+      "str": "Fire a bunch of aerial torpedoes over the targeted area.  The arc is high, so they land after some delay.  \nCosts <color_light_blue>100</color> mana.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -68,7 +74,10 @@
     "id": "nitori_extendo_arm",
     "type": "SPELL",
     "name": { "str": "Extendo aaarm" },
-    "description": "Use your Extendo arm v.4.2c to pull a nearby target or item.  \n<color_yellow>Warning:</color> May fail if used on unstable footing.  May fail if the target's mass is bigger than the user's.",
+    "description": {
+      "str": "Use your Extendo arm v.4.2c to pull a nearby target or item.  \n<color_yellow>Warning:</color> May fail if used on unstable footing.  May fail if the target's mass is bigger than the user's.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -229,7 +238,10 @@
     "id": "nitori_opticalcamouflage",
     "type": "SPELL",
     "name": { "str": "Optical camouflage" },
-    "description": "Turn ON your trusty Land camo device, granting you invisibility after a small delay.  Drains mana while active.  \n<color_yellow>Warning:</color> May randomly fail over the duration.  Has a small chance to completely turn OFF.",
+    "description": {
+      "str": "Turn ON your trusty Land camo device, granting you invisibility after a small delay.  Drains mana while active.  \n<color_yellow>Warning:</color> May randomly fail over the duration.  Has a small chance to completely turn OFF.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -247,7 +259,10 @@
     "id": "nitori_toolswing",
     "type": "SPELL",
     "name": { "str": "Tool swing" },
-    "description": "Quickly swing your tool at an enemy.  Has a chance to knock it back.  \nRequires a tool (or similar enough weapon).",
+    "description": {
+      "str": "Quickly swing your tool at an enemy.  Has a chance to knock it back.  \nRequires a tool (or similar enough weapon).",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -399,7 +414,10 @@
     "id": "nitori_zz_kappascrap",
     "type": "SPELL",
     "name": "<color_dark_gray>[𝚔]</color> <color_dark_gray>Kappascrap</color>",
-    "description": "You gain useful <color_dark_gray>kappascrap</color> by transformating human scrap and related pieces of technology, which you can use to craft and deploy kappa technology on the fly.  \n<color_light_blue>Casting Cost</color> displays how many you currently have.  \nMax 200 <color_dark_gray>kappascrap</color>.",
+    "description": {
+      "str": "You gain useful <color_dark_gray>kappascrap</color> by transformating human scrap and related pieces of technology, which you can use to craft and deploy kappa technology on the fly.  \n<color_light_blue>Casting Cost</color> displays how many you currently have.  \nMax 200 <color_dark_gray>kappascrap</color>.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "none" ],

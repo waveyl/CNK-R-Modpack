@@ -125,7 +125,10 @@
     "name": {
       "str": "Corpse explosion (dmg) (heat) (chained)"
     },
-    "description": "Damage component of kaenbyou_corpseexplosion , chained",
+    "description": {
+      "str": "Damage component of kaenbyou_corpseexplosion , chained",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "effect": "attack",
     "valid_targets": [
@@ -171,7 +174,10 @@
     "name": {
       "str": "Corpse explosion (dmg) (bash) (chained)"
     },
-    "description": "Damage component of kaenbyou_corpseexplosion , chained",
+    "description": {
+      "str": "Damage component of kaenbyou_corpseexplosion , chained",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "effect": "attack",
     "valid_targets": [

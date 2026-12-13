@@ -6,16 +6,14 @@
     "copy-from": "smart_phone",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": { "str": "ポイポン8", "str_pl": "ポイポン8" },
+    "name": { "str_sp": "ポイポン8" },
     "description": "薄くて軽い、洗練されたデザイン。超高速ワイヤレス接続。そして豊富に揃ったアプリケーション。精細な地図の表示、苦しい家計の計算、そして世界征服。あなたがしたいと思うすべてのことを、驚くほどのスピードで、思いのままに。ポイポン8は、最高のパートナーです。",
     "use_action": [
       {
-        "target": "voiro_poipon8_music",
-        "ammo_scale": 0,
-        "msg": "イヤホンを付けて音楽を聴き始めました。",
-        "active": true,
-        "type": "transform",
-        "menu_text": "音楽を聴く"
+        "type": "mp3",
+        "activate": true,
+        "message": "イヤホンを付けて音楽を聴き始めました。",
+        "transform": "voiro_poipon8_music"
       },
       "CAMERA",
       "CALORIES_INTAKE_TRACKER",
@@ -28,7 +26,7 @@
     "copy-from": "voiro_poipon8",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": { "str": "ポイポン8(音楽)[voiro]", "str_pl": "ポイポン8(音楽)[voiro]" },
+    "name": { "str_sp": "ポイポン8(音楽)[voiro]" },
     "description": "This phone is playing music, steadily raising your morale.  You can't hear anything else while you're listening.",
     "power_draw": "300 mW",
     "revert_to": "voiro_poipon8",
@@ -37,9 +35,14 @@
         "target": "voiro_poipon8_flashlight",
         "ammo_scale": 0,
         "msg": "You activate the flashlight app.",
-        "active": true,
         "type": "transform",
         "menu_text": "ライトを付ける"
+      },
+      {
+        "type": "mp3",
+        "transform": "voiro_poipon8",
+        "message": "You stop listening to music and take your earbuds out.",
+        "activate": false
       },
       "CAMERA",
       "CALORIES_INTAKE_TRACKER",
@@ -47,21 +50,26 @@
       { "type": "link_up", "cable_length": 3, "charge_rate": "20 W" }
     ],
     "tick_action": [ "MP3_ON" ],
-    "extend": { "flags": [ "TRADER_AVOID" ] }
+    "extend": { "flags": [ "TRADER_AVOID", "SPAWN_ACTIVE" ] }
   },
   {
     "id": "voiro_poipon8_flashlight",
     "copy-from": "voiro_poipon8",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "ポイポン8(ライト)[voiro]",
+    "name": { "str_sp": "ポイポン8(ライト)[voiro]" },
     "power_draw": "1500 mW",
     "revert_to": "voiro_poipon8",
     "use_action": [
       "E_FILE_DEVICE",
       "EBOOKSAVE",
       "CAMERA",
-      "MP3",
+      {
+        "type": "mp3",
+        "transform": "voiro_poipon8_music",
+        "message": "イヤホンを付けて音楽を聴き始めました。",
+        "activate": true
+      },
       "CALORIES_INTAKE_TRACKER",
       "PORTABLE_GAME",
       {
@@ -80,13 +88,14 @@
       },
       { "type": "link_up", "cable_length": 3, "charge_rate": "20 W" }
     ],
-    "extend": { "flags": [ "LIGHT_20", "CHARGEDIM", "TRADER_AVOID" ] }
+    "extend": { "flags": [ "CHARGEDIM", "TRADER_AVOID", "SPAWN_ACTIVE" ] },
+    "light": 20
   },
   {
     "id": "voiro_mic",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "マイク[voiro]",
+    "name": { "str_sp": "マイク[voiro]" },
     "description": "一般的な市販のマイクです。伴奏者は消えようとも歌は文化です。世界にあなたの声を響かせましょう。鈍器の様に扱うことも出来ますが、対した脅威にはならないでしょう。",
     "weight": "280 g",
     "volume": "250 ml",
@@ -122,7 +131,7 @@
     "copy-from": "voiro_mic",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": "マイク(音街ウナSpicy)[voiro]",
+    "name": { "str_sp": "マイク(音街ウナSpicy)[voiro]" },
     "description": "雷模様が入ったマイクです。伴奏者は消えようとも歌は文化です。世界にあなたの声を響かせましょう。鈍器の様に扱うことも出来ますが、対した脅威にはならないでしょう。"
   },
   {
@@ -130,7 +139,7 @@
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "comestible_type": "MED",
-    "name": "絆創膏[voiro]",
+    "name": { "str_sp": "絆創膏[voiro]" },
     "description": "ちょっとした怪我のお供に絆創膏。ダメージをわずかに回復します。",
     "weight": "2 g",
     "volume": "20 ml",
@@ -147,7 +156,7 @@
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
-    "name": "メジャーバトン(音街ウナSugar)[voiro]",
+    "name": { "str_sp": "メジャーバトン(音街ウナSugar)[voiro]" },
     "description": "マーチングバンドにおけるドラムメジャー(指揮者)が持つ指揮棒です。音街ウナの物はティップ、ボールと呼ばれる両端が宝石の様になっています。",
     "weight": "742 g",
     "volume": "1250 ml",
@@ -162,24 +171,22 @@
   {
     "id": "voiro_solar_sora",
     "type": "ITEM",
-    "subtypes": [ "TOOL","ARMOR" ],
-    "copy-from": "solarpack",
-    "name": "折り畳みソーラーパネル(九州そら)[voiro]",
+    "copy-from": "folding_solar_panel_v2",
+    "name": { "str_sp": "折り畳みソーラーパネル(九州そら)[voiro]" },
     "description": "発電用のソーラーパネルです。使用することでケーブルを自身に刺し、充電できます。噂では翼の代わりになったりするようです。"
   },
   {
     "id": "voiro_solar_sora_on",
     "type": "ITEM",
-    "subtypes": [ "TOOL","ARMOR" ],
-    "copy-from": "solarpack_on",
-    "name": "折り畳みソーラーパネル(九州そら)(展開)[voiro]",
+    "copy-from": "folding_solar_panel_v2",
+    "name": { "str_sp": "折り畳みソーラーパネル(九州そら)(展開)[voiro]" },
     "description": "発電用のソーラーパネルです。使用することでケーブルを自身に刺し、充電できます。噂では翼の代わりになったりするようです。"
   },
   {
     "id": "voiro_atomic_poipon_u92",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": { "str": "ポイポンU92 Pro [voiro]", "str_pl": "ポイポンU92 Pro [voiro]" },
+    "name": { "str_sp": "ポイポンU92 Pro [voiro]" },
     "description": "大変動前日にリリースが発表された人類の英知が詰まった最高のガジェットです。カロリー計算機能、音楽再生機能、目覚まし時計、高性能カメラ、ゲームアプリ、明るい懐中電灯に加えて、完全防水、EMPへの耐性など、およそ日常生活では必要ない機能まで備え、これを手に入れた幸運な生存者に快適な生活を約束します。",
     "weight": "300 g",
     "volume": "50 ml",
@@ -193,9 +200,14 @@
       {
         "target": "voiro_atomic_poipon_u92_flashlight",
         "msg": "You activate the flashlight app.",
-        "active": true,
         "type": "transform",
         "menu_text": "ライトを付ける"
+      },
+      {
+        "type": "mp3",
+        "transform": "voiro_atomic_poipon_u92_music",
+        "message": "イヤホンを付けて音楽を聴き始めました。",
+        "activate": true
       },
       "CAMERA",
       "CALORIES_INTAKE_TRACKER",
@@ -208,13 +220,12 @@
     "copy-from": "voiro_atomic_poipon_u92",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
-    "name": { "str": "ポイポンU92 Pro (音楽)[voiro]", "str_pl": "ポイポンU92 Pro (音楽)[voiro]" },
+    "name": { "str_sp": "ポイポンU92 Pro (音楽)[voiro]" },
     "description": "大変動前日にリリースが発表された人類の英知が詰まった最高のガジェットです。カロリー計算機能、音楽再生機能、目覚まし時計、高性能カメラ、ゲームアプリ、明るい懐中電灯に加えて、完全防水、EMPへの耐性など、およそ日常生活では必要ない機能まで備え、これを手に入れた幸運な生存者に快適な生活を約束します。",
     "use_action": [
       {
         "target": "voiro_atomic_poipon_u92_flashlight",
         "msg": "You activate the flashlight app.",
-        "active": true,
         "type": "transform",
         "menu_text": "ライトを付ける"
       },
@@ -222,11 +233,17 @@
       "CALORIES_INTAKE_TRACKER",
       "E_FILE_DEVICE",
       "EBOOKSAVE",
-      "MP3",
+      {
+        "type": "mp3",
+        "transform": "voiro_atomic_poipon_u92",
+        "message": "You stop listening to music and take your earbuds out.",
+        "activate": false
+      },
       "PORTABLE_GAME"
     ],
     "tick_action": [ "MP3_ON" ],
-    "extend": { "flags": [ "TRADER_AVOID" ] }
+    "extend": { "flags": [ "TRADER_AVOID", "SPAWN_ACTIVE" ] },
+    "revert_to": "voiro_atomic_poipon_u92"
   },
   {
     "id": "voiro_atomic_poipon_u92_flashlight",
@@ -234,7 +251,7 @@
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "looks_like": "voiro_poipon8_flashlight",
-    "name": { "str": "ポイポンU92 Pro (ライト)[voiro]", "str_pl": "ポイポンU92 Pro (ライト)[voiro]" },
+    "name": { "str_sp": "ポイポンU92 Pro (ライト)[voiro]" },
     "revert_to": "voiro_atomic_poipon_u92",
     "use_action": [
       "PORTABLE_GAME",
@@ -247,7 +264,7 @@
         "type": "transform"
       }
     ],
-    "tick_action": [ "MP3_ON" ],
-    "extend": { "flags": [ "TRADER_AVOID", "LIGHT_25" ] }
+    "extend": { "flags": [ "TRADER_AVOID", "SPAWN_ACTIVE" ] },
+    "light": 25
   }
 ]

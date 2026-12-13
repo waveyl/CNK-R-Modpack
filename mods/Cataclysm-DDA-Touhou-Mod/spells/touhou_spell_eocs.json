@@ -1540,18 +1540,15 @@
         "set_string_var": "Exit point 1",
         "string_input": {
           "title": {
-            "i18n": true,
             "str": "Input exit point name:"
           },
           "description": {
-            "i18n": true,
             "str": "Exit point 1 name:"
           },
           "//default_text": {
             "i18n": true,
             "str": "First exit"
           },
-          "width": 35,
           "identifier": ""
         },
         "target_var": {
@@ -1592,18 +1589,15 @@
         "set_string_var": "Exit point 2",
         "string_input": {
           "title": {
-            "i18n": true,
             "str": "Input exit point name:"
           },
           "description": {
-            "i18n": true,
             "str": "Exit point 2 name:"
           },
           "//default_text": {
             "i18n": true,
             "str": "Second exit"
           },
-          "width": 35,
           "identifier": ""
         },
         "target_var": {
@@ -1643,18 +1637,15 @@
         "set_string_var": "Exit point 3",
         "string_input": {
           "title": {
-            "i18n": true,
             "str": "Input exit point name:"
           },
           "description": {
-            "i18n": true,
             "str": "Exit point 3 name:"
           },
           "//default_text": {
             "i18n": true,
             "str": "Third exit"
           },
-          "width": 35,
           "identifier": ""
         },
         "target_var": {
@@ -3635,7 +3626,7 @@
       },
       {
         "run_eocs": [
-          "nitori_opticalcamouflage_start_eoc"
+          "nitori_opticalcamouflage_cycle3"
         ]
       }
     ],
@@ -3686,14 +3677,14 @@
     "effect": [
       {
         "run_eocs": [
-          "nitori_opticalcamouflage_cycle3"
+          "nitori_opticalcamouflage_fail_check_eoc"
         ]
       }
     ],
     "false_effect": [
       {
         "run_eocs": [
-          "nitori_opticalcamouflage_fail_check_eoc"
+          "nitori_opticalcamouflage_cycle3"
         ]
       }
     ],
@@ -4483,7 +4474,7 @@
             "id": "lc_knife_rambo"
           },
           {
-            "id": "mc_knife_rambo"
+            "id": "knife_rambo"
           },
           {
             "id": "qt_knife_rambo"
@@ -4507,7 +4498,7 @@
             "id": "lc_knife_trench"
           },
           {
-            "id": "mc_knife_trench"
+            "id": "knife_trench"
           },
           {
             "id": "qt_knife_trench"
@@ -4537,7 +4528,7 @@
             "id": "lc_kukri"
           },
           {
-            "id": "mc_kukri"
+            "id": "kukri"
           },
           {
             "id": "qt_kukri"
@@ -7267,7 +7258,10 @@
     },
     "effect": [
       {
-        "u_message": "You ran out of energy! The fusion blade is extinguished.",
+        "u_message": {
+          "str": "You ran out of energy! The fusion blade is extinguished.",
+          "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+        },
         "type": "bad"
       },
       {

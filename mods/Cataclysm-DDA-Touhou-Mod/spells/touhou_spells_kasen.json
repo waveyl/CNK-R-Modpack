@@ -264,7 +264,10 @@
     "id": "kasen_fangshu_selector",
     "type": "SPELL",
     "name": { "str": "Fangshu: Path" },
-    "description": "Fangshu enables you to manipulate the cracks in space time, enabling quick movement between points.  \nYou can have a maximum of <color_light_blue>three exit points</color> at any time.",
+    "description": {
+      "str": "Fangshu enables you to manipulate the cracks in space time, enabling quick movement between points.  \nYou can have a maximum of <color_light_blue>three exit points</color> at any time.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
@@ -416,7 +419,10 @@
     "id": "kasen_rainboworb",
     "type": "SPELL",
     "name": { "str": "Rainbow orb" },
-    "description": "Shoot a rainbow orb of energy towards the target.  It increases in size after some time, dealing a second instance of damage.  \nCosts <color_light_blue>100</color> mana.",
+    "description": {
+      "str": "Shoot a rainbow orb of energy towards the target.  It increases in size after some time, dealing a second instance of damage.  \nCosts <color_light_blue>100</color> mana.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],

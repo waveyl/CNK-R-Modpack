@@ -1,0 +1,20 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TOUHOU_RABBIT_EMERGES",
+    "condition": { "one_in_chance": 100 },
+    "effect": [
+      {
+        "npc_spawn_monster": "mon_skinwalker_rabbit",
+        "real_count": 1,
+        "min_radius": 1,
+        "max_radius": 2,
+        "spawn_message": "The rabbit explodes into gore and something large emerges from the tiny corpse!"
+      },
+      {
+        "if": { "one_in_chance": 3 },
+        "then": [ { "npc_set_field": "fd_blood3", "radius": [ 1, 2 ], "intensity": [ 1, 4 ] } ]
+      }
+    ]
+  }
+]

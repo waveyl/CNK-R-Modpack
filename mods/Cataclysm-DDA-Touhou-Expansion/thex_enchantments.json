@@ -50,7 +50,10 @@
     "id": "ench_lampad_torch_lit",
     "type": "enchantment",
     "name": { "str": "Madness" },
-    "description": "Your head feels heavy , your steps light, can't stay still .",
+    "description": {
+      "str": "Your head feels heavy , your steps light, can't stay still .",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "condition": "ALWAYS",
     "values": [ 
       { "value": "INTELLIGENCE", "multiply": -0.1 },

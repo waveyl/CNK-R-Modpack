@@ -3,7 +3,8 @@
     "id": "wooden_screen_folded",
     "type": "ITEM",
     "name": {
-      "str": "wooden screen (folded)"
+      "str": "wooden screen (folded)",
+      "str_pl": "wooden screens (folded)"
     },
     "description": "An Oriental-style folding screen, now folded.",
     "volume": "2000 ml",

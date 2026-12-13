@@ -3,8 +3,7 @@
     "id": "lavender_grimoire",
     "type": "ITEM",
     "name": {
-      "str": "lavender grimoire",
-      "str_pl": "lavender grimoires"
+      "str": "lavender grimoire"
     },
     "copy-from": "paperback_occult",
     "description": "A magical book, written in what looks like East Asian characters.  You can't really tell, as the text changes just before you're able to finish reading them, making it impossible to say.  The cover features an octogonal magic sign, without a title.",

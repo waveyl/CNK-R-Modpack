@@ -3,7 +3,8 @@
     "id": "chagyo_barrel",
     "type": "ITEM",
     "name": {
-      "str": "lunar scouting rifle (barrel)"
+      "str": "lunar scouting rifle (barrel)",
+      "str_pl": "lunar scouting rifles (barrel)"
     },
     "description": "The barrel of a lunar scouting rifle.",
     "weight": "950 g",
@@ -31,7 +32,8 @@
     "id": "chagyo_action",
     "type": "ITEM",
     "name": {
-      "str": "lunar scouting rifle (action)"
+      "str": "lunar scouting rifle (action)",
+      "str_pl": "lunar scouting rifles (action)"
     },
     "description": "The action mechanism of a lunar scouting rifle.  This one enables using .",
     "weight": "950 g",
@@ -58,7 +60,8 @@
     "id": "chagyo_stock",
     "type": "ITEM",
     "name": {
-      "str": "lunar scouting rifle (stock)"
+      "str": "lunar scouting rifle (stock)",
+      "str_pl": "lunar scouting rifles (stock)"
     },
     "description": "The stock of a lunar scouting rifle.",
     "weight": "800 g",
@@ -85,7 +88,7 @@
     "id": "tera_2_barrel",
     "type": "ITEM",
     "name": {
-      "str": "TERA type 2 (barrel)"
+      "str_sp": "TERA type 2 (barrel)"
     },
     "description": "The barrel half of a TERA Type 2 rifle.",
     "weight": "1600 g",
@@ -113,7 +116,7 @@
     "id": "tera_2_stock",
     "type": "ITEM",
     "name": {
-      "str": "TERA type 2 (stock)"
+      "str_sp": "TERA type 2 (stock)"
     },
     "description": "The stock half of a TERA Type 2 rifle.",
     "weight": "1600 g",

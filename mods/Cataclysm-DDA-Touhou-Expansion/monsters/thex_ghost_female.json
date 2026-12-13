@@ -3,7 +3,10 @@
     "abstract": "mon_ghost_female",
     "type": "MONSTER",
     "name": { "str": "ghost" },
-    "description": "A woman? wearing a white dress.",
+    "description": {
+      "str": "A woman? wearing a white dress.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "68750 ml",
     "weight": "73350 g",
     "default_faction": "touhou_youkai_neutral",
@@ -104,7 +107,7 @@
   {
     "id": "mon_white_lady",
     "type": "MONSTER",
-    "name": { "str": "white lady" },
+    "name": { "str": "white lady", "str_pl": "white ladies" },
     "copy-from": "mon_ghost_female",
     "description": "A woman, wearing a long, elegant white dress.  She looks somewhat sad and… ethereal?",
     "melee_skill": 7,
@@ -137,7 +140,7 @@
   {
     "id": "mon_white_lady_angry",
     "type": "MONSTER",
-    "name": { "str": "white lady" },
+    "name": { "str": "white lady", "str_pl": "white ladies" },
     "copy-from": "mon_white_lady",
     "description": "A woman, wearing a long, elegant white dress.  Her face is now distorted, with dark holes instead of eyes, and a wide, black gape where the mouth should be.",
     "default_faction": "touhou_youkai_hostile",

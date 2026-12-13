@@ -786,9 +786,19 @@
     "category":"<snip_give_weapon_weak_maki>",
     "//": "NPCに武器を渡そうとしたが、現在所持している武器の方が強く装備することを拒否する場合のセリフです。なら投げるな捨てるな",
     "text": [
-        "むむむっ…今持ってる方が強い…かな？ \n`",
-        "うーん今のやつがいいかな？ \n`"
-            ]
+      {
+        "text": {
+          "str": "むむむっ…今持ってる方が強い…かな？ \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      },
+      {
+        "text": {
+          "str": "うーん今のやつがいいかな？ \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      }
+    ]
   },
   {
     "type":"snippet",

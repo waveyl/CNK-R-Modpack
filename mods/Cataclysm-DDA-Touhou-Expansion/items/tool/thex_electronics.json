@@ -34,8 +34,7 @@
         "type": "transform",
         "target": "ibm5100_lit",
         "menu_text": "Turn on",
-        "msg": "You turn on the computer.",
-        "active": true
+        "msg": "You turn on the computer."
       }
     ],
     "flags": [
@@ -50,8 +49,7 @@
     "id": "ibm5100_lit",
     "type": "ITEM",
     "name": {
-      "str": "IBM 5100 (ON)",
-      "str_pl": "IBM 5100 (ON)"
+      "str_sp": "IBM 5100 (ON)"
     },
     "copy-from": "ibm5100",
     "description": "Despite not being connected to a power outlet, this device can be turned on.  Strange…",
@@ -64,13 +62,14 @@
       }
     ],
     "flags": [
-      "LIGHT_20",
       "TRADER_AVOID",
       "WATCH",
-      "WATER_BREAK"
+      "WATER_BREAK",
+      "SPAWN_ACTIVE"
     ],
     "subtypes": [
       "TOOL"
-    ]
+    ],
+    "light": 20
   }
 ]

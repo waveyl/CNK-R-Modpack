@@ -5,7 +5,7 @@
     "name_unique": "茜",
     "class": "akane",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "mission_offered": "MISSION_KILL_5_Z_AKANE",
     "chat": "TALK_STRANGER_AKANE",
     "gender": "female",

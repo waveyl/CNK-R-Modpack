@@ -4,8 +4,7 @@
     "type": "ITEM",
     "category": "armor",
     "name": {
-      "str": "LDF riot shield",
-      "str_pl": "LDF riot shields"
+      "str": "LDF riot shield"
     },
     "description": "A rectancular, slightly curved shield used by the riot division of the LDF.  It's lighter than it looks.",
     "weight": "4000 g",
@@ -191,8 +190,7 @@
     "type": "ITEM",
     "category": "armor",
     "name": {
-      "str": "Tengu shield",
-      "str_pl": "Tengu shields"
+      "str": "Tengu shield"
     },
     "description": "A rhomboid iron shield, painted white with a red maple leaf design in the middle, with the rim reinforced with some kind of steel.  It's used by members of the Tengu patrol.",
     "weight": "3500 g",

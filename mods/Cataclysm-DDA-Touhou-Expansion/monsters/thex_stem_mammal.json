@@ -3,8 +3,7 @@
     "id": "mon_cotylorhynchus",
     "type": "MONSTER",
     "name": {
-      "str": "cotylorhynchus",
-      "str_pl": "cotylorhynchus"
+      "str_sp": "cotylorhynchus"
     },
     "description": "A very bizarre, very large looking animal.  The body looks like a barrel, powered by two pairs of strong limbs at each side, with a fat, leathery tail at the end.  Despite the imponent size, this is a fast and peaceful animal, judging by their feeding habits and indiference to the world around it.  By the way, the head is at least three sizes smaller than you expected it to be.",
     "volume": "1800 L",
@@ -98,8 +97,7 @@
     "id": "mon_cotylorhynchus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby cotylorhynchus",
-      "str_pl": "baby cotylorhynchus"
+      "str_sp": "baby cotylorhynchus"
     },
     "copy-from": "mon_cotylorhynchus",
     "description": "A small cotylorhynchus calf.  Hypothetical bullying victim.",
@@ -129,8 +127,7 @@
     "id": "mon_dimetrodon",
     "type": "MONSTER",
     "name": {
-      "str": "dimetrodon",
-      "str_pl": "dimetrodons"
+      "str": "dimetrodon"
     },
     "description": "A famous reptilian-looking stem-mammal.  Walking on four legs, this beast goes around preying on smaller animals, which thankfully doesn't include you, at least for the moment.  The most noticeable feature is the colorful, large sail on its back.",
     "volume": "200 L",
@@ -248,8 +245,7 @@
     "id": "mon_dimetrodon_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby dimetrodon",
-      "str_pl": "baby dimetrodons"
+      "str": "baby dimetrodon"
     },
     "copy-from": "mon_dimetrodon",
     "description": "A small Dimetrodon baby.  Will grow into a proud mammal-like, reptile-like stem-mammal.",
@@ -272,10 +268,7 @@
       "into": "mon_dimetrodon"
     },
     "delete": {
-      "flags": [
-        "BASHES",
-        "PUSH_MON"
-      ]
+      "flags": [ "PUSH_MON" ]
     },
     "extend": {
       "flags": [
@@ -287,8 +280,7 @@
     "id": "mon_lystrosaurus",
     "type": "MONSTER",
     "name": {
-      "str": "lystrosaurus",
-      "str_pl": "lystrosaurus"
+      "str_sp": "lystrosaurus"
     },
     "description": "A small, short snouted, tusked animal.  It walks carefully, as if it had a complex about its appearance, looking for food and potential predators.",
     "volume": "35000 ml",
@@ -394,8 +386,7 @@
     "id": "mon_lystrosaurus_baby",
     "type": "MONSTER",
     "name": {
-      "str": "baby lystrosaurus",
-      "str_pl": "baby lystrosaurus"
+      "str_sp": "baby lystrosaurus"
     },
     "copy-from": "mon_lystrosaurus",
     "description": "A small Lystrosaurus.  The two small tusks make it even less sophisticated.",
@@ -427,8 +418,7 @@
     "id": "mon_pampaphoneus",
     "type": "MONSTER",
     "name": {
-      "str": "pampaphoneus",
-      "str_pl": "pampaphoneus"
+      "str_sp": "pampaphoneus"
     },
     "description": "A dog-looking… beast, this animal looks like a mix between a dog and a lizard, at the very least.  The gait is simultaneously awkward yet agile.  The hairless tail is thick and long, the limbs are robust, with the hind limbs somewhat shorter than the front limbs.  The huge head displays two relatively small saber-teeth like fangs.  It looks dangerously faster than it should be.",
     "volume": "325 L",

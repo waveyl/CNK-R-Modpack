@@ -47,7 +47,7 @@
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
-    "name": { "str": "fire ball", "str_pl": "fire balls" },
+    "name": { "str": "fire ball" },
     "description": "An almost transparent ball of mostly orange fire.  Cold to the touch, looks like there's layers of fire sliding on top of each other, with the brightest layer moving erratically at the center.",
     "volume": "300 ml",
     "weight": "200 g",
@@ -97,7 +97,8 @@
     "//2": "tl;dr items spawned via spells (2) don't explode when activated, so a workaround is for the spell-spawned item to be activated -> EOC that deletes it and adds another (3)",
     "//3": "However, the EOC-spawned item (3) now has to be activated, so a secondary EOC has to be nested for that purpose",
     "//4": "The second, nested EOC activates the EOC-spawned item (3) and turns it into the actual explosive (4)",
-    "flags": [ "LIGHT_48", "TRADER_AVOID", "MOKOU_FIREBALL_FLAG" ]
+    "flags": [ "TRADER_AVOID", "MOKOU_FIREBALL_FLAG" ],
+    "light": 48
   },
   {
     "id": "mokou_fireball3",
@@ -124,11 +125,11 @@
         "menu_text": "Trigger sphere",
         "msg": "You cause the ball to go out of control.",
         "need_wielding": true,
-        "target_timer": "5 s",
-        "active": true
+        "target_timer": "5 s"
       }
     ],
-    "flags": [ "LIGHT_48", "TRADER_AVOID" ]
+    "flags": [ "TRADER_AVOID" ],
+    "light": 48
   },
   {
     "id": "mokou_fireball4",
@@ -163,7 +164,8 @@
         }
       }
     },
-    "flags": [ "LIGHT_48", "TRADER_AVOID" ]
+    "flags": [ "TRADER_AVOID", "SPAWN_ACTIVE" ],
+    "light": 48
   },
   {
     "id": "remilia_gungnir2",

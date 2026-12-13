@@ -52,8 +52,7 @@
     "id": "satsumaimo",
     "type": "ITEM",
     "name": {
-      "str": "raw satsumaimo",
-      "str_pl": "raw satsumaimo"
+      "str_sp": "raw satsumaimo"
     },
     "//": "These are just sweet potatoes, but I find the word funny",
     "description": "Reddish to purple tubers on the outside, go from yellow to greenish in the inside.  Not actually related to potatoes.",
@@ -91,11 +90,7 @@
         6
       ]
     ],
-    "flags": [
-      "FREEZERBURN",
-      "RAW",
-      "SMOKABLE"
-    ],
+    "flags": [ "FREEZERBURN", "RAW" ],
     "//2": "Values according to the Nutrition table at the Potato article in wikipedia.  Btw, vitA according to carrot values should be 1106",
     "subtypes": [
       "COMESTIBLE"

@@ -653,8 +653,18 @@
     "category": "<snip_give_weapon_weak_Yukari>",
     "//": "NPCに武器を渡そうとしたが、現在所持している武器の方が強く装備することを拒否する場合のセリフです。なら投げるな捨てるな",
     "text": [
-      "こっちの方がプロっぽいのでそちらはいりませんよ \n`",
-      "うーん…こっちの方が優秀ですね \n`"
+      {
+        "text": {
+          "str": "こっちの方がプロっぽいのでそちらはいりませんよ \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      },
+      {
+        "text": {
+          "str": "うーん…こっちの方が優秀ですね \n`",
+          "//NOLINT(cata-text-style)": "Preserve original punctuation and line breaks."
+        }
+      }
     ]
   },
   {

@@ -5,7 +5,7 @@
     "name_unique": "IA",
     "class": "ia",
     "attitude": 0,
-    "mission": 8,
+    "mission": "TRAVELLING",
     "mission_offered": "MISSION_KILL_5_Z",
     "chat": "TALK_STRANGER_IA",
     "gender": "female",

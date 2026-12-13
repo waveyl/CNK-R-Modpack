@@ -3,8 +3,7 @@
     "id": "death_coin",
     "type": "ITEM",
     "name": {
-      "str": "death coin",
-      "str_pl": "death coins"
+      "str": "death coin"
     },
     "description": "A circle of metal, the size of a coin.  Touching it makes you want to procrastinate.",
     "volume": "1 ml",

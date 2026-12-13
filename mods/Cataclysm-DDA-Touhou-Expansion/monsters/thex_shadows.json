@@ -205,8 +205,8 @@
       }
     ],
     "death_function": { "corpse_type": "NO_CORPSE", "message": "" },
-    "delete": { "looks_like": "mon_shadow" },
-    "extend": { "flags": [ "CAMOUFLAGE", "IMMOBILE", "NIGHT_INVISIBILITY", "PACIFIST" ] }
+    "extend": { "flags": [ "CAMOUFLAGE", "IMMOBILE", "NIGHT_INVISIBILITY", "PACIFIST" ] },
+    "looks_like": ""
   },
   {
     "id": "mon_shadow_th_fume_2",
@@ -265,9 +265,9 @@
       }
     ],
     "death_function": { "corpse_type": "NO_CORPSE", "message": "" },
-    "delete": { "looks_like": "mon_shadow" },
     "extend": { "flags": [ "CAMOUFLAGE", "IMMOBILE", "PACIFIST" ] },
-    "//": "Similar as mon_shadow_th_fume_1 , except this can only be seen when you're next to it regardless of light level"
+    "//": "Similar as mon_shadow_th_fume_1 , except this can only be seen when you're next to it regardless of light level",
+    "looks_like": ""
   },
   {
     "id": "mon_shadow_th_hatman",
@@ -297,7 +297,10 @@
     "type": "MONSTER",
     "name": { "str": "AAA" },
     "copy-from": "mon_shadow_th",
-    "description": "A dark sphere.  Looks fuzzy? with undefined boundaries.  You would say it's moving unusually fast, if you had a frame of reference for its movement speed.",
+    "description": {
+      "str": "A dark sphere.  Looks fuzzy? with undefined boundaries.  You would say it's moving unusually fast, if you had a frame of reference for its movement speed.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "default_faction": "touhou_youkai_neutral",
     "bodytype": "blob",
     "species": [ "YOUKAI_NEUTRAL_TOUHOU" ],
@@ -328,7 +331,7 @@
       }
     ],
     "death_function": { "corpse_type": "NO_CORPSE", "message": "" },
-    "delete": { "looks_like": "mon_shadow" },
-    "extend": { "flags": [ "PACIFIST", "SWARMS" ] }
+    "extend": { "flags": [ "PACIFIST", "SWARMS" ] },
+    "looks_like": ""
   }
 ]

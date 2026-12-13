@@ -2,7 +2,6 @@
   {
     "id": "fd_blood2",
     "type": "field_type",
-    "legacy_enum_id": 1,
     "intensity_levels": [ { "name": "blood splatter", "color": "red" }, { "name": "blood stain" }, { "name": "puddle of blood" } ],
     "description_affix": "covered_in",
     "underwater_age_speedup": "3 turns",
@@ -18,7 +17,6 @@
   {
     "id": "fd_blood3",
     "type": "field_type",
-    "legacy_enum_id": 3,
     "intensity_levels": [ { "name": "blood splatters", "color": "red" }, { "name": "blood puddles" }, { "name": "bloody chunks" }, { "name": "bloody gore" } ],
     "description_affix": "covered_in",
     "underwater_age_speedup": "25 minutes",
@@ -45,7 +43,6 @@
   {
     "id": "fd_incendiary2",
     "type": "field_type",
-    "legacy_enum_id": 10,
     "intensity_levels": [
       {
         "name": "small fire",
@@ -73,7 +70,6 @@
   {
     "id": "fd_fangshu",
     "type": "field_type",
-    "legacy_enum_id": 26,
     "intensity_levels": [ { "name": "point", "sym": "·", "light_emitted": 1 } ],
     "priority": 9,
     "phase": "solid",
@@ -83,7 +79,6 @@
   {
     "id": "fd_poison",
     "type": "field_type",
-    "legacy_enum_id": 7,
     "intensity_levels": [
       {
         "name": "poison splatter",
@@ -125,20 +120,17 @@
   {
     "id": "fd_rubble2",
     "type": "field_type",
-    "legacy_enum_id": 11,
     "intensity_levels": [ { "name": "legacy rubble", "sym": "#", "color": "dark_gray" } ],
     "description_affix": "covered_in",
     "half_life": "1 turns",
     "phase": "gas",
     "display_items": false,
     "display_field": true,
-    "looks_like": "f_rubble",
-    "legacy_make_rubble": false
+    "looks_like": "f_rubble"
   },
   {
     "id": "fd_smoke2",
     "type": "field_type",
-    "legacy_enum_id": 12,
     "intensity_levels": [
       { "name": "thin darkness", "sym": "8", "dangerous": true, "translucency": 1 },
       {
@@ -165,7 +157,6 @@
   {
     "id": "fd_web2",
     "type": "field_type",
-    "legacy_enum_id": 5,
     "intensity_levels": [
       {
         "name": "cobwebs",
@@ -193,7 +184,7 @@
       "str_max": 20,
       "sound_vol": 2,
       "sound_fail_vol": 2,
-      "sound": " !",
+      "sound": { "str": " !", "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key." },
       "msg_success": "You brush aside some webs."
     },
     "display_field": true,
@@ -203,7 +194,6 @@
   {
     "id": "fd_web3",
     "type": "field_type",
-    "legacy_enum_id": 5,
     "intensity_levels": [
       {
         "name": "cobwebs",
@@ -231,7 +221,7 @@
       "str_max": 20,
       "sound_vol": 2,
       "sound_fail_vol": 2,
-      "sound": " !",
+      "sound": { "str": " !", "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key." },
       "msg_success": "You brush aside some webs."
     },
     "display_field": true,

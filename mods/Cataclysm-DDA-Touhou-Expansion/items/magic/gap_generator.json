@@ -3,8 +3,7 @@
     "id": "gap_generator",
     "type": "ITEM",
     "name": {
-      "str": "gap generator",
-      "str_pl": "gap generators"
+      "str": "gap generator"
     },
     "description": "A translucent… black blob that bends light inside it.  You feel weirder by having it around.",
     "volume": "900 ml",

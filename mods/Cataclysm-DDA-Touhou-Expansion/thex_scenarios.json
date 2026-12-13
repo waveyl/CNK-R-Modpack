@@ -3,7 +3,10 @@
     "id": "thex_everything",
     "type": "scenario",
     "name": "☯ Touhou mod (Expansion) ☯",
-    "description": "You were walking to some location in Gensokyo, and ended up in the Outside World.  Not only that, but thousands of ri away! This incident seems to be on another whole level.",
+    "description": {
+      "str": "You were walking to some location in Gensokyo, and ended up in the Outside World.  Not only that, but thousands of ri away! This incident seems to be on another whole level.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "points": 0,
     "allowed_locs": [
       "sloc_bridge",

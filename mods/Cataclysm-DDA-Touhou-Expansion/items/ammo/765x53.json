@@ -5,7 +5,10 @@
     "name": {
       "str_sp": "7.65x53mm Arg."
     },
-    "description": "7.65x53mm Arg. ammunition with 154 gr iron (mild steel) core bullet.",
+    "description": {
+      "str": "7.65x53mm Arg. ammunition with 154 gr iron (mild steel) core bullet.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "volume": "9 ml",
     "weight": "22 g",
     "//": "8.61 ml as cylinder",
@@ -50,7 +53,10 @@
       "str_sp": "7.65x53mm Arg. (reloaded)"
     },
     "copy-from": "765x53_arg",
-    "description": "Reloaded 7.92x57mm Arg. ammunition with 153 gr steel core, copper jacket bullet.  This slightly increases penetration at the cost of reduced damage.",
+    "description": {
+      "str": "Reloaded 7.92x57mm Arg. ammunition with 153 gr steel core, copper jacket bullet.  This slightly increases penetration at the cost of reduced damage.",
+      "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+    },
     "material": [
       "brass",
       "copper",

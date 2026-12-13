@@ -114,7 +114,7 @@
     "id": "mon_oni_lesser_1",
     "type": "MONSTER",
     "name": {
-      "str": "oni (lesser)"
+      "str_sp": "oni (lesser)"
     },
     "copy-from": "mon_oni_base",
     "description": "A small, hunch-backed being vaguely reminiscent of a human.  Horned and red-skinned, it's not as weak as it looks, demonstrated by its crude behavior, smashing anything that comes close.",
@@ -188,7 +188,7 @@
     "id": "mon_oni_lesser_2",
     "type": "MONSTER",
     "name": {
-      "str": "oni (lesser)"
+      "str_sp": "oni (lesser)"
     },
     "copy-from": "mon_oni_lesser_1",
     "description": "A small, hunch-backed being vaguely reminiscent of a human.  Horned and blue-skinned, it's not as weak as it looks, demonstrated by the  crude behavior, smashing everything that comes close.",
@@ -198,7 +198,7 @@
     "id": "mon_oni_lesser_3",
     "type": "MONSTER",
     "name": {
-      "str": "oni (lesser)"
+      "str_sp": "oni (lesser)"
     },
     "copy-from": "mon_oni_lesser_1",
     "description": "A small, hunch-backed being vaguely reminiscent of a human.  Horned and black-skinned, it's not as weak as it looks, demonstrated by the  crude behavior, smashing anything that comes close.",
@@ -208,7 +208,7 @@
     "id": "mon_oni_lesser_4",
     "type": "MONSTER",
     "name": {
-      "str": "oni (lesser)"
+      "str_sp": "oni (lesser)"
     },
     "copy-from": "mon_oni_lesser_1",
     "description": "A small, hunch-backed being vaguely reminiscent of a human.  Horned and brown-skinned, it's not as weak as it looks, demonstrated by the  crude behavior, smashing anything that comes close.",
