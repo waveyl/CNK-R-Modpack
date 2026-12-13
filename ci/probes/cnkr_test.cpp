@@ -1,6 +1,8 @@
 // Compiled with the pinned game's own Catch test suite. These are player
 // actions in a disposable world, with no changes to the engine or game data.
 #include <algorithm>
+#include <cstdlib>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -27,9 +29,28 @@
 #include "profession.h"
 #include "talker.h"
 #include "type_id.h"
+#include "worldfactory.h"
+
+TEST_CASE( "cnkr_loaded_mods", "[cnkr]" )
+{
+    // A successful world creation must not silently drop a missing dependency.
+    REQUIRE( world_generator->active_world != nullptr );
+    const auto &active = world_generator->active_world->active_mod_order;
+    const char *expected = std::getenv( "CNKR_MODS" );
+    REQUIRE( expected != nullptr );
+    std::istringstream list( expected );
+    std::string ident;
+    while( std::getline( list, ident, ',' ) ) {
+        CAPTURE( ident );
+        const mod_id id( ident );
+        REQUIRE( id.is_valid() );
+        CHECK( std::find( active.begin(), active.end(), id ) != active.end() );
+    }
+}
 
 TEST_CASE( "cnkr_profession_loadouts", "[cnkr]" )
 {
+    REQUIRE_FALSE( profession::get_all().empty() );
     // Generate real starting items, including nested groups, for both outfits.
     for( const profession &prof : profession::get_all() ) {
         if( prof.src.empty() ) {

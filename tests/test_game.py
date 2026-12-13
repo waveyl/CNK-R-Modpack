@@ -40,6 +40,16 @@ class GameTest(unittest.TestCase):
         with self.assertRaisesRegex(Error, "循环"):
             load_order(self.files)
 
+    def test_quick_world_only_includes_requested_mod_and_dependencies(self):
+        self.files["mods/else/modinfo.json"] = info("unrelated", "dda")
+        plans = list(cases(self.files, "addon"))
+        self.assertEqual(len(plans), 1)
+        self.assertEqual(plans[0][1], ["dda", "optional", "parent", "addon"])
+        self.assertIn("cnkr_loaded_mods", plans[0][2])
+        self.assertNotIn("default_overmap_generation_always_succeeds", plans[0][2])
+        with self.assertRaisesRegex(Error, "找不到"):
+            list(cases(self.files, "missing"))
+
     def test_selected_mod_can_use_its_sibling_without_packaging_it(self):
         folder = fixture(self.root, "parent")
         original = {"mods/selected/modinfo.json": info("selected", "parent")}

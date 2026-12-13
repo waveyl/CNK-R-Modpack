@@ -201,7 +201,7 @@
     "type": "SPELL",
     "name": { "str": "Skinwalker transform" },
     "description": "Subspell to transform into a rabbit skinwalker",
-    "valid_targets": [ "ground" ],
+    "valid_targets": [ "self", "ground" ],
     "effect": "effect_on_condition",
     "effect_str": "EOC_TOUHOU_RABBIT_EMERGES",
     "shape": "blast",

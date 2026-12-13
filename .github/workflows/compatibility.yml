@@ -11,6 +11,10 @@ on:
         description: '实验版号 YYYY-MM-DD-HHMM，留空使用最新发布的实验版'
         type: string
         default: ''
+      mod:
+        description: '快速检查的 Mod ID（例如 NPC_kiritan），留空执行全部联测'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -48,7 +52,9 @@ jobs:
         if: matrix.variant == 'chinese'
         run: uv run --locked modzh build --version "$VERSION"
       - name: Load each mod, build a shared world and test gameplay
-        run: uv run --locked python ci/compatibility.py "$VARIANT"
+        env:
+          SELECTED: ${{ inputs.mod }}
+        run: uv run --locked python ci/compatibility.py "$VARIANT" --mod="$SELECTED"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:

@@ -27,33 +27,46 @@ def package(root: Path, variant: str) -> dict[str, bytes]:
     }
 
 
-def cases(files):
+def cases(files, selected=""):
     """Use MOD_INFO, not directory order, including transitive dependencies."""
     graph = metadata(files)
     order = load_order(files)
-    if any(not re.fullmatch(r"[A-Za-z0-9_.+-]+", name) for name in order):
-        raise Error("测试用 Mod ID 包含不支持的字符")
+    if any(re.search(r"[,\r\n\x00]", name) for name in order):
+        raise Error("游戏 --mods 参数无法表示这个 Mod ID")
+    if selected and selected not in graph:
+        raise Error(f"找不到 MOD_INFO id {selected!r}，可用值为 {', '.join(graph)}")
+
+    # Only package-specific probes need registration. Unfamiliar mods still get
+    # dependency, loadout and world checks with no new configuration.
+    probes = Path(__file__).parent / "probes/cnkr_test.cpp"
+    registered = set(
+        re.findall(r'TEST_CASE\(\s*"(cnkr_[A-Za-z0-9_.+-]+)"', probes.read_text(encoding="utf-8"))
+    )
+
+    def gameplay(ids):
+        return [f"cnkr_{key}" for key in ids if f"cnkr_{key}" in registered]
+
     for index, name in enumerate(k for k in order if k in graph):
+        if selected and selected != name:
+            continue
         required = {name}
         for dep in reversed(order):
             if dep in required:
                 required.update(graph.get(dep, []))
-        yield (
-            f"{index:02}-{name}",
-            ["dda"] + [k for k in order if k in required],
-            ["force_load_game"],
-        )
-    # Custom tests are optional per mod. Register their names in cnkr_test.cpp
-    # following cnkr_<MOD_INFO id>. No separate list of mods is maintained.
-    probes = Path(__file__).parent / "probes/cnkr_test.cpp"
-    source = probes.read_text(encoding="utf-8")
-    tests = [
-        "force_load_game",
-        "cnkr_profession_loadouts",
-        "default_overmap_generation_always_succeeds",
-    ]
-    tests.extend(f"cnkr_{k}" for k in order if f'"cnkr_{k}"' in source)
-    yield "together", ["dda"] + order, tests
+        enabled = ["dda"] + [k for k in order if k in required]
+        tests = ["cnkr_loaded_mods"]
+        if selected:
+            tests += ["cnkr_profession_loadouts", *gameplay(enabled)]
+        safe = re.sub(r"[^\w.+-]", "_", name)
+        yield f"{index:02}-{safe}", enabled, tests
+    if not selected:
+        tests = [
+            "cnkr_loaded_mods",
+            "cnkr_profession_loadouts",
+            "default_overmap_generation_always_succeeds",
+            *gameplay(order),
+        ]
+        yield "together", ["dda"] + order, tests
 
 
 def unpack(kit, runtime, version, revision):
@@ -91,6 +104,7 @@ def run_world(runtime, files, mods, tests, prefix):
                 result = subprocess.run(
                     command,
                     cwd=runtime,
+                    env={**os.environ, "CNKR_MODS": ",".join(mods)},
                     timeout=600,
                     check=False,
                     stdin=subprocess.DEVNULL,
@@ -107,7 +121,9 @@ def run_world(runtime, files, mods, tests, prefix):
                 print((failure.text or failure.get("message", ""))[:1000])
             seen = {case.get("name") for case in suite.iter("testcase")}
             missing = [
-                test for test in tests if not any(name and name.startswith(test) for name in seen)
+                test
+                for test in tests
+                if not any(name and (name == test or name.startswith(test + "/")) for name in seen)
             ]
             if missing:
                 raise Error("缺少测试结果 " + ", ".join(missing))
@@ -121,6 +137,7 @@ def run_world(runtime, files, mods, tests, prefix):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("variant", choices=("original", "chinese"))
+    parser.add_argument("--mod", default="", help="只检查这个 MOD_INFO id 及其依赖")
     args = parser.parse_args()
     root = Path.cwd()
     folder = root / "dist/compatibility"
@@ -132,7 +149,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         runtime = Path(tmp)
         unpack(root / ".cache/kit", runtime, version, revision)
-        for label, mods, tests in cases(files):
+        for label, mods, tests in cases(files, args.mod.strip()):
             record = {"case": label, "mods": mods, "tests": tests, "passed": False}
             try:
                 run_world(runtime, files, mods, tests, folder / label)
@@ -151,7 +168,7 @@ def main():
             for case in records:
                 state = "通过" if case["passed"] else "失败"
                 print(f"- {state} \x60{case['case']}\x60 · {', '.join(case['mods'])}", file=out)
-    if not all(r["passed"] for r in records):
+    if not records or not all(r["passed"] for r in records):
         raise SystemExit(1)
 
 
