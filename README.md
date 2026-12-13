@@ -6,7 +6,18 @@
 
 在 GitHub Releases 选择标注了相应实验版号的测试包，下载 **CNK-R-Modpack.zip**。压缩包包含完整 Mod。将包内 `mods/` 下需要的 Mod 目录复制到游戏的 `data/mods/`，创建世界时按需启用，注意依赖。更新前备份存档，先移走同名旧 Mod，避免残留文件。
 
-仓库刚初始化时没有收录任何 Mod。发布页的 `translations.zip` 和 `report.json` 供维护者复现构建。
+发布页的 `translations.zip` 和 `report.json` 供维护者复现构建。
+
+### 已收录的 Mod
+
+首批原文件和译文快照取自旧项目 [0.I 分支的 d7024bd5b](https://github.com/linonetwo/CDDA-Kenan-Modpack-Chinese/tree/d7024bd5b5c7438fcc2c0638b8af72d9483dd351)。下表列出各 Mod 在游戏中的依赖。导入时尚未在最新实验版实测，适配情况请以对应发布包为准。
+
+| 名称 | 目录 | 游戏 ID | 需要先启用 |
+| --- | --- | --- | --- |
+| 追加 - VOICEROID | [VOICEROID+Ex_mod](mods/VOICEROID+Ex_mod/) | `VOICEROID_mod` | 游戏本体 |
+| 召唤 - NPC VOICEROIDs | [NPC_VOICEROIDs](mods/NPC_VOICEROIDs/) | `NPC_kiritan` | 追加 - VOICEROID |
+| 东方Project职业模组 | [Cataclysm-DDA-Touhou-Mod](mods/Cataclysm-DDA-Touhou-Mod/) | `Touhou` | 游戏本体 |
+| 东方Project职业模组扩展包 | [Cataclysm-DDA-Touhou-Expansion](mods/Cataclysm-DDA-Touhou-Expansion/) | `Touhou_expansion` | 东方Project职业模组 |
 
 ## 给维护者
 
@@ -40,7 +51,7 @@ uv run modzh check --game 'D:\Games\CDDA\cataclysm-tiles.exe'
 
 ### 2. 同步原文与拉取译文
 
-推送到 `main` 且 `mods/` 发生变化时，工作流会自动向平台补充新原文。也可在本地手动执行。令牌只通过环境变量传递，请勿提交。
+配置好 `Translation` 环境的 `PARATRANZ_TOKEN` 后，推送到 `main` 且 `mods/` 发生变化时，工作流会自动向平台补充新原文。未配置令牌时，推送会显示警告并跳过上传。也可在本地手动执行。令牌只通过环境变量传递，请勿提交。
 
 ```nu
 $env.PARATRANZ_TOKEN = (input --suppress-output 'ParaTranz Token > ')

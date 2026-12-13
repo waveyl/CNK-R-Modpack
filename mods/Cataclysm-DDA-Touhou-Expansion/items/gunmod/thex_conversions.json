@@ -1,0 +1,914 @@
+[
+  {
+    "id": "retool_308_dmr",
+    "type": "ITEM",
+    "name": {
+      "str": ".308 Winchester conversion kit (DMR)"
+    },
+    "description": "A complete assembly and barrel, designed to fit .308 Winchester ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "308"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 2700,
+    "//": "Should be 3470 * 0.9 = 3123 but currently 762_51 has a recoil of 3000, so doing that would make it unusable in full auto",
+    "magazine_adaptor": [
+      [
+        "308",
+        [
+          "falbigmag",
+          "falmag",
+          "fal_makeshiftmag",
+          "g3bigmag",
+          "g3mag",
+          "g3_makeshiftmag",
+          "m14mag",
+          "m14smallmag",
+          "m14_makeshiftmag",
+          "scarhbigmag",
+          "scarhmag_30rd",
+          "scarhmag",
+          "scarh_makeshiftmag",
+          "hk417mag_20rd",
+          "hk417mag_10rd",
+          "hk417_makeshiftmag",
+          "ar10mag_20rd",
+          "ar10_makeshiftmag"
+        ]
+      ]
+    ],
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "item_restriction": [
+          "falbigmag",
+          "falmag",
+          "fal_makeshiftmag",
+          "g3bigmag",
+          "g3mag",
+          "g3_makeshiftmag",
+          "m14mag",
+          "m14smallmag",
+          "m14_makeshiftmag",
+          "scarhbigmag",
+          "scarhmag_30rd",
+          "scarhmag",
+          "scarh_makeshiftmag",
+          "hk417mag_20rd",
+          "hk417mag_10rd",
+          "hk417_makeshiftmag",
+          "ar10mag_20rd",
+          "ar10_makeshiftmag"
+        ]
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "m76",
+      "svd",
+      "wa2000",
+      "wa2000_2"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_308_rifle_bolt",
+    "type": "ITEM",
+    "name": {
+      "str": ".308 Winchester conversion kit (rifle, bolt-action)"
+    },
+    "description": "A complete assembly and barrel, designed to fit .308 Winchester ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "308"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 2700,
+    "//": "Should be 3470 * 0.9 = 3123 but currently 762_51 has a recoil of 3000, so doing that would make it unusable in full auto",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "308": 5
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "spanish_m1893"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_308_rifle_semi",
+    "type": "ITEM",
+    "name": {
+      "str": ".308 Winchester conversion kit (rifle, semi-auto)"
+    },
+    "description": "A complete assembly and barrel, designed to fit .308 Winchester ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "308"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 2700,
+    "//": "Should be 3470 * 0.9 = 3123 but currently 762_51 has a recoil of 3000, so doing that would make it unusable in full auto",
+    "magazine_adaptor": [
+      [
+        "308",
+        [
+          "falmag",
+          "fal_makeshiftmag",
+          "g3mag",
+          "g3_makeshiftmag",
+          "m14mag",
+          "m14smallmag",
+          "m14_makeshiftmag",
+          "scarhmag",
+          "scarh_makeshiftmag",
+          "hk417mag_20rd",
+          "hk417mag_10rd",
+          "hk417_makeshiftmag",
+          "ar10mag_20rd",
+          "ar10_makeshiftmag"
+        ]
+      ]
+    ],
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "item_restriction": [
+          "falmag",
+          "fal_makeshiftmag",
+          "g3mag",
+          "g3_makeshiftmag",
+          "m14mag",
+          "m14smallmag",
+          "m14_makeshiftmag",
+          "scarhmag",
+          "scarh_makeshiftmag",
+          "hk417mag_20rd",
+          "hk417mag_10rd",
+          "hk417_makeshiftmag",
+          "ar10mag_20rd",
+          "ar10_makeshiftmag"
+        ]
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "mondragon_m1908"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_3006_dmr",
+    "type": "ITEM",
+    "name": {
+      "str": ".30-06 Springfield conversion kit (DMR)"
+    },
+    "description": "A complete assembly and barrel, designed to fit .30-06 Springfield ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "3006"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 3483,
+    "magazine_adaptor": [
+      [
+        "3006",
+        [
+          "blrmag",
+          "m1918bigmag",
+          "m1918mag"
+        ]
+      ]
+    ],
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "item_restriction": [
+          "blrmag",
+          "m1918bigmag",
+          "m1918mag"
+        ]
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "m76",
+      "svd"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_762R_dmr",
+    "type": "ITEM",
+    "name": {
+      "str": "7.62x54mmR conversion kit (DMR)"
+    },
+    "description": "A complete assembly and barrel, designed to fit 7.62x54mmR ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "762R"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 2385,
+    "//": "Should be 3629 * 0.9 = 3266 but currently 762_54R has a recoil of 2650, so doing that would make it unusable in full auto",
+    "magazine_adaptor": [
+      [
+        "762R",
+        [
+          "pslmag5",
+          "pslmag10"
+        ]
+      ]
+    ],
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "item_restriction": [
+          "pslmag5",
+          "pslmag10"
+        ]
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "m76"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_792x33_rifle_bolt",
+    "type": "ITEM",
+    "name": {
+      "str": "7.92x33mm Kurz conversion kit (rifle, bolt-action)"
+    },
+    "description": "A complete action, designed to fit 7.92x33mm Kurz ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "792x33"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 1718,
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "792x33": 5
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "kar98"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_792x33_fn_fal_semi",
+    "type": "ITEM",
+    "name": {
+      "str": "7.92x33mm Kurz conversion kit for the FN FAL"
+    },
+    "description": "An old, complete FN FAL assembly and barrel, designed to fit 7.92x33mm Kurz ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "792x33"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 1718,
+    "magazine_adaptor": [
+      [
+        "792x33",
+        [
+          "stg44mag25",
+          "stg44mag30"
+        ]
+      ]
+    ],
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "item_restriction": [
+          "stg44mag25",
+          "stg44mag30"
+        ]
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "fn_fal_semi"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_792x57_rifle_bolt",
+    "type": "ITEM",
+    "name": {
+      "str": "7.92x57mm Mauser conversion kit (rifle, bolt-action)"
+    },
+    "description": "A complete assembly and barrel, designed to fit 7.92x57mm Mauser ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "792x57"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 2970,
+    "//": "Set using 792x57_m75 as basis, just because using the original 792x57_sme leaves it too close",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "792x57": 5
+        },
+        "allowed_speedloaders": [
+          "792x57_clip"
+        ]
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "mosin44",
+      "mosin91_30",
+      "ots48",
+      "ots48k",
+      "spanish_m1893"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_792x57_rifle_revolver",
+    "type": "ITEM",
+    "name": {
+      "str": "7.92x57mm Mauser conversion (rifle, revolver)"
+    },
+    "description": "A complete assembly and barrel, designed to fit 7.92x57mm Mauser ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "792x57"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 2970,
+    "//": "Set using 792x57_m75 as basis, just because using the original 792x57_sme leaves it too close",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "792x57": 9
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "pieper_m1893"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_30carbine_ceamm1",
+    "type": "ITEM",
+    "name": {
+      "str": ".30 Carbine conversion kit for the CEAM Mòdele 1"
+    },
+    "description": "A complete CEAM Mòdele 1 assembly and barrel, designed to fit .30 Carbine ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "15 m",
+    "ammo_modifier": [
+      "30carbine"
+    ],
+    "location": "bore",
+    "overwrite_min_cycle_recoil": 900,
+    "//": "Should be 1311 * 0.9 = 1170 but currently 30carbine has a recoil of 1000, so doing that would make it unusable in full auto",
+    "magazine_adaptor": [
+      [
+        "30carbine",
+        [
+          "m1carbinebigmag",
+          "m1carbinemag"
+        ]
+      ]
+    ],
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "item_restriction": [
+          "m1carbinebigmag",
+          "m1carbinemag"
+        ]
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "ceamm1"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_50_anzio20mm",
+    "type": "ITEM",
+    "name": {
+      "str": ".50 BMG conversion kit for the Anzio 20mm rifle"
+    },
+    "description": "A complete Anzio 20mm rifle assembly and barrel, designed to fit .50 BMG ammo.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "20 m",
+    "ammo_modifier": [
+      "50"
+    ],
+    "location": "bore",
+    "magazine_adaptor": [
+      [
+        "50",
+        [
+          "m107a1mag"
+        ]
+      ]
+    ],
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE_WELL",
+        "item_restriction": [
+          "m107a1mag"
+        ]
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        4
+      ]
+    ],
+    "mod_targets": [
+      "anzio20mm"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_thompson_contender_22",
+    "type": "ITEM",
+    "name": {
+      "str": ".22 LR barrel for the Thompson Contender"
+    },
+    "description": "A barrel for the Thompson Contender, designed for the .22 LR caliber.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "2 m",
+    "ammo_modifier": [
+      "22"
+    ],
+    "location": "barrel",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "22": 1
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        3
+      ]
+    ],
+    "mod_targets": [
+      "thompson_contender"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_thompson_contender_3006",
+    "type": "ITEM",
+    "name": {
+      "str": ".30-06 Springfield conversion kit for the Thompson Contender"
+    },
+    "description": "A barrel for the Thompson Contender, designed for the .30-06 Springfield caliber.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "2 m",
+    "ammo_modifier": [
+      "3006"
+    ],
+    "location": "barrel",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "3006": 1
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        3
+      ]
+    ],
+    "mod_targets": [
+      "thompson_contender"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_thompson_contender_357",
+    "type": "ITEM",
+    "name": {
+      "str": ".357 Magnum conversion kit for the Thompson Contender"
+    },
+    "description": "A barrel for the Thompson Contender, designed for the .357 Magnum caliber.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "2 m",
+    "ammo_modifier": [
+      "357mag"
+    ],
+    "location": "barrel",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "357mag": 1
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        3
+      ]
+    ],
+    "mod_targets": [
+      "thompson_contender"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_thompson_contender_44",
+    "type": "ITEM",
+    "name": {
+      "str": ".44 Magnum conversion kit for the Thompson Contender"
+    },
+    "description": "A barrel for the Thompson Contender, designed for the .44 Magnum caliber.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "2 m",
+    "ammo_modifier": [
+      "44"
+    ],
+    "location": "barrel",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "44": 1
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        3
+      ]
+    ],
+    "mod_targets": [
+      "thompson_contender"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_thompson_contender_45",
+    "type": "ITEM",
+    "name": {
+      "str": ".45 Colt conversion kit for the Thompson Contender"
+    },
+    "description": "A barrel for the Thompson Contender, designed for the .45 Colt caliber.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "2 m",
+    "ammo_modifier": [
+      "45colt"
+    ],
+    "location": "barrel",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "45colt": 1
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        3
+      ]
+    ],
+    "mod_targets": [
+      "thompson_contender"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  },
+  {
+    "id": "retool_thompson_contender_4570",
+    "type": "ITEM",
+    "name": {
+      "str": ".45-70 Government conversion kit for the Thompson Contender"
+    },
+    "description": "A barrel for the Thompson Contender, designed for the .45-70 Government caliber.",
+    "volume": "500 ml",
+    "weight": "1000 g",
+    "integral_volume": "0 ml",
+    "integral_weight": "0 g",
+    "price": "50000 cent",
+    "price_postapoc": "1000 cent",
+    "material": [
+      "steel"
+    ],
+    "symbol": ":",
+    "color": "dark_gray",
+    "install_time": "2 m",
+    "ammo_modifier": [
+      "4570"
+    ],
+    "location": "barrel",
+    "pocket_mods": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "4570": 1
+        }
+      }
+    ],
+    "min_skills": [
+      [
+        "weapon",
+        3
+      ]
+    ],
+    "mod_targets": [
+      "thompson_contender"
+    ],
+    "subtypes": [
+      "GUNMOD"
+    ]
+  }
+]
