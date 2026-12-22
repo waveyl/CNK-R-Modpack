@@ -1,0 +1,24 @@
+[
+  {
+    "type": "SPECIES",
+    "id": "SUMMONED_CREATURE",
+    "description": "a summoned monster",
+    "footsteps": "faint whispers.",
+    "anger_triggers": [ "FRIEND_DIED", "FRIEND_ATTACKED", "HURT", "STALK", "PLAYER_CLOSE" ]
+  },
+  {
+    "type": "SPECIES",
+    "//": "This is for a touch of compatibility with Magiclysm.",
+    "id": "DRAGON",
+    "anger_triggers": [ "HURT", "PLAYER_CLOSE", "PLAYER_WEAK", "STALK" ]
+  },
+  {
+    "type": "SPECIES",
+    "id": "FOREST_ELEMENTAL"
+  },
+  {
+    "type": "SPECIES",
+    "id": "EXODII",
+    "description": "a cyborg from another dimension"
+  }
+]

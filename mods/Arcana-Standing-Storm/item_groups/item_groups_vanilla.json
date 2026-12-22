@@ -1,0 +1,330 @@
+[
+  {
+    "id": "church",
+    "copy-from": "church",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        { "item": "book_hexenhammer", "prob": 1 },
+        { "item": "book_scrollcraft", "prob": 1 },
+        { "item": "manual_cleansingflame", "prob": 1 }
+      ]
+    }
+  },
+  {
+    "id": "cathedral_archives",
+    "copy-from": "cathedral_archives",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        {
+          "distribution": [
+            { "item": "book_hexenhammer", "prob": 20 },
+            { "item": "book_scrollcraft", "prob": 10 },
+            { "item": "book_sacrifice", "prob": 5 }
+          ],
+          "prob": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "magic_and_esoteric_books",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "group": "esoteric_books", "prob": 8 }, { "group": "magic_books", "prob": 1 } ] }
+  },
+  {
+    "id": "mansion_books",
+    "copy-from": "mansion_books",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "group": "magic_and_esoteric_books", "prob": 5 } ] }
+  },
+  {
+    "id": "mansion_bookcase",
+    "copy-from": "mansion_bookcase",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": { "groups": [ { "group": "magic_and_esoteric_books", "prob": 5 } ] }
+  },
+  {
+    "id": "exotic_books",
+    "copy-from": "exotic_books",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "group": "magic_books", "prob": 1 } ] }
+  },
+  {
+    "id": "book_martial_rare",
+    "copy-from": "book_martial_rare",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "item": "manual_cleansingflame", "prob": 1 }, { "item": "manual_shrike", "prob": 1 } ] }
+  },
+  {
+    "id": "esoteric_books",
+    "copy-from": "esoteric_books",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "group": "magic_books_beginner", "prob": 1 } ] }
+  },
+  {
+    "id": "mansion_safe",
+    "copy-from": "mansion_safe",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": {
+      "items": [
+        { "group": "magic_consumables", "prob": 15 },
+        { "group": "magic_items", "prob": 10 },
+        { "group": "magic_tools", "prob": 5 },
+        [ "arcanemap", 7 ]
+      ]
+    }
+  },
+  {
+    "id": "cop_evidence",
+    "copy-from": "cop_evidence",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "item": "offering_chalice", "prob": 1 }, { "item": "blood_athame", "prob": 1 } ] }
+  },
+  {
+    "id": "creepy",
+    "copy-from": "creepy",
+    "type": "item_group",
+    "extend": { "items": [ [ "offering_chalice", 5 ], [ "blood_athame", 5 ], [ "dragonblood_mutagen", 1 ] ] }
+  },
+  {
+    "id": "vault",
+    "copy-from": "vault",
+    "type": "item_group",
+    "extend": {
+      "items": [
+        { "group": "magic_books", "prob": 5 },
+        { "group": "autodoc_installation_magitech", "prob": 2 },
+        { "group": "vault_magic_item_stash", "prob": 2 }
+      ]
+    }
+  },
+  {
+    "id": "antique_rare",
+    "copy-from": "antique_rare",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        { "item": "mana_gem", "prob": 1 },
+        { "item": "mana_gem_blood", "prob": 1 },
+        { "item": "mana_gem_dull", "prob": 1 },
+        { "item": "offering_chalice", "prob": 2 },
+        { "item": "blood_athame", "prob": 2 },
+        { "item": "revenant_crown", "prob": 1 },
+        { "item": "gauntlets_necro", "prob": 1 },
+        { "item": "thunder_sigil", "prob": 1 },
+        { "item": "shrike_misericorde", "prob": 1 },
+        { "item": "brooch_iridescent", "prob": 3 }
+      ]
+    }
+  },
+  {
+    "id": "art",
+    "copy-from": "art",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        { "item": "mana_gem", "prob": 1 },
+        { "item": "mana_gem_blood", "prob": 1 },
+        { "item": "mana_gem_dull", "prob": 1 },
+        { "item": "offering_chalice", "prob": 3 },
+        { "item": "revenant_crown", "prob": 3 },
+        { "item": "gauntlets_necro", "prob": 1 },
+        { "item": "thunder_sigil", "prob": 3 },
+        { "item": "amulet_exotic", "prob": 2 },
+        { "item": "brooch_iridescent", "prob": 2 },
+        { "item": "totem_elecresist", "prob": 1 },
+        { "item": "totem_clairvoyance", "prob": 1 },
+        { "item": "totem_insight", "prob": 1 },
+        { "item": "totem_lightning", "prob": 1 }
+      ]
+    }
+  },
+  {
+    "id": "hive_center",
+    "//": "ORPHANED item group",
+    "type": "item_group",
+    "extend": { "items": [ [ "dermatik_sting", 1 ] ] }
+  },
+  {
+    "id": "jewelry_back",
+    "copy-from": "jewelry_back",
+    "type": "item_group",
+    "extend": { "items": [ [ "amulet_exotic", 5 ], [ "brooch_iridescent", 3 ] ] }
+  },
+  {
+    "id": "jewelry_safe",
+    "copy-from": "jewelry_safe",
+    "type": "item_group",
+    "extend": {
+      "items": [
+        [ "mana_gem", 5 ],
+        [ "mana_gem_blood", 5 ],
+        [ "mana_gem_dull", 2 ],
+        [ "totem_elecresist", 5 ],
+        [ "totem_clairvoyance", 5 ],
+        [ "totem_insight", 5 ],
+        [ "totem_lightning", 5 ]
+      ]
+    }
+  },
+  {
+    "id": "my_precious",
+    "copy-from": "my_precious",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        { "item": "book_hexenhammer", "prob": 10 },
+        { "item": "book_sacrifice", "prob": 10 },
+        { "item": "book_bloodmagic", "prob": 10 }
+      ]
+    }
+  },
+  {
+    "id": "swamp_witch",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        { "item": "arcanemap", "prob": 1 },
+        { "group": "magic_tools", "prob": 1 },
+        { "group": "arcana_totem_random", "prob": 5 },
+        { "group": "magic_consumables", "prob": 3 },
+        { "group": "magic_books_postapoc", "prob": 2 }
+      ]
+    }
+  },
+  {
+    "id": "drugdealer",
+    "copy-from": "drugdealer",
+    "type": "item_group",
+    "extend": { "items": [ { "group": "magic_books_postapoc", "prob": 1 } ] }
+  },
+  {
+    "id": "science",
+    "copy-from": "science",
+    "type": "item_group",
+    "extend": {
+      "items": [
+        { "group": "autodoc_installation_magitech", "prob": 5 },
+        { "group": "lab_misc_anomalous_items", "prob": 5 },
+        { "group": "arcana_hunt_random", "prob": 10 },
+        [ "tindalos_whistle", 1 ],
+        [ "spatial_displacer", 1 ]
+      ]
+    }
+  },
+  {
+    "id": "teleport",
+    "copy-from": "teleport",
+    "type": "item_group",
+    "extend": { "items": [ [ "tindalos_whistle", 5 ], [ "recipe_lab_arcana", 7 ] ] }
+  },
+  {
+    "id": "rare",
+    "//": "ORPHANED item group",
+    "type": "item_group",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        { "group": "magic_books_postapoc", "prob": 5 },
+        { "group": "magic_consumables", "prob": 2 },
+        { "group": "magic_tools", "prob": 2 },
+        { "group": "magic_items", "prob": 1 },
+        { "item": "tindalos_whistle", "prob": 10 },
+        { "item": "spatial_displacer", "prob": 5 }
+      ]
+    }
+  },
+  {
+    "id": "museum_misc",
+    "copy-from": "museum_misc",
+    "type": "item_group",
+    "extend": { "items": [ [ "offering_chalice", 1 ], [ "blood_athame", 1 ] ] }
+  },
+  {
+    "id": "museum_primitive",
+    "copy-from": "museum_primitive",
+    "type": "item_group",
+    "extend": { "items": [ [ "totem_cleric", 1 ], [ "totem_agile", 1 ], [ "totem_strength", 1 ], [ "totem_invis", 1 ] ] }
+  },
+  {
+    "id": "tools_robotics",
+    "copy-from": "tools_robotics",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": { "entries": [ { "item": "recipe_lab_arcana", "prob": 2 } ] }
+  },
+  {
+    "id": "guns_energy",
+    "copy-from": "guns_energy",
+    "type": "item_group",
+    "extend": { "items": [ [ "electrothermal_arc_cannon", 3 ], [ "rift_focus_cannon", 2 ] ] }
+  },
+  {
+    "type": "item_group",
+    "id": "roof_holdout",
+    "copy-from": "roof_holdout",
+    "extend": { "items": [ { "group": "magic_books_postapoc", "prob": 5 }, { "group": "arcana_hunt_random", "prob": 15 } ] }
+  },
+  {
+    "type": "item_group",
+    "id": "bunker_basement_books",
+    "copy-from": "bunker_basement_books",
+    "extend": { "items": [ { "group": "magic_books_postapoc", "prob": 10 }, { "group": "arcana_hunt_random", "prob": 15 } ] }
+  },
+  {
+    "type": "item_group",
+    "id": "sc_loot_rare",
+    "copy-from": "sc_loot_rare",
+    "extend": { "items": [ { "group": "magic_books_postapoc", "prob": 15 }, { "group": "arcana_hunt_random", "prob": 20 } ] }
+  },
+  {
+    "id": "standing_stones_accident",
+    "copy-from": "standing_stones_accident",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": { "items": [ { "group": "magic_books", "prob": 10 } ] }
+  },
+  {
+    "type": "item_group",
+    "id": "monparts",
+    "copy-from": "monparts",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "group": "arcana_hunt_random", "prob": 5 } ] }
+  },
+  {
+    "type": "item_group",
+    "id": "ammo_shotgun_reloaded",
+    "copy-from": "ammo_shotgun_reloaded",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "item": "reloaded_shot_00_arcana", "prob": 25 } ] }
+  },
+  {
+    "type": "item_group",
+    "id": "dissection",
+    "copy-from": "dissection",
+    "subtype": "distribution",
+    "extend": { "entries": [ { "group": "autodoc_installation_magitech", "prob": 5 } ] }
+  },
+  {
+    "id": "survivorzed_extra",
+    "copy-from": "survivorzed_extra",
+    "type": "item_group",
+    "extend": { "items": [ [ "triffid_garland", 1 ], [ "amulet_exotic", 1 ], [ "brooch_iridescent", 1 ] ] }
+  }
+]

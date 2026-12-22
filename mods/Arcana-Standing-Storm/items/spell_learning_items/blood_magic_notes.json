@@ -1,0 +1,169 @@
+[
+  {
+    "abstract": "blood_magic_spell_scroll",
+    "looks_like": "spell_scroll",
+    "name": { "str": "Blood Magic Spell Scroll" },
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "category": "manuals",
+    "weight": "1500 g",
+    "volume": "1250 ml",
+    "price": "40 USD",
+    "material": [ "paper" ],
+    "symbol": "?",
+    "color": "white"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_rite_of_sacrifice",
+    "name": { "str": "Sanguine Grimoire: The Rite of Sacrifice", "str_pl": "Sanguine Grimoires: The Rite of Sacrifice" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual creates vitae through the sacrifice of an animal.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_rite_of_sacrifice" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_corrupted_flesh",
+    "name": { "str": "Sanguine Grimoire: Corrupted Flesh", "str_pl": "Sanguine Grimoires: Corrupted Flesh" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual curse's the target's flesh, nearly stopping natural healing and even preventing any occult methods of healing from affecting the target.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_corrupted_flesh" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_surge_adrenaline",
+    "name": { "str": "Sanguine Grimoire: Surge of Fury", "str_pl": "Sanguine Grimoires: Surge of Fury" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual causes a surge of bloodlust that enhances your combat prowess but makes it hard to concentrate on anything but violence.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_surge_adrenaline" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_sacrifice_healing",
+    "name": { "str": "Sanguine Grimoire: Heartblood Revitalization", "str_pl": "Sanguine Grimoires: Heartblood Revitalization" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual allows you to heal your own or another's wounds, after performing the proper sacrifice.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_sacrifice_healing" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_call_bloodwalker",
+    "name": {
+      "str": "Sanguine Grimoire: Calling the Bloody-Handed Walker",
+      "str_pl": "Sanguine Grimoires: Calling the Bloody-Handed Walker"
+    },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual summons a being of animated blood that will savage your enemies.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_call_bloodwalker" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_blood_knives",
+    "name": { "str": "Sanguine Grimoire: Crimson Talons", "str_pl": "Sanguine Grimoires: Crimson Talons" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual transforms spilled blood into deadly weapons, eldritch claws with which you can rend your enemies.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_blood_knives" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_drain_energy",
+    "name": { "str": "Sanguine Grimoire: Enervation", "str_pl": "Sanguine Grimoires: Enervation" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual drains your target's life, restoring your own stamina and sleepiness in the process.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_drain_energy" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_increased_healing",
+    "name": { "str": "Sanguine Grimoire: Carmine Vitality", "str_pl": "Sanguine Grimoires: Carmine Vitality" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual drains your target's life, restoring your own stamina and sleepiness in the process.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_increased_healing" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_mark_summon_fiend",
+    "name": {
+      "str": "Sanguine Grimoire: Calling the Denizens of Below",
+      "str_pl": "Sanguine Grimoires: Calling the Denizens of Below"
+    },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual summons an ashen revenant, a denizen of the Beyond with a hunger for flesh--though whether yours or your enemies', who can say.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_mark_summon_fiend" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_summon_jabberwock",
+    "name": {
+      "str": "Sanguine Grimoire: Fashioning the Flesh-woven Titan",
+      "str_pl": "Sanguine Grimoires: Fashioning the Flesh-woven Titan"
+    },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual weaves blood and flesh together into a titan that will crush those before it.  It requires a significant amount of corpses to create.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_summon_jabberwock" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_blood_teleport",
+    "name": { "str": "Sanguine Grimoire: Traveling the Sanguine Road", "str_pl": "Sanguine Grimoires: Traveling the Sanguine Road" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual allows you to sink into a bloodstain on the ground and emerge from any other nearby bloodstain.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_blood_teleport" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_summon_blood_sword",
+    "name": { "str": "Sanguine Grimoire: Wielding the Bloody Blade", "str_pl": "Sanguine Grimoires: Wielding the Bloody Blade" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual allows you to create a sword made of flowing blood that can pull the blood from your enemies' wounds and occasionally transfer some of their life force to you.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_summon_blood_sword" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_drink_blood",
+    "name": { "str": "Sanguine Grimoire: Vampiric Thirst", "str_pl": "Sanguine Grimoires: Vampiric Thirst" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual allows you to drink blood and gain even more satisfaction and nourishment than from a gourmet meal, though normal food will seem tasteless while it is active.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_drink_blood" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_increase_health",
+    "name": { "str": "Sanguine Grimoire: Bestow Vigor", "str_pl": "Sanguine Grimoires: Bestow Vigor" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual allows you to fill a targe with health and vigor.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_increase_health" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_vitae_to_blood_magic_empowerment",
+    "name": { "str": "Sanguine Grimoire: Every Drop a Jewel", "str_pl": "Sanguine Grimoires: Every Drop a Jewel" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual allows you to draw on the power inherent in vitae to fuel your blood magic.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_vitae_to_blood_magic_empowerment" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "BOOK" ],
+    "copy-from": "blood_magic_spell_scroll",
+    "id": "blood_magic_spell_scroll_arcana_blood_magic_increased_focus",
+    "name": { "str": "Sanguine Grimoire: Serenity Through Suffering", "str_pl": "Sanguine Grimoires: Serenity Through Suffering" },
+    "description": "A grimoire containing the steps and rituals necessary to learn a ritual of blood magic.  This ritual allows you to focus yourself, gaining clarity of thought even, or especially, in the midst of great pain.",
+    "use_action": { "type": "learn_spell", "spells": [ "arcana_blood_magic_increased_focus" ] }
+  }
+]

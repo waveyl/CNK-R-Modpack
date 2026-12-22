@@ -1,0 +1,835 @@
+[
+  {
+    "id": "candle_barrier_aftermath",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "name": { "str": "candle barrier aftermath" },
+    "description": "Workaround so candle barriers do not leave anything behind.  If you find one of these, it's a bug,",
+    "color": "green"
+  },
+  {
+    "id": "silver_glyph",
+    "type": "ITEM",
+    "category": "other",
+    "name": { "str": "silver glyph" },
+    "description": "A silver emblem resembling a 16-pointed star in a circle.  You feel as though it could be a powerful arcane device, but there is no magic in it.  Yet.",
+    "weight": "285 g",
+    "volume": "100 ml",
+    "price": "80 USD",
+    "price_postapoc": "8 USD",
+    "material": [ "silver" ],
+    "symbol": ",",
+    "looks_like": "jade_brooch",
+    "color": "light_gray"
+  },
+  {
+    "type": "ITEM",
+    "id": "CF_golden_scale",
+    "name": { "str": "Golden Scale" },
+    "description": "This is a small piece of soft gold, shaped like an elongated scale or feather.  Markings have been stamped on it, attesting to its weight and purity.  The only other mark of identity is a symbol resembling a cross, its lower half transitioning into the hammer Mjölnir.  Little more than scrap to most people, albeit scrap of a consistent quality.",
+    "//": "Soft, meant to be dismantled when needed.  Faction attitude toward how its used plus little authority to back the currency up magnify how devalued it is compared to lower-carat Robofac coins.",
+    "price": "1200 USD",
+    "price_postapoc": "25 USD",
+    "stackable": true,
+    "weight": "25 g",
+    "to_hit": -3,
+    "color": "yellow",
+    "looks_like": "RobofacCoin",
+    "symbol": "$",
+    "material": [ "gold" ],
+    "volume": "2 ml"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "ARTIFACT" ],
+    "category": "weapons",
+    "id": "bio_kinetic_amplifier_weapon",
+    "name": { "str_sp": "kinetic amplifier" },
+    "weapon_category": [ "ARCANA_ENCHANTED_WEAPONRY" ],
+    "description": "A band of steel slid into place over your knuckles, etched with strange markings.  When used as an unarmed weapon, it can give your strikes the ability to send victims flying, with amplified damage and armor penetration.  Its impacts have a chance of letting loose a blinding flashbang effect, making this weapon a double-edged sword without protection.",
+    "color": "light_gray",
+    "symbol": "{",
+    "material": [ "steel" ],
+    "volume": "250 ml",
+    "weight": "300 g",
+    "melee_damage": { "bash": 24 },
+    "flags": [ "BIONIC_WEAPON", "UNBREAKABLE_MELEE", "TRADER_AVOID" ],
+    "qualities": [ [ "HAMMER", 1 ] ],
+    "techniques": [ "WBLOCK_1", "tec_weapon_kinetic_knockback" ],
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "hit_you_effect": [
+          {
+            "id": "arcana_react_kinetic_amplifier_flashbang",
+            "once_in": 10,
+            "message": "Your kinetic resonates with a blinding flash and thunderous sound!",
+            "npc_message": "%1$s suddenly gives off a blinding flash and thunderous sound!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bloodaxe",
+    "copy-from": "hatchet",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "weapon_category": [ "HAND_AXES", "SHRIKE_WEAPONRY", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "name": { "str": "veinreaver" },
+    "description": "A hatchet with its axehead lightened a bit, stained the dull color of dried blood.  Using it will channel vitae into a nasty explosion, with a considerable blast radius.",
+    "price": "400 USD",
+    "price_postapoc": "60 USD",
+    "symbol": ";",
+    "color": "brown",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_blood_type": 5 } } ],
+    "tool_ammo": "essence_blood_type",
+    "weight": "707 g",
+    "volume": "750 ml",
+    "longest_side": "45 cm",
+    "relative": { "melee_damage": { "bash": -2 } },
+    "use_action": [
+      {
+        "target": "bloodaxe_act",
+        "msg": "You draw upon the axe's energy, and the axehead glows a bright red!",
+        "need_charges": 5,
+        "need_charges_msg": "The axe requires 5 vitae to invoke this power.",
+        "need_wielding": true,
+        "menu_text": "Activate explosive rune",
+        "type": "transform",
+        "ammo_scale": 0
+      }
+    ],
+    "extend": { "flags": [ "NO_SALVAGE", "TRADER_KEEP_EQUIPPED" ] }
+  },
+  {
+    "id": "bloodaxe_act",
+    "//": "Can't use copy-from because qualities refuse to be deleted, causing it to try and chop wood instead of exploding.",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "weapon_category": [ "HAND_AXES", "SHRIKE_WEAPONRY", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "name": { "str": "glowing veinreaver" },
+    "description": "A modified hatchet, the axehead giving off a wicked red glow.  Throwing it might be a smart idea, as you'll have little time to evade its blast.",
+    "weight": "707 g",
+    "volume": "750 ml",
+    "longest_side": "45 cm",
+    "price": "400 USD",
+    "price_postapoc": "60 USD",
+    "melee_damage": { "cold": 8, "cut": 20 },
+    "thrown_damage": [ { "damage_type": "cold", "amount": 23 } ],
+    "material": [ "steel", "wood" ],
+    "symbol": ";",
+    "looks_like": "hatchet",
+    "color": "brown",
+    "turns_per_charge": 1,
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_blood_type": 5 } } ],
+    "tool_ammo": "essence_blood_type",
+    "revert_to": "bloodaxe",
+    "light": 8,
+    "use_action": {
+      "type": "message",
+      "message": "You can't dispel the effect.  Might want to try throwing it instead.",
+      "name": "Activate explosive rune"
+    },
+    "countdown_action": {
+      "type": "explosion",
+      "fields_type": "fd_blood",
+      "fields_radius": 3,
+      "fields_min_intensity": 3,
+      "fields_max_intensity": 3,
+      "explosion": { "power": 625, "distance_factor": 0.45 }
+    },
+    "flags": [ "DURABLE_MELEE", "NONCONDUCTIVE", "NO_SALVAGE", "NO_UNLOAD", "NO_RELOAD", "SPAWN_ACTIVE" ]
+  },
+  {
+    "id": "shrike_misericorde",
+    "looks_like": "rapier",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "weapon_category": [ "FENCING_WEAPONRY", "SHRIKE_WEAPONRY", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "name": { "str": "shrike's misericorde" },
+    "description": "An ornate silver weapon featuring a thin blade and two flintlock barrels built into the guard.  Its strikes inflict victims with a deathly chill.  Activating it will transform it into a more compact form, allowing its user to load and fire it.  Its pistol form will impart a freezing effect on shots fired from it, including otherworldly damage that can bypass mundane armor, though robots and certain supernatural monsters will only suffer the bullet's normal damage.",
+    "weight": "2 kg",
+    "volume": "1500 ml",
+    "longest_side": "90 cm",
+    "price": "1000 USD",
+    "price_postapoc": "50 USD",
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "point", "balance": "good" },
+    "melee_damage": { "cold": 12, "stab": 24 },
+    "material": [ "qt_steel", "silver" ],
+    "symbol": "/",
+    "color": "light_gray",
+    "tool_ammo": [ "flintlock" ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "flintlock": 2 } } ],
+    "techniques": [ "RAPID", "WBLOCK_2", "PRECISE" ],
+    "qualities": [ [ "CUT", 1 ], [ "CUT_FINE", 1 ], [ "BUTCHER", 9 ] ],
+    "flags": [ "DURABLE_MELEE", "SHEATH_SWORD", "NO_SALVAGE", "NO_RELOAD", "NO_UNLOAD" ],
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "hit_you_effect": [
+          {
+            "id": "arcana_react_shrike_misericorde_chill",
+            "once_in": 5,
+            "message": "An unearthly chill radiates from your weapon.",
+            "npc_message": "An unearthly chill radiates from %1$s's weapon."
+          }
+        ]
+      }
+    ],
+    "use_action": {
+      "menu_text": "Fold into pistol mode",
+      "type": "transform",
+      "target": "shrike_misericorde_folded",
+      "msg": "The weapon splinters and compacts, reforming into its pistol form.",
+      "need_wielding": true,
+      "ammo_scale": 0
+    }
+  },
+  {
+    "id": "lichhook",
+    "copy-from": "khopesh",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "name": { "str": "lichhook" },
+    "description": "A curved bronze blade, decorated with silver and honed to an unnaturally sharp edge.  Using it will channel vitae into ensnaring a nearby enemy in venomous tendrils, poisoning them and freezing them in place momentarily.  Robots and other creatures immune to biological damage will not suffer damage from it.",
+    "longest_side": "70 cm",
+    "price": "720 USD",
+    "price_postapoc": "45 USD",
+    "melee_damage": { "bash": 9, "cut": 29 },
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_blood_type": 8 } } ],
+    "charges_per_use": 2,
+    "tool_ammo": "essence_blood_type",
+    "relative": { "weight": "230g" },
+    "use_action": [ { "type": "cast_spell", "spell_id": "arcana_item_lichhook", "no_fail": true, "need_wielding": true, "level": 0 } ],
+    "extend": { "flags": [ "NO_SALVAGE", "SHEATH_SWORD" ], "weapon_category": [ "ARCANA_ENCHANTED_WEAPONRY" ] }
+  },
+  {
+    "id": "verge_meteoric",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "weapon_category": [ "BATONS", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "name": { "str": "meteoric verge" },
+    "description": "A short wooden staff, entirely covered in decorative motifs worked from a symbol of judgment.  The symbol's otherworldly presence is still evident in the twisted, flame-like prongs now entwined around a charm of dark, iridescent metal.  Using it will allow you to smite enemies with lightning, protecting you from electrical harm briefly as well.",
+    "weight": "1585 g",
+    "to_hit": { "grip": "solid", "length": "long", "surface": "any", "balance": "uneven" },
+    "volume": "2500 ml",
+    "longest_side": "60 cm",
+    "//": "Meteoric verge and moonstone scourge require items that did not exist pre-cataclysm.",
+    "price_postapoc": "150 USD",
+    "melee_damage": { "bash": 16, "stab": 4 },
+    "material": [ "steel", "gold" ],
+    "symbol": "/",
+    "looks_like": "i_staff",
+    "color": "yellow",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_type": 10 } } ],
+    "charges_per_use": 2,
+    "tool_ammo": "essence_type",
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "hit_you_effect": [
+          {
+            "id": "arcana_react_symbol_judgment_zap",
+            "once_in": 3,
+            "message": "Sparks leap from your weapon.",
+            "npc_message": "Sparks leap from %1$s's weapon."
+          }
+        ]
+      }
+    ],
+    "use_action": [
+      {
+        "type": "cast_spell",
+        "spell_id": "arcana_item_meteoric_verge_bolt",
+        "no_fail": true,
+        "need_wielding": true,
+        "level": 0
+      }
+    ],
+    "flags": [ "NO_SALVAGE", "MAGIC_FOCUS", "TRADER_KEEP_EQUIPPED", "SHEATH_SPEAR", "DURABLE_MELEE" ]
+  },
+  {
+    "id": "scourge_moonstone",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "symbol": "/",
+    "looks_like": "bullwhip_razor",
+    "color": "dark_gray",
+    "name": { "str": "moonstone scourge" },
+    "description": "A lash modified with razor-sharp slivers of opalescent stone, and silver decoration along the handle.  While relatively effective as a weapon, fueling it with vitae will restore its life-draining properties, and make it a much more deadly weapon.",
+    "weapon_category": [ "WHIPS", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "weight": "3500 g",
+    "volume": "2 L",
+    "price_postapoc": "150 USD",
+    "material": [ "leather", "stone", "silver" ],
+    "flags": [ "REACH_ATTACK", "REACH3", "NO_SALVAGE", "TRADER_KEEP_EQUIPPED", "DURABLE_MELEE" ],
+    "techniques": [ "WHIP_DISARM" ],
+    "melee_damage": { "bash": 3, "cut": 21 },
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_blood_type": 24 } } ],
+    "tool_ammo": "essence_blood_type",
+    "passive_effects": [
+      { "has": "WIELD", "values": [ { "value": "ATTACK_SPEED", "multiply": -0.2 } ] },
+      {
+        "has": "WIELD",
+        "condition": "ACTIVE",
+        "hit_you_effect": [ { "id": "arcana_react_drain_life", "once_in": 5 } ]
+      }
+    ],
+    "use_action": [
+      {
+        "target": "scourge_moonstone_on",
+        "msg": "A wicked resonance flows through the whip, and the spikes of moonstone gain a blood-red luster.",
+        "need_wielding": true,
+        "need_charges": 1,
+        "need_charges_msg": "The lash hungers for blood.",
+        "type": "transform",
+        "ammo_scale": 0
+      }
+    ]
+  },
+  {
+    "id": "scourge_moonstone_on",
+    "copy-from": "scourge_moonstone",
+    "repairs_like": "scourge_moonstone",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "name": { "str": "moonstone scourge (on)", "str_pl": "moonstone scourges (on)" },
+    "description": "A lash modified with razor-sharp slivers of opalescent stone, and silver decoration along the handle.  The stone blades reflect with an eerie red luster, and it seems far more nimble in the hand.",
+    "to_hit": { "grip": "none", "length": "long", "surface": "every", "balance": "uneven" },
+    "turns_per_charge": 25,
+    "extend": { "flags": [ "SPAWN_ACTIVE" ] },
+    "revert_to": "scourge_moonstone",
+    "techniques": [ "RAPID", "SWEEP", "WHIP_DISARM", "SPIN", "WIDE" ],
+    "use_action": [
+      {
+        "target": "scourge_moonstone",
+        "msg": "The wicked energy flowing through the whip fades.",
+        "type": "transform",
+        "ammo_scale": 0
+      }
+    ]
+  },
+  {
+    "id": "moonstone_fang",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "weapon_category": [ "KNIVES", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "name": { "str": "moonstone fang" },
+    "description": "A short, curved spike made of a white opalescent gemstone, richly engraved with swirling serpentine imagery.  Wielding it grant a minor life-draining touch and potentially blind attackers with magic, but it can sicken body and mind.  Activating it will additionally harden the body against cold, draining essence over time.",
+    "weight": "160 g",
+    "volume": "1500 ml",
+    "longest_side": "30 cm",
+    "price_postapoc": "100 USD",
+    "to_hit": { "grip": "weapon", "length": "hand", "surface": "point", "balance": "good" },
+    "melee_damage": { "bash": 3, "stab": 18 },
+    "material": [ "stone" ],
+    "symbol": "/",
+    "looks_like": "small_relic",
+    "repairs_like": "blood_athame",
+    "color": "dark_gray",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_type": 10 } } ],
+    "tool_ammo": "essence_type",
+    "techniques": [ "RAPID", "DEF_DISARM" ],
+    "qualities": [ [ "BUTCHER", 6 ] ],
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "hit_you_effect": [ { "id": "arcana_react_drain_life", "once_in": 5 }, { "id": "arcana_react_moonstone_touch", "once_in": 10 } ],
+        "hit_me_effect": [
+          {
+            "id": "arcana_react_shadowy_shield",
+            "once_in": 5,
+            "message": "Wisps of shadow lash out at %2$s",
+            "npc_message": "Wisps of shadow jump from %1$s to %2$s."
+          }
+        ]
+      },
+      {
+        "has": "WIELD",
+        "condition": "ACTIVE",
+        "incoming_damage_mod": [ { "type": "cold", "multiply": -0.5 } ],
+        "ench_effects": [ { "effect": "cold_ward", "intensity": 1 } ]
+      }
+    ],
+    "use_action": {
+      "target": "moonstone_fang_on",
+      "msg": "The carvings in the stone glow blue for a brief moment, and an uncomfortable warmth spreads through your body.",
+      "need_wielding": true,
+      "need_charges": 1,
+      "need_charges_msg": "Essence shall draw out the fang's protective magic.",
+      "menu_text": "Activate ward against cold",
+      "type": "transform",
+      "ammo_scale": 0
+    },
+    "flags": [ "SHEATH_KNIFE", "TRADER_KEEP_EQUIPPED", "DURABLE_MELEE" ]
+  },
+  {
+    "id": "moonstone_fang_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "copy-from": "moonstone_fang",
+    "repairs_like": "moonstone_fang",
+    "name": { "str": "moonstone fang (on)", "str_pl": "moonstone fangs (on)" },
+    "description": "A short, curved spike made of a white opalescent gemstone, richly engraved with swirling serpentine imagery.  In addition to its life-draining strikes and blinding attackers, it is currently protecting you against the cold.  It can't be released until deactivated, however.",
+    "turns_per_charge": 450,
+    "revert_to": "moonstone_fang",
+    "use_action": {
+      "target": "moonstone_fang",
+      "msg": "The fang's unnatural glow fades, its protective magic with it.",
+      "type": "transform",
+      "ammo_scale": 0
+    },
+    "extend": { "flags": [ "TRADER_AVOID", "NO_UNWIELD", "SPAWN_ACTIVE" ] }
+  },
+  {
+    "id": "veilblade",
+    "looks_like": "zweihander",
+    "copy-from": "zweihander",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "name": { "str": "restored ritual blade" },
+    "description": "A two-handed sword richly engraved with exotic runes, all in scripts not of this world.  Once corrupted and now restored, it can only serve a fragment of its original purpose.  Linger near a portal to collapse it into a form you can harvest quintessence from.  Use \"consume\" to offer power to the Beyond.  It will grant great gifts, but set you down a path you can't return from.  Using \"cast spell\" instead will channel its fuel into a burst of energy, restoring 1500 mana if used on yourself …or, unravel a single nearby enemy for massive damage.",
+    "weight": "2267 g",
+    "volume": "3 L",
+    "longest_side": "140 cm",
+    "//": "Arguably it being restored instead of untainted means it should count as a post-cata item, but the original was pre-cata.",
+    "price": "90000 USD",
+    "price_postapoc": "150 USD",
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "good" },
+    "melee_damage": { "bash": 15, "cut": 41 },
+    "material": [ "qt_steel", "essencemat" ],
+    "symbol": "/",
+    "color": "light_gray",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_pure_type": 10 } } ],
+    "charges_per_use": 1,
+    "tool_ammo": "essence_pure_type",
+    "use_action": [
+      {
+        "type": "consume_drug",
+        "activation_message": "You channel a sliver of essence through the blade, as an offering to the Beyond…",
+        "effects": [ { "id": "arcana_paragon_veilblade_effect", "duration": 5 } ]
+      },
+      {
+        "type": "cast_spell",
+        "spell_id": "arcana_item_ritual_blade_restoration",
+        "no_fail": true,
+        "need_wielding": true,
+        "level": 0
+      }
+    ],
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "values": [ { "value": "INTELLIGENCE", "add": 4 }, { "value": "REGEN_MANA", "multiply": 0.5 } ],
+        "ench_effects": [ { "effect": "arcana_veilblade_halt_portal_storms", "intensity": 1 } ],
+        "intermittent_activation": { "effects": [ { "frequency": "3 minutes", "spell_effects": [ { "id": "arcana_react_veilblade" } ] } ] }
+      },
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "intermittent_activation": { "effects": [ { "frequency": "10 seconds", "spell_effects": [ { "id": "arcana_veilblade_react_mutants" } ] } ] }
+      }
+    ],
+    "techniques": [ "WBLOCK_1", "WIDE", "BRUTAL", "SWEEP" ],
+    "flags": [ "UNBREAKABLE_MELEE", "NO_SALVAGE", "MAGIC_FOCUS", "NONCONDUCTIVE", "SHEATH_SWORD", "TRADER_KEEP_EQUIPPED" ],
+    "extend": { "weapon_category": [ "ARCANA_ENCHANTED_WEAPONRY" ] }
+  },
+  {
+    "id": "sanguine_staff_lifesbane",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "weapon_category": [ "QUARTERSTAVES", "SHRIKE_WEAPONRY", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "name": { "str": "horned staff of life's bane", "str_pl": "horned staves of life's bane" },
+    "description": "A wooden staff topped with a golden cage, enveloping a mass of petrified flesh from which sharp horns have grown.  The counter-argument to the Dragonblood Sacrament.  It draws energy from whatever you strike with it, fueling a protective effect that synergizes with the rituals of the silver athame.  Activating it channels a powerful life-draining beam of energy that blights the land around you.",
+    "weight": "2800 g",
+    "volume": "3 L",
+    "longest_side": "150 cm",
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "any", "balance": "good" },
+    "price_postapoc": "150 USD",
+    "melee_damage": { "bash": 22, "stab": 18 },
+    "material": [ "wood", "bone", "essencemat" ],
+    "symbol": "/",
+    "looks_like": "scourge_staff",
+    "color": "red",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_blood_type": 30 } } ],
+    "charges_per_use": 5,
+    "tool_ammo": "essence_blood_type",
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "mutations": [ "ARCANA_STAFF_EFFECT" ],
+        "hit_you_effect": [ { "id": "arcana_react_sanguine_staff_drain" } ]
+      }
+    ],
+    "use_action": [
+      {
+        "type": "cast_spell",
+        "spell_id": "arcana_item_sanguine_staff_beam",
+        "no_fail": true,
+        "need_wielding": true,
+        "level": 0
+      }
+    ],
+    "flags": [ "NO_SALVAGE", "MAGIC_FOCUS", "SHEATH_SPEAR", "UNBREAKABLE_MELEE" ]
+  },
+  {
+    "id": "stormbringer",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "copy-from": "zweihander",
+    "name": { "str": "cursed blade" },
+    "description": "A two-handed sword made of a dark metal.  It is engraved with unfamiliar symbols, and a single phrase in a script you can actually read: \"neherit asheiri\"  Activating it will grant the wielder a burst of powerful, corruptive, addictive life-draining magic, but you'll be unable to let go of it until the effect wears off.",
+    "material": [ "qt_steel", "essencemat" ],
+    "//": "In this case being cursed basically halves its pre-cataclysm value, as it's no longer useful for what the Keepers used it for, and the Sanguine Order's appropriation of it had a very specific focus.",
+    "weight": "2267 g",
+    "volume": "3 L",
+    "longest_side": "140 cm",
+    "price": "45000 USD",
+    "price_postapoc": "120 USD",
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "good" },
+    "melee_damage": { "bash": 15, "cut": 41 },
+    "color": "dark_gray",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_blood_type": 9 } } ],
+    "tool_ammo": "essence_blood_type",
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ACTIVE",
+        "mutations": [ "ARCANA_BERSERK_EFFECT" ],
+        "values": [ { "value": "STRENGTH", "add": 4 }, { "value": "DEXTERITY", "add": 2 } ],
+        "hit_you_effect": [ { "id": "arcana_react_drain_life_improved" } ],
+        "intermittent_activation": { "effects": [ { "frequency": "3 minutes", "spell_effects": [ { "id": "arcana_react_evil_mimic" } ] } ] },
+        "ench_effects": [ { "effect": "arcana_evil_mimic_active", "intensity": 1 } ]
+      }
+    ],
+    "use_action": [
+      {
+        "target": "stormbringer_on",
+        "msg": "The runes on the blade glow for a moment, the leather wrap of the hilt contorting into winding tendrils that envelop your hand!  You feel a strange bloodlust overtake you!",
+        "need_wielding": true,
+        "need_charges": 9,
+        "need_charges_msg": "Nine motes of blood shall awaken the blade.",
+        "menu_text": "Awaken the dark blade",
+        "type": "transform",
+        "ammo_scale": 0
+      }
+    ],
+    "extend": {
+      "flags": [ "UNBREAKABLE_MELEE", "NO_SALVAGE", "TRADER_KEEP_EQUIPPED" ],
+      "weapon_category": [ "ARCANA_ENCHANTED_WEAPONRY" ]
+    },
+    "delete": { "flags": [ "DURABLE_MELEE", "ALWAYS_TWOHAND" ] }
+  },
+  {
+    "id": "stormbringer_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "category": "weapons",
+    "name": { "str": "cursed blade (on)", "str_pl": "cursed blades (on)" },
+    "description": "A two-handed sword, blade made of a dark metal, engraved with unfamiliar symbols.  You feel as if the blade thirsts for blood, refusing to leave your grasp until it is sated.",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_blood_type": 9 } } ],
+    "turns_per_charge": 200,
+    "tool_ammo": "essence_blood_type",
+    "revert_to": "stormbringer",
+    "revert_msg": "The malevolent energy fades from the cursed blade, returning it to normal.",
+    "weight": "2267 g",
+    "volume": "3 L",
+    "longest_side": "140 cm",
+    "price": "45000 USD",
+    "price_postapoc": "120 USD",
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "good" },
+    "melee_damage": { "bash": 15, "cut": 41, "cold": 10 },
+    "material": [ "qt_steel", "essencemat" ],
+    "symbol": "/",
+    "looks_like": "stormbringer",
+    "repairs_like": "stormbringer",
+    "color": "dark_gray",
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ACTIVE",
+        "mutations": [ "ARCANA_BERSERK_EFFECT" ],
+        "values": [ { "value": "STRENGTH", "add": 4 }, { "value": "DEXTERITY", "add": 2 } ],
+        "hit_you_effect": [ { "id": "arcana_react_drain_life_improved" } ],
+        "intermittent_activation": { "effects": [ { "frequency": "3 minutes", "spell_effects": [ { "id": "arcana_react_evil_mimic" } ] } ] },
+        "ench_effects": [ { "effect": "arcana_evil_mimic_active", "intensity": 1 } ]
+      }
+    ],
+    "techniques": [ "WBLOCK_1", "WIDE", "BRUTAL", "SWEEP", "tec_weapon_stormbringer_slash" ],
+    "flags": [ "UNBREAKABLE_MELEE", "NO_SALVAGE", "NO_UNWIELD", "NO_UNLOAD", "NO_RELOAD", "TRADER_KEEP_EQUIPPED", "SPAWN_ACTIVE" ],
+    "weapon_category": [ "GREAT_SWORDS", "ARCANA_ENCHANTED_WEAPONRY" ]
+  },
+  {
+    "id": "sun_sword",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "copy-from": "qt_arming_sword",
+    "weapon_category": [ "MEDIUM_SWORDS", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "name": { "str": "incorruptible sword" },
+    "//": "Stats are a blend of the available swords you can use to make it, same deal as the mantle of shadows.",
+    "description": "This is some manner of sword, decorated with a golden cross motif worked into the blade.  When powered by consecrated magical essence, it has the power to cut through darkness itself.",
+    "weight": "1360 g",
+    "volume": "2 L",
+    "longest_side": "95 cm",
+    "price": "1500 USD",
+    "price_postapoc": "75 USD",
+    "to_hit": { "grip": "weapon", "length": "long", "surface": "line", "balance": "good" },
+    "melee_damage": { "bash": 6, "cut": 35 },
+    "material": [ { "type": "qt_steel", "portion": 25 }, { "type": "gold" } ],
+    "symbol": "/",
+    "looks_like": "arming_sword",
+    "color": "yellow",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_dull_type": 20 } } ],
+    "tool_ammo": "essence_dull_type",
+    "qualities": [ [ "CUT", 1 ], [ "BUTCHER", 10 ] ],
+    "techniques": [ "WBLOCK_2" ],
+    "use_action": [
+      {
+        "target": "sun_sword_on",
+        "msg": "The blade gives off a brilliant glow and bursts into flames as you invoke its power!",
+        "need_charges": 1,
+        "need_charges_msg": "The sword needs energy to serve its purpose.",
+        "menu_text": "Awaken the holy blade",
+        "type": "transform",
+        "ammo_scale": 0
+      }
+    ],
+    "flags": [ "DURABLE_MELEE", "SHEATH_SWORD", "NO_SALVAGE", "TRADER_KEEP_EQUIPPED" ]
+  },
+  {
+    "id": "sun_sword_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "copy-from": "sun_sword",
+    "repairs_like": "sun_sword",
+    "category": "weapons",
+    "name": { "str": "incorruptible sword (on)", "str_pl": "incorruptible swords (on)" },
+    "description": "This is some manner of sword, decorated with a golden cross motif worked into the blade.  The blade is giving off an intense white light, and searing heat.",
+    "turns_per_charge": 50,
+    "revert_to": "sun_sword",
+    "techniques": [ "WBLOCK_2", "tec_weapon_incorruptible_slash" ],
+    "light": 240,
+    "use_action": [
+      { "type": "firestarter", "moves": 30 },
+      {
+        "menu_text": "Turn off",
+        "type": "transform",
+        "msg": "The sword's radiance fades.",
+        "target": "sun_sword",
+        "ammo_scale": 0
+      }
+    ],
+    "melee_damage": { "bash": 6, "cut": 35, "heat": 10 },
+    "extend": { "flags": [ "FIRE", "CHARGEDIM", "FLAMING", "NONCONDUCTIVE", "SPAWN_ACTIVE" ] },
+    "delete": { "flags": [ "SHEATH_SWORD" ] }
+  },
+  {
+    "id": "hexenhammer",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "copy-from": "warhammer",
+    "name": { "str": "hammer of the hunter", "str_pl": "hammers of the hunter" },
+    "description": "A warhammer inlaid with silver, engraved with religious invocations in an archaic form of Latin.  Many magical items can be purified with this item.  It can be used to channel consecrated essence into a stunning flash.  Though using it is a double-edged sword, it will have further effects on creatures of darkness.",
+    "price": "800 USD",
+    "price_postapoc": "45 USD",
+    "material": [ { "type": "steel", "portion": 25 }, { "type": "wood", "portion": 25 }, { "type": "silver", "portion": 2 } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_dull_type": 3 } } ],
+    "charges_per_use": 3,
+    "tool_ammo": "essence_dull_type",
+    "use_action": [ { "type": "cast_spell", "spell_id": "arcana_item_hammerzeit", "no_fail": true, "need_wielding": true, "level": 0 } ],
+    "relative": { "weight": "360 g", "melee_damage": { "bash": 2 } },
+    "extend": { "flags": [ "NO_SALVAGE" ], "weapon_category": [ "ARCANA_ENCHANTED_WEAPONRY" ] }
+  },
+  {
+    "id": "lucern_hexenhammer",
+    "sub": "hexenhammer",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "copy-from": "lucern_hammer",
+    "name": { "str": "luminous hammer" },
+    "description": "A mighty lucerne hammer, decorated with archaic Latin engravings and silver counterbalancing to make it more usable at close range.  Many magical items can be purified with this item.  Activating it can be used to create a powerful flash, capable of searing anyone in range.  Though the user will not take damage from it, they will still be blinded if lacking protection.",
+    "price": "1200 USD",
+    "price_postapoc": "120 USD",
+    "material": [ { "type": "steel", "portion": 25 }, { "type": "wood", "portion": 25 }, { "type": "silver", "portion": 2 } ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_dull_type": 10 } } ],
+    "charges_per_use": 10,
+    "tool_ammo": "essence_dull_type",
+    "use_action": [
+      {
+        "type": "cast_spell",
+        "spell_id": "arcana_item_hammerzeit_greater",
+        "no_fail": true,
+        "need_wielding": true,
+        "level": 0
+      }
+    ],
+    "//": "Designed to be compatible with Via Gladium et Malleo, so the silver decoration is on the other end to shift the center of balance.  No damage bonus from the extra weight, but also no 0.7x melee damage from POLEARM flag.",
+    "relative": { "weight": "450 g" },
+    "extend": { "flags": [ "NO_SALVAGE" ], "weapon_category": [ "POLEARMS", "ARCANA_ENCHANTED_WEAPONRY" ] },
+    "delete": { "flags": [ "ALWAYS_TWOHAND", "POLEARM" ] }
+  },
+  {
+    "id": "spear_pestilence",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "copy-from": "spear_wood",
+    "category": "weapons",
+    "name": { "str": "spear of pestilence", "str_pl": "spears of pestilence" },
+    "description": "A stout wooden spear with a wickedly-sharped point, decorated with elaborate patterns of rune-carved chitin.  Using it will poison nearby enemies and temporarily summon mutant vermin to aid you, as well as making movement over natural terrain easier.",
+    "price": "1200 USD",
+    "price_postapoc": "35 USD",
+    "material": [ "wood", "chitin" ],
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_natural_type": 9 } } ],
+    "charges_per_use": 1,
+    "tool_ammo": "essence_natural_type",
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "hit_you_effect": [
+          {
+            "id": "arcana_react_spear_pestilence_poison",
+            "once_in": 3,
+            "message": "The air around your spear wavers with ethereal force.",
+            "npc_message": "The air around %1$s wavers with ethereal force."
+          }
+        ]
+      },
+      {
+        "has": "WIELD",
+        "condition": {
+          "or": [
+            { "u_is_on_terrain_with_flag": "PLOWABLE" },
+            { "u_is_on_terrain_with_flag": "YOUNG" },
+            { "u_is_on_terrain_with_flag": "SHRUB" }
+          ]
+        },
+        "values": [ { "value": "MOVE_COST", "multiply": -0.1 } ]
+      }
+    ],
+    "use_action": [ { "type": "cast_spell", "spell_id": "arcana_item_pestilence", "no_fail": true, "need_wielding": true, "level": 0 } ],
+    "relative": { "melee_damage": { "bash": 2 } },
+    "extend": {
+      "flags": [ "NO_SALVAGE", "MAGIC_FOCUS", "TRADER_KEEP_EQUIPPED", "DURABLE_MELEE" ],
+      "weapon_category": [ "ARCANA_ENCHANTED_WEAPONRY" ]
+    }
+  },
+  {
+    "id": "blood_athame",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "weapons",
+    "weapon_category": [ "KNIVES", "ARCANA_ENCHANTED_WEAPONRY" ],
+    "name": { "str": "silver athame" },
+    "description": "An ornate silver dagger, seemingly made for ritual purposes.  It seems sharper than silver has any right to be.  It can be used to perform a ritual converting your life force into vitae.  Doing so will take 5 minutes, inflicting blood loss and damage at the end, as well as potential consequences if overused…",
+    "weight": "1302 g",
+    "volume": "750 ml",
+    "longest_side": "50 cm",
+    "price": "240 USD",
+    "price_postapoc": "20 USD",
+    "to_hit": { "grip": "solid", "length": "hand", "surface": "line", "balance": "neutral" },
+    "melee_damage": { "bash": 3, "stab": 16 },
+    "material": [ "silver" ],
+    "symbol": "/",
+    "looks_like": "knife_butcher",
+    "color": "red",
+    "techniques": [ "WBLOCK_1", "RAPID" ],
+    "qualities": [ [ "CUT", 1 ], [ "CUT_FINE", 2 ], [ "BUTCHER", 15 ] ],
+    "use_action": [
+      {
+        "type": "cast_spell",
+        "spell_id": "arcana_item_athame_sanguine_art",
+        "no_fail": true,
+        "need_wielding": true,
+        "level": 0
+      }
+    ],
+    "flags": [ "SHEATH_KNIFE" ]
+  },
+  {
+    "type": "ITEM",
+    "id": "teeth_macuahuitl",
+    "name": { "str": "teeth-bladed macuahuitl" },
+    "copy-from": "teeth_macuahuitl",
+    "melee_damage": { "bash": 16, "cut": 30 }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARTIFACT" ],
+    "id": "briarwitch_flint_knife",
+    "name": { "str": "sapwood knife", "str_pl": "sapwood knives" },
+    "copy-from": "primitive_knife",
+    "description": "A sharpened stone set into a hollowed handle.  It looks primitive at first, but on closer inspection you see that some sort of sap has been used to help to affix the blade to the handle and the blade is much sharper than its stone construction would indicate.  While wielding it your blood also flows like sap, slowing any bleeding you suffer from, and when activated, strikes can cause sticky sap to spread from your enemies wounds or, if they are one of the walking dead and on natural ground, entangle them.",
+    "qualities": [ [ "CUT", 2 ], [ "BUTCHER", 15 ] ],
+    "melee_damage": { "bash": 2, "stab": 8 },
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_natural_type": 25 } } ],
+    "passive_effects": [
+      {
+        "has": "WIELD",
+        "condition": "ALWAYS",
+        "ench_effects": [ { "effect": "effect_briarwitch_slow_bleeding", "intensity": 1 } ]
+      },
+      {
+        "has": "WIELD",
+        "condition": "ACTIVE",
+        "incoming_damage_mod": [ { "type": "cold", "multiply": -0.5 } ],
+        "ench_effects": [ { "effect": "cold_ward", "intensity": 1 } ]
+      }
+    ],
+    "use_action": [
+      {
+        "target": "briarwitch_flint_knife_on",
+        "msg": "The sap flows over the stone blade.",
+        "need_charges": 1,
+        "need_charges_msg": "The blade is inert.",
+        "menu_text": "Awaken the sapwood blade",
+        "type": "transform",
+        "ammo_scale": 0
+      }
+    ],
+    "extend": { "flags": [ "DURABLE_MELEE", "MAGIC_FOCUS" ] }
+  },
+  {
+    "id": "briarwitch_flint_knife_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "copy-from": "briarwitch_flint_knife",
+    "repairs_like": "briarwitch_flint_knife",
+    "category": "weapons",
+    "name": { "str": "sapwood knife (on)", "str_pl": "sapwood knives (on)" },
+    "description": "A sharpened stone set into a hollowed handle.  It looks primitive at first, but on closer inspection you see that some sort of sap has been used to help to affix the blade to the handle and the blade is much sharper than its stone construction would indicate.  While wielding it your blood also flows like sap, slowing any bleeding you suffer from, and now that it's activated, strikes can cause sticky sap to spread from your enemies wounds or, if they are one of the walking dead and on natural ground, entangle them.",
+    "turns_per_charge": 150,
+    "revert_to": "briarwitch_flint_knife",
+    "melee_damage": { "bash": 2, "stab": 15 },
+    "techniques": [ "tec_weapon_briarwitch_knife_entangling", "tec_weapon_briarwitch_knife_sap" ],
+    "use_action": [
+      {
+        "menu_text": "Quiet the sapwood blade",
+        "type": "transform",
+        "msg": "The sap evaporates from the blade.",
+        "target": "briarwitch_flint_knife",
+        "ammo_scale": 0
+      }
+    ],
+    "extend": { "flags": [ "SPAWN_ACTIVE" ] }
+  }
+]

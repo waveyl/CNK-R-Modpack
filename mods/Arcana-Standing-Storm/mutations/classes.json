@@ -1,0 +1,75 @@
+[
+  {
+    "type": "mutation",
+    "id": "PATTERN_SORCERY",
+    "name": { "str": "Pattern Sorcery" },
+    "points": 0,
+    "description": "Through long struggle you have mastered the art of sorcery.",
+    "valid": false,
+    "flags": [ "ATTUNEMENT" ]
+  },
+  {
+    "type": "mutation",
+    "id": "VEIL_PARAGON_SORCERY",
+    "name": { "str": "Arcane Blessing" },
+    "points": 0,
+    "description": "He From Beyond the Veil has given you his blessings, allowing you to wield unfathomable powers.",
+    "flags": [ "ATTUNEMENT" ]
+  },
+  {
+    "type": "mutation",
+    "id": "ARCANA_BLOOD_MAGIC",
+    "name": { "str": "Blood Magic" },
+    "points": 0,
+    "description": "You have learned of the power inherent in blood and can draw it out to wield magic.",
+    "flags": [ "ATTUNEMENT" ]
+  },
+  {
+    "type": "mutation",
+    "id": "ARCANA_NO_BLOOD_MAGIC",
+    "name": { "str": "No Blood Magic" },
+    "points": 0,
+    "description": {
+      "str": "You have DEFINITELY NOT learned of the power inherent in blood and CANNOT draw it out to wield magic. Should not be visible.",
+      "//NOLINT(cata-text-style)": "Preserve upstream spacing for ParaTranz keys."
+    },
+    "player_display": false,
+    "cancels": [ "ARCANA_BLOOD_MAGIC" ]
+  },
+  {
+    "type": "mutation",
+    "id": "ARCANA_SUMMONING",
+    "name": { "str": "Evocation" },
+    "points": 0,
+    "description": "You have learned how to call beings from the Beyond and bind them to your service.",
+    "flags": [ "ATTUNEMENT" ]
+  },
+  {
+    "type": "mutation",
+    "id": "ARCANA_NO_SUMMONING",
+    "name": { "str": "No Evocation" },
+    "points": 0,
+    "description": {
+      "str": "You have DEFINITELY NOT learned how to call beings from the Beyond and bind them to your service. Should not be visible.",
+      "//NOLINT(cata-text-style)": "Preserve upstream spacing for ParaTranz keys."
+    },
+    "player_display": false,
+    "cancels": [ "ARCANA_SUMMONING" ]
+  },
+  {
+    "type": "mutation",
+    "id": "ARCANA_SANGUINE_MARKS",
+    "name": { "str": "Sanguine Marks" },
+    "points": 0,
+    "description": "You have a greater power in your blood, no longer fueled by pain or death but rather by the blood itself.",
+    "flags": [ "ATTUNEMENT" ]
+  },
+  {
+    "type": "mutation",
+    "id": "ARCANA_BRIARWITCH",
+    "name": { "str": "Briarwitchery" },
+    "points": 0,
+    "description": "You serve the Green.  Before humanity, before the animals, there was the Green, and its ancient power is yours to draw on.",
+    "flags": [ "ATTUNEMENT" ]
+  }
+]

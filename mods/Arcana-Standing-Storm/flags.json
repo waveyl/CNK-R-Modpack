@@ -1,0 +1,47 @@
+[
+  {
+    "id": "arcana_birchbark_weave",
+    "type": "json_flag",
+    "info": "This gear has been altered by druidic magic, increasing its <good>protection</good>."
+  },
+  {
+    "id": "arcana_tanbark_weave",
+    "type": "json_flag",
+    "info": "This gear has been altered by druidic magic, increasing its <good>acid and fire resistance</good>, and reducing its <info>warmth</info>."
+  },
+  {
+    "id": "arcana_willowbark_weave",
+    "type": "json_flag",
+    "info": "This gear has been altered by druidic magic, reducing its <good>encumbrance</good>."
+  },
+  {
+    "id": "NO_ARCANA_MAGIC",
+    "type": "json_flag",
+    "info": "Prevents you from using any Arcana magic."
+  },
+  {
+    "id": "NO_ARCANA_SUMMONING",
+    "type": "json_flag",
+    "info": "Prevents you from summonming any monsters."
+  },
+  {
+    "id": "NO_ARCANA_BLOOD_MAGIC",
+    "type": "json_flag",
+    "info": "Prevents you from using any blood magic."
+  },
+  {
+    "id": "NO_ARCANA_SANGUINE_MARKS",
+    "type": "json_flag",
+    "info": "Prevents you from using any sanguine marks."
+  },
+  {
+    "id": "NO_ARCANA_BRIARWITCHERY",
+    "type": "json_flag",
+    "info": "Prevents you from using briarwitchery."
+  },
+  {
+    "id": "MAGIC_USER",
+    "type": "monster_flag",
+    "//": "A monster that uses a lot of magic, for detection magic purposes."
+  }
+]

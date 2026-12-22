@@ -1,0 +1,40 @@
+[
+  {
+    "type": "profession",
+    "id": "arcanist_operator",
+    "copy-from": "arcanist_operator",
+    "description": "You have embraced modern technology and mystical power alike, armed and augmented to investigate anomalies, procure artifacts, and help ensure the arcane stayed hidden from everyday life.  Once of the Cleansing Flame, whether you went rogue or still honor their ideals, you must use what you've learned to survive.",
+    "spells": [ { "id": "arcana_magic_capacitance", "level": 1 } ],
+    "CBMs": [
+      "bio_targeting",
+      "bio_cqb",
+      "bio_shotgun",
+      "bio_blade",
+      "bio_carbon",
+      "bio_night_vision",
+      "bio_lockpick",
+      "bio_fingerhack",
+      "bio_ups",
+      "bio_metabolics",
+      "bio_essence_surge_cell",
+      "bio_power_storage_mkII"
+    ]
+  },
+  {
+    "type": "profession",
+    "id": "arcanist_purifier",
+    "copy-from": "arcanist_purifier",
+    "spells": [ { "id": "arcana_magic_capacitance", "level": 1 } ],
+    "CBMs": [
+      "bio_lockpick",
+      "bio_fingerhack",
+      "bio_ups",
+      "bio_flashlight",
+      "bio_tools",
+      "bio_batteries",
+      "bio_watch",
+      "bio_life_sign_suppression",
+      "bio_power_storage_mkII"
+    ]
+  }
+]

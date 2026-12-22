@@ -1,0 +1,54 @@
+[
+  {
+    "type": "MONSTER_FACTION",
+    "name": "moruboru",
+    "friendly": [ "nether", "triffid", "the_green" ]
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "archon",
+    "friendly": [ "nether", "cult" ]
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "nether",
+    "friendly": [ "slime", "cult", "moruboru", "archon" ]
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "cult",
+    "base_faction": "zombie",
+    "neutral": [ "nether" ],
+    "friendly": [ "archon" ]
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "triffid",
+    "base_faction": "plant",
+    "friendly": [ "moruboru" ],
+    "neutral": [ "the_green" ]
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "mi-go",
+    "copy-from": "mi-go",
+    "base_faction": "nether",
+    "friendly": [ "mi-go_summon" ],
+    "neutral": [ "fish", "yrax", "small_animal", "slime", "passive_machine" ],
+    "by_mood": [ "nether" ],
+    "hate": [ "zombie", "triffid", "fungus", "exodii", "isolated_artisans" ]
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "mi-go_summon",
+    "base_faction": "nether",
+    "friendly": [ "mi-go" ]
+  },
+  {
+    "type": "MONSTER_FACTION",
+    "name": "the_green",
+    "base_faction": "plant",
+    "friendly": [ "triffid", "moruboru" ],
+    "hate": [ "zombie", "fungus" ]
+  }
+]

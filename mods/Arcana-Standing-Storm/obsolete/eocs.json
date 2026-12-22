@@ -1,0 +1,63 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_SPELL_OBSOLETER",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "effect": [
+      { "math": [ "u_spell_level('arcana_magic_temporal_aura') = -1" ] },
+      { "math": [ "u_spell_level('arcana_magic_summon_giant_centipedes') = -1" ] },
+      { "math": [ "u_spell_level('arcana_magic_summon_shadow') = -1" ] },
+      { "math": [ "u_spell_level('arcana_magic_dark_lance') = -1" ] },
+      { "math": [ "u_spell_level('arcana_magic_summon_shadow_snake') = -1" ] },
+      { "math": [ "u_spell_level('arcana_magic_summon_skeletal_dog') = -1" ] },
+      { "math": [ "u_spell_level('arcana_magic_conjure_acid') = -1" ] },
+      { "math": [ "u_spell_level('arcana_mark_summon_dark_wyrm') = -1" ] },
+      { "math": [ "u_spell_level('arcana_magic_healing') = -1" ] },
+      { "math": [ "u_spell_level('arcana_mark_summon_jabberwock') = -1" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_SANGUINE_MARK_SPELL_OBSOLETER",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "condition": { "not": { "u_has_trait": "ARCANA_SANGUINE_MARKS" } },
+    "effect": [
+      { "math": [ "u_spell_level('arcana_mark_revenant_blood') = -1" ] },
+      { "math": [ "u_spell_level('arcana_mark_elemental_sign') = -1" ] },
+      { "math": [ "u_spell_level('arcana_mark_malevolent_gaze') = -1" ] },
+      { "math": [ "u_spell_level('arcana_mark_might') = -1" ] },
+      { "math": [ "u_spell_level('arcana_mark_surge_adrenaline') = -1" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_DRAGONBLOOD_LOAD_GIVE_MAGIC_TYPE",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "//": "Remove after 0.J",
+    "condition": { "math": [ "u_spell_count('school': 'ARCANA_SANGUINE_MARKS') >= 1" ] },
+    "effect": [ { "u_add_trait": "ARCANA_SANGUINE_MARKS" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_UPDATE_MAGIC_SKILL",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "//": "Remove after 0.J",
+    "condition": { "math": [ "u_arcana_magic_skills_updated != 1" ] },
+    "effect": [
+      { "math": [ "u_arcana_magic_skills_updated = 1" ] },
+      { "math": [ "u_skill('arcana_casting_skill') = u_skill('magic')" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_UPDATE_MAGIC_SKILL_GAME_BEGIN",
+    "eoc_type": "EVENT",
+    "required_event": "game_start",
+    "//": "Remove after 0.J",
+    "effect": [ { "math": [ "u_arcana_magic_skills_updated = 1" ] } ]
+  }
+]

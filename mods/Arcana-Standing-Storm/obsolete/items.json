@@ -1,0 +1,413 @@
+[
+  {
+    "id": "halo_phase_shield",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "sunstone halo" },
+    "description": "A strange radiance permeating your body, repelling nearby attackers away from you.",
+    "color": "dark_gray",
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": "ALWAYS",
+        "hit_me_effect": [
+          {
+            "id": "arcana_react_phase_shield",
+            "once_in": 10,
+            "message": "%2$s is suddenly forced back!",
+            "npc_message": "%2$s is suddenly forced away from %1$s!"
+          }
+        ]
+      }
+    ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  },
+  {
+    "id": "halo_draconic_might",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "aura of dragon's blood", "str_pl": "auras of dragon's blood" },
+    "description": "A strange radiance permeating your body, increasing your strength and reducing physical damage.",
+    "color": "dark_gray",
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": "ALWAYS",
+        "incoming_damage_mod": [
+          { "type": "bash", "add": -10 },
+          { "type": "cut", "add": -20 },
+          { "type": "stab", "add": -15 },
+          { "type": "bullet", "add": -15 }
+        ],
+        "values": [ { "value": "STRENGTH", "add": 5 } ]
+      }
+    ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  },
+  {
+    "id": "halo_clairvoyance",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "ivory halo" },
+    "description": "A strange radiance permeating your body, granting you sight beyond sight.",
+    "color": "magenta",
+    "passive_effects": [ { "has": "WORN", "condition": "ALWAYS", "mutations": [ "ARCANA_CLAIRVOYANCE_LESSER" ] } ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  },
+  {
+    "id": "halo_drainlife",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "horned halo" },
+    "description": "A strange radiance permeating your body, granting you a life-draining touch.",
+    "color": "dark_gray",
+    "passive_effects": [ { "has": "WORN", "condition": "ALWAYS", "hit_you_effect": [ { "id": "arcana_react_drain_life" } ] } ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  },
+  {
+    "id": "halo_fadedaura",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "faded halo" },
+    "description": "A strange radiance permeating your body, hiding your aura from otherworldly creatures in exchange for being more visible to wildlife and the undead.",
+    "color": "white",
+    "passive_effects": [ { "has": "WORN", "condition": "ALWAYS", "mutations": [ "ARCANA_TRANSCENDANT_AURA" ] } ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  },
+  {
+    "id": "halo_shadowsnakes",
+    "//": "ID retained for simplicity.",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "obsidian halo" },
+    "description": "A strange radiance permeating your body, blinding attackers with otherworldly magic.",
+    "color": "dark_gray",
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": "ALWAYS",
+        "hit_me_effect": [
+          {
+            "id": "arcana_react_shadowy_shield",
+            "message": "Wisps of shadow lash out at %2$s",
+            "npc_message": "Wisps of shadow jump from %1$s to %2$s."
+          }
+        ]
+      }
+    ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  },
+  {
+    "id": "summon_flaming_eye",
+    "type": "ITEM",
+    "copy-from": "leaves",
+    "name": { "str": "obsolete item" },
+    "description": "This item is obsolete and does nothing.",
+    "color": "magenta"
+  },
+  {
+    "id": "somen_clairvoyance_xl",
+    "repairs_like": "somen_clairvoyance",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR", "ARTIFACT" ],
+    "category": "armor",
+    "name": { "str": "hunter's visor" },
+    "description": "A half-mask covering the top half of the face, made of iron decorated with other metal.  Loose-fitting and designed with mutant anatomy in mind, and to be worn over other items.  Fueling it with consecrated essence will grant the wearer clairvoyance within a limited range and protection from bright flashes, but blind you to anything beyond its effect.",
+    "weight": "500 g",
+    "volume": "750 ml",
+    "price": "210 USD",
+    "price_postapoc": "40 USD",
+    "material": [ "iron", "copper", "leather" ],
+    "symbol": "[",
+    "looks_like": "mask_bal",
+    "color": "light_red",
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "essence_dull_type": 24 } } ],
+    "charges_per_use": 1,
+    "tool_ammo": "essence_dull_type",
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": "ACTIVE",
+        "special_vision": [
+          {
+            "condition": {
+              "or": [
+                { "npc_has_species": "NETHER" },
+                { "npc_has_species": "NETHER_BURROWING" },
+                { "npc_has_species": "NETHER_EMANATION" },
+                { "npc_has_species": "FOREST_ELEMENTAL" },
+                { "npc_has_species": "PLANT" },
+                { "npc_has_species": "FUNGUS" }
+              ]
+            },
+            "distance": 25,
+            "ignores_aiming_cone": true,
+            "descriptions": [ { "id": "nether_creature_sense", "symbol": "N", "text": "You sense an otherworldly interloper here." } ]
+          }
+        ],
+        "ench_effects": [ { "effect": "mask_blind_immunity", "intensity": 1 } ]
+      }
+    ],
+    "use_action": {
+      "target": "somen_clairvoyance_xl_on",
+      "msg": "The visor's surface shifts subtly, the eyeholes momentarily seeming to glow as a strange perception replaces your natural vision.",
+      "need_worn": true,
+      "need_charges": 1,
+      "need_charges_msg": "Fuel the visor with consecrated essence, to open your eyes.",
+      "type": "transform",
+      "ammo_scale": 0
+    },
+    "flags": [ "NO_SALVAGE", "OVERSIZE", "OUTER", "POWERARMOR_COMPATIBLE" ],
+    "material_thickness": 4,
+    "environmental_protection": 1,
+    "armor": [ { "encumbrance": 12, "coverage": 100, "covers": [ "eyes" ] } ]
+  },
+  {
+    "id": "somen_clairvoyance_xl_on",
+    "type": "ITEM",
+    "subtypes": [ "TOOL", "ARMOR" ],
+    "copy-from": "somen_clairvoyance_xl",
+    "name": { "str": "hunter's visor (on)", "str_pl": "hunter's visors (on)" },
+    "description": "A half-mask covering the top half of the face, made of iron decorated with other metal.  It vaguely gives the appearance of a hateful glare.",
+    "turns_per_charge": 100,
+    "revert_to": "somen_clairvoyance_xl",
+    "qualities": [ [ "GLARE", 1 ] ],
+    "use_action": {
+      "target": "somen_clairvoyance_xl",
+      "msg": "The visor shifts back to its normal appearance.",
+      "menu_text": "Turn off",
+      "type": "transform",
+      "ammo_scale": 0
+    },
+    "extend": { "flags": [ "SUN_GLASSES", "BLIND", "PARTIAL_DEAF", "SPAWN_ACTIVE" ] }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "arrow_arcana_unpowered",
+    "name": { "str": "exotic arrow" },
+    "symbol": "=",
+    "color": "green",
+    "looks_like": "arrow_wood_heavy",
+    "description": "A simple fletched wooden arrow shaft, with an arrowhead carved from some strange material.  Not magical on its own, but can be made into more powerful ammunition.  Stands a very good chance of remaining intact once fired.",
+    "material": [ "wood" ],
+    "volume": "125 ml",
+    "longest_side": "76 cm",
+    "price_postapoc": "1 USD",
+    "weight": "30 g",
+    "melee_damage": { "bash": 6, "cut": 2 },
+    "ammo_type": "arrow",
+    "damage": { "damage_type": "stab", "constant_damage_multiplier": 1.0, "armor_penetration": 1 },
+    "dispersion": 150,
+    "range": 2,
+    "loudness": 0,
+    "count": 10,
+    "show_stats": true,
+    "critical_multiplier": 6,
+    "recovery_chance": 98
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "bolt_arcana_unpowered",
+    "name": { "str": "exotic bolt" },
+    "symbol": "=",
+    "color": "green",
+    "looks_like": "bolt_makeshift",
+    "description": "A crossbow bolt radiating strange energy, the head carved from some strange material.  Not magical on its own, but can be made into more powerful ammunition.  Stands a very good chance of remaining intact once fired.",
+    "material": [ "wood" ],
+    "volume": "125 ml",
+    "longest_side": "30 cm",
+    "price_postapoc": "1 USD",
+    "weight": "27 g",
+    "melee_damage": { "bash": 6, "cut": 2 },
+    "ammo_type": "bolt",
+    "damage": { "damage_type": "stab", "constant_damage_multiplier": 1.0, "armor_penetration": 1 },
+    "dispersion": 125,
+    "range": 1,
+    "loudness": 0,
+    "count": 10,
+    "show_stats": true,
+    "critical_multiplier": 6,
+    "recovery_chance": 98
+  },
+  {
+    "id": "totem_acidspray",
+    "copy-from": "totem_base",
+    "type": "ITEM",
+    "subtypes": [ "COMESTIBLE" ],
+    "name": { "str": "Magic Seal (Caustic Eruption)", "str_pl": "Magic Seals (Caustic Eruption)" },
+    "description": "A carved scale of acrid-smelling, otherworldly flesh.  Activate it to focus your mind and create a magic sign, expending the item entirely.\n\"This spell will conjure a splash of acid at the point targeted, with double damage for enemies caught in the center.\"",
+    "price_postapoc": "45 USD",
+    "color": "blue",
+    "use_action": { "type": "cast_spell", "spell_id": "arcana_seal_conjure_acid", "no_fail": true, "level": 5 }
+  },
+  {
+    "id": "scroll_spell_acidspray",
+    "copy-from": "scroll_magic_base",
+    "type": "ITEM",
+    "name": { "str": "Pattern Scroll (Obsolete)", "str_pl": "Pattern Scrolls (Obsolete)" },
+    "description": "This scroll is obsolete and does nothing.",
+    "price": "0 USD",
+    "price_postapoc": "0 USD"
+  },
+  {
+    "type": "MIGRATION",
+    "//": "remove after 0.J",
+    "id": [ "blood_magic_spell_scroll_arcana_mark_summon_jabberwock" ],
+    "replace": "blood_magic_spell_scroll_arcana_blood_magic_summon_jabberwock"
+  },
+  {
+    "type": "MIGRATION",
+    "//": "remove after 0.J",
+    "id": [ "blood_magic_spell_scroll_arcana_mark_summon_dark_wyrm" ],
+    "replace": "manual_swimming"
+  },
+  {
+    "type": "MIGRATION",
+    "//": "remove after 0.J",
+    "id": [
+      "blood_magic_spell_scroll_arcana_mark_revenant_blood",
+      "blood_magic_spell_scroll_arcana_mark_elemental_sign",
+      "blood_magic_spell_scroll_arcana_mark_malevolent_gaze",
+      "blood_magic_spell_scroll_arcana_mark_might"
+    ],
+    "replace": "manual_swimming"
+  },
+  {
+    "type": "MIGRATION",
+    "//": "remove after 0.J",
+    "id": [ "blood_magic_spell_scroll_arcana_mark_surge_adrenaline" ],
+    "replace": "blood_magic_spell_scroll_arcana_blood_magic_surge_adrenaline"
+  },
+  {
+    "id": "armor_wyrm",
+    "//": "remove after 0.J",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "wyrmskin armor", "str_pl": "sets of wyrmskin armor" },
+    "description": "A full set of well-decorated leather armor, with serpentine patterns sewn into it and various adjustable straps added.  It provides protection from acid when worn, and to a lesser extent, from fire and heat.",
+    "weight": "4400 g",
+    "volume": "9 L",
+    "material": [ "wyrmskin", "leather" ],
+    "price": "450 USD",
+    "price_postapoc": "30 USD",
+    "to_hit": { "grip": "none", "length": "hand", "surface": "any", "balance": "clumsy" },
+    "melee_damage": { "bash": 2 },
+    "symbol": "[",
+    "looks_like": "armor_larmor",
+    "color": "green",
+    "material_thickness": 4,
+    "environmental_protection": 10,
+    "armor": [
+      {
+        "covers": [ "torso" ],
+        "coverage": 95,
+        "encumbrance": 8,
+        "material": [
+          { "type": "leather", "covered_by_mat": 100, "thickness": 2.5 },
+          { "type": "wyrmskin", "covered_by_mat": 100, "thickness": 2.5 }
+        ]
+      },
+      {
+        "covers": [ "arm_l", "arm_r" ],
+        "coverage": 90,
+        "encumbrance": 7,
+        "material": [
+          { "type": "leather", "covered_by_mat": 100, "thickness": 1.5 },
+          { "type": "wyrmskin", "covered_by_mat": 100, "thickness": 1 }
+        ]
+      },
+      {
+        "covers": [ "leg_l", "leg_r" ],
+        "coverage": 85,
+        "encumbrance": 7,
+        "material": [
+          { "type": "leather", "covered_by_mat": 100, "thickness": 2.5 },
+          { "type": "wyrmskin", "covered_by_mat": 100, "thickness": 1.5 }
+        ]
+      },
+      {
+        "covers": [ "foot_l", "foot_r" ],
+        "coverage": 100,
+        "encumbrance": 9,
+        "material": [
+          { "type": "leather", "covered_by_mat": 100, "thickness": 2 },
+          { "type": "wyrmskin", "covered_by_mat": 100, "thickness": 2 }
+        ]
+      }
+    ],
+    "warmth": 20,
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": "ALWAYS",
+        "ench_effects": [ { "effect": "effect_arcana_wyrmskin_armor", "intensity": 1 } ]
+      }
+    ],
+    "flags": [ "NO_SALVAGE", "OUTER", "ALLOWS_NATURAL_ATTACKS", "TRADER_KEEP_EQUIPPED", "STURDY", "RELIC_PINK" ]
+  },
+  {
+    "id": "halo_amulet_effect",
+    "//": "remove after 0.J",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "shrouded aura" },
+    "description": "A strange radiance permeating your body, obscuring your life force from the undead.  You will be invisible to them, but not to other creatures, and they will still be able to hear and smell you.",
+    "color": "white",
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": "ALWAYS",
+        "mutations": [ "ARCANA_LIFE_SIGN_SUPPRESSION" ],
+        "values": [ { "value": "REGEN_HP", "multiply": -1.0 } ]
+      }
+    ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  },
+  {
+    "id": "halo_flute_effect",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "elusive aura" },
+    "description": "A strange radiance permeating your body, enhancing your movement and reflexes.",
+    "color": "white",
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": "ALWAYS",
+        "values": [ { "value": "MOVE_COST", "multiply": -0.4 }, { "value": "EVASION", "add": 0.25 } ],
+        "ench_effects": [ { "effect": "halo_flute_effect", "intensity": 1 } ]
+      }
+    ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  },
+  {
+    "id": "halo_brooch_effect",
+    "copy-from": "spell_base",
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "name": { "str": "guardian aura" },
+    "description": "A strange radiance permeating your body, adding to your defenses.",
+    "color": "white",
+    "passive_effects": [ { "has": "WORN", "condition": "ALWAYS", "values": [ { "value": "ARMOR_ALL", "multiply": -0.2 } ] } ],
+    "max_worn": 1,
+    "extend": { "flags": [ "NO_TAKEOFF" ] }
+  }
+]

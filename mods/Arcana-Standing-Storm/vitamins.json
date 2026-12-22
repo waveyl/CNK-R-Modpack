@@ -1,0 +1,12 @@
+[
+  {
+    "id": "arcana_briarwitch_vitamin",
+    "type": "vitamin",
+    "vit_type": "counter",
+    "name": { "str": "Communion" },
+    "//": "Not possible to gain unless you're a briarwitch",
+    "min": 0,
+    "max": 5000,
+    "rate": "0 m"
+  }
+]

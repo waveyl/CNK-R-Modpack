@@ -1,0 +1,46 @@
+[
+  {
+    "type": "effect_migration",
+    "from": "effect_water_talisman_aftermath"
+  },
+  {
+    "type": "effect_migration",
+    "from": "effect_arcana_temporal_aura"
+  },
+  {
+    "type": "effect_migration",
+    "from": "arcane_healing_staunch"
+  },
+  {
+    "id": "effect_arcana_wyrmskin_armor",
+    "type": "effect_type",
+    "//": "Hidden effect, applied by wyrmskin armor",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "removes_effects": [ "onfire", "corroding" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "halo_flute_effect",
+    "//": "Effectively combines some of the perks of Free Action and yellow potion."
+  },
+  {
+    "type": "effect_type",
+    "id": "cf_sofia_notes_given",
+    "//": "Effect for players, indicates that Sofia has already given the player a copy of Apprentice's Notes.  Intended to be permanent."
+  },
+  {
+    "type": "effect_type",
+    "id": "arcana_dragonblood_blood_effigy_effect",
+    "max_duration": "10 s",
+    "name": [ "Blood Effigy" ],
+    "desc": [ "This is just used for Arcana mutagenic effects." ]
+  },
+  {
+    "type": "effect_type",
+    "id": "arcana_dragonblood_sacramental_heart_effect",
+    "max_duration": "10 s",
+    "name": [ "Sacramental Heart" ],
+    "desc": [ "This is just used for Arcana mutagenic effects.." ]
+  }
+]

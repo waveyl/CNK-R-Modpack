@@ -1,0 +1,118 @@
+[
+  {
+    "type": "proficiency_category",
+    "id": "prof_arcana",
+    "name": "Arcana",
+    "description": "Proficiencies related to the Beyond and the manipulation of its energies."
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_purification",
+    "name": { "str": "Esoteric Purification" },
+    "category": "prof_arcana",
+    "description": "You have learned the proper ways to purify and prepare materials for use in occult research or ritual.",
+    "can_learn": true,
+    "default_time_multiplier": 1,
+    "default_skill_penalty": 0.5,
+    "time_to_learn": "8 h"
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_thaumatology",
+    "name": { "str": "Principles of the Occult" },
+    "//": "This is the basic gatway Arcana proficiency--nearly everything at all mystical takes it",
+    "category": "prof_arcana",
+    "description": "You have an understanding of how the hidden forces of the world interact and possible ways to manipulate them yourself.",
+    "can_learn": true,
+    "default_time_multiplier": 1.1,
+    "default_skill_penalty": 0.75,
+    "time_to_learn": "16 h"
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_spellwriting",
+    "name": { "str": "Principles of Spellcrafting" },
+    "category": "prof_arcana",
+    "description": "You have learned the necessary ways and methods to write down occult formulae so they can be learned and mastered.",
+    "can_learn": true,
+    "default_time_multiplier": 1.1,
+    "default_skill_penalty": 1,
+    "time_to_learn": "24 h",
+    "required_proficiencies": [ "prof_arcana_thaumatology" ]
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_alchemy",
+    "name": { "str": "Principles of Alchemy" },
+    "category": "prof_arcana",
+    "description": "You have an understanding of what the Great Work entails and just how difficult it is to achieve.",
+    "can_learn": true,
+    "default_time_multiplier": 1.1,
+    "default_skill_penalty": 1,
+    "time_to_learn": "16 h"
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_alchemy_transmutation",
+    "name": { "str": "Alchemical Transmutation" },
+    "category": "prof_arcana",
+    "description": "You are familiar with the process of using alchemy to change one substance into another.",
+    "can_learn": true,
+    "default_time_multiplier": 1.1,
+    "default_skill_penalty": 1,
+    "time_to_learn": "16 h",
+    "required_proficiencies": [ "prof_arcana_alchemy" ]
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_alchemy_potions",
+    "name": { "str": "Elixir-Brewing" },
+    "category": "prof_arcana",
+    "description": "You know exactly how to create tonics and tinctures that have preternatural effects from anomalous materials.",
+    "can_learn": true,
+    "default_time_multiplier": 1.1,
+    "default_skill_penalty": 1,
+    "time_to_learn": "16 h",
+    "required_proficiencies": [ "prof_arcana_alchemy" ]
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_enchantment",
+    "name": { "str": "Principles of Imbuement" },
+    "category": "prof_arcana",
+    "description": "You are familiar with using residuum to impart anomalous properties to ordinary objects.",
+    "can_learn": true,
+    "default_time_multiplier": 1.1,
+    "default_skill_penalty": 1,
+    "time_to_learn": "16 h"
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_summoning",
+    "name": { "str": "Principles of Invocation" },
+    "category": "prof_arcana",
+    "description": "You are familiar with the creation of talismans that can call beings from the Beyond to this world.",
+    "can_learn": true,
+    "default_time_multiplier": 1.1,
+    "default_skill_penalty": 1,
+    "time_to_learn": "16 h"
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_pattern_sorcery",
+    "name": { "str": "Pattern Sorcery Initiate" },
+    "category": "prof_arcana",
+    "description": "You have learned enough of pattern sorcery to make learning it slightly easier and using it slightly less tiring.",
+    "can_learn": true,
+    "time_to_learn": "1 h"
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_arcana_pattern_sorcery_master",
+    "name": { "str": "Pattern Sorcery Adept" },
+    "category": "prof_arcana",
+    "description": "You have learned much of pattern sorcery, and have an easier time learning and using it.",
+    "can_learn": true,
+    "time_to_learn": "1 h"
+  }
+]

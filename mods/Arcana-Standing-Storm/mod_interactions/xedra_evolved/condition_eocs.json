@@ -1,0 +1,59 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_XE_ARCANA_VEILBLADE_MUTANT",
+    "condition": {
+      "or": [
+        { "u_has_any_trait": [ "CHANGELING_MAGIC", "ARVORE", "HOMULLUS", "IERDE", "SALAMANDER", "SYLPH", "UNDINE", "GRACKEN" ] }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CONDITION_ARCANA_BOIL_TARGET_BLOOD_XE",
+    "condition": {
+      "or": [
+        { "npc_has_species": "VAMPIRE" },
+        { "npc_has_species": "RENFIELD" },
+        { "npc_has_species": "CHANGELING" },
+        { "npc_has_species": "CHANGELING_NOBLE" },
+        { "npc_has_species": "VAMPIRE_ANATHEMA" },
+        { "npc_has_species": "SHAPESHIFTER" }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_CONDITION_XE_DEDUCTION_SKILL_FIVE_OR_HIGHER",
+    "condition": { "math": [ "u_skill('deduction') >= 5" ] },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_CONDITION_XE_CHECK_IF_YOURE_DREAM_MAGE",
+    "condition": { "u_has_any_trait": [ "DREAMER", "EATER", "DREAMSMITH", "INVENTOR" ] },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_CONDITION_XE_CHECK_IF_YOURE_SUPERNATURAL",
+    "condition": {
+      "or": [
+        {
+          "u_has_any_trait": [ "CHANGELING_MAGIC", "ARVORE", "HOMULLUS", "IERDE", "SALAMANDER", "SYLPH", "UNDINE", "GRACKEN", "VAMPIRE" ]
+        }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_ARCANA_CONDITION_XE_CHECK_IF_YOURE_FAIR_FOLK",
+    "condition": {
+      "or": [ { "u_has_any_trait": [ "CHANGELING_MAGIC", "ARVORE", "HOMULLUS", "IERDE", "SALAMANDER", "SYLPH", "UNDINE" ] } ]
+    },
+    "effect": [  ]
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "type": "effect_type",
+    "id": "cleric_warding",
+    "name": [ "The Pneuma Inviolate" ],
+    "desc": [ "Protects against various anomalous effects." ],
+    "remove_message": "The magical protection fades.",
+    "removes_effects": [ "darkness", "rat", "evil", "arcana_evil_mimic", "attention", "teleglow", "amigara", "taint", "tindrift" ],
+    "decay_messages": [ [ "Your ward against otherworldly threats is waning.", "bad" ] ],
+    "rating": "good",
+    "max_duration": "120 m",
+    "max_intensity": 120,
+    "int_dur_factor": "1 m",
+    "flags": [ "EVIL_EYE_IMMUNE" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "effect_changeling_stop_nether_conditions",
+    "name": [ "Dancer in the Endless Dark" ],
+    "desc": [ "You are immune to several deleterious otherworldly conditions." ],
+    "rating": "good",
+    "remove_message": "Your protection against the unnatural fades away.",
+    "blocks_effects": [ "taint", "tindrift", "arcana_evil_mimic", "rat", "teleglow", "attention", "evil" ]
+  }
+]
