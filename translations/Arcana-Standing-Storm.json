@@ -149,14 +149,14 @@
   {
     "key": "e65907c3c896d4e15ac8d45437dd97dd",
     "original": "\"Ave martello!\"  The maddened hunter raises their hammer high!",
-    "translation": "“Ave martello！”发狂猎人高高举起战锤！",
+    "translation": "“赞美铸锤！”发狂猎人高高举起战锤！",
     "context": "Mod Arcana-Standing-Storm · 1 处\nMONSTER · mon_feral_magehunter · mods/Arcana-Standing-Storm/monsters/monsters.json#/1/extend/special_attacks/1/targeting_sound\nTargeting sound of special attack of monster 'maddened hunter'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/monsters/monsters.json",
     "stage": 0
   },
   {
     "key": "1ba3950234b03041bc069fbc49df0997",
     "original": "\"Ave martello!\"  With a thunderous blast, a searing light erupts from the hammer!",
-    "translation": "“马泰罗万岁！”伴随着雷鸣般的爆炸，铁锤发出灼热的光芒！",
+    "translation": "“赞美铸锤！”一声雷鸣般的巨响，灼目的光芒从锤中迸发而出！",
     "context": "Mod Arcana-Standing-Storm · 1 处\nSPELL · arcana_item_hammerzeit_greater · mods/Arcana-Standing-Storm/spells/spells_item.json#/33/message\nMessage of spell 'Luminous Wrath'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/spells/spells_item.json",
     "stage": 3
   },
@@ -359,7 +359,7 @@
   {
     "key": "e3454fdbf1dd9c1e11fb129562b89f9c",
     "original": "\"Dōnēs nobis virtus…\"  You cast %s!",
-    "translation": "“赐我勇气……”你施放了 %s！",
+    "translation": "“赐我们勇气……”你施放了 %s！",
     "context": "Mod Arcana-Standing-Storm · 1 处\nSPELL · arcana_magic_capacitance · mods/Arcana-Standing-Storm/spells/spells_pattern_sorcery.json#/2/message\nMessage of spell 'Blood of Lightning'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/spells/spells_pattern_sorcery.json",
     "stage": 3
   },
@@ -877,7 +877,7 @@
   {
     "key": "b332d71378b40d1c84dfc063468059ee",
     "original": "\"Saw this chick with horns, just walking around in the fucking fungus.  Playing a flute like the goddamn pied piper.\"",
-    "translation": "“看见一个长着角的小妞，在他妈的真菌里到处走。像那该死的吹笛手一样吹笛子。”",
+    "translation": "“看见个长角的小妞，居然在他妈的真菌丛里溜达。那笛子吹得，活像他妈的花衣吹笛人。”",
     "context": "Mod Arcana-Standing-Storm · 1 处\nsnippet · — · mods/Arcana-Standing-Storm/snippets.json#/0/text/1/text\nSnippet in category 'note'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/snippets.json",
     "stage": 5
   },
@@ -2347,7 +2347,7 @@
   {
     "key": "a3c8727fff5b989ae7f60d635cc9bbe3",
     "original": "<color_cyan>(Arcana)</color> May He Forge Your Chains",
-    "translation": "<color_cyan>（Arcana）</color> 他能锻造你的锁链吗",
+    "translation": "<color_cyan>（Arcana）</color> 愿祂为你铸就锁链",
     "context": "Mod Arcana-Standing-Storm · 1 处\nachievement · achievement_arcana_monkill_archon · mods/Arcana-Standing-Storm/achievements.json#/36/name/str\nName of achievement\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/achievements.json",
     "stage": 3
   },
@@ -11601,7 +11601,7 @@
   {
     "key": "1fcfed63fcc44cc3c099f1e5bc92af42",
     "original": "Hail the Hanged God, sister.",
-    "translation": "赞美倒悬之神，姊妹。",
+    "translation": "赞美悬木之神，姊妹。",
     "context": "Mod Arcana-Standing-Storm · 1 处\ntalk_topic · TALK_CF_REP_THANE_FELLOW_HEATHEN · mods/Arcana-Standing-Storm/npcs/TALK_CF_REP.json#/52/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/npcs/TALK_CF_REP.json",
     "stage": 0
   },
@@ -21373,7 +21373,7 @@
   {
     "key": "fd56adb98bcb4a3881021378c0d846ee",
     "original": "Seek not the things that are too high for thee.  But, it's in our nature to master the unknown.",
-    "translation": "不要追求那些对你来说太高深的东西。但是，掌握未知是我们的天性。",
+    "translation": "莫求过于高深之事。可掌握未知，偏偏是我们的天性。",
     "context": "Mod Arcana-Standing-Storm · 1 处\nachievement · achievement_lvl_10_arcana · mods/Arcana-Standing-Storm/achievements.json#/54/description\nDescription of achievement '<color_cyan>(Arcana)</color> Apprehension'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/achievements.json",
     "stage": 3
   },
@@ -28093,7 +28093,7 @@
   {
     "key": "aed1fc4b4052017237a1bebcbed9319b",
     "original": "To protect humanity, so long as the Sun shines upon the Earth.",
-    "translation": "为了保护人类，只要太阳任然照耀着大地。",
+    "translation": "只要太阳还照耀着大地，我们就要守护人类。",
     "context": "Mod Arcana-Standing-Storm · 1 处\ntalk_topic · TALK_HERMIT_BOOK_RELIGIOUS_CLEANSINGFLAME · mods/Arcana-Standing-Storm/npcs/TALK_HERMIT.json#/87/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/npcs/TALK_HERMIT.json",
     "stage": 3
   },
@@ -32909,7 +32909,7 @@
   {
     "key": "d086136b609ca562d92157400495271d",
     "original": "You feel the gaze of Nyarlathotep upon you.  How foolish of you, to steal the harrier of the Faceless God!",
-    "translation": "你能感觉到奈亚拉托提普的目光停在你身上。你真愚蠢，试图偷走无名古神的鹞！",
+    "translation": "你感觉到奈亚拉托提普的目光落在了你身上。竟敢夺走无面之神的猎手，你可真是愚不可及！",
     "context": "Mod Arcana-Standing-Storm · 2 处\nITEM · summon_hunting_horror · mods/Arcana-Standing-Storm/items/tools.json#/21/use_action/hostile_msg\n'hostile_msg' action message of item 'glyph of Crawling Chaos'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/tools.json\nITEM · summon_hunting_horror_on · mods/Arcana-Standing-Storm/obsolete/obsolete.json#/16/use_action/hostile_msg\n'hostile_msg' action message of item 'glyph of Crawling Chaos (active)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/obsolete/obsolete.json",
     "stage": 3
   },
@@ -33609,7 +33609,7 @@
   {
     "key": "065274ad60cd40523abd14ec64be99f2",
     "original": "You hear a strange burbling, the creature bound to your will.",
-    "translation": "你听到一种奇怪的嗡嗡声，这种生物被你的意志所束缚。",
+    "translation": "你听见一阵古怪的咕噜声。那生物已经听命于你。",
     "context": "Mod Arcana-Standing-Storm · 2 处\nITEM · summon_jabberwock · mods/Arcana-Standing-Storm/items/tools.json#/24/use_action/friendly_msg\n'friendly_msg' action message of item 'glyph of the golem'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/tools.json\nITEM · summon_jabberwock_on · mods/Arcana-Standing-Storm/obsolete/obsolete.json#/19/use_action/friendly_msg\n'friendly_msg' action message of item 'glyph of the golem (active)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/obsolete/obsolete.json",
     "stage": 3
   },
@@ -33623,7 +33623,7 @@
   {
     "key": "f459895fbfdf08bbe872b55002ec9e3e",
     "original": "You hear a voice in your mind.  \"Tekili …l-li?\"  Your mind exerts a strange influence upon the shoggoth.",
-    "translation": "你听到一股声音在你的脑海中响起。“Tekili...l-li?” 你的心灵被修格斯影响了。",
+    "translation": "你听见脑海中响起一个声音。“Tekili …l-li?” 你的心智对修格斯产生了奇异的影响。",
     "context": "Mod Arcana-Standing-Storm · 2 处\nITEM · summon_shoggoth · mods/Arcana-Standing-Storm/items/tools.json#/27/use_action/friendly_msg\n'friendly_msg' action message of item 'glyph of the Elder Things'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/tools.json\nITEM · summon_shoggoth_on · mods/Arcana-Standing-Storm/obsolete/obsolete.json#/22/use_action/friendly_msg\n'friendly_msg' action message of item 'glyph of the Elder Things (active)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/obsolete/obsolete.json",
     "stage": 3
   },
@@ -34246,7 +34246,7 @@
   {
     "key": "7ef881381dbcdc53e23e06b8fc8056a7",
     "original": "You whisper a prayer to the gods, and ready yourself in a fluid stance.  Dii vult!",
-    "translation": "你在向众神低声祈祷，并以流畅的姿态准备好自己。在神的旨意！",
+    "translation": "你低声向诸神祈祷，顺势摆好架势。此乃诸神的旨意！",
     "context": "Mod Arcana-Standing-Storm · 1 处\nmartial_art · style_cleansingflame · mods/Arcana-Standing-Storm/martialarts.json#/0/initiate/0\nInitiate message of martial art 'Via Gladium et Malleo'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/martialarts.json",
     "stage": 3
   },
@@ -37214,14 +37214,14 @@
   {
     "key": "70ad25bf69beb7ed28192a260eef7223",
     "original": "glyph of Crawling Chaos",
-    "translation": "雕文：爬行混沌",
+    "translation": "雕文：伏行混沌",
     "context": "Mod Arcana-Standing-Storm · 2 处\n复数原文 · glyphs of Crawling Chaos\nITEM · summon_hunting_horror · mods/Arcana-Standing-Storm/items/tools.json#/21/name/str\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/tools.json\nITEM · summon_hunting_horror · mods/Arcana-Standing-Storm/items/tools.json#/21/name/str_pl\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/tools.json",
     "stage": 3
   },
   {
     "key": "c14c259fbf3aeae1206128b625d6a5a7",
     "original": "glyph of Crawling Chaos (active)",
-    "translation": "雕文：爬行混沌（激活）",
+    "translation": "雕文：伏行混沌（激活）",
     "context": "Mod Arcana-Standing-Storm · 2 处\n复数原文 · glyphs of Crawling Chaos (active)\nITEM · summon_hunting_horror_on · mods/Arcana-Standing-Storm/obsolete/obsolete.json#/16/name/str\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/obsolete/obsolete.json\nITEM · summon_hunting_horror_on · mods/Arcana-Standing-Storm/obsolete/obsolete.json#/16/name/str_pl\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/obsolete/obsolete.json",
     "stage": 3
   },
