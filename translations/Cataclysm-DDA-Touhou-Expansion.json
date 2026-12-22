@@ -8158,7 +8158,7 @@
  {
   "key": "20e23664119ebdde4561d1e718444ea4",
   "original": "SIGs 550-1",
-  "translation": "SIGs 550-1 突击步枪",
+  "translation": "SIG 550-1 突击步枪",
   "stage": 3
  },
  {
@@ -8176,13 +8176,13 @@
  {
   "key": "bc7ff0c03988a27c0ff959aea420ba03",
   "original": "SR-3MP",
-  "translation": "SR-3MP突击步枪",
+  "translation": "SR-3MP 突击步枪",
   "stage": 3
  },
  {
   "key": "5ccea5d289d86cb13dd039e704805d1a",
   "original": "SRs-3MP",
-  "translation": "SR-3MP",
+  "translation": "SR-3MP 突击步枪",
   "stage": 3
  },
  {
@@ -8801,13 +8801,13 @@
  {
   "key": "1cc791e737b7aa9d48da4d8af1cbe3a8",
   "original": "StG 44",
-  "translation": "STG 44 突击步枪",
+  "translation": "StG 44 突击步枪",
   "stage": 3
  },
  {
   "key": "307c95a70c809cbc7104d4e6afefd121",
   "original": "StGs 44",
-  "translation": "StG 44",
+  "translation": "StG 44 突击步枪",
   "stage": 3
  },
  {
@@ -13576,14 +13576,14 @@
  {
   "key": "4af5e10ccd554af621756143cb7e3eab",
   "original": "fairy (urban)",
-  "translation": "妖精（城市）",
+  "translation": "妖精（都市）",
   "context": "ID: mon_fairy_urban5\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Expansion/monsters/thex_fairy.json\n类型为 MONSTER\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Expansion→MONSTER→mon_fairy_urban5\n",
   "stage": 3
  },
  {
   "key": "6cec96f2eb97894dcd8856833b9dabb3",
   "original": "fairy (zombie)",
-  "translation": "妖精（尸化）",
+  "translation": "妖精（丧尸）",
   "context": "ID: mon_fairy_blob3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Expansion/monsters/thex_fairy.json\n类型为 MONSTER\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Expansion→MONSTER→mon_fairy_blob3\n",
   "stage": 3
  },
@@ -14791,7 +14791,7 @@
  {
   "key": "7c3dbf0b9eb47f14ad7237110e62af69",
   "original": "pair of black dress shoes",
-  "translation": "黑色正装皮鞋",
+  "translation": "黑色正装鞋",
   "stage": 3
  },
  {
@@ -15119,7 +15119,7 @@
  {
   "key": "8c1b5e5b67b781ffa66a00eed33cfe23",
   "original": "pristerognathus puppy",
-  "translation": "锯颚兽幼崽",
+  "translation": "锯颌兽幼崽",
   "context": "ID: mon_pristerognathus_pup\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Expansion/monsters/thex_theriodontia.json\n类型为 MONSTER\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Expansion→MONSTER→mon_pristerognathus_pup\n",
   "stage": 3
  },

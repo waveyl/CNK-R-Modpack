@@ -187,10 +187,14 @@ def sync(
         report[mod.name] = {
             "new": additions,
             "obsolete": obsolete,
+            "plural_reviews": catalog.plural_reviews(),
             "warnings": mod.warnings,
         }
         planned.append((filename, file_id, additions))
-        print(f"{mod.name}  新增 {len(additions)}  不再使用 {len(obsolete)}（仅报告）")
+        print(
+            f"{mod.name}  新增 {len(additions)}  不再使用 {len(obsolete)}（仅报告）  "
+            f"单复数待审 {len(report[mod.name]['plural_reviews'])}"
+        )
     if baseline is not None:
         for name in sorted(baseline.keys() - report.keys()):
             report[name] = {

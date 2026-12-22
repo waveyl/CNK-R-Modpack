@@ -56,12 +56,12 @@ class Platform(Workspace):
         mod = scan(self.folder)
         preview = sync(self.root, [mod], link="", api=api, dry_run=True)[mod.name]
         self.assertEqual(len(requests), 3)
-        self.assertEqual(len(preview["new"]), 3)
+        self.assertEqual({r["original"] for r in preview["new"]}, {"Test Mod", "Welcome"})
         self.assertEqual(preview["obsolete"][0]["original"], "removed")
         self.assertEqual(len(current), 2)
         sync(self.root, [mod], link="", api=api, dry_run=False)
         result = sync(self.root, [mod], link="", api=api, dry_run=False)
-        self.assertEqual(len(current), 5)
+        self.assertEqual(len(current), 4)
         self.assertFalse(result[mod.name]["new"])
         self.assertEqual([r["stage"] for r in current[:2]], [5, 9])
         self.assertEqual(current[0]["translation"], "已经二校")
@@ -82,7 +82,35 @@ class Platform(Workspace):
 
         result = sync(self.root, [scan(self.folder)], link="", api=self.api(service), dry_run=False)
         self.assertEqual(result["测试 Mod"]["new"], [])
-        self.assertEqual(result["测试 Mod"]["obsolete"], [])
+        self.assertEqual(
+            result["测试 Mod"]["obsolete"], [{"key": row("acorns")["key"], "original": "acorns"}]
+        )
+
+    def test_historical_plural_only_adds_missing_singular(self):
+        legacy = row("acorns", "橡实", key="legacy-plural", stage=5)
+        current = [legacy, row("Test Mod"), row("Welcome")]
+        writes = []
+
+        def service(req):
+            if req.method == "GET":
+                if req.url.path.endswith("/files"):
+                    return httpx.Response(200, json=[{"id": 2, "name": "测试 Mod.json"}])
+                return httpx.Response(200, json={"pageCount": 1, "results": current})
+            self.assertEqual(req.method, "POST")
+            added = json.loads(req.content)
+            writes.append(added)
+            current.append(added)
+            return httpx.Response(201, json=added)
+
+        api = self.api(service)
+        mod = scan(self.folder)
+        for dry_run in (True, False, False):
+            report = sync(self.root, [mod], link="", api=api, dry_run=dry_run)[mod.name]
+            self.assertEqual(report["plural_reviews"][0]["plural"], legacy)
+            self.assertEqual(len(writes), 0 if dry_run else 1)
+        self.assertEqual(writes[0]["original"], "acorn")
+        self.assertEqual(writes[0]["translation"], "")
+        self.assertIn("复数原文 · acorns", writes[0]["context"])
 
     def test_new_mod_created_once(self):
         calls = []
@@ -95,6 +123,9 @@ class Platform(Workspace):
             self.assertIn("multipart/form-data", req.headers["Content-Type"])
             self.assertIn('filename="测试 Mod.json"'.encode(), req.content)
             self.assertIn(b'"stage": 0', req.content)
+            self.assertIn(b'"original": "acorn"', req.content)
+            self.assertNotIn(b'"original": "acorns"', req.content)
+            self.assertIn("复数原文 · acorns".encode(), req.content)
             self.assertNotIn("橡子".encode(), req.content)
             return httpx.Response(200, json={"id": 5})
 
@@ -181,5 +212,5 @@ class Platform(Workspace):
             self.cli("sync", "--dry-run", "--baseline", temp)
             report = self.data("dist/sync.json")
             self.assertTrue(report["removed"]["removed_mod"])
-            self.assertEqual(len(report["测试 Mod"]["new"]), 4)
+            self.assertEqual(len(report["测试 Mod"]["new"]), 3)
             self.cli("sync", "--baseline", temp, status=1)

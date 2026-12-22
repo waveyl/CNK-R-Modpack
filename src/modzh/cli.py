@@ -78,6 +78,7 @@ def export(root, catalog, command):
                     "fields": locations,
                     "warnings": mod.warnings,
                     "obsolete": catalog.obsolete,
+                    "plural_reviews": catalog.plural_reviews(),
                 }
             ),
         )

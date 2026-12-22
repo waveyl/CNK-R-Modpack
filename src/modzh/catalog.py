@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-from .extract import Mod, Term
+from .extract import Hit, Mod, Term, pointer
 from .files import Error, decode, ensure_plain
 
 Rows = dict[str, dict]
@@ -45,6 +45,10 @@ def load_rows(path: Path, *, required=False) -> Rows:
     return read_rows(decode(path.read_bytes(), path), path)
 
 
+def usable(row: dict) -> bool:
+    return row["stage"] in (1, 3, 5, 9) and bool(row["translation"].strip())
+
+
 def term_key(term: Term) -> str:
     value = f"{term.scope}\x04{term.original}" if term.scope else term.original
     return hashlib.md5(value.encode(), usedforsecurity=False).hexdigest()
@@ -70,6 +74,7 @@ def describe(mod: Mod, term: Term, link: str) -> str:
     lines = [f"Mod {mod.name} · {len(hits)} 处"]
     if term.scope:
         lines.append("ctxt = " + term.scope)
+    lines.extend(f"复数原文 · {text}" for text in sorted(mod.plurals.get(term, ())))
     lines.extend(hit.describe(mod.name, link) for hit in hits[:5])
     if len(hits) > 5:
         lines.append(f"另有 {len(hits) - 5} 处，见本地提取报告")
@@ -82,6 +87,7 @@ class Catalog:
     rows: Rows
     terms: dict[str, Term]
     obsolete: list[str]
+    legacy_plurals: list[tuple[str, dict, Hit]]
 
     @property
     def pending(self) -> Rows:
@@ -104,6 +110,28 @@ class Catalog:
                 changes.append({**self.rows[key], "translation": draft["translation"], "stage": 1})
         return changes
 
+    def plural_reviews(self, rows: Rows | None = None) -> list[dict]:
+        """Compare the effective singular (including drafts) to the old plural."""
+        if rows is None:
+            rows = self.rows
+        reviews = []
+        fields = ("key", "original", "translation", "stage")
+        for key, old, hit in self.legacy_plurals:
+            singular = rows[key]
+            current = singular["translation"] if usable(singular) else singular["original"]
+            if old["translation"] == current:
+                continue
+            if current == singular["original"] and old["translation"] == old["original"]:
+                continue
+            reviews.append(
+                {
+                    "singular": {k: singular[k] for k in fields},
+                    "plural": {k: old[k] for k in fields},
+                    "location": f"{hit.file}#{pointer(hit.path)}",
+                }
+            )
+        return reviews
+
 
 def match(mod: Mod, source: Rows, link: str = "") -> Catalog:
     """Keep historical keys. A single old translation cannot disambiguate contexts."""
@@ -111,10 +139,16 @@ def match(mod: Mod, source: Rows, link: str = "") -> Catalog:
     existing = defaultdict(list)
     for key, row in source.items():
         existing[row["original"]].append(key)
-    counts = Counter(term.original for term in mod.terms)
+    # Count legacy plural contexts too, so merging does not make an ambiguous
+    # historical key look like a unique match for another field.
+    all_terms = mod.terms.keys() | {
+        Term(text, term.scope) for term, forms in mod.plurals.items() for text in forms
+    }
+    counts = Counter(term.original for term in all_terms)
+    keys = {}
     terms = {}
     rows = {}
-    for term in sorted(mod.terms):
+    for term in sorted(all_terms):
         key = term_key(term)
         aliases = existing[term.original]
         if key not in source and len(aliases) == 1 and counts[term.original] == 1:
@@ -123,8 +157,11 @@ def match(mod: Mod, source: Rows, link: str = "") -> Catalog:
             old_context = source[old].get("context") or ""
             if old == term_key(Term(term.original)) or not re.search(r"(?m)^ctxt = ", old_context):
                 key = old
+        keys[term] = key
         if key in terms or (key in source and source[key]["original"] != term.original):
             raise Error(f"{mod.name} — 词条键冲突 {key!r}")
+        if term not in mod.terms:
+            continue
         previous = source.get(key, {})
         rows[key] = {
             "key": key,
@@ -134,7 +171,15 @@ def match(mod: Mod, source: Rows, link: str = "") -> Catalog:
             "stage": previous.get("stage", 0),
         }
         terms[key] = term
-    return Catalog(mod, rows, terms, sorted(source.keys() - rows.keys()))
+    legacy = []
+    for term, forms in mod.plurals.items():
+        for text, hit in forms.items():
+            plural = Term(text, term.scope)
+            old = source.get(keys[plural])
+            # A word still in use on its own has a separate translation task.
+            if plural not in mod.terms and old and usable(old):
+                legacy.append((keys[term], old, hit))
+    return Catalog(mod, rows, terms, sorted(source.keys() - rows.keys()), legacy)
 
 
 _FORMAT = re.compile(

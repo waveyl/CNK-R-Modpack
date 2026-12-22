@@ -60,6 +60,7 @@ class Mod:
     name: str
     files: dict[str, bytes] = field(default_factory=dict)
     terms: dict[Term, list[Hit]] = field(default_factory=lambda: defaultdict(list))
+    plurals: dict[Term, dict[str, Hit]] = field(default_factory=lambda: defaultdict(dict))
     warnings: list[str] = field(default_factory=list)
     mod_id: str = ""
 
@@ -97,7 +98,7 @@ def _messages(parser, obj, label):
         message.errors.clear()
 
 
-def _probe(parser, obj, path, label, plural):
+def _probe(parser, obj, path, label, scope, plural):
     # An interned string may also appear in an ID or condition. Probe one slot
     # at a time in memory. Never replace every occurrence of a matching string.
     container = parent(obj, path)
@@ -106,8 +107,8 @@ def _probe(parser, obj, path, label, plural):
     try:
         container[path[-1]] = marker
         return any(
-            text == marker and has_plural == plural
-            for text, _, _, has_plural in list(_messages(parser, obj, label))
+            text == marker and context == scope and has_plural == plural
+            for text, context, _, has_plural in list(_messages(parser, obj, label))
         )
     finally:
         container[path[-1]] = original
@@ -153,15 +154,25 @@ def _scan_object(mod: Mod, file: str, obj: dict, prefix: Location):
             # e.g. recipe categories computed by splitting an identifier.
             mod.warnings.append(f"{label} — 无可回填字段，跳过 {text[:80]!r}")
         for path in paths:
-            if len(paths) > 1 and not _probe(parser, obj, path, label, plural):
+            if len(paths) > 1 and not _probe(parser, obj, path, label, scope, plural):
                 continue
             # Gendered gettext variants may refer to one physical string.
             # A localized JSON field can carry only one translation.
-            if path in fields and fields[path][0].scope != scope:
-                scope = ""
+            field_scope = scope or ""
+            if path in fields and fields[path][0].scope != field_scope:
+                field_scope = ""
             hit = Hit(file, prefix + path, kind, str(ident or "—"), " / ".join(comments), plural)
-            fields[path] = (Term(text, scope or ""), hit)
-    for term, hit in fields.values():
+            fields[path] = (Term(text, field_scope), hit)
+    for path, (term, hit) in fields.items():
+        # Pair only two fields of the same CDDA plural object. Both locations
+        # receive the singular translation, so render can fold them into str_sp.
+        if hit.plural and path[-1] == "str_pl":
+            singular = fields.get((*path[:-1], "str"))
+            if singular and singular[1].plural:
+                plural = term.original
+                term = singular[0]
+                if plural != term.original:
+                    mod.plurals[term].setdefault(plural, hit)
         mod.terms[term].append(hit)
 
 

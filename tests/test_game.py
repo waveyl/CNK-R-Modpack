@@ -5,11 +5,11 @@ from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
 
-from ci.compatibility import cases, run_world
+from ci.compatibility import build_preview, cases, package, run_world
 from ci.experimental import resolve
 from modzh.files import Error, encode
 from modzh.game import check_game, load_order, stage, with_dependencies
-from tests.shared import fixture
+from tests.shared import fixture, row
 
 
 def info(ident, *deps):
@@ -28,6 +28,26 @@ class GameTest(unittest.TestCase):
             "mods/first/mod_interactions/optional/data.json": b"[]",
             "mods/last/modinfo.json": info("parent", "dda", "optional"),
         }
+
+    def test_draft_preview_is_isolated_and_skips_disputed_and_hidden_rows(self):
+        fixture(self.root, "preview")
+        snapshot = self.root / "translations/preview.json"
+        before = encode(
+            [
+                row("Test Mod", "草稿", stage=0),
+                row("Welcome", "有疑问", stage=2),
+                row("acorn", "已隐藏", stage=-1),
+            ]
+        )
+        snapshot.write_bytes(before)
+        build_preview(self.root, "2026-12-21-1602")
+        preview = package(self.root, "preview")
+        meta = json.loads(preview["mods/preview/modinfo.json"])[0]
+        self.assertEqual((meta["name"], meta["description"]), ("草稿", "Welcome"))
+        item = "mods/preview/items.json"
+        self.assertEqual(preview[item], package(self.root, "original")[item])
+        self.assertEqual(snapshot.read_bytes(), before)
+        self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())
 
     def test_graph_and_world_order(self):
         plans = list(cases(self.files))

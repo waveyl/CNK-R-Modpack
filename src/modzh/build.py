@@ -10,7 +10,7 @@ from stream_zip import ZIP_32, ZIP_64, ZipError, ZipOverflowError, stream_zip
 from zlib_ng import zlib_ng
 
 from . import CDDA_REVISION, CDDA_TAG
-from .catalog import Catalog, load_rows, validate
+from .catalog import Catalog, load_rows, usable, validate
 from .extract import pointer, render
 from .files import Error, atomic_write, encode, output
 from .game import check_game, with_dependencies
@@ -56,11 +56,19 @@ def _localized(catalog: Catalog, drafts: Path | None):
             hidden += 1
             continue
         text = row["translation"]
-        if row["stage"] in (0, 2) or not text.strip():
+        if not usable(row):
             missing.append(key)
             continue
+        term = catalog.terms[key]
+        hits = mod.terms[term]
+        location = hits[0]
         issues = validate(row["original"], text)
-        hits = mod.terms[catalog.terms[key]]
+        if not issues and text != row["original"]:
+            for plural, hit in mod.plurals.get(term, {}).items():
+                issues = [f"复数 {plural!r} — {issue}" for issue in validate(plural, text)]
+                if issues:
+                    location = hit
+                    break
         if issues:
             errors.append(
                 {
@@ -68,7 +76,7 @@ def _localized(catalog: Catalog, drafts: Path | None):
                     "issues": issues,
                     "original": row["original"],
                     "translation": text,
-                    "location": f"{hits[0].file}#{pointer(hits[0].path)}",
+                    "location": f"{location.file}#{pointer(location.path)}",
                 }
             )
             continue
@@ -85,6 +93,7 @@ def _localized(catalog: Catalog, drafts: Path | None):
         "hidden": hidden,
         "untranslated": missing,
         "obsolete": catalog.obsolete,
+        "plural_reviews": catalog.plural_reviews(rows),
         "warnings": mod.warnings,
         "errors": errors,
     }
@@ -126,7 +135,8 @@ def build(
             snapshots[f"translations/{name}.json"] = snapshot.read_bytes()
         print(
             f"{name}  {report['translated']}/{report['total']}  "
-            f"{report['coverage']:.1%}  警告 {len(report['warnings'])}  错误 {len(report['errors'])}"
+            f"{report['coverage']:.1%}  单复数待审 {len(report['plural_reviews'])}  "
+            f"警告 {len(report['warnings'])}  错误 {len(report['errors'])}"
         )
     count = sum(len(r["errors"]) for r in reports.values())
     report_path = output(root, *dest, f"report{suffix}.json")

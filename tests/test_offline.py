@@ -36,7 +36,8 @@ class Offline(Workspace):
             self.snapshot.read_bytes(),
         )
         report = self.data("dist/report.json")
-        self.assertEqual(report["mods"]["测试 Mod"]["coverage"], 0.75)
+        self.assertEqual(report["mods"]["测试 Mod"]["coverage"], 0.6667)
+        self.assertEqual(report["mods"]["测试 Mod"]["plural_reviews"], [])
         self.cli("build", "--version", "2026-12-12-0708")
         self.assertEqual(report, self.data("dist/report.json"))
         self.assertEqual(before, inputs())
@@ -62,7 +63,7 @@ class Offline(Workspace):
         )
         self.cli("build")
         items = json.loads(self.package()["mods/second/items.json"])
-        self.assertEqual(items[0]["name"], {"str": "种子", "str_pl": "acorns"})
+        self.assertEqual(items[0]["name"], {"str_sp": "种子"})
         self.cli("build", "--mod", "second")
         self.assertFalse(
             any("测试 Mod" in f for f in self.package("dist/CNK-R-Modpack-second.zip"))
@@ -115,7 +116,7 @@ class Offline(Workspace):
         with patch.dict(os.environ, GITHUB_REPOSITORY="owner/repo", GITHUB_SHA="a" * 40):
             self.cli("extract")
         rows = self.data("dist/extract/测试 Mod.json")
-        extra = {r["original"] for r in rows} - {"Test Mod", "Welcome", "acorn", "acorns"}
+        extra = {r["original"] for r in rows} - {"Test Mod", "Welcome", "acorn"}
         self.assertEqual(extra, expected)
         response = next(r for r in rows if r["original"] == "Again")
         self.assertIn("#/0/repeat_responses/0/response/text", response["context"])
