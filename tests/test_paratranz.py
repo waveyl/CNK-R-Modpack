@@ -33,6 +33,7 @@ class Platform(Workspace):
             self.assertTrue(req.url.path.endswith("/strings"))
             if req.method == "GET":
                 self.assertEqual(req.url.params["file"], "2")
+                self.assertEqual(req.url.params["mode"], "4")
                 page = int(req.url.params["page"])
                 return httpx.Response(
                     200,
@@ -112,7 +113,20 @@ class Platform(Workspace):
         self.assertEqual(writes[0]["translation"], "")
         self.assertIn("复数原文 · acorns", writes[0]["context"])
 
+    def test_sync_leaves_seeded_mod_for_manual_import(self):
+        def service(req):
+            self.assertEqual(req.method, "GET")
+            self.assertTrue(req.url.path.endswith("/files"))
+            return httpx.Response(200, json=[])
+
+        for dry in (True, False):
+            mod = scan(self.folder)
+            result = sync(self.root, [mod], link="", api=self.api(service), dry_run=dry)
+            self.assertTrue(result[mod.name]["needs_initial_import"])
+            self.assertEqual(len(result[mod.name]["new"]), 3)
+
     def test_new_mod_created_once(self):
+        self.snapshot.unlink()
         calls = []
 
         def service(req):
@@ -139,6 +153,7 @@ class Platform(Workspace):
                 "utf8/测试 Mod.json": original,
                 "utf8/../outside.json": b"{}",
                 "utf8/unrelated.json": b"nonsense",
+                "utf8\\unrelated.json": b"also unrelated",
             }
         )
 
@@ -161,6 +176,7 @@ class Platform(Workspace):
         for content in [
             b"not zip",
             archive({name: good}),
+            archive({name: good, "utf8\\测试 Mod.json": good, "utf8/second.json": good}),
             archive({name: good, "utf8/second.json": b"bad"}),
             archive({name: good, "utf8/second.json": b"[]"}),
         ]:
@@ -174,6 +190,7 @@ class Platform(Workspace):
         with self.assertRaisesRegex(Error, "401"):
             pull(self.root, [self.folder.name], self.api(lambda r: httpx.Response(401)))
         self.assertEqual(self.snapshot.read_bytes(), previous)
+        self.snapshot.unlink()
         writes = []
 
         def fail(req):
@@ -202,10 +219,24 @@ class Platform(Workspace):
         wait.assert_called_once_with(1)
         self.assertTrue(all(r.method == "GET" for r in calls))
 
+    def test_push_sync_only_sees_changed_mods_and_skips_removed_folders(self):
+        fixture(self.root, "unchanged")
+        files = "mods/测试 Mod/items.json\0mods/removed/a.json\0".encode()
+        with (
+            patch("modzh.cli.subprocess.check_output", return_value=files),
+            patch("modzh.cli.source_link", return_value=""),
+            patch("modzh.cli.ParaTranz") as api,
+        ):
+            api.return_value.files.return_value = {}
+            self.cli("sync", "--changed-since", "b" * 40)
+            self.assertEqual(list(self.data("dist/sync.json")), ["测试 Mod"])
+            api.return_value.append.assert_not_called()
+            self.cli("sync", "--changed-since", "", status=1)
+
     def test_pr_preview_has_no_network(self):
         with (
             tempfile.TemporaryDirectory() as temp,
-            patch.dict(os.environ, PARATRANZ_TOKEN=""),
+            patch("os.environ", {**os.environ, "PARATRANZ_TOKEN": ""}),
             patch("httpx.Client", side_effect=AssertionError("network")),
         ):
             fixture(Path(temp), "removed")

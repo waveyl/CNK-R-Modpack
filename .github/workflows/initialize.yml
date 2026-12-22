@@ -1,0 +1,53 @@
+name: Import a new ParaTranz catalog
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: '要首次导入的 Mod 目录名'
+        type: string
+        required: true
+      previous:
+        description: '用于比对的旧平台文件名（含 .json，只读）'
+        type: string
+        default: ''
+      confirmation:
+        description: '留空只预检。确认后填入预检给出的 SHA-256，创建并回读新文件'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paratranz-2240-sync
+  cancel-in-progress: false
+
+jobs:
+  initialize:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: Translation
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.14'
+      - run: uv run --locked python -m unittest discover -s tests
+      - name: Check the snapshot and verify any new file
+        env:
+          MOD: ${{ inputs.mod }}
+          PREVIOUS: ${{ inputs.previous }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
+        run: uv run --locked python ci/initialize.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: initial-catalog
+          path: dist/initial-catalog.json
+          if-no-files-found: ignore
+          retention-days: 14

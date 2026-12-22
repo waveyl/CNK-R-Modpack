@@ -11,6 +11,7 @@ from .files import Error, decode, ensure_plain
 
 Rows = dict[str, dict]
 STAGES = {-1, 0, 1, 2, 3, 5, 9}
+EDITABLE_STAGES = STAGES - {-1, 9}
 
 
 def read_rows(data: object, label) -> Rows:
@@ -101,14 +102,26 @@ class Catalog:
         pending = self.pending
         changes = []
         for key, draft in drafts.items():
+            if not draft["translation"].strip():
+                continue
             base = pending.get(key)
             if not base or draft["original"] != base["original"]:
                 raise Error(f"{self.mod.name} — 草稿已过期或词条不可覆盖 {key}")
             if draft.get("current") != base["current"] or draft["stage"] != base["stage"]:
                 raise Error(f"{self.mod.name} — 词条状态已变动，请重新导出 {key}")
-            if draft["translation"].strip():
-                changes.append({**self.rows[key], "translation": draft["translation"], "stage": 1})
+            changes.append({**self.rows[key], "translation": draft["translation"], "stage": 1})
         return changes
+
+    def check_text(self, key: str, text: str) -> tuple[Hit, list[str]]:
+        """Check every source form that would receive the same translation."""
+        term = self.terms[key]
+        first = self.mod.terms[term][0]
+        issues = validate(term.original, text)
+        if not issues and text != term.original:
+            for plural, hit in self.mod.plurals.get(term, {}).items():
+                if problems := validate(plural, text):
+                    return hit, [f"复数 {plural!r} — {issue}" for issue in problems]
+        return first, issues
 
     def plural_reviews(self, rows: Rows | None = None) -> list[dict]:
         """Compare the effective singular (including drafts) to the old plural."""
@@ -191,9 +204,12 @@ _TAG = re.compile(r"</?[a-zA-Z0-9_!?:.\-]+>")
 def validate(original: str, translation: str) -> list[str]:
     errors = []
     before, after = _FORMAT.findall(original), _FORMAT.findall(translation)
-    if Counter(before) != Counter(after) or (
-        [x for x in before if "$" not in x] != [x for x in after if "$" not in x]
-    ):
+
+    # Escaped percents consume no arguments and may move with the prose.
+    def positional_args(tokens):
+        return [x for x in tokens if "$" not in x and x != "%%"]
+
+    if Counter(before) != Counter(after) or positional_args(before) != positional_args(after):
         errors.append("格式占位符或参数顺序不一致")
     tags = _TAG.findall(translation)
     if Counter(_TAG.findall(original)) != Counter(tags):

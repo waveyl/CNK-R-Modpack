@@ -113,7 +113,9 @@ class Offline(Workspace):
             "Description",
             "変身",
         }
-        with patch.dict(os.environ, GITHUB_REPOSITORY="owner/repo", GITHUB_SHA="a" * 40):
+        with patch(
+            "os.environ", {**os.environ, "GITHUB_REPOSITORY": "owner/repo", "GITHUB_SHA": "a" * 40}
+        ):
             self.cli("extract")
         rows = self.data("dist/extract/测试 Mod.json")
         extra = {r["original"] for r in rows} - {"Test Mod", "Welcome", "acorn"}
@@ -207,10 +209,12 @@ class Offline(Workspace):
         drafts = self.data("dist/pending/测试 Mod.json")
         self.assertEqual([r["original"] for r in drafts], ["Welcome"])
         drafts[0]["translation"] = "欢迎"
+        drafts.extend([row("old", "  "), row("acorn", "", key="old-key")])
         path = self.root / "dist/pending/测试 Mod.json"
         path.write_bytes(encode(drafts))
         self.cli("check", "--drafts", "dist/pending")
         new = self.data("dist/import/测试 Mod.json")
+        self.assertEqual(len(new), 1)
         self.assertEqual(new[0]["stage"], 1)
         self.assertNotIn("current", new[0])
         self.cli("build", "--drafts", "dist/pending")
@@ -243,6 +247,8 @@ class Offline(Workspace):
 
     def test_format_failure_blocks_publish(self):
         self.assertFalse(validate("%1$s %2$d %%", "%2$d %1$s %%"))
+        self.assertFalse(validate("%s: 100%%", "100%% 的%s"))
+        self.assertTrue(validate("%s: 100%%", "100% 的%s"))
         self.assertTrue(validate("%s %d", "%d %s"))
         self.assertTrue(validate("<color_red>x</color>", "</color>x<color_red>"))
         self.assertTrue(validate("<u_val:thing>", "<u_val：thing>"))

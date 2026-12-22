@@ -1,0 +1,58 @@
+name: Apply reviewed ParaTranz translations
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: '已审阅的译文提交完整 SHA，留空使用本次运行的 main 提交'
+        type: string
+        default: ''
+      mod:
+        description: '仅处理指定 Mod 目录，留空处理该提交中的所有词库'
+        type: string
+        default: ''
+      apply:
+        description: '回填并核对，保留原审核状态。未勾选时只预览'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paratranz-2240-sync
+  cancel-in-progress: false
+
+jobs:
+  revise:
+    if: github.ref == 'refs/heads/main'
+    environment: Translation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.14'
+      - name: Compare the selected JSON changes with live translations
+        env:
+          COMMIT: ${{ inputs.commit }}
+          MOD: ${{ inputs.mod }}
+          APPLY: ${{ inputs.apply }}
+          PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
+        run: |
+          args=(--commit="$COMMIT")
+          if [[ -n "$MOD" ]]; then args+=(--mod="$MOD"); fi
+          if [[ "$APPLY" == "true" ]]; then args+=(--apply); fi
+          uv run --locked modzh revise "${args[@]}"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: translation-revisions
+          path: dist/revisions.json
+          if-no-files-found: ignore
+          retention-days: 14

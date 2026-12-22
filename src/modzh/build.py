@@ -10,7 +10,7 @@ from stream_zip import ZIP_32, ZIP_64, ZipError, ZipOverflowError, stream_zip
 from zlib_ng import zlib_ng
 
 from . import CDDA_REVISION, CDDA_TAG
-from .catalog import Catalog, load_rows, usable, validate
+from .catalog import Catalog, load_rows, usable
 from .extract import pointer, render
 from .files import Error, atomic_write, encode, output
 from .game import check_game, with_dependencies
@@ -59,16 +59,7 @@ def _localized(catalog: Catalog, drafts: Path | None):
         if not usable(row):
             missing.append(key)
             continue
-        term = catalog.terms[key]
-        hits = mod.terms[term]
-        location = hits[0]
-        issues = validate(row["original"], text)
-        if not issues and text != row["original"]:
-            for plural, hit in mod.plurals.get(term, {}).items():
-                issues = [f"复数 {plural!r} — {issue}" for issue in validate(plural, text)]
-                if issues:
-                    location = hit
-                    break
+        location, issues = catalog.check_text(key, text)
         if issues:
             errors.append(
                 {
@@ -82,7 +73,7 @@ def _localized(catalog: Catalog, drafts: Path | None):
             continue
         translated += 1
         if text != row["original"]:
-            for hit in hits:
+            for hit in mod.terms[catalog.terms[key]]:
                 edits[hit.file][hit] = text
     total = len(rows) - hidden
     report = {

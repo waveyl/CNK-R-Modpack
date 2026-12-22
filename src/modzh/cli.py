@@ -14,6 +14,7 @@ from .catalog import load_rows, match
 from .extract import pointer, scan
 from .files import Error, atomic_write, encode, mod_dirs, output
 from .paratranz import ParaTranz, pull, sync
+from .revise import revise
 
 
 def parser():
@@ -22,6 +23,7 @@ def parser():
     for name, help_text in {
         "extract": "提取 ParaTranz 原文和字段位置",
         "sync": "只向 ParaTranz 添加新原文",
+        "revise": "核对一个提交中的译文变化，显式指定 --apply 才回填",
         "pull": "下载并验证 ParaTranz 已导出的词库",
         "pending": "导出可交给 AI 的待译文件",
         "check": "校验文本与结构，可额外运行 CDDA",
@@ -29,9 +31,18 @@ def parser():
     }.items():
         p = sub.add_parser(name, help=help_text)
         p.add_argument("--mod", metavar="目录名", help="只处理一个 Mod")
+        if name == "revise":
+            p.add_argument(
+                "--commit", default="", help="完整的提交 SHA，默认 HEAD，与第一父提交比较"
+            )
+            p.add_argument("--apply", action="store_true", help="仅回填已核对的译文，保留审核状态")
         if name == "sync":
             p.add_argument("--dry-run", action="store_true", help="只查看新增和失效词条")
-            p.add_argument("--baseline", type=Path, help="离线对比另一个检出目录，须配合 --dry-run")
+            compare = p.add_mutually_exclusive_group()
+            compare.add_argument(
+                "--baseline", type=Path, help="离线对比另一个检出目录，须配合 --dry-run"
+            )
+            compare.add_argument("--changed-since", help="只同步指定提交至 HEAD 有变动的 Mod")
         if name in {"check", "build"}:
             p.add_argument("--drafts", type=Path, help="校验手工填写的待译文件目录，生成导入文件")
             p.add_argument("--game", type=Path, help="额外用本地 CDDA 可执行文件检查 Mod")
@@ -89,7 +100,21 @@ def export(root, catalog, command):
 
 def run(root: Path, args):
     action = args.command
+    if action == "revise":
+        with httpx.Client(timeout=90) as client:
+            api = ParaTranz(client, os.getenv("PARATRANZ_TOKEN", ""))
+            revise(root, api, args.commit, args.mod, apply=args.apply)
+        return
     folders = mod_dirs(root, args.mod)
+    if action == "sync" and args.changed_since is not None:
+        if not re.fullmatch("[0-9a-f]{40}", args.changed_since):
+            raise Error("请指定完整的基准提交 SHA")
+        diff = ["git", "diff", "--no-renames", "--name-only", "-z"]
+        paths = subprocess.check_output(
+            [*diff, args.changed_since, "HEAD", "--", "mods/"], cwd=root
+        ).decode("utf-8")
+        changed = {p.split("/", 2)[1] for p in paths.split("\0") if p.startswith("mods/")}
+        folders = [folder for folder in folders if folder.name in changed]
     if action == "pull":
         with httpx.Client(timeout=60) as client:
             api = ParaTranz(client, os.getenv("PARATRANZ_TOKEN", ""))
