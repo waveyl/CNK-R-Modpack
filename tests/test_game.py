@@ -145,6 +145,90 @@ class GameTest(unittest.TestCase):
                 self.root / "case",
             )
 
+    def test_only_staged_mod_typography_can_explain_an_initialization_failure(self):
+        header = (
+            "01:02:03.456 ERROR : src/text_style_check_reader.cpp:63 [get_next] (json-error)\n"
+            "Json error: file {path}, at line 1,002, character 8:\n"
+        )
+        spacing = (
+            "insufficient spaces at this location.  2 required, but only 1 found.\n"
+            '    Suggested fix: insert " "\n'
+        )
+        punctuation = (
+            "\x1b[0m\x1b[0;36mellipsis preferred over three dots.\n"
+            '    Suggested fix: replace "..." with "…"\n'
+        )
+        loaded = "01:02:04.000 INFO : Game data loaded\n"
+        reason = (
+            "01:02:05.000 INFO : Treating result as failure due to error logged during "
+            "initialization.\n"
+        )
+        clean = (
+            '<testsuites><testsuite errors="0" failures="0">'
+            '<testcase name="cnkr_loaded_mods" status="run"/></testsuite></testsuites>'
+        )
+        style = header + spacing
+
+        def check(log, code=1, xml=clean, path=None):
+            def fake(cmd, **kwargs):
+                user = Path(cmd[1].removeprefix("--user-dir=")).as_posix().lstrip("/")
+                file = path or f"{user}/mods/first/modinfo.json"
+                Path(cmd[cmd.index("--out") + 1]).write_text(xml, encoding="utf-8")
+                kwargs["stdout"].write(log.format(path=file).encode())
+                return CompletedProcess(cmd, code)
+
+            with (
+                patch("ci.compatibility.subprocess.run", side_effect=fake),
+                patch("builtins.print"),
+            ):
+                return run_world(
+                    self.root,
+                    self.files,
+                    ["dda", "addon"],
+                    ["cnkr_loaded_mods"],
+                    self.root / "case",
+                )
+
+        self.assertEqual(check(loaded, code=0), 0)
+        self.assertEqual(check(style + loaded, code=0), 1)
+        self.assertEqual(check(style + header + punctuation + loaded + reason), 2)
+        self.assertIn("Suggested fix", (self.root / "case.log").read_text(encoding="utf-8"))
+        valid = style + loaded + reason
+        runtime_error = clean.replace(
+            "</testsuite>", "<system-err>ERROR : invalid aspect</system-err></testsuite>"
+        )
+        for bad, options in (
+            (valid, {"path": "data/mods/dda/core.json"}),
+            (valid, {"path": "another/user/mods/first/modinfo.json"}),
+            (valid.replace("text_style_check_reader", "translation"), {}),
+            (
+                valid.replace(
+                    spacing.splitlines()[0], "ANYTHING preferred over replacement character."
+                ),
+                {},
+            ),
+            (valid.replace(spacing.splitlines()[0], "unknown diagnostic."), {}),
+            (valid.replace("Suggested fix", "No fix"), {}),
+            (valid.replace(loaded, loaded + "Test world left for inspection.\n"), {}),
+            (style + "ERROR : invalid id\n" + loaded + reason, {}),
+            (style + loaded + "ERROR : invalid id\n" + reason, {"code": 0}),
+            (loaded + style + reason, {}),
+            (style + reason, {}),
+            (style + loaded, {}),
+            (loaded + reason, {}),
+            (valid, {"code": -11}),
+            (valid, {"code": 2}),
+            (valid, {"xml": clean.replace('errors="0"', 'errors="1"')}),
+            (valid, {"xml": runtime_error}),
+            (loaded, {"code": 0, "xml": runtime_error}),
+            (loaded, {"code": 0, "xml": ""}),
+            (valid, {"xml": clean.replace('status="run"/>', 'status="run"><failure/></testcase>')}),
+            (valid, {"xml": clean.replace('status="run"/>', 'status="run"><skipped/></testcase>')}),
+            (valid, {"xml": clean.replace("cnkr_loaded_mods", "other")}),
+        ):
+            with self.subTest(log=bad, options=options), self.assertRaises(Error):
+                check(bad, **options)
+
 
 class ExperimentalTest(unittest.TestCase):
     def test_only_released_tags_with_an_engine_build_are_selected(self):

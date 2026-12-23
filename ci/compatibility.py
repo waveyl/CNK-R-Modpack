@@ -16,6 +16,47 @@ from modzh.extract import scan
 from modzh.files import Error, encode, mod_dirs, source_files
 from modzh.game import load_order, metadata, stage
 
+# Only the known typography diagnostics are advisory. The same reader also
+# reports replacement characters, which can mean that text was corrupted.
+_STYLE_ERROR = re.compile(
+    r"^\d\d:\d\d:\d\d\.\d+ ERROR : src/text_style_check_reader\.cpp:\d+ \[.*\] \(json-error\)\n"
+    r"Json error: file (.+), at line [\d,]+, character [\d,]+:\n"
+    r"(?:(?:insufficient|excessive) spaces at this location\.  \d+ required, but (?:only )?\d+ found"
+    r"|unnecessary spaces (?:before this location|at end of (?:string|line))"
+    r"|undesired spaces after a punctuation that starts a (?:string|line)"
+    r"|(?:single|double) quote preferred over (?:left|right) (?:single|double) quote"
+    r"|ellipsis preferred over three dots|new line preferred over carriage return)\.\n"
+    r"    Suggested fix: (?:insert|remove|replace) ",
+    re.MULTILINE,
+)
+_INIT_FAILURE = " INFO : Treating result as failure due to error logged during initialization."
+
+
+def mod_style_warnings(text, user, files, returncode, suite):
+    """Return a count only when all logged errors are advisory."""
+    # cata_test exits 1 even when all tests passed if loading logged errors.
+    # Require that exact reason, a successful load and a clean test run.
+    if returncode and (returncode != 1 or not text.rstrip().endswith(_INIT_FAILURE)):
+        return 0
+    loading, loaded, _ = text.partition(" INFO : Game data loaded")
+    if not loaded or "left for inspection." in text or suite.find(".//skipped") is not None:
+        return 0
+    if any(c.get("status") != "run" for c in suite.iter("testcase")):
+        return 0
+    suites = list(suite.iter("testsuite"))
+    if not suites or any(s.get("errors") != "0" or s.get("failures") != "0" for s in suites):
+        return 0
+    # CDDA may omit the leading slash of the temporary user directory.
+    prefix = user.as_posix().lstrip("/") + "/"
+    # CI enables ANSI colors in JSON diagnostics. Keep the original log intact.
+    loading = re.sub(r"\x1b\[[\d;]*m", "", loading)
+    count = 0
+    for diagnostic in _STYLE_ERROR.finditer(loading):
+        path = diagnostic[1].lstrip("/")
+        if path.startswith(prefix) and path[len(prefix) :] in files:
+            count += 1
+    return count if count == text.count("ERROR :") else 0
+
 
 def build_preview(root: Path, version: str):
     """Exercise stage-0 text through the normal draft validator, outside release output."""
@@ -135,7 +176,7 @@ def run_world(runtime, files, mods, tests, prefix):
                 )
             text = log.read_text(encoding="utf-8", errors="replace")
             print(text[-4800:])
-            if not report.is_file():
+            if not report.is_file() or not report.stat().st_size:
                 raise Error(f"cata_test 未写出结果，退出码 {result.returncode}")
             suite = ET.parse(report)
             failures = suite.findall(".//failure") + suite.findall(".//error")
@@ -149,9 +190,22 @@ def run_world(runtime, files, mods, tests, prefix):
             ]
             if missing:
                 raise Error("缺少测试结果 " + ", ".join(missing))
-            if result.returncode or failures or "ERROR :" in text or "Game data loaded" not in text:
+            # Catch can capture runtime errors only in JUnit, even when the
+            # assertions passed and cata_test exited successfully.
+            if any("ERROR :" in message for message in suite.getroot().itertext()):
+                raise Error(f"游戏测试报告中有运行时错误，详见 {report.name}")
+            reported_error = result.returncode != 0 or "ERROR :" in text
+            warnings = (
+                mod_style_warnings(text, user, files, result.returncode, suite)
+                if reported_error
+                else 0
+            )
+            if failures or "Game data loaded" not in text or (reported_error and not warnings):
                 raise Error(f"游戏测试未通过，退出码 {result.returncode}，详见 {log.name}")
+            if warnings:
+                print(f"::warning::{prefix.name} · Mod 文本排版提示 {warnings} 条，详见 {log.name}")
             print(f"已通过 {len(seen)} 个用例")
+            return warnings
         finally:
             print("::endgroup::", flush=True)
 
@@ -176,7 +230,9 @@ def main():
         for label, mods, tests in cases(files, args.mod.strip()):
             record = {"case": label, "mods": mods, "tests": tests, "passed": False}
             try:
-                run_world(runtime, files, mods, tests, folder / label)
+                record["text_style_warnings"] = run_world(
+                    runtime, files, mods, tests, folder / label
+                )
                 record["passed"] = True
             except (Error, ET.ParseError, subprocess.TimeoutExpired) as exc:
                 record["error"] = str(exc)
@@ -191,6 +247,8 @@ def main():
             print(f"### CDDA {version} · {args.variant}\n", file=out)
             for case in records:
                 state = "通过" if case["passed"] else "失败"
+                if count := case.get("text_style_warnings"):
+                    state += f"（Mod 排版提示 {count} 条）"
                 print(f"- {state} \x60{case['case']}\x60 · {', '.join(case['mods'])}", file=out)
     if not records or not all(r["passed"] for r in records):
         raise SystemExit(1)
