@@ -1,0 +1,24 @@
+[
+  {
+    "type": "scenario",
+    "id": "sm_gabriel_shelter",
+    "copy-from": "evacuee",
+    "name": "A Stranger in the Shelter",
+    "description": "You made it through the initial panic and finally reached a government evac shelter.  Someone's already inside.  A man in a blue scarf is sizing you up.  Looks like you'll both have to decide whether to trust each other.",
+    "//": "CNK-R: keep the Evacuee start, but let Gabriel take the place of the random starting NPC.",
+    "extend": { "flags": [ "LONE_START" ] },
+    "eoc": [ "EOC_SM_GABRIEL_SHELTER" ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SM_GABRIEL_SHELTER",
+    "condition": "u_is_avatar",
+    "effect": [
+      {
+        "if": { "x_in_y_chance": { "x": 1, "y": 2 } },
+        "then": { "u_spawn_npc": "sm_gabriel", "real_count": 1, "min_radius": 1, "max_radius": 3, "indoor_only": true },
+        "else": { "u_spawn_npc": "sm_gabriel_spear", "real_count": 1, "min_radius": 1, "max_radius": 3, "indoor_only": true }
+      }
+    ]
+  }
+]
