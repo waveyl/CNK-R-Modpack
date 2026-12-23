@@ -1,0 +1,2522 @@
+[
+  {
+    "key": "0434f2af521e93d128f82a26fcb0be19",
+    "original": "(Day <u_val:sm_gap_from>: the page is blank.)\n",
+    "translation": "（第<u_val:sm_gap_from>天，这一页是空白的。）\n",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_JOURNAL_WRITE_ENTRY · mods/Survivor_Minds/journal/journal_eocs.json#/1/effect/1/then/2/then/set_string_var\nText variable value in 'then' statement in 'then' statement in EoC 'EOC_SM_JOURNAL_WRITE_ENTRY'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "599d8aba66162b30719060e0ca4d25cf",
+    "original": "(Days <u_val:sm_gap_from>-<u_val:sm_gap_to>: the pages are blank.)\n",
+    "translation": "（第<u_val:sm_gap_from>天到第<u_val:sm_gap_to>天，这几页都是空白的。）\n",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_JOURNAL_WRITE_ENTRY · mods/Survivor_Minds/journal/journal_eocs.json#/1/effect/1/then/2/else/set_string_var\nText variable value in 'else' statement in 'then' statement in EoC 'EOC_SM_JOURNAL_WRITE_ENTRY'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "e0031c90fbcf8da4e4f7748f3d52f949",
+    "original": "<global_val:sm_gossip>  Oh, and I spotted <global_val:sm_tip_kind> earlier, about <global_val:sm_squares> squares <global_val:sm_dir>.  I'll mark it on your map.",
+    "translation": "<global_val:sm_gossip>对了，我先前还在<global_val:sm_dir>大约<global_val:sm_squares>格外看到了<global_val:sm_tip_kind>。我给你标在地图上。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_MAP_TIP · mods/Survivor_Minds/gossip/gossip_eocs.json#/5/effect/3/then/2/set_string_var\nText variable value in 'then' statement in EoC 'EOC_SM_GOSSIP_MAP_TIP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "4bf7cb3e61bf5abcbcaa967ddecb4ba4",
+    "original": "<global_val:sm_gossip>  Somebody's already been through to the <global_val:sm_dir>; there's a LOOTED mark.",
+    "translation": "<global_val:sm_gossip><global_val:sm_dir>已经有人去过了，那儿有个“已搜刮”的标记。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_LOOTED · mods/Survivor_Minds/gossip/gossip_eocs.json#/4/effect/0/true_eocs/0/effect/1/set_string_var\nText variable value in EoC 'EOC_SM_GOSSIP_LOOTED_FOUND'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "c3780e7f7d99c1b859572f101f665f13",
+    "original": "<global_val:sm_gossip>  Water about <global_val:sm_steps> steps <global_val:sm_dir>: <global_val:sm_water_kind>.",
+    "translation": "<global_val:sm_gossip><global_val:sm_dir>大约<global_val:sm_steps>步外有<global_val:sm_water_kind>。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_WATER · mods/Survivor_Minds/gossip/gossip_eocs.json#/3/effect/6/then/1/set_string_var\nText variable value in 'then' statement in EoC 'EOC_SM_GOSSIP_WATER'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "4387b17a711053fcc3e8e1fab594c221",
+    "original": "<global_val:sm_player_name> killed someone today who wasn't fighting back.  <sm_m_journal_uneasy>",
+    "translation": "<global_val:sm_player_name>今天杀了个没还手的人。<sm_m_journal_uneasy>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_KILL · mods/Survivor_Minds/morals/morals_eocs.json#/5/effect/1/then/else/else/4/set_string_var\nText variable value in 'else' statement in 'else' statement in 'then' statement in EoC 'EOC_SM_WITNESS_KILL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "fe5bae3030f588d8b751dfe4a41340f9",
+    "original": "<global_val:sm_player_name> shared their food with me.  <sm_m_journal_shared>",
+    "translation": "<global_val:sm_player_name>把自己的食物分了点给我。<sm_m_journal_shared>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_SHARED_FOOD · mods/Survivor_Minds/morals/morals_eocs.json#/8/effect/1/then/3/set_string_var\nText variable value in 'then' statement in EoC 'EOC_SM_SHARED_FOOD'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "236cee088feca64203c4d14abedfa092",
+    "original": "<global_val:sm_rescuer> <sm_j_ev_rescued>",
+    "translation": "<global_val:sm_rescuer><sm_j_ev_rescued>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_EV_RESCUED · mods/Survivor_Minds/journal/journal_events.json#/6/effect/1/set_string_var\nText variable value in EoC 'EOC_SM_EV_RESCUED'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_events.json",
+    "stage": 0
+  },
+  {
+    "key": "96ddca4042783cbe952cef5fb503ec43",
+    "original": "<npc_val:sm_journal_owner>'s journal\n\n<npc_val:sm_journal_text>",
+    "translation": "<npc_val:sm_journal_owner>的日记\n\n<npc_val:sm_journal_text>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_READ_JOURNAL · mods/Survivor_Minds/journal/journal_item.json#/1/effect/0/u_message\nPlayer message in EoC 'EOC_SM_READ_JOURNAL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_item.json",
+    "stage": 0
+  },
+  {
+    "key": "96aa5231ef5bf1bcef8befd74b61e0c5",
+    "original": "<sm_j_ev_death_a> <global_val:sm_dead_name>.  <sm_j_ev_death_b>",
+    "translation": "<sm_j_ev_death_a><global_val:sm_dead_name>。<sm_j_ev_death_b>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_EV_MOURN · mods/Survivor_Minds/journal/journal_events.json#/8/effect/0/set_string_var\nText variable value in EoC 'EOC_SM_EV_MOURN'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_events.json",
+    "stage": 0
+  },
+  {
+    "key": "c2a511f0def870104744fff2e67d2997",
+    "original": "<u_name> chalks a big X on the floor: LOOTED.",
+    "translation": "<u_name>用粉笔在地上画了个大大的 X，表示“已搜刮”。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_NPC_MARK_LOOTED · mods/Survivor_Minds/marks/marks_eocs.json#/1/effect/0/false_eocs/0/effect/1/then/1/message\nMessage in 'then' statement in EoC 'EOC_SM_NPC_MARK_LOOTED_PLACE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "8decefee5b76eb59aac38a2efde2165c",
+    "original": "<u_name> stops following you.",
+    "translation": "<u_name>不再跟随你了。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_MORAL_SETTLE · mods/Survivor_Minds/morals/morals_eocs.json#/10/effect/2/then/6/message\nMessage in 'then' statement in EoC 'EOC_SM_MORAL_SETTLE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "235334c6f7617060f01564ae539ad564",
+    "original": "<u_name>: \"<sm_m_cannibal_disgust>\"",
+    "translation": "<u_name>：“<sm_m_cannibal_disgust>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_CANNIBAL · mods/Survivor_Minds/morals/morals_eocs.json#/7/effect/2/else/3/message\nMessage in 'else' statement in EoC 'EOC_SM_WITNESS_CANNIBAL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "d79c22a1feda72e303cc78729252bd8d",
+    "original": "<u_name>: \"<sm_m_cannibal_fellow>\"",
+    "translation": "<u_name>：“<sm_m_cannibal_fellow>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_CANNIBAL · mods/Survivor_Minds/morals/morals_eocs.json#/7/effect/2/then/1/message\nMessage in 'then' statement in EoC 'EOC_SM_WITNESS_CANNIBAL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "e964debe30d7d0fdbb53e61ec68ef047",
+    "original": "<u_name>: \"<sm_m_fight_ruthless>\"",
+    "translation": "<u_name>：“<sm_m_fight_ruthless>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_KILL · mods/Survivor_Minds/morals/morals_eocs.json#/5/effect/1/else/then/1/message\nMessage in 'then' statement in 'else' statement in EoC 'EOC_SM_WITNESS_KILL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "f6f27d3d6cb5fd3becabedd85ed4e1d2",
+    "original": "<u_name>: \"<sm_m_helpless_kind>\"",
+    "translation": "<u_name>：“<sm_m_helpless_kind>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_KILL · mods/Survivor_Minds/morals/morals_eocs.json#/5/effect/1/then/then/3/message\nMessage in 'then' statement in 'then' statement in EoC 'EOC_SM_WITNESS_KILL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "a344e3667274ad406c37ddff00a93cbe",
+    "original": "<u_name>: \"<sm_m_helpless_ruthless>\"",
+    "translation": "<u_name>：“<sm_m_helpless_ruthless>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_KILL · mods/Survivor_Minds/morals/morals_eocs.json#/5/effect/1/then/else/then/1/message\nMessage in 'then' statement in 'else' statement in 'then' statement in EoC 'EOC_SM_WITNESS_KILL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "d5a2392645e6024ca570bd567dabd4d3",
+    "original": "<u_name>: \"<sm_m_helpless_uneasy>\"",
+    "translation": "<u_name>：“<sm_m_helpless_uneasy>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_KILL · mods/Survivor_Minds/morals/morals_eocs.json#/5/effect/1/then/else/else/3/message\nMessage in 'else' statement in 'else' statement in 'then' statement in EoC 'EOC_SM_WITNESS_KILL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "53e6c271f72b8f875902d4b73dc9e694",
+    "original": "<u_name>: \"<sm_m_leaving>\"",
+    "translation": "<u_name>：“<sm_m_leaving>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_MORAL_SETTLE · mods/Survivor_Minds/morals/morals_eocs.json#/10/effect/2/then/0/message\nMessage in 'then' statement in EoC 'EOC_SM_MORAL_SETTLE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "66f1be2d46d523e0108e606a1e6379ca",
+    "original": "<u_name>: \"<sm_m_warning>\"",
+    "translation": "<u_name>：“<sm_m_warning>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_MORAL_SETTLE · mods/Survivor_Minds/morals/morals_eocs.json#/10/effect/2/else/then/1/message\nMessage in 'then' statement in 'else' statement in EoC 'EOC_SM_MORAL_SETTLE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "5c7cc60c6b8ac2ac326c662f91099762",
+    "original": "<u_name>: \"<sm_r_bedtime>\"",
+    "translation": "<u_name>：“<sm_r_bedtime>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_BEDTIME · mods/Survivor_Minds/routine/routine_eocs.json#/0/effect/2/then/1/message\nMessage in 'then' statement in EoC 'EOC_SM_BEDTIME'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "bfabec111b40e8aae2b6b28c8b421474",
+    "original": "<u_name>: \"<sm_r_breakfast_have>\"",
+    "translation": "<u_name>：“<sm_r_breakfast_have>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_MORNING_FOOD_CHECK · mods/Survivor_Minds/routine/routine_eocs.json#/1/effect/1/true_eocs/0/effect/1/message\nMessage in EoC 'EOC_SM_MORNING_HAS_FOOD'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "5552eef7e6f3d1f916f1d8ad7823e72f",
+    "original": "<u_name>: \"<sm_r_breakfast_none>\"",
+    "translation": "<u_name>：“<sm_r_breakfast_none>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_MORNING_FOOD_CHECK · mods/Survivor_Minds/routine/routine_eocs.json#/1/effect/1/false_eocs/0/effect/1/message\nMessage in EoC 'EOC_SM_MORNING_NO_FOOD'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "8f93266a64b15e8543e930ea5cdcbc43",
+    "original": "<u_name>: \"<u_val:sm_line>\"",
+    "translation": "<u_name>：“<u_val:sm_line>”",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_IDLE_PICK_LINE · mods/Survivor_Minds/routine/routine_eocs.json#/3/effect/1/message\nMessage in EoC 'EOC_SM_IDLE_PICK_LINE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "d80647adee449d279ca77781372b1b83",
+    "original": "<u_name>: \"Heads up!  <global_val:sm_danger_text>\"",
+    "translation": "<u_name>：“当心！<global_val:sm_danger_text>”",
+    "context": "Mod Survivor_Minds · 2 处\neffect_on_condition · EOC_SM_DANGER_ANNOUNCE · mods/Survivor_Minds/gossip/danger_eocs.json#/7/effect/4/then/0/then/message\nMessage in 'then' statement in 'then' statement in EoC 'EOC_SM_DANGER_ANNOUNCE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/danger_eocs.json\neffect_on_condition · EOC_SM_DANGER_ANNOUNCE · mods/Survivor_Minds/gossip/danger_eocs.json#/7/effect/4/then/0/else/message\nMessage in 'else' statement in 'then' statement in EoC 'EOC_SM_DANGER_ANNOUNCE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/danger_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "a307a959e847f4c25299f61bc141fb28",
+    "original": "<u_name>: kindness <u_val:sm_kindness>, ruthlessness <u_val:sm_ruthless>, disapproval <u_val:sm_disapproval>",
+    "translation": "<u_name>：善良 <u_val:sm_kindness>，冷酷 <u_val:sm_ruthless>，不满 <u_val:sm_disapproval>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_MORALS_SHOW_ONE · mods/Survivor_Minds/morals/morals_debug.json#/1/effect/1/message\nMessage in EoC 'EOC_SM_DEBUG_MORALS_SHOW_ONE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "4dad5fc5bf0285c32c2a3f2b75165c6b",
+    "original": "<u_name>: sees <global_val:sm_seen> hostiles, threat <global_val:sm_threat> vs our side <global_val:sm_power> (verdict level <global_val:sm_level> of 4; worst: <global_val:sm_worst_name>).  <global_val:sm_dist> tiles from you; radio: you <global_val:sm_avatar_radio>, them <global_val:sm_npc_radio> (1 = has one).",
+    "translation": "<u_name>：看到<global_val:sm_seen>个敌人，敌方威胁值 <global_val:sm_threat>，我方战力 <global_val:sm_power>（评估等级 <global_val:sm_level>/4，威胁最大的是<global_val:sm_worst_name>）。距你<global_val:sm_dist>格。无线电携带情况：你 <global_val:sm_avatar_radio>，对方 <global_val:sm_npc_radio>（1 表示有）。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_DANGER_ONE · mods/Survivor_Minds/gossip/gossip_debug.json#/3/effect/6/message\nMessage in EoC 'EOC_SM_DEBUG_DANGER_ONE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "c4f8730ea71cc1c36a7ea1dd9a64f0a4",
+    "original": "<u_val:sm_gap>Day <u_val:sm_today>: <u_val:sm_p_sleep> <u_val:sm_p_food> <u_val:sm_p_water> <u_val:sm_p_mood><u_val:sm_p_needs>",
+    "translation": "<u_val:sm_gap>第<u_val:sm_today>天：<u_val:sm_p_sleep><u_val:sm_p_food><u_val:sm_p_water><u_val:sm_p_mood><u_val:sm_p_needs>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_JOURNAL_WRITE_ENTRY · mods/Survivor_Minds/journal/journal_eocs.json#/1/effect/9/set_string_var\nText variable value in EoC 'EOC_SM_JOURNAL_WRITE_ENTRY'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "b50b2fb07c3679176365fa48139c107d",
+    "original": "<u_val:sm_journal_text>\n[The writing stops here.]",
+    "translation": "<u_val:sm_journal_text>\n[字迹到这里就断了。]",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_EV_FOLLOWER_DIES · mods/Survivor_Minds/journal/journal_events.json#/7/effect/2/then/0/set_string_var\nText variable value in 'then' statement in EoC 'EOC_SM_EV_FOLLOWER_DIES'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_events.json",
+    "stage": 0
+  },
+  {
+    "key": "c8e011badee7ff9c62d1747d3318057c",
+    "original": "A battered notebook with a cracked spine.  Someone has been writing in it every morning: the date, how they slept, whether they ate.  Activate it to read.",
+    "translation": "一本破旧的笔记本，书脊都裂开了。有人每天早晨都在上面写日记，记下当天的日期、睡得好不好、吃没吃东西。激活即可阅读。",
+    "context": "Mod Survivor_Minds · 1 处\nITEM · sm_journal · mods/Survivor_Minds/journal/journal_item.json#/0/description\nDescription of tool 'survivor's journal'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_item.json",
+    "stage": 0
+  },
+  {
+    "key": "1216dc938752fae5e23bb1858f3dd037",
+    "original": "A big X scrawled on the floor, and under it the word LOOTED.  Someone has already been through here and taken what was worth taking.",
+    "translation": "地上潦草地画着一个大大的 X，下面写着“已搜刮”。已经有人来过这里，把值得拿的东西都拿走了。",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_looted · mods/Survivor_Minds/marks/marks_furniture.json#/0/description\nDescription of furniture 'chalk mark: LOOTED'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "72a3b9ad14361079b5afaf49f1878704",
+    "original": "A jagged exclamation mark and the word DANGER, gone over twice so it would not be missed.  Whoever wrote this did not want you going any further.",
+    "translation": "一个歪歪扭扭的感叹号，旁边写着“危险”。为了让人一眼就能看见，还特意描了两遍。留下这记号的人显然不想让你再往前走。",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_danger · mods/Survivor_Minds/marks/marks_furniture.json#/2/description\nDescription of furniture 'chalk mark: DANGER'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "0fbf0edd859a2e8eb3aed8625695c00a",
+    "original": "A living person, not one of the dead.  I did it anyway.",
+    "translation": "那是个活人，不是丧尸。我还是下手了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/1/text/2\nSnippet in category '<sm_j_ev_killed_person>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "d174b6724b85a653181ffc7bb55f4be1",
+    "original": "A long blue wool scarf, worn over the mouth for warmth.",
+    "translation": "一条长长的蓝色羊毛围巾，可以拉高遮住嘴巴保暖。",
+    "context": "Mod Survivor_Minds · 1 处\nITEM · sm_scarf_blue · mods/Survivor_Minds/gabriel/gabriel_npc.json#/5/description\nDescription of item 'blue wool scarf'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json",
+    "stage": 0
+  },
+  {
+    "key": "09b26a8a3bf77937d4a38960fd0c0926",
+    "original": "A stub of white chalk.  Good for leaving marks on floors for whoever comes next: LOOTED, CAMP, DANGER, or an arrow toward water.  Use the construction menu to draw one.",
+    "translation": "一小截白粉笔。适合在地上给后来的人留个记号，写上“已搜刮”“营地”“危险”，或是画个指向水源的箭头。在建造菜单中就能绘制标记。",
+    "context": "Mod Survivor_Minds · 1 处\nITEM · sm_chalk · mods/Survivor_Minds/marks/marks_chalk.json#/0/description\nDescription of tool 'stick of chalk'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_chalk.json",
+    "stage": 0
+  },
+  {
+    "key": "811abf4c9982355b034f0f093ef4ea09",
+    "original": "A triangle like a tent, scrawled on the floor: CAMP.  People live near here, or did.",
+    "translation": "地上潦草地画着个像帐篷的三角形，旁边写着“营地”。这附近住着人，至少以前住过。",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_camp · mods/Survivor_Minds/marks/marks_furniture.json#/1/description\nDescription of furniture 'chalk mark: CAMP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "cbd7a5da98722f4f9be762d424fcb8e4",
+    "original": "Aight, later.",
+    "translation": "行，回头见。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "75fe29fd77a41822eba8182327a26bb9",
+    "original": "Aight.",
+    "translation": "行。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_BYE · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/10/dynamic_line/0\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "898193e61f51384afbc36c20f40b109a",
+    "original": "Aight.\nThen I trust you too.\nDon't make me regret it.  XD",
+    "translation": "行。\n那我也信你。\n可别让我后悔啊。XD",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_TEAM_YES · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/8/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "1c2492014ed5dca67956fa4b03b78a50",
+    "original": "Aight.  No more X's.",
+    "translation": "行。以后不画叉了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_AUTO_MARKS_OFF · mods/Survivor_Minds/marks/marks_dialogue.json#/1/dynamic_line/yes\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "f94589bda33be26fde84373e4023458d",
+    "original": "Aight.  What is it?",
+    "translation": "行。什么事？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/talk/follower_menu.json#/1/dynamic_line/yes/2\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "e7e5d2e8ad4b26dad6ad4e1af0a32436",
+    "original": "All I can think about is food.",
+    "translation": "满脑子都是吃的。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/5/text/2\nSnippet in category '<sm_j_food_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "ffa804ba3d33187c03967fe19fcd5838",
+    "original": "All clear, for now.",
+    "translation": "暂时安全。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/0/text/3\nSnippet in category '<sm_g_quiet>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f7f245afe2808d32130ff3235d296896",
+    "original": "Almost hopeful.",
+    "translation": "好像又有了那么点盼头。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/9/text/2\nSnippet in category '<sm_j_mood_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "4b15d53f5df95158f331fc73a3576296",
+    "original": "An arrow and the word WATER, pointing east.",
+    "translation": "一个指向东边的箭头，旁边写着“水源”。",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_water_e · mods/Survivor_Minds/marks/marks_furniture.json#/4/description\nDescription of furniture 'chalk mark: WATER, east'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "c586e1979bec166ce573d40199b863eb",
+    "original": "An arrow and the word WATER, pointing north.",
+    "translation": "一个指向北边的箭头，旁边写着“水源”。",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_water_n · mods/Survivor_Minds/marks/marks_furniture.json#/3/description\nDescription of furniture 'chalk mark: WATER, north'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "e950f3531abc50a01d5e8050c012ef22",
+    "original": "An arrow and the word WATER, pointing south.",
+    "translation": "一个指向南边的箭头，旁边写着“水源”。",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_water_s · mods/Survivor_Minds/marks/marks_furniture.json#/5/description\nDescription of furniture 'chalk mark: WATER, south'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "9a213e62fae8edbe831adb968af8526a",
+    "original": "An arrow and the word WATER, pointing west.",
+    "translation": "一个指向西边的箭头，旁边写着“水源”。",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_water_w · mods/Survivor_Minds/marks/marks_furniture.json#/6/description\nDescription of furniture 'chalk mark: WATER, west'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "e63d39857c07f3abb982231428170d9b",
+    "original": "And the hatchet on your belt?",
+    "translation": "那你腰带上的短柄斧呢？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_WEAPON · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/3/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "7e50298875341b6842d519752421a850",
+    "original": "Another day.  Fine.",
+    "translation": "又是一天。还行。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/10/text/2\nSnippet in category '<sm_j_mood_ok>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "e92e35f0d585a4e0a1e59126499f64dc",
+    "original": "Another one came at us.  It's dead now.  I'm not.",
+    "translation": "又有一个扑了过来。现在它死了。我没死。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/0/text/2\nSnippet in category '<sm_j_ev_fight>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "7d38b0399f6f0ba5e57fe0a08c08bcf5",
+    "original": "Ate a royal ration.  It tasted like a birthday.  Whose, I couldn't say.",
+    "translation": "吃了份皇家口粮。是过生日的味道。谁的生日，说不上来。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/4/text/2\nSnippet in category '<sm_j_ev_royal_ration>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "70fc1ec5f93d18f0f5a7df7e6c19566c",
+    "original": "Ate enough.",
+    "translation": "吃饱了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/3/text/0\nSnippet in category '<sm_j_food_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "40049d23a86c947fccfe035555f42d33",
+    "original": "Ate moth jelly today.  Felt better than I have in weeks.",
+    "translation": "今天吃了蛾冻。这几个星期以来，头一回感觉这么好。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/3/text/0\nSnippet in category '<sm_j_ev_moth_jelly>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "3758652eadf066b78e00504873334850",
+    "original": "Ate something today.  Thought I'd forgotten how.",
+    "translation": "今天吃了点东西。还以为自己都忘了怎么吃了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/2/text/2\nSnippet in category '<sm_j_ev_ate>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "5c54f36e6bc380a54a63c018ed6a3395",
+    "original": "Backup.\nAlso firewood.\nMostly firewood.",
+    "translation": "备用的。\n也用来劈柴。\n主要用来劈柴。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_WEAPON_2 · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/4/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "bf88d4fbd4240b28f17769005ba0034e",
+    "original": "Barely slept.",
+    "translation": "几乎没睡。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/2/text/0\nSnippet in category '<sm_j_sleep_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9d310f870ba948e236b87435c34970e2",
+    "original": "Bed.  Or floor.  Whatever's flat.",
+    "translation": "床也行。地板也行。平的就行。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/0/text/3\nSnippet in category '<sm_r_bedtime>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "42bf2e221fca8f995d2790c7b07f8cf9",
+    "original": "Belly's full.",
+    "translation": "填饱肚子了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/3/text/1\nSnippet in category '<sm_j_food_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "db285a22c5236acafe837cf619ab37b9",
+    "original": "Better alone than with that.",
+    "translation": "跟这样的人在一起，还不如一个人。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/13/text/1\nSnippet in category '<sm_m_journal_left>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "788ede979e34115cb4a330989cd166c8",
+    "original": "Brawler",
+    "translation": "斗殴好手",
+    "context": "Mod Survivor_Minds · 1 处\nnpc_class · NC_SM_GABRIEL · mods/Survivor_Minds/gabriel/gabriel_npc.json#/4/name/str\nName of an NPC class\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json",
+    "stage": 0
+  },
+  {
+    "key": "308727821a60032e28b8cf2f829b8356",
+    "original": "Buns.\nAll of them.\nThey only win cause they come in a crowd.  One on one?  No chance.",
+    "translation": "菜。\n全都菜。\n就仗着人多才打得赢。单挑？没戏。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_ZOMBIES · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/5/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "56b7ff319fdebf6d5264a3bd7b46182d",
+    "original": "Can I read your journal?",
+    "translation": "能让我看看你的日记吗？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/journal/journal_dialogue.json#/0/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "ea29cf284da955eb2377a0539679ad73",
+    "original": "Can barely keep my eyes open.  Wake me if anything comes.",
+    "translation": "眼睛都快睁不开了。有什么东西来了就叫醒我。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/0/text/1\nSnippet in category '<sm_r_bedtime>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "4046537ad639de53795f2372a4f46c63",
+    "original": "Can't argue with that.",
+    "translation": "这倒没法反驳。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_ZOMBIES · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/5/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "9b12178db0ea63e35fe14b830b61fd6c",
+    "original": "Can't keep going like this.",
+    "translation": "这样下去可撑不住。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/11/text/0\nSnippet in category '<sm_j_mood_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "259d40ec1e91cd406bef901579258f25",
+    "original": "Can't leave loose ends.",
+    "translation": "不能留后患。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/1/text/2\nSnippet in category '<sm_m_helpless_ruthless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "1e36e5e10c7d506be56315b731faa6f8",
+    "original": "Caught myself talking to the walls.",
+    "translation": "回过神来，发现自己在跟墙说话。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/12/text/1\nSnippet in category '<sm_j_lonely>' / Prompt 5.4: added to the morning entry when the fork's NPC autonomy option keeps Social at 60 or more (NPC var autonomy_need_social). Never on an official build.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "dbac93ab5655f2f1984f35bf06b8ecc6",
+    "original": "Cause I'm no snitcher.\nAnd I don't run.\nThat's about it.\nSo.  You trust me?",
+    "translation": "因为我从不打小报告。\n也从不临阵脱逃。\n差不多就这些。\n所以，你信得过我吗？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_TEAM_WHY · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/7/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "a2e0af138453985d59ac3b417ba40710",
+    "original": "Close call.  Too close.",
+    "translation": "好险。就差那么一点。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/0/text/3\nSnippet in category '<sm_j_ev_fight>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "12883ebdf615c73f28bce6398624424e",
+    "original": "Cold out, huh.\nI like it.\nWinter and suffering.  Best combo.  XD",
+    "translation": "外头挺冷，是吧？\n我喜欢。\n寒冬加苦难。绝配。XD",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/dynamic_line/5\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "2cc37e473ca3b6b6e9265d3f24fb734a",
+    "original": "Could be worse.  Has been worse.",
+    "translation": "还不算太糟。更糟的也碰上过。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/4/text/3\nSnippet in category '<sm_r_idle_ok>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "41c50bd32a4a209ebc2301dae47962fb",
+    "original": "Could use a real meal.",
+    "translation": "真想正经吃顿饭。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/4/text/2\nSnippet in category '<sm_j_food_low>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "fda8029dfee5620814516b31dee3afa7",
+    "original": "Couldn't get comfortable.",
+    "translation": "怎么躺都不舒服。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/1/text/2\nSnippet in category '<sm_j_sleep_poor>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f16add1f5efd944a70e011463f9a0f5b",
+    "original": "Couldn't save",
+    "translation": "没能救下",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/4/text/2\nSnippet in category '<sm_j_ev_death_a>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "7aaada2cfb2c284640d6e0ab01cde74d",
+    "original": "Couldn't settle.  Kept watching the dark.",
+    "translation": "静不下心来。一直盯着黑暗深处。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/13/text/0\nSnippet in category '<sm_j_scared>' / Prompt 5.4: added to the morning entry when the fork's NPC autonomy option has Safety at 50 or more (NPC var autonomy_need_safety). Never on an official build.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "76fe31d98d325dc6efc28545c2c7f8e7",
+    "original": "Day <u_val:sm_today>, <u_val:sm_period>: <u_val:sm_line>",
+    "translation": "第<u_val:sm_today>天<u_val:sm_period>：<u_val:sm_line>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_JOURNAL_ADD_LINE · mods/Survivor_Minds/journal/journal_events.json#/0/effect/3/set_string_var\nText variable value in EoC 'EOC_SM_JOURNAL_ADD_LINE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_events.json",
+    "stage": 0
+  },
+  {
+    "key": "9629f025cb45a0290bfac9cb71f7896f",
+    "original": "Did you hear that?  …Never mind.",
+    "translation": "你听见了吗？……算了，没事。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/6/text/1\nSnippet in category '<sm_r_idle_night>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "5194aef7fc1df3a1a9696e4056ccd252",
+    "original": "Didn't feel safe for a second.",
+    "translation": "一刻也没觉得安全过。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/13/text/2\nSnippet in category '<sm_j_scared>' / Prompt 5.4: added to the morning entry when the fork's NPC autonomy option has Safety at 50 or more (NPC var autonomy_need_safety). Never on an official build.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "12f62f141b0678f1e6f8f66bc1494917",
+    "original": "Didn't have to.  Did anyway.",
+    "translation": "明明可以不分的。还是分了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/12/text/0\nSnippet in category '<sm_m_journal_shared>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "cfc8219b36a00eb3df48cc16e89486ba",
+    "original": "Do you hear the lights?  They never stop.",
+    "translation": "你听见灯的声音了吗？一直响个不停。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/7/text/0\nSnippet in category '<sm_r_idle_backrooms>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "64a9101fc780c11e5909fa3b27eb2e93",
+    "original": "Doable if we stick together.",
+    "translation": "咱们一起上，能行。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/2/text/0\nSnippet in category '<sm_v_even>' / Verdict: their threat is about the same as ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "82a931a5ba12d636ac3468f9634bd47f",
+    "original": "Don't ever do that in front of me again.",
+    "translation": "以后别再当着我的面干这种事。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/4/text/1\nSnippet in category '<sm_m_cannibal_disgust>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "26bd23ae2e532ff1a9b89f3dbf911980",
+    "original": "Don't follow me.",
+    "translation": "别跟着我。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/8/text/3\nSnippet in category '<sm_m_leaving>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "1a3d4033b2f5171ba4893ed47b83181a",
+    "original": "Don't know why I bother writing this.",
+    "translation": "我也不知道为什么还要费心写这些。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/11/text/2\nSnippet in category '<sm_j_mood_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "3677fed1b18307a86ab80355031a2b2f",
+    "original": "Don't touch the walls.  Some of them move.",
+    "translation": "别碰墙。有些墙会动。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/7/text/3\nSnippet in category '<sm_r_idle_backrooms>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "a51684618e490c2616e9eee5ef3c9169",
+    "original": "Done.  Big X, nobody'll miss it.",
+    "translation": "画好了。这么大个叉，谁都看得见。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_MARK_LOOTED_DONE · mods/Survivor_Minds/marks/marks_dialogue.json#/3/dynamic_line/yes\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "4cdb0bbca6cb4e1914516774eaa3d89d",
+    "original": "Drank what I thought was almond water.  It wasn't.  Everything still hurts.",
+    "translation": "我以为是杏仁水，就喝了。结果根本不是。到现在还浑身疼。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/5/text/0\nSnippet in category '<sm_j_ev_liquid_pain>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "303dff25008d31548bb0560060fa4c09",
+    "original": "Draw Survivor Mark: CAMP",
+    "translation": "绘制幸存者标记（营地）",
+    "context": "Mod Survivor_Minds · 1 处\nconstruction_group · sm_draw_mark_camp · mods/Survivor_Minds/marks/marks_construction.json#/2/name\nConstruction group name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json",
+    "stage": 0
+  },
+  {
+    "key": "231af28366ad4de1b33b2079a3cc278b",
+    "original": "Draw Survivor Mark: DANGER",
+    "translation": "绘制幸存者标记（危险）",
+    "context": "Mod Survivor_Minds · 1 处\nconstruction_group · sm_draw_mark_danger · mods/Survivor_Minds/marks/marks_construction.json#/4/name\nConstruction group name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json",
+    "stage": 0
+  },
+  {
+    "key": "493e700209bc1366c9f5ba6781019db0",
+    "original": "Draw Survivor Mark: LOOTED",
+    "translation": "绘制幸存者标记（已搜刮）",
+    "context": "Mod Survivor_Minds · 1 处\nconstruction_group · sm_draw_mark_looted · mods/Survivor_Minds/marks/marks_construction.json#/0/name\nConstruction group name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json",
+    "stage": 0
+  },
+  {
+    "key": "da5961ba6e98bca00998516419a40a65",
+    "original": "Draw Survivor Mark: WATER, pointing east",
+    "translation": "绘制幸存者标记（水源，箭头朝东）",
+    "context": "Mod Survivor_Minds · 1 处\nconstruction_group · sm_draw_mark_water_e · mods/Survivor_Minds/marks/marks_construction.json#/8/name\nConstruction group name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json",
+    "stage": 0
+  },
+  {
+    "key": "60c543467f8a9de368d1d9ef474c9a29",
+    "original": "Draw Survivor Mark: WATER, pointing north",
+    "translation": "绘制幸存者标记（水源，箭头朝北）",
+    "context": "Mod Survivor_Minds · 1 处\nconstruction_group · sm_draw_mark_water_n · mods/Survivor_Minds/marks/marks_construction.json#/6/name\nConstruction group name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json",
+    "stage": 0
+  },
+  {
+    "key": "85549e42deed0465320650004e53b147",
+    "original": "Draw Survivor Mark: WATER, pointing south",
+    "translation": "绘制幸存者标记（水源，箭头朝南）",
+    "context": "Mod Survivor_Minds · 1 处\nconstruction_group · sm_draw_mark_water_s · mods/Survivor_Minds/marks/marks_construction.json#/10/name\nConstruction group name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json",
+    "stage": 0
+  },
+  {
+    "key": "39fefd94a0cb567cffa840824eec9bf6",
+    "original": "Draw Survivor Mark: WATER, pointing west",
+    "translation": "绘制幸存者标记（水源，箭头朝西）",
+    "context": "Mod Survivor_Minds · 1 处\nconstruction_group · sm_draw_mark_water_w · mods/Survivor_Minds/marks/marks_construction.json#/12/name\nConstruction group name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json",
+    "stage": 0
+  },
+  {
+    "key": "4775c5ab2265e1df1a1b4821aee716a3",
+    "original": "Draws a mark on the floor for whoever comes next.  Scrub it off with Deconstruct Simple Furniture (no tools).",
+    "translation": "在地上给后来的人留个记号。选择“拆解简易地形/家具”即可擦掉，无需工具。",
+    "context": "Mod Survivor_Minds · 7 处\nconstruction · constr_sm_mark_looted · mods/Survivor_Minds/marks/marks_construction.json#/1/pre_note\nPrerequisite of terrain constrution\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json\nconstruction · constr_sm_mark_camp · mods/Survivor_Minds/marks/marks_construction.json#/3/pre_note\nPrerequisite of terrain constrution\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json\nconstruction · constr_sm_mark_danger · mods/Survivor_Minds/marks/marks_construction.json#/5/pre_note\nPrerequisite of terrain constrution\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json\nconstruction · constr_sm_mark_water_n · mods/Survivor_Minds/marks/marks_construction.json#/7/pre_note\nPrerequisite of terrain constrution\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json\nconstruction · constr_sm_mark_water_e · mods/Survivor_Minds/marks/marks_construction.json#/9/pre_note\nPrerequisite of terrain constrution\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_construction.json\n另有 2 处，见本地提取报告",
+    "stage": 0
+  },
+  {
+    "key": "ddc7fb78c592ff7415781f9a5e663521",
+    "original": "Dude.\nI think this happened before.\nThis exact moment.\n…\nMight just be déjà vu.  XD",
+    "translation": "兄弟。\n我好像经历过这一幕。\n就现在这一幕，一模一样。\n……\n也许只是有点似曾相识。XD",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/dynamic_line/6\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "ad741689608512ca73ccd586e8ea735f",
+    "original": "Easy enough, if we're careful.",
+    "translation": "小心点就不难。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/1/text/2\nSnippet in category '<sm_v_easy>' / Verdict: their threat is under half of ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "695e0e851166df60783c7c0da2878e9b",
+    "original": "Even odds.  Your call.",
+    "translation": "胜算五五开。你拿主意。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/2/text/3\nSnippet in category '<sm_v_even>' / Verdict: their threat is about the same as ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "3ffd4c649abdbb464e3cf1c8ea28e9d0",
+    "original": "Every room looks the same.  Every single one.",
+    "translation": "每个房间看起来都一样。每一间都一样。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/7/text/2\nSnippet in category '<sm_r_idle_backrooms>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "97d626556767718abac1d0683541e6f2",
+    "original": "Every sound had me reaching for something.",
+    "translation": "稍有点动静，我就伸手去抓身边的东西。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/13/text/1\nSnippet in category '<sm_j_scared>' / Prompt 5.4: added to the morning entry when the fork's NPC autonomy option has Safety at 50 or more (NPC var autonomy_need_safety). Never on an official build.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "12c2f17a65c85431b3eefcf3f27a5776",
+    "original": "Everything hurts.",
+    "translation": "浑身都疼。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/5/text/3\nSnippet in category '<sm_r_idle_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f6c1b60c6559e49d3705b8058be0ff79",
+    "original": "Everything's falling apart.",
+    "translation": "一切都乱套了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/11/text/1\nSnippet in category '<sm_j_mood_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "00d7adf1f021183d3ea397481ded399e",
+    "original": "Eyes won't stay open.",
+    "translation": "眼睛都睁不开了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/2/text/2\nSnippet in category '<sm_j_sleep_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "0ca9c78fddf94839e2c119e374a8723a",
+    "original": "Fair enough.",
+    "translation": "也有道理。",
+    "context": "Mod Survivor_Minds · 2 处\ntalk_topic · TALK_SM_GABRIEL_WHO_2 · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/2/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "f1b676659f5c9bf08c08f6133520be4e",
+    "original": "Fair.\nCome back when you do.",
+    "translation": "也对。\n等你信得过我了再来吧。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_TEAM_NO · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/9/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "1a86494588c28cca53eee346de8a1bc8",
+    "original": "Feeling good about things.",
+    "translation": "感觉一切都挺好。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/9/text/0\nSnippet in category '<sm_j_mood_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f20c58ee9174062b9bc0b9659cde64b1",
+    "original": "Feels good to have someone watching my back.",
+    "translation": "有人在背后照应，心里真踏实。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/3/text/3\nSnippet in category '<sm_r_idle_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "32940a748e8bcde0b7a1ecc112292f88",
+    "original": "Fighting what, before all this?",
+    "translation": "出事以前，你都跟谁打？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_WHO · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/1/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "9a4756e37933914151e486174a638b21",
+    "original": "Finally ate.  I almost cried.",
+    "translation": "总算吃上东西了。差点哭出来。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/2/text/0\nSnippet in category '<sm_j_ev_ate>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "4b0b2a95e212b71bf9451eff7fa7d2e2",
+    "original": "Finally, someone who gets it.",
+    "translation": "总算碰到个懂行的了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/5/text/2\nSnippet in category '<sm_m_cannibal_fellow>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9a18c4caa3aaf545b5ad8f314f83d529",
+    "original": "Fine.  Don't laugh.\n\n<npc_val:sm_journal_text>",
+    "translation": "好吧。可别笑我。\n\n<npc_val:sm_journal_text>",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_JOURNAL · mods/Survivor_Minds/journal/journal_dialogue.json#/1/dynamic_line/yes\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "0d322b5a393a81e9482916640e8f56f4",
+    "original": "Food's fine for now.",
+    "translation": "吃的暂时还够。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/3/text/2\nSnippet in category '<sm_j_food_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "43b3e0c1ccbaedbc3e2cd150ce11dd34",
+    "original": "Food.  Real food.  Thank you.",
+    "translation": "是吃的。真正的食物。谢谢你。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/6/text/3\nSnippet in category '<sm_m_shared_thanks>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "0560e597821c1b924f3d3bb25a9fe275",
+    "original": "Fought today.  Hands still shaking.",
+    "translation": "今天打了一架。手还在抖。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/0/text/1\nSnippet in category '<sm_j_ev_fight>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "90179460c026e43967ed6afdd94c932f",
+    "original": "Found a royal ration.  It tasted like my mother's stew.  I had to sit down after.",
+    "translation": "找到一份皇家口粮。跟我妈炖的菜一个味儿。吃完，我不得不坐了一会儿。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/4/text/0\nSnippet in category '<sm_j_ev_royal_ration>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "f8116211a5302880852850f5f3e23d41",
+    "original": "Found food.  The world looks less grey.",
+    "translation": "找到吃的了。眼前的世界没那么灰了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/2/text/3\nSnippet in category '<sm_j_ev_ate>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b70e2a0d855b4dc7b1ea34a8a9d10305",
+    "original": "Gabriel",
+    "translation": "加布里埃尔",
+    "context": "Mod Survivor_Minds · 2 处\nnpc · sm_gabriel · mods/Survivor_Minds/gabriel/gabriel_npc.json#/1/name_unique\nUnique name of a male NPC / Survivor Minds' unique NPC, Brawler loadout (sm_gabriel_spear is the Spearman).  A veteran brawler with a morningstar and a code: hates teamers, never snitches, short on words.  Recruitable.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json\nnpc · sm_gabriel_spear · mods/Survivor_Minds/gabriel/gabriel_npc.json#/2/name_unique\nUnique name of a male NPC / Gabriel's other loadout: the same man (look, talk, personality), geared as a spearman in leather armour.  The spawn EOCs pick this or sm_gabriel at random.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json",
+    "stage": 0
+  },
+  {
+    "key": "d2306e5afa443300d1b09822e9d06480",
+    "original": "Gabriel, what's on your mind?",
+    "translation": "加布里埃尔，你在想什么？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/11/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "525d59149af8e4d1ffb1bac002c0008d",
+    "original": "Gabriel.\nBeen fighting since…\nUhhhh.\nBefore all this, honestly.  Long time.",
+    "translation": "加布里埃尔。\n我从什么时候开始打架的来着……\n呃……\n说真的，出事以前就开始了。有年头了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_WHO · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/1/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "92c9ae90fdca435d4515a578bc34a494",
+    "original": "Getting by.",
+    "translation": "日子还过得去。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/10/text/1\nSnippet in category '<sm_j_mood_ok>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "543a829357ff59715496ffc990e5bbce",
+    "original": "Getting late.  I'm turning in.",
+    "translation": "不早了。我睡了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/0/text/0\nSnippet in category '<sm_r_bedtime>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f95011cc3e23ac559f6b3563107021c5",
+    "original": "Glad I ran into you.",
+    "translation": "真高兴能碰上你。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/3/text/2\nSnippet in category '<sm_r_idle_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "aa2bf5265cd4b29c06fb3b7e3cf34ee0",
+    "original": "Good day ahead, I think.",
+    "translation": "我看今天会是个好日子。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/9/text/1\nSnippet in category '<sm_j_mood_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "0430b493db8846b0ba996d6966fe3c6a",
+    "original": "Good to know.  Something else.",
+    "translation": "知道了。还有件事。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GOSSIP · mods/Survivor_Minds/gossip/gossip_dialogue.json#/1/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "324b00e392ecba80c9770c0d9a8ac9dd",
+    "original": "Good.",
+    "translation": "好。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_MARK_LOOTED_DONE · mods/Survivor_Minds/marks/marks_dialogue.json#/3/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "4b5d2f522b5b7795f6e7bcd544207474",
+    "original": "Good.  Don't hesitate.",
+    "translation": "很好。别犹豫。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/1/text/3\nSnippet in category '<sm_m_helpless_ruthless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "d111e0ec1aade7b8db2d8bfbbd259bbc",
+    "original": "Good.  Something else.",
+    "translation": "好。还有件事。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_MARK_LOOTED_DONE · mods/Survivor_Minds/marks/marks_dialogue.json#/3/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "85f31750a7cd0d31f3ab4d4be82dbf2c",
+    "original": "Got a full night, for once.",
+    "translation": "难得睡了个整觉。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/0/text/1\nSnippet in category '<sm_j_sleep_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "84c44eb3198ba36dda0c473d5233054d",
+    "original": "Got a minute?",
+    "translation": "有空聊两句吗？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_FRIEND · mods/Survivor_Minds/talk/follower_menu.json#/0/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "fcc6c01d4a7eaec376b9b7f65f409b47",
+    "original": "Got it.  I'll mark the places we clear out.",
+    "translation": "知道了。咱们搜刮过的地方，我都会做个记号。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_AUTO_MARKS_ON · mods/Survivor_Minds/marks/marks_dialogue.json#/2/dynamic_line/no\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "3686e87a0891dc999a95c5eee896709f",
+    "original": "Had to kill a man today.  Can't stop seeing his face.",
+    "translation": "今天不得不杀了个男人。眼前总是浮现出他的脸。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/1/text/0\nSnippet in category '<sm_j_ev_killed_person>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b4833791a444d70af923095a7493826a",
+    "original": "Haven't eaten properly in days.",
+    "translation": "好几天没正经吃过饭了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/5/text/1\nSnippet in category '<sm_j_food_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "07a227923a18df63e0d02d1cfb8e50fa",
+    "original": "Haven't seen a thing.  I don't trust it.",
+    "translation": "什么都没看见。我倒觉得不对劲。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/0/text/2\nSnippet in category '<sm_g_quiet>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "cfd7ce8b316f705f7256688f44c952c0",
+    "original": "Haven't talked to anyone in days.",
+    "translation": "好几天没跟人说过话了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/12/text/0\nSnippet in category '<sm_j_lonely>' / Prompt 5.4: added to the morning entry when the fork's NPC autonomy option keeps Social at 60 or more (NPC var autonomy_need_social). Never on an official build.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "22415df788211964a952bef4a46f704e",
+    "original": "Here, have some of my food.",
+    "translation": "来，我这儿有吃的，分你点。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/morals/morals_dialogue.json#/0/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "a723d9913f9928d995676d72095068a7",
+    "original": "Hm.\nYou're alive.\nCrazy.",
+    "translation": "嗯。\n你还活着。\n真稀奇。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/dynamic_line/0\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "4fae671b44f709446006d20b7785da8d",
+    "original": "Hm.  Go on.",
+    "translation": "嗯。你说。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/talk/follower_menu.json#/1/dynamic_line/yes/1\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "b603673bb6560943d1b420aab75d40d9",
+    "original": "Holding together.",
+    "translation": "还撑得住。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/10/text/0\nSnippet in category '<sm_j_mood_ok>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9863e96efc3633fead17c7bae801b8e3",
+    "original": "Honestly?\nI could use a good fight.\nAnd a nap.\nIn that order.",
+    "translation": "说实话？\n我想痛痛快快打一架。\n再打个盹。\n顺序不能反。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/dynamic_line/4\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "baf68bb87e6f1595fe155ac45f56c7b6",
+    "original": "Honestly?  I'm thinking about leaving.  Some of the things you've done, I can't un-see them.",
+    "translation": "说实话？我在考虑离开。你做过的有些事，我想忘都忘不掉。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FEELINGS · mods/Survivor_Minds/morals/morals_dialogue.json#/2/dynamic_line/yes\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "e7deb63281a568f4deeb8249f3b53ad3",
+    "original": "How do you feel about me?",
+    "translation": "你觉得我这人怎么样？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/morals/morals_dialogue.json#/0/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "d470c5715853b0cc6d6457d0784cf477",
+    "original": "How long before that's me?",
+    "translation": "还有多久就轮到我了？",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/9/text/2\nSnippet in category '<sm_m_journal_helpless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "bc80e44bc34aa1171194d999d69cb868",
+    "original": "How much longer can we keep this up?",
+    "translation": "咱们这样还能撑多久？",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/5/text/0\nSnippet in category '<sm_r_idle_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "37155089f9c01628aad611fc457d4ba6",
+    "original": "Hungry.",
+    "translation": "饿了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/4/text/1\nSnippet in category '<sm_j_food_low>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9fddfd7254d4cd4f267df963af7367b4",
+    "original": "I can't be around you anymore.  Goodbye.",
+    "translation": "我没法再跟你待在一起了。再见。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/8/text/1\nSnippet in category '<sm_m_leaving>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f0ae1c9d70ed2bece38c27f166fb6554",
+    "original": "I can't believe you just did that.",
+    "translation": "真不敢相信你刚才会做出这种事。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/0/text/3\nSnippet in category '<sm_m_helpless_kind>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "0d6f288a39d93f0a96769df1cb609b18",
+    "original": "I couldn't eat after that.",
+    "translation": "那之后我什么都吃不下。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/11/text/0\nSnippet in category '<sm_m_journal_cannibal>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "d38c1c6f091fcb4e1b3077da5f382318",
+    "original": "I couldn't stay.",
+    "translation": "我没法再待下去了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/13/text/0\nSnippet in category '<sm_m_journal_left>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9f19f4eae6646e46294170efe0956152",
+    "original": "I count <global_val:sm_seen> hostiles.  Nastiest is the <global_val:sm_worst_name>, about <global_val:sm_steps> steps <global_val:sm_dir>.",
+    "translation": "我数了数，有<global_val:sm_seen>个敌人。最难对付的是<global_val:sm_worst_name>，在<global_val:sm_dir>大约<global_val:sm_steps>步外。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DANGER_SCAN · mods/Survivor_Minds/gossip/danger_eocs.json#/0/effect/8/else/3/else/set_string_var\nText variable value in 'else' statement in 'else' statement in EoC 'EOC_SM_DANGER_SCAN'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/danger_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "f4f26f761da1630453a2a048c0d6933c",
+    "original": "I didn't say anything.  I should have.",
+    "translation": "我当时没吭声。该说点什么的。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/10/text/0\nSnippet in category '<sm_m_journal_uneasy>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b68f2c82e61df815a94f7b753fc5a0ff",
+    "original": "I don't know if I can do this much longer.",
+    "translation": "我不知道自己还能撑多久。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/5/text/2\nSnippet in category '<sm_r_idle_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "7d2d6c9dac547a532eb23e1449be06e2",
+    "original": "I don't know them anymore.",
+    "translation": "我都不认识这个人了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/9/text/0\nSnippet in category '<sm_m_journal_helpless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "e82b0aae65c09a9263dbd3bca9dbf89a",
+    "original": "I don't like snitchers.\nJust saying.\nYou're good though.",
+    "translation": "我不喜欢打小报告的人。\n随口一说。\n你倒是挺好。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/dynamic_line/1\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "1bc47e1f7c1948c9bee3168dba322590",
+    "original": "I don't like those odds.",
+    "translation": "我看这胜算不大。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/3/text/1\nSnippet in category '<sm_v_risky>' / Verdict: their threat is up to twice ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b9c3ac994d19a8a972bfeb043f5f26e0",
+    "original": "I don't like what you're becoming.",
+    "translation": "我不喜欢你变成现在这样。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/7/text/0\nSnippet in category '<sm_m_warning>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "82447d037d13b3ca7368a2b778967223",
+    "original": "I fight.  Mostly things that team up on people.",
+    "translation": "我打架。打的多半是些仗着人多欺负人的家伙。",
+    "context": "Mod Survivor_Minds · 1 处\nnpc_class · NC_SM_GABRIEL · mods/Survivor_Minds/gabriel/gabriel_npc.json#/4/job_description\nJob description of 'Brawler' NPC class\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json",
+    "stage": 0
+  },
+  {
+    "key": "64135e57a181e3af5e4cfb20e7a00a48",
+    "original": "I hope I'm doing the right thing.",
+    "translation": "希望我做得没错。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/13/text/2\nSnippet in category '<sm_m_journal_left>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "987879ca4e021c55b4aae604bba092fa",
+    "original": "I keep seeing it.",
+    "translation": "那一幕总在我眼前晃。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/9/text/1\nSnippet in category '<sm_m_journal_helpless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "4c8d4cb0d60370dc879e0d2c7a5395b4",
+    "original": "I keep things at spear's length.  Then I don't.",
+    "translation": "我让那些东西离我一矛远。然后就不用了。",
+    "context": "Mod Survivor_Minds · 1 处\nnpc_class · NC_SM_GABRIEL_SPEAR · mods/Survivor_Minds/gabriel/gabriel_npc.json#/3/job_description\nJob description of 'Spearman' NPC class\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json",
+    "stage": 0
+  },
+  {
+    "key": "1c1887dc68ffeaddb3c1ab559b873a6a",
+    "original": "I keep thinking about how it was before.",
+    "translation": "我总是想起从前的日子。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/5/text/1\nSnippet in category '<sm_r_idle_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "a0ee7f511e7710310f9d04a6dc4ee493",
+    "original": "I keep thinking it should have been me.",
+    "translation": "我总在想，死的该是我才对。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/5/text/0\nSnippet in category '<sm_j_ev_death_b>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "247ef341c9616d35a1869a0d013b7e76",
+    "original": "I left <global_val:sm_player_name> today.  <sm_m_journal_left>",
+    "translation": "我今天离开了<global_val:sm_player_name>。<sm_m_journal_left>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_MORAL_SETTLE · mods/Survivor_Minds/morals/morals_eocs.json#/10/effect/2/then/1/set_string_var\nText variable value in 'then' statement in EoC 'EOC_SM_MORAL_SETTLE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "c07d7fb16ef82c0b67d3e86555321c8c",
+    "original": "I owe them.",
+    "translation": "我欠人家一个人情。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/12/text/2\nSnippet in category '<sm_m_journal_shared>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "6021c29e0e51f26d1f7ec5e56d1fdc28",
+    "original": "I swear we passed this spot already.",
+    "translation": "我敢说咱们已经从这儿走过一回了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/7/text/1\nSnippet in category '<sm_r_idle_backrooms>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "5e917bad23157030f3f7f3cb2594e411",
+    "original": "I trust you.  That's not a small thing, these days.",
+    "translation": "我信得过你。这年头，能信得过一个人可不容易。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FEELINGS · mods/Survivor_Minds/morals/morals_dialogue.json#/2/dynamic_line/no/no\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "ad5bfefdcdff5b9aeefd1a8f27abdde6",
+    "original": "I won't forget this.",
+    "translation": "这份情我记下了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/6/text/2\nSnippet in category '<sm_m_shared_thanks>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9a0f7a6fab1e754c3f07b7e0c71cc25b",
+    "original": "I'll save what I've got until I really need it.",
+    "translation": "我手头这点吃的，留到真需要的时候再吃。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/1/text/2\nSnippet in category '<sm_r_breakfast_have>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b201501ed36ee6d8415389865426b07e",
+    "original": "I'll take my chances out there alone.",
+    "translation": "我宁愿一个人出去碰碰运气。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/8/text/2\nSnippet in category '<sm_m_leaving>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "85db746c1295a57708e0f11e95c2197c",
+    "original": "I'm going to be sick.",
+    "translation": "我要吐了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/4/text/3\nSnippet in category '<sm_m_cannibal_disgust>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9daafae4983f453994ddac8f44b40e80",
+    "original": "I'm starting to wonder why I'm still with you.",
+    "translation": "我都开始问自己了，干吗还跟着你？",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/7/text/2\nSnippet in category '<sm_m_warning>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "30b68796c1e715a9f5d967a40e4462a4",
+    "original": "I'm watching my back now.",
+    "translation": "现在我可得提防着点了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/11/text/1\nSnippet in category '<sm_m_journal_cannibal>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "a638f88b6c04e8e1249b62f1e3f3a9ca",
+    "original": "I've got a minute.",
+    "translation": "我有空。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/talk/follower_menu.json#/1/dynamic_line/no/2\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "190654cde8bbb2802b9edd9dc70e8361",
+    "original": "If I don't find water today, that's it.",
+    "translation": "今天要是找不到水，就完了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/8/text/2\nSnippet in category '<sm_j_water_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "d5cc9cfe796654cdddb016b662c188c4",
+    "original": "Indeed.\nSwords are for people who want to look cool.\nMorningstar is for people who want to win.\nAlso it's spiky.  XD",
+    "translation": "那当然。\n想耍帅的用剑。\n想赢的用晨星锤。\n而且还带刺。XD",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_WEAPON · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/3/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "5bf71e0733cf65f20dd841277af7866f",
+    "original": "Is that… is that a person?",
+    "translation": "那是……那是个人吗？",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/4/text/0\nSnippet in category '<sm_m_cannibal_disgust>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "2cd57e5fe046d35771daa18ad2cd77e9",
+    "original": "It'll be a fair fight.  Stay close.",
+    "translation": "双方势均力敌。跟紧点。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/2/text/1\nSnippet in category '<sm_v_even>' / Verdict: their threat is about the same as ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "5beb913faa01466f3589167b693c5a1d",
+    "original": "I… didn't think you'd do that.",
+    "translation": "我……没想到你会这么做。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/2/text/1\nSnippet in category '<sm_m_helpless_uneasy>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b652309b23db00f0bb31e4e1b8357594",
+    "original": "Just the one: the <global_val:sm_worst_name>, about <global_val:sm_steps> steps <global_val:sm_dir>.",
+    "translation": "就一个，是<global_val:sm_worst_name>，在<global_val:sm_dir>大约<global_val:sm_steps>步外。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DANGER_SCAN · mods/Survivor_Minds/gossip/danger_eocs.json#/0/effect/8/else/3/then/set_string_var\nText variable value in 'then' statement in 'else' statement in EoC 'EOC_SM_DANGER_SCAN'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/danger_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "21eb908199714d414c3897a116b09cdc",
+    "original": "Keep it, then.  Maybe later.",
+    "translation": "那你先留着吧。下次再说。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_SHARE_RESULT · mods/Survivor_Minds/morals/morals_dialogue.json#/1/dynamic_line/no\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "cc77ca3415d257abbb27b2f395c5b6cd",
+    "original": "Keep this up and you'll be on your own.",
+    "translation": "再这么下去，你就得一个人过了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/7/text/3\nSnippet in category '<sm_m_warning>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "d3dffe2d8978c9daf4466b3c7d472d95",
+    "original": "Keep your eyes open.",
+    "translation": "眼睛放亮点。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/4/text/1\nSnippet in category '<sm_r_idle_ok>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9727e4e07276f1b97e84ed322d328e0c",
+    "original": "Kept waking up.",
+    "translation": "夜里老是醒。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/1/text/1\nSnippet in category '<sm_j_sleep_poor>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "07890bca2622452abb555553a9d2e016",
+    "original": "Killed someone.  It was them or us.  I keep telling myself that.",
+    "translation": "杀了个人。不是那人死，就是我们死。我一直这么告诉自己。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/1/text/1\nSnippet in category '<sm_j_ev_killed_person>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "36188065ef08a10029a080bf7812bf01",
+    "original": "Later.",
+    "translation": "回头见。",
+    "context": "Mod Survivor_Minds · 2 处\ntalk_topic · TALK_SM_GABRIEL_TEAM_NO · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/9/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json\ntalk_topic · TALK_SM_GABRIEL_BYE · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/10/dynamic_line/2\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "c0c68dc16d3a29c25093fc6ebb9f5a0d",
+    "original": "Let's go.",
+    "translation": "走吧。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_TEAM_YES · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/8/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "611e48dce8a9ffcda050c8544a1cf9c3",
+    "original": "Let's not make a habit of that.",
+    "translation": "咱们可别把这种事当成家常便饭。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/2/text/3\nSnippet in category '<sm_m_helpless_uneasy>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "fbdca90d2e15935f2812c805b204c4a5",
+    "original": "Let's talk about something else.",
+    "translation": "咱们聊点别的吧。",
+    "context": "Mod Survivor_Minds · 2 处\ntalk_topic · TALK_SM_GABRIEL_WHO · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/1/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json\ntalk_topic · TALK_SM_GABRIEL_WEAPON · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/3/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "5f0dbfc85238d1dd012b35f390c5f0de",
+    "original": "Liquid pain, they call it.  They're not exaggerating.",
+    "translation": "他们管这叫“液态痛苦”。一点都没夸张。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/5/text/2\nSnippet in category '<sm_j_ev_liquid_pain>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "b578b733cbb788fc6ad208314d2c4c2b",
+    "original": "Lost",
+    "translation": "失去了",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/4/text/0\nSnippet in category '<sm_j_ev_death_a>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "0645cbb2c4f460c2a2669f836f7ba998",
+    "original": "Mark this place as looted.",
+    "translation": "在这里做个“已搜刮”的标记。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/marks/marks_dialogue.json#/0/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "3bd6115e57809802fb60f946595ea7a2",
+    "original": "Maybe it had to be done.  Maybe.",
+    "translation": "也许只能这么做吧。也许。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/10/text/1\nSnippet in category '<sm_m_journal_uneasy>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "e0913af15f2572ddafc7e60f424db91e",
+    "original": "Maybe there are still good people.",
+    "translation": "也许世上还有好人。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/12/text/1\nSnippet in category '<sm_m_journal_shared>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "0838f4603b9bd636d2e2bf51a114cf00",
+    "original": "Moth jelly for lunch.  Sweet, warm, a bit glowy.  Don't think about it.",
+    "translation": "午饭吃的蛾冻。甜甜的，热乎乎的，还有点发光。别去想了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/3/text/3\nSnippet in category '<sm_j_ev_moth_jelly>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "5df45f39747b95d88099c9f7bef50851",
+    "original": "Mouth like sandpaper.",
+    "translation": "嘴里干得像砂纸一样。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/8/text/1\nSnippet in category '<sm_j_water_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "c79ac23fd4795a279f23d95748da4e72",
+    "original": "NPCs with inner lives: journals, wall markings, daily routines, personality-driven reactions and shared knowledge.  Works with or without the Backrooms.",
+    "translation": "NPC 也有自己的所思所想。他们会写日记、在墙上留记号，有各自的日常作息，也会和你分享见闻。遇到同一件事，性格不同，反应也不同。无论是否启用“后室”都能使用本模组。",
+    "context": "Mod Survivor_Minds · 1 处\nMOD_INFO · survivor_minds · mods/Survivor_Minds/modinfo.json#/0/description\nDescription of MOD 'Survivor Minds'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "9da8cf1cedb89e52d925bc8faac711d1",
+    "original": "Need to find water soon.",
+    "translation": "得赶紧找到水。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/7/text/1\nSnippet in category '<sm_j_water_low>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f8dd7605c30768cb9edde6b9b4fbe5ec",
+    "original": "Never mind.",
+    "translation": "没事了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/talk/follower_menu.json#/1/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "317c214d8968eeaf0c2008f335a244d0",
+    "original": "Nice morningstar.",
+    "translation": "这把晨星锤不错。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "e9f51304ac2c13c0d971281b81590532",
+    "original": "Nice work.",
+    "translation": "干得漂亮。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/3/text/0\nSnippet in category '<sm_m_fight_ruthless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "18ceacb4a21f0badd2af058a1474633b",
+    "original": "No breakfast again.",
+    "translation": "又没早饭吃了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/2/text/2\nSnippet in category '<sm_r_breakfast_none>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "1eaa14a16b93ada23d8f432b4ba54c60",
+    "original": "No sleep worth the name.",
+    "translation": "睡了跟没睡一样。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/2/text/1\nSnippet in category '<sm_j_sleep_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "a6f87fdc35fbea0a93c7f5a8aa14215c",
+    "original": "No way.  We need to leave, now.",
+    "translation": "不行。咱们得走，马上。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/4/text/3\nSnippet in category '<sm_v_run>' / Verdict: their threat is more than twice ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "565c381ec806fba2a1898b3f9d499641",
+    "original": "Nobody said anything for hours.",
+    "translation": "一连几个小时，谁也没说话。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/5/text/3\nSnippet in category '<sm_j_ev_death_b>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "0306367426ee10be4e950e5582917caf",
+    "original": "Nobody to tell any of this to.",
+    "translation": "这些事，连个能听我说的人都没有。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/12/text/3\nSnippet in category '<sm_j_lonely>' / Prompt 5.4: added to the morning entry when the fork's NPC autonomy option keeps Social at 60 or more (NPC var autonomy_need_social). Never on an official build.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "e8565bceecaa5988a5ef8e496b39c865",
+    "original": "Not a bad day, all things considered.",
+    "translation": "总的来说，今天过得还不赖。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/3/text/1\nSnippet in category '<sm_r_idle_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "355ab34a14c06ed313142260859940d9",
+    "original": "Not here, there's something in the way.  Let me move to a clear spot first.",
+    "translation": "这儿不行，有东西挡着。等我先找个空地方。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_MARK_LOOTED_DONE · mods/Survivor_Minds/marks/marks_dialogue.json#/3/dynamic_line/no/no\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "059bf417bd1c9255aa5d275bf6605829",
+    "original": "Not really.",
+    "translation": "不怎么信。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_TEAM · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/6/responses/2/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "09c357b601eb21415c9d392cfe27a645",
+    "original": "Not thirsty.",
+    "translation": "不渴。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/6/text/2\nSnippet in category '<sm_j_water_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "13c9471efe4b7103aa84b807595836c7",
+    "original": "Not yet.",
+    "translation": "现在还不信。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_TEAM_WHY · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/7/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "336f460329f037c1d37d16bb8640f7a2",
+    "original": "Nothing in it yet.  I write in the mornings; ask me tomorrow.",
+    "translation": "还没写呢。我一般早上写，明天再来问我吧。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_JOURNAL · mods/Survivor_Minds/journal/journal_dialogue.json#/1/dynamic_line/no\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "8869248bfb4a88690563255b83efb483",
+    "original": "Nothing moving out there right now.",
+    "translation": "外头这会儿没什么动静。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/0/text/1\nSnippet in category '<sm_g_quiet>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b5f1ffaeaf3a88fe86bbcca432cd2318",
+    "original": "Nothing to eat this morning.",
+    "translation": "今早没东西吃。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/2/text/0\nSnippet in category '<sm_r_breakfast_none>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "32caa976c16da6ddf1aae590104bf857",
+    "original": "Nothing we can't handle.",
+    "translation": "咱们应付得来。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/1/text/1\nSnippet in category '<sm_v_easy>' / Verdict: their threat is under half of ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "2d52d61353dce3c389a81c3908494cb3",
+    "original": "Nothing.\nJust thinking.\nEverything out here is buns.  Except us.  We're cool.",
+    "translation": "没什么。\n就是在想。\n这外头什么都烂透了。咱俩除外。咱俩挺酷的。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/dynamic_line/0\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "d44ce3970202512d9c121d1c47b8d0a6",
+    "original": "Oh.\nA person.\nHaven't seen one of those in a bit.",
+    "translation": "哦。\n是个人。\n有阵子没见过了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/dynamic_line/3\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "1a85347e913d2899ebbca6db01a22516",
+    "original": "One foot in front of the other.",
+    "translation": "一步一步往前走吧。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/4/text/2\nSnippet in category '<sm_r_idle_ok>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "7e94592f76d8e82d552da7aa271c5cf2",
+    "original": "One less mouth.",
+    "translation": "少了张吃饭的嘴。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/1/text/0\nSnippet in category '<sm_m_helpless_ruthless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "38015094d76a533baf375af97d2287e2",
+    "original": "One little bar and I'm full for the day.  Nobody knows who makes them.",
+    "translation": "就这么一小条，吃了能饱一整天。谁也不知道这东西是谁做的。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/4/text/1\nSnippet in category '<sm_j_ev_royal_ration>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "9428c58a2f873bd83eca7ffdc13dd936",
+    "original": "One more thing like that and I'm gone.",
+    "translation": "再有一次，我就走人。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/7/text/1\nSnippet in category '<sm_m_warning>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "061823b86cf97244f08db52588c51c6c",
+    "original": "Only if we have to.",
+    "translation": "不到万不得已，别打。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/3/text/3\nSnippet in category '<sm_v_risky>' / Verdict: their threat is up to twice ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "e0bfd360190265140dff6ccd46720104",
+    "original": "Pack's empty.  We need to find food today.",
+    "translation": "包里空了。今天咱们得找点吃的。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/2/text/1\nSnippet in category '<sm_r_breakfast_none>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "34ad8a9fc338118591fc0aa5dbd5cfdc",
+    "original": "Parched.",
+    "translation": "渴坏了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/8/text/0\nSnippet in category '<sm_j_water_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "9c4c2f8004f1fd83c7556ea7c713a129",
+    "original": "People who ganged up on people.\nI will always hate teamers.\nThat's it.  That's the whole story.",
+    "translation": "打那些仗着人多欺负人的。\n我这辈子最烦拉帮结伙的。\n就这些。没别的了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_WHO_2 · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/2/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "c265e7efc40c72cd1861c0ec612cd16c",
+    "original": "Plenty to drink.",
+    "translation": "水有的是。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/6/text/1\nSnippet in category '<sm_j_water_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "5c33acd5e4c84bb3ba9270ed5a2b3406",
+    "original": "Put down a few of them before it was over.",
+    "translation": "这一仗打下来，干掉了好几个。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/0/text/0\nSnippet in category '<sm_j_ev_fight>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b3b2a9cbdb457d320b023eb57f91cb72",
+    "original": "Quiet today.  I'll take it.",
+    "translation": "今天挺安静。这样挺好。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/4/text/0\nSnippet in category '<sm_r_idle_ok>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "c5324c90e7582eb81a6e5b979d613e5b",
+    "original": "Quiet, as far as I can tell.",
+    "translation": "就我看，周围没什么动静。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/0/text/0\nSnippet in category '<sm_g_quiet>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "fffbb16bc733bf1cd98f60cd327881eb",
+    "original": "Rationing what I drink.",
+    "translation": "喝水得省着点了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/7/text/2\nSnippet in category '<sm_j_water_low>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "7a1a5f3e79fdc91edf2f5ead9d66abb4",
+    "original": "Read",
+    "translation": "阅读",
+    "context": "Mod Survivor_Minds · 1 处\nITEM · sm_journal · mods/Survivor_Minds/journal/journal_item.json#/0/use_action/menu_text\n'menu_text' action message of item 'survivor's journal'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_item.json",
+    "stage": 0
+  },
+  {
+    "key": "db9c759230af95d408676b52eb4ec415",
+    "original": "Read the journal",
+    "translation": "阅读日记",
+    "context": "Mod Survivor_Minds · 1 处\nITEM · sm_journal · mods/Survivor_Minds/journal/journal_item.json#/0/use_action/description\n'description' action message of item 'survivor's journal'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_item.json",
+    "stage": 0
+  },
+  {
+    "key": "f7fc4447db72d7d2c730b80eb8ef3ee5",
+    "original": "Real food, at last.",
+    "translation": "总算吃上正经东西了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/2/text/1\nSnippet in category '<sm_j_ev_ate>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f2a2de657e92ec72dbe90fa791c2ce34",
+    "original": "Right.",
+    "translation": "哦，这样啊。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_WEAPON_2 · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/4/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "0e1baa37ee539cd3e947d7857a864141",
+    "original": "Royal ration.  Best thing I've eaten since all this started.",
+    "translation": "皇家口粮。自打出了事，就数这个最好吃了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/4/text/3\nSnippet in category '<sm_j_ev_royal_ration>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "ef534134c28a7933eab3def98866d94a",
+    "original": "Run.  I mean it.",
+    "translation": "快跑。我说真的。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/4/text/2\nSnippet in category '<sm_v_run>' / Verdict: their threat is more than twice ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "dac1f7d917a5fc854f2f3d246e61796e",
+    "original": "Running low on food.",
+    "translation": "吃的快没了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/4/text/0\nSnippet in category '<sm_j_food_low>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "1c98a3f606713de9765a4782a8deee3c",
+    "original": "Said goodbye to",
+    "translation": "告别了",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/4/text/3\nSnippet in category '<sm_j_ev_death_a>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "7208b97c0c5f5fe04201e9294f9640af",
+    "original": "Save me a piece.",
+    "translation": "给我留一块。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/5/text/1\nSnippet in category '<sm_m_cannibal_fellow>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "5148e7f1e8bde03c8260375b145779b1",
+    "original": "Saw <global_val:sm_player_name> eat human flesh.  <sm_m_journal_cannibal>",
+    "translation": "看见<global_val:sm_player_name>吃人肉了。<sm_m_journal_cannibal>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_CANNIBAL · mods/Survivor_Minds/morals/morals_eocs.json#/7/effect/2/else/4/set_string_var\nText variable value in 'else' statement in EoC 'EOC_SM_WITNESS_CANNIBAL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "7b7c1477a3e88152b523a40d27f8ac63",
+    "original": "Scraped jelly off a dead moth and ate it.  Tasted like honey.  I'm not proud.",
+    "translation": "从一只死蛾子身上刮了点蛾冻吃。味道像蜂蜜。说出来挺丢人的。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/3/text/1\nSnippet in category '<sm_j_ev_moth_jelly>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "8ab75347781f66dd3f97f6fe055f125f",
+    "original": "See you around.",
+    "translation": "回头见。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/responses/4/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "c8a7368dc8f8fb353460fb6003035ea4",
+    "original": "Seen anything around here?",
+    "translation": "这附近有什么发现吗？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/gossip/gossip_dialogue.json#/0/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "28cd509fe62c70f3985938a039e804f5",
+    "original": "Share which food?",
+    "translation": "要分享哪种食物？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/morals/morals_dialogue.json#/0/responses/0/effect/3/title\nPlayer inventory menu title in an effect\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "86d0d8c278115c7e5176cd0a4dfe3c76",
+    "original": "Slept badly.",
+    "translation": "没睡好。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/1/text/0\nSnippet in category '<sm_j_sleep_poor>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "73e81afafad13c717aa1ba455dbc98b9",
+    "original": "Slept like the dead.  Bad choice of words.",
+    "translation": "睡得跟死人一样。……这比方打得不好。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/0/text/2\nSnippet in category '<sm_j_sleep_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "02dcfb12e33aa67fe8a44ff0300d295d",
+    "original": "Slept well.",
+    "translation": "睡得不错。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/0/text/0\nSnippet in category '<sm_j_sleep_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "e41a30123248b5fab0346590dea093e6",
+    "original": "Smart.  They'd have come back for us.",
+    "translation": "聪明。要不那人早晚会回来找咱们算账。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/1/text/1\nSnippet in category '<sm_m_helpless_ruthless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "437cf3a67f1abe7b4cc3aed64cafd03a",
+    "original": "Somebody already marked it, just over there.",
+    "translation": "已经有人做过标记了，就在那边。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_MARK_LOOTED_DONE · mods/Survivor_Minds/marks/marks_dialogue.json#/3/dynamic_line/no/yes\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "177c18276bce20381cbc8255fa9edc91",
+    "original": "Someone handed me a bottle of the bad stuff.  I'm going to remember that.",
+    "translation": "有人递给我一瓶那种要命的玩意儿。这事我记住了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/5/text/3\nSnippet in category '<sm_j_ev_liquid_pain>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "e702e4f60f5b4f84cb0050e43f7d613d",
+    "original": "Someone tried to kill us.  They didn't get up again.",
+    "translation": "有人想杀我们。那人再也没爬起来。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/1/text/3\nSnippet in category '<sm_j_ev_killed_person>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "d8903fb11a1f22f3fda0197decdd78f4",
+    "original": "Something else.",
+    "translation": "还有件事。",
+    "context": "Mod Survivor_Minds · 2 处\ntalk_topic · TALK_SM_SHARE_RESULT · mods/Survivor_Minds/morals/morals_dialogue.json#/1/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json\ntalk_topic · TALK_SM_FEELINGS · mods/Survivor_Minds/morals/morals_dialogue.json#/2/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "9c7ee2807ba7c3ebe0e891b63c24e85e",
+    "original": "Something has broken in them.",
+    "translation": "这人心里有什么地方坏掉了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/11/text/2\nSnippet in category '<sm_m_journal_cannibal>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "8a7769a45a5afa200d4b13f19db2b964",
+    "original": "Something's out there.  I can feel it.",
+    "translation": "外头有东西。我能感觉到。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/13/text/3\nSnippet in category '<sm_j_scared>' / Prompt 5.4: added to the morning entry when the fork's NPC autonomy option has Safety at 50 or more (NPC var autonomy_need_safety). Never on an official build.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "d7bf0d066b5604f50adca3b43b404344",
+    "original": "Spearman",
+    "translation": "长矛手",
+    "context": "Mod Survivor_Minds · 1 处\nnpc_class · NC_SM_GABRIEL_SPEAR · mods/Survivor_Minds/gabriel/gabriel_npc.json#/3/name/str\nName of an NPC class\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json",
+    "stage": 0
+  },
+  {
+    "key": "f5746f26a3bdc854cd3396ba8681b3af",
+    "original": "Stars are still the same, at least.",
+    "translation": "至少，星星还是老样子。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/6/text/2\nSnippet in category '<sm_r_idle_night>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "8eaa0458fc8fd8127e901867e3f51a2a",
+    "original": "Starving.",
+    "translation": "饿得要命。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/5/text/0\nSnippet in category '<sm_j_food_bad>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "23529446bb088d18f1f8203082e4b2a0",
+    "original": "Still got some food in the pack.  Good.",
+    "translation": "包里还有点吃的。挺好。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/1/text/0\nSnippet in category '<sm_r_breakfast_have>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "2e82673ce3ae68650bd42a34e19f0cbe",
+    "original": "Stop marking places as looted on your own.",
+    "translation": "以后我没开口，就别标“已搜刮”了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/marks/marks_dialogue.json#/0/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "a6ed65187236c81c4699f749798266b8",
+    "original": "Sure bet.",
+    "translation": "没问题。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_BYE · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/10/dynamic_line/1\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "e70b52e87ae8993424069b574fb4e5de",
+    "original": "Sure bet.  Chalk's back on.",
+    "translation": "好嘞。粉笔又能派上用场了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_AUTO_MARKS_ON · mods/Survivor_Minds/marks/marks_dialogue.json#/2/dynamic_line/yes\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "97eb4abd2454fbf3b264c36d5680a896",
+    "original": "Sure bet.  What?",
+    "translation": "没问题。啥事？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/talk/follower_menu.json#/1/dynamic_line/yes/0\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "d9f11a1d6e96b0f94fdcd79aeb0a60be",
+    "original": "Sure, what is it?",
+    "translation": "当然，什么事？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/talk/follower_menu.json#/1/dynamic_line/no/0\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "c7f7bae1b13ce4050cbc1a3821cc563b",
+    "original": "Sure.  I'll leave the walls alone unless you ask.",
+    "translation": "好。你不开口，我就不往墙上画了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_AUTO_MARKS_OFF · mods/Survivor_Minds/marks/marks_dialogue.json#/1/dynamic_line/no\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "41860fcf74722757fbd43cf985f14821",
+    "original": "Survivor Minds",
+    "translation": "幸存者心声",
+    "context": "Mod Survivor_Minds · 1 处\nMOD_INFO · survivor_minds · mods/Survivor_Minds/modinfo.json#/0/name\nMOD name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "eaf067481d37831615d3573dc23d40fd",
+    "original": "Survivor Minds debug: Gabriel (Brawler) spawned nearby.",
+    "translation": "幸存者心声调试：已在附近生成加布里埃尔（斗殴好手）。",
+    "context": "Mod Survivor_Minds · 2 处\neffect_on_condition · EOC_SM_DEBUG_SPAWN_GABRIEL · mods/Survivor_Minds/gabriel/gabriel_debug.json#/0/effect/0/then/1/u_message\nPlayer message in 'then' statement in EoC 'EOC_SM_DEBUG_SPAWN_GABRIEL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_debug.json\neffect_on_condition · EOC_SM_DEBUG_SPAWN_GABRIEL_BRAWLER · mods/Survivor_Minds/gabriel/gabriel_debug.json#/1/effect/1/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_SPAWN_GABRIEL_BRAWLER'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "b665c0d849b6860f90ea160c4c2eea15",
+    "original": "Survivor Minds debug: Gabriel (Spearman) spawned nearby.",
+    "translation": "幸存者心声调试：已在附近生成加布里埃尔（长矛手）。",
+    "context": "Mod Survivor_Minds · 2 处\neffect_on_condition · EOC_SM_DEBUG_SPAWN_GABRIEL · mods/Survivor_Minds/gabriel/gabriel_debug.json#/0/effect/0/else/1/u_message\nPlayer message in 'else' statement in EoC 'EOC_SM_DEBUG_SPAWN_GABRIEL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_debug.json\neffect_on_condition · EOC_SM_DEBUG_SPAWN_GABRIEL_SPEAR · mods/Survivor_Minds/gabriel/gabriel_debug.json#/2/effect/1/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_SPAWN_GABRIEL_SPEAR'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "a55c1e121d254622d795000c2df5f9fa",
+    "original": "Survivor Minds debug: followers can give a map tip again.",
+    "translation": "幸存者心声调试：同伴又可以提供地图线索了。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_GOSSIP_RESET · mods/Survivor_Minds/gossip/gossip_debug.json#/0/effect/1/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_GOSSIP_RESET'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "1abe673b17bc7a69c004689510ae21b5",
+    "original": "Survivor Minds debug: followers ran their routine lines.",
+    "translation": "幸存者心声调试：同伴已说出日常台词。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_ROUTINE · mods/Survivor_Minds/routine/routine_debug.json#/0/effect/1/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_ROUTINE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "f83159e71e365fb1bd82c8266cbb04dc",
+    "original": "Survivor Minds debug: followers tried to mark LOOTED.",
+    "translation": "幸存者心声调试：同伴已尝试绘制“已搜刮”标记。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_MARK_LOOTED · mods/Survivor_Minds/marks/marks_debug.json#/0/effect/1/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_MARK_LOOTED'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "4fdd5c2a2fecf1706c5748ff1d3d8b1f",
+    "original": "Survivor Minds debug: followers wrote a journal entry.  Read it with \"Got a minute?\" > \"Can I read your journal?\"",
+    "translation": "幸存者心声调试：同伴已写下一篇日记。依次选择“有空聊两句吗？” > “能让我看看你的日记吗？”即可阅读。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_JOURNAL_NOW · mods/Survivor_Minds/journal/journal_debug.json#/0/effect/1/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_JOURNAL_NOW'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "7d621f6134fb622154242460f1261e8e",
+    "original": "Survivor Minds debug: followers' consciences reset.",
+    "translation": "幸存者心声调试：已重置同伴的良知。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_MORALS_RESET · mods/Survivor_Minds/morals/morals_debug.json#/4/effect/1/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_MORALS_RESET'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "1d86fbcb8fc7700d768ad4d7ac18ac1e",
+    "original": "Survivor Minds debug: watch mode off.  You can be seen and hurt again.",
+    "translation": "幸存者心声调试：已关闭观察模式。你又能被看见，也会受到伤害了。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_WATCH_STOP · mods/Survivor_Minds/gabriel/gabriel_debug.json#/4/effect/6/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_WATCH_STOP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "0c40e6cbfcf056dd63911651091de65f",
+    "original": "Survivor Minds debug: watch mode on.  Gabriel spawned 6-10 tiles away; nothing can see, hear, smell or hurt you.  Stay within about 60 tiles or he stops acting.  Run EOC_SM_DEBUG_WATCH_STOP to end it.",
+    "translation": "幸存者心声调试：已开启观察模式。加布里埃尔已在距你 6 至 10 格处生成。现在谁也看不见你、听不见你的声音、闻不到你的气味，也伤不了你。与他的距离别超过约 60 格，否则他会停止行动。运行 EOC_SM_DEBUG_WATCH_STOP 即可结束观察。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_DEBUG_WATCH_GABRIEL · mods/Survivor_Minds/gabriel/gabriel_debug.json#/3/effect/7/u_message\nPlayer message in EoC 'EOC_SM_DEBUG_WATCH_GABRIEL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_debug.json",
+    "stage": 0
+  },
+  {
+    "key": "33cbe5d46b8a52cf3bfc2064900b2ce0",
+    "original": "Team up?\nI hate teamers.\n…\nWait.  Two people isn't a team.  That's a duo.\nHold up though.\nYou trust me?",
+    "translation": "搭伙？\n我最烦拉帮结伙的。\n……\n等等。两个人不算结伙，算搭档。\n不过，先问一句。\n你信得过我吗？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_TEAM · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/6/dynamic_line\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "5fabb598c2a623a07288015fd094d076",
+    "original": "Thanks.",
+    "translation": "谢谢。",
+    "context": "Mod Survivor_Minds · 4 处\ntalk_topic · TALK_SM_GOSSIP · mods/Survivor_Minds/gossip/gossip_dialogue.json#/1/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_dialogue.json\ntalk_topic · TALK_SM_JOURNAL · mods/Survivor_Minds/journal/journal_dialogue.json#/1/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_dialogue.json\ntalk_topic · TALK_SM_AUTO_MARKS_OFF · mods/Survivor_Minds/marks/marks_dialogue.json#/1/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json\ntalk_topic · TALK_SM_AUTO_MARKS_ON · mods/Survivor_Minds/marks/marks_dialogue.json#/2/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "d0a7a536f2921451a651070908a60711",
+    "original": "Thanks.  I mean it.",
+    "translation": "谢谢你。我是说真的。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/6/text/0\nSnippet in category '<sm_m_shared_thanks>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "48778651d121b995dc85d3ab6c96d0c0",
+    "original": "Thanks.  Let's talk about something else.",
+    "translation": "谢谢。咱们聊点别的吧。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_JOURNAL · mods/Survivor_Minds/journal/journal_dialogue.json#/1/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "408dda5069448eb46c41930fde5500f3",
+    "original": "Thanks.  Something else.",
+    "translation": "谢谢。还有件事。",
+    "context": "Mod Survivor_Minds · 2 处\ntalk_topic · TALK_SM_AUTO_MARKS_OFF · mods/Survivor_Minds/marks/marks_dialogue.json#/1/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json\ntalk_topic · TALK_SM_AUTO_MARKS_ON · mods/Survivor_Minds/marks/marks_dialogue.json#/2/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "be60339892104c868d487be1e2ece26b",
+    "original": "That wasn't self-defense.  That was murder.",
+    "translation": "这哪是自卫？这是谋杀。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/0/text/2\nSnippet in category '<sm_m_helpless_kind>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "e24e76ad25cac7b6fc80a8a67c628b27",
+    "original": "That's all.",
+    "translation": "就这些。",
+    "context": "Mod Survivor_Minds · 2 处\ntalk_topic · TALK_SM_SHARE_RESULT · mods/Survivor_Minds/morals/morals_dialogue.json#/1/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json\ntalk_topic · TALK_SM_FEELINGS · mods/Survivor_Minds/morals/morals_dialogue.json#/2/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "e5f49e02f60d4a85ab2c3abfe2cc8c74",
+    "original": "That's how it's done.",
+    "translation": "就该这么干。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/3/text/1\nSnippet in category '<sm_m_fight_ruthless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "b7d4f63f87b2d54cc721cf4342a684d2",
+    "original": "That's it.  I'm done.  I'm leaving.",
+    "translation": "行了。我受够了。我要走了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/8/text/0\nSnippet in category '<sm_m_leaving>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "7b6044a4fe12ee3f652c9d55aa8a5f31",
+    "original": "That's me done for the day.",
+    "translation": "我今天就到这儿了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/0/text/2\nSnippet in category '<sm_r_bedtime>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "6446959071820f76226c3d2ac2511326",
+    "original": "That's risky.",
+    "translation": "这可有点冒险。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/3/text/0\nSnippet in category '<sm_v_risky>' / Verdict: their threat is up to twice ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "82fc4278d4004a3b591e7694f8633d61",
+    "original": "The bad water.  I should have smelled it first.  I won't make that mistake twice.",
+    "translation": "是那种不能喝的水。真该先闻闻的。下回不会再犯这种错了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/5/text/1\nSnippet in category '<sm_j_ev_liquid_pain>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "cadc106b1be68ef93f17c3373b49dd41",
+    "original": "The moth stuff actually works.  My cuts stopped stinging.",
+    "translation": "那蛾子身上的东西还真管用。伤口已经不刺痛了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_backrooms_finds.json#/3/text/2\nSnippet in category '<sm_j_ev_moth_jelly>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_backrooms_finds.json",
+    "stage": 0
+  },
+  {
+    "key": "4403d8b2a657af9d7e36a22202e57d2c",
+    "original": "The pages are blank.",
+    "translation": "里面一片空白。",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_READ_JOURNAL · mods/Survivor_Minds/journal/journal_item.json#/1/false_effect/0/u_message\nPlayer message in false effect in EoC 'EOC_SM_READ_JOURNAL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_item.json",
+    "stage": 0
+  },
+  {
+    "key": "21cfffc8fce3c9150b2cd2a9df02ecd9",
+    "original": "Their stuff is still in my pack.  I can't throw it out.",
+    "translation": "留下的东西还在我包里。我舍不得扔。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/5/text/2\nSnippet in category '<sm_j_ev_death_b>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "d3fac45d101959f8ab81c8199160a765",
+    "original": "They had it coming.",
+    "translation": "活该。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/3/text/2\nSnippet in category '<sm_m_fight_ruthless>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "048fa026556ab305096c5a98cb114a7f",
+    "original": "They weren't a threat anymore.",
+    "translation": "那人已经构不成威胁了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/2/text/2\nSnippet in category '<sm_m_helpless_uneasy>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f4f9b19b4a75372968dc2b69dcf1bd72",
+    "original": "They weren't even fighting back!",
+    "translation": "人家连手都没还！",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/0/text/0\nSnippet in category '<sm_m_helpless_kind>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "1857302ce94e8609ba862ddb3f9c8775",
+    "original": "Thirsty.",
+    "translation": "口渴。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/7/text/0\nSnippet in category '<sm_j_water_low>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "dddba079063695968942ee762c222c39",
+    "original": "Those things only ever come in packs.\nCowards.\nI'd fight any of them one on one.",
+    "translation": "那些东西只敢成群结队地来。\n一帮胆小鬼。\n单挑的话，随便哪个我都敢打。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/dynamic_line/2\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "104ce841ba6e7c26c3aa1699f8449b69",
+    "original": "Too dark.  I hate the dark now.",
+    "translation": "太黑了。我现在真讨厌黑暗。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/6/text/0\nSnippet in category '<sm_r_idle_night>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "189d053a9c146bc6b6fb7340051f0e34",
+    "original": "Too many.  We should go.",
+    "translation": "太多了。咱们该撤了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/4/text/0\nSnippet in category '<sm_v_run>' / Verdict: their threat is more than twice ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "682aa0087bd4983baeb5c854a82a9434",
+    "original": "Uhhhh.\nHi.\nDon't try anything.",
+    "translation": "呃……\n你好。\n别耍花样。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/dynamic_line/2\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "530f4905f54a26b1e1a5ce1c9756304d",
+    "original": "Uhhhh.\nNo idea.\nAsk me later.",
+    "translation": "呃……\n不知道。\n过会儿再问我吧。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_CHAT · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/12/dynamic_line/3\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "13da8e6f8444f858bb9469c331919cea",
+    "original": "Want to team up?",
+    "translation": "要不要搭个伙？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/responses/3/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "d156bfaa8698b64d36337394b32345e7",
+    "original": "Was that really necessary?",
+    "translation": "真有必要这么做吗？",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/2/text/0\nSnippet in category '<sm_m_helpless_uneasy>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "33e0608af7cd7ee10419c3c5165913c1",
+    "original": "Waste not, want not.",
+    "translation": "不浪费，就不挨饿。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/5/text/0\nSnippet in category '<sm_m_cannibal_fellow>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "89ef1526db61f2cf839b53b024cf4530",
+    "original": "Watched <global_val:sm_player_name> kill someone who wasn't fighting back.  <sm_m_journal_helpless>",
+    "translation": "我亲眼看着<global_val:sm_player_name>杀了个没还手的人。<sm_m_journal_helpless>",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_WITNESS_KILL · mods/Survivor_Minds/morals/morals_eocs.json#/5/effect/1/then/then/4/set_string_var\nText variable value in 'then' statement in 'then' statement in EoC 'EOC_SM_WITNESS_KILL'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "fa777728c5b56963be7c517addd7a7d9",
+    "original": "Water's fine.",
+    "translation": "水还够。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/6/text/0\nSnippet in category '<sm_j_water_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "a07258ca477b2e1fed275d9314fc45c1",
+    "original": "We buried what we could.",
+    "translation": "能埋的，我们都埋了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/5/text/1\nSnippet in category '<sm_j_ev_death_b>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "605d43048b0b982b7dfe5df568427a58",
+    "original": "We can do it, but it won't be pretty.",
+    "translation": "能打赢，不过得吃点苦头。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/2/text/2\nSnippet in category '<sm_v_even>' / Verdict: their threat is about the same as ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "ef84b86f61dc147bb9a63105cc180bf6",
+    "original": "We can take them.",
+    "translation": "咱们打得过。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/1/text/0\nSnippet in category '<sm_v_easy>' / Verdict: their threat is under half of ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "c4aaa1ccc3465d0cec63a6e218143ecf",
+    "original": "We can't take that.  Let's move.",
+    "translation": "打不过。咱们走。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/4/text/1\nSnippet in category '<sm_v_run>' / Verdict: their threat is more than twice ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "c1c9ccd1a214e7c640bdbd22208ac393",
+    "original": "We could lose someone here.",
+    "translation": "这么打，咱们可能会有人送命。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/3/text/2\nSnippet in category '<sm_v_risky>' / Verdict: their threat is up to twice ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "293c9db34204cf1aa4b7e94fab4d96c2",
+    "original": "We lost",
+    "translation": "我们失去了",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/4/text/1\nSnippet in category '<sm_j_ev_death_a>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "f93b31c7d5a9d1376167b8e8441be003",
+    "original": "We're all right.  Mostly.  A few things you've done sit wrong with me.",
+    "translation": "咱俩处得还行。大体上吧。你干的有几件事，我心里一直不太舒服。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FEELINGS · mods/Survivor_Minds/morals/morals_dialogue.json#/2/dynamic_line/no/yes\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "339fd4d19e71252915d9cbf30be572cb",
+    "original": "We're not animals.  Not yet.",
+    "translation": "咱们还没沦落到跟野兽一样。至少现在还没有。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/4/text/2\nSnippet in category '<sm_m_cannibal_disgust>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "764672df4bd2f9243b6d49d105e2d8bd",
+    "original": "We've got enough to eat today, at least.",
+    "translation": "起码咱们今天够吃了。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/1/text/1\nSnippet in category '<sm_r_breakfast_have>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "192b68989665e1c0208041c5c4f2c2e3",
+    "original": "We've got this.",
+    "translation": "咱们没问题。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/gossip/gossip_lines.json#/1/text/3\nSnippet in category '<sm_v_easy>' / Verdict: their threat is under half of ours.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "2abf41e184629f940a7b5ba7c11a79a4",
+    "original": "What did you do?  They'd given up!",
+    "translation": "你干什么啊？人家都放弃抵抗了！",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/0/text/1\nSnippet in category '<sm_m_helpless_kind>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "7f8dcf38a3fed18257457b2656866bab",
+    "original": "What do you make of the dead walking around?",
+    "translation": "你怎么看那些四处走动的死人？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/responses/2/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "4a3104f7701284e3c40bf2327ee10f17",
+    "original": "What's on your mind?",
+    "translation": "想聊点什么？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/talk/follower_menu.json#/1/dynamic_line/no/3\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "f6c2093759842407fc533c6f8a7d1b76",
+    "original": "Who are you?",
+    "translation": "你是谁？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "5bb7803f8b47f977642d09fa87cff9c4",
+    "original": "Why should I?",
+    "translation": "我凭什么信你？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_TEAM · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/6/responses/1/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "d9121525351951c8a21a5596bf6d6040",
+    "original": "Would give a lot for a real conversation.",
+    "translation": "真想找个人好好聊聊，拿不少东西换也值。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_lines.json#/12/text/2\nSnippet in category '<sm_j_lonely>' / Prompt 5.4: added to the morning entry when the fork's NPC autonomy option keeps Social at 60 or more (NPC var autonomy_need_social). Never on an official build.\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "edf25a0823adc06098bba95db07deda8",
+    "original": "Yeah.  I trust you.",
+    "translation": "嗯。我信得过你。",
+    "context": "Mod Survivor_Minds · 2 处\ntalk_topic · TALK_SM_GABRIEL_TEAM · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/6/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json\ntalk_topic · TALK_SM_GABRIEL_TEAM_WHY · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/7/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "d6897781319cb21a47747232aebef62d",
+    "original": "Yeah?  What's up?",
+    "translation": "嗯？怎么了？",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/talk/follower_menu.json#/1/dynamic_line/no/1\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/talk/follower_menu.json",
+    "stage": 0
+  },
+  {
+    "key": "d6d83a63d65a4f7a49930f11f0a7d7f3",
+    "original": "Yo.\nYou're not one of those things.\nGood.",
+    "translation": "哟。\n你不是那种东西。\n挺好。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/dynamic_line/1\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "e32a5dc03040f354293b5f0e162bd6b3",
+    "original": "You can mark places as looted on your own again.",
+    "translation": "以后不用等我开口，你可以自己标“已搜刮”了。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_FOLLOWER · mods/Survivor_Minds/marks/marks_dialogue.json#/0/responses/2/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_dialogue.json",
+    "stage": 0
+  },
+  {
+    "key": "8a181facb5cce2ccf9aa19be34f210c9",
+    "original": "You didn't have to do that.  Thank you.",
+    "translation": "你本来不用这么做的。谢谢你。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/morals/morals_lines.json#/6/text/1\nSnippet in category '<sm_m_shared_thanks>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/morals/morals_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "57dcafb9a497ade7789f523e3ce52185",
+    "original": "You know, I think we might actually make it.",
+    "translation": "你知道吗，我觉得咱们说不定真能活下来。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/3/text/0\nSnippet in category '<sm_r_idle_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "32dbae248d2876cdc69be55c562525c2",
+    "original": "[Radio] <u_name>: \"Heads up!  <global_val:sm_danger_text>\"",
+    "translation": "[无线电] <u_name>：“当心！<global_val:sm_danger_text>”",
+    "context": "Mod Survivor_Minds · 2 处\neffect_on_condition · EOC_SM_DANGER_ANNOUNCE · mods/Survivor_Minds/gossip/danger_eocs.json#/7/effect/4/else/then/0/then/message\nMessage in 'then' statement in 'then' statement in 'else' statement in EoC 'EOC_SM_DANGER_ANNOUNCE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/danger_eocs.json\neffect_on_condition · EOC_SM_DANGER_ANNOUNCE · mods/Survivor_Minds/gossip/danger_eocs.json#/7/effect/4/else/then/0/else/message\nMessage in 'else' statement in 'then' statement in 'else' statement in EoC 'EOC_SM_DANGER_ANNOUNCE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/danger_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "1a0c84bcf3ca6873179d437ed8c3002b",
+    "original": "a drip pool, boil it",
+    "translation": "一处滴水积成的水洼，水得烧开了再喝",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_WATER · mods/Survivor_Minds/gossip/gossip_eocs.json#/3/effect/2/then/true_eocs/0/effect/1/set_string_var\nText variable value in EoC 'EOC_SM_WATER_DRIP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "816c794b03410e1c9ffb5818a7cf14d5",
+    "original": "a room where the wall ripples",
+    "translation": "一间墙面会泛起涟漪的屋子",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_MAP_TIP · mods/Survivor_Minds/gossip/gossip_eocs.json#/5/effect/2/else/then/1/set_string_var\nText variable value in 'then' statement in 'else' statement in EoC 'EOC_SM_GOSSIP_MAP_TIP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "2fcd01b7f2bb22fcba2fe37d0dd510d5",
+    "original": "a shop that looked untouched",
+    "translation": "一家看着还没人动过的商店",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_MAP_TIP · mods/Survivor_Minds/gossip/gossip_eocs.json#/5/effect/2/else/else/then/1/set_string_var\nText variable value in 'then' statement in 'else' statement in 'else' statement in EoC 'EOC_SM_GOSSIP_MAP_TIP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "cd28a48265b8cfa5a56949384d26dde3",
+    "original": "a squatter camp",
+    "translation": "一处流浪者营地",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_MAP_TIP · mods/Survivor_Minds/gossip/gossip_eocs.json#/5/effect/2/then/1/set_string_var\nText variable value in 'then' statement in EoC 'EOC_SM_GOSSIP_MAP_TIP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "5f7646a21ceddde024f9038e2a29c451",
+    "original": "a working pump",
+    "translation": "一台还能用的水泵",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_WATER · mods/Survivor_Minds/gossip/gossip_eocs.json#/3/effect/3/then/true_eocs/0/effect/1/set_string_var\nText variable value in EoC 'EOC_SM_WATER_PUMP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "75631f399043213a36602cc670faef71",
+    "original": "afternoon",
+    "translation": "下午",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_JOURNAL_ADD_LINE · mods/Survivor_Minds/journal/journal_events.json#/0/effect/2/else/then/set_string_var\nText variable value in 'then' statement in 'else' statement in EoC 'EOC_SM_JOURNAL_ADD_LINE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_events.json",
+    "stage": 0
+  },
+  {
+    "key": "c62c468f99283d21ad13d49275b4090a",
+    "original": "blue wool scarf",
+    "translation": "蓝色羊毛围巾",
+    "context": "Mod Survivor_Minds · 2 处\n复数原文 · blue wool scarves\nITEM · sm_scarf_blue · mods/Survivor_Minds/gabriel/gabriel_npc.json#/5/name/str\nItem name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json\nITEM · sm_scarf_blue · mods/Survivor_Minds/gabriel/gabriel_npc.json#/5/name/str_pl\nItem name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_npc.json",
+    "stage": 0
+  },
+  {
+    "key": "b5dfdbfcc083f68cb87e6f3bcb96f61a",
+    "original": "came back for me.  Nobody else would have.",
+    "translation": "回来找我了。换了别人，谁也不会回来。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/3/text/2\nSnippet in category '<sm_j_ev_rescued>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "08d23fe0aac82faa64bea4a1f524e202",
+    "original": "chalk mark: CAMP",
+    "translation": "粉笔标记（营地）",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_camp · mods/Survivor_Minds/marks/marks_furniture.json#/1/name\nFurniture name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "57fa2f4473136b3cb8ef787e7dd0e949",
+    "original": "chalk mark: DANGER",
+    "translation": "粉笔标记（危险）",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_danger · mods/Survivor_Minds/marks/marks_furniture.json#/2/name\nFurniture name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "62d39889933c96c68ddd76141c820dd9",
+    "original": "chalk mark: LOOTED",
+    "translation": "粉笔标记（已搜刮）",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_looted · mods/Survivor_Minds/marks/marks_furniture.json#/0/name\nFurniture name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "abd3cd1756dccae8b27ade017a225098",
+    "original": "chalk mark: WATER, east",
+    "translation": "粉笔标记（水源，向东）",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_water_e · mods/Survivor_Minds/marks/marks_furniture.json#/4/name\nFurniture name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "95819743597bcc7265a3bc2323e45a8e",
+    "original": "chalk mark: WATER, north",
+    "translation": "粉笔标记（水源，向北）",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_water_n · mods/Survivor_Minds/marks/marks_furniture.json#/3/name\nFurniture name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "2eed39a9c55b27f1de4b2f07bd498291",
+    "original": "chalk mark: WATER, south",
+    "translation": "粉笔标记（水源，向南）",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_water_s · mods/Survivor_Minds/marks/marks_furniture.json#/5/name\nFurniture name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "5bb79590fa5f3379efd9c8a5c66e6323",
+    "original": "chalk mark: WATER, west",
+    "translation": "粉笔标记（水源，向西）",
+    "context": "Mod Survivor_Minds · 1 处\nfurniture · f_sm_mark_water_w · mods/Survivor_Minds/marks/marks_furniture.json#/6/name\nFurniture name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_furniture.json",
+    "stage": 0
+  },
+  {
+    "key": "320381dbf7cd2f31c04baa6b36e1c682",
+    "original": "east",
+    "translation": "东边",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_COMPASS · mods/Survivor_Minds/gossip/gossip_eocs.json#/0/effect/8/else/then/then/set_string_var\nText variable value in 'then' statement in 'then' statement in 'else' statement in EoC 'EOC_SM_COMPASS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "ee1150845fa3041ceb3a3fcdbe42d68a",
+    "original": "evening",
+    "translation": "傍晚",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_JOURNAL_ADD_LINE · mods/Survivor_Minds/journal/journal_events.json#/0/effect/2/else/else/then/set_string_var\nText variable value in 'then' statement in 'else' statement in 'else' statement in EoC 'EOC_SM_JOURNAL_ADD_LINE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_events.json",
+    "stage": 0
+  },
+  {
+    "key": "7337494d3232256a65890bee14acf392",
+    "original": "got there just in time.",
+    "translation": "来得正是时候。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/3/text/1\nSnippet in category '<sm_j_ev_rescued>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "c7c3169c21f1d92e9577871831d067c8",
+    "original": "morning",
+    "translation": "早上",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_JOURNAL_ADD_LINE · mods/Survivor_Minds/journal/journal_events.json#/0/effect/2/then/set_string_var\nText variable value in 'then' statement in EoC 'EOC_SM_JOURNAL_ADD_LINE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_events.json",
+    "stage": 0
+  },
+  {
+    "key": "93a04b066fd81a1017825f2dcda313b2",
+    "original": "night",
+    "translation": "夜里",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_JOURNAL_ADD_LINE · mods/Survivor_Minds/journal/journal_events.json#/0/effect/2/else/else/else/set_string_var\nText variable value in 'else' statement in 'else' statement in 'else' statement in EoC 'EOC_SM_JOURNAL_ADD_LINE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_events.json",
+    "stage": 0
+  },
+  {
+    "key": "8d8d1437907bca79900ac5f0ea1f5c73",
+    "original": "north",
+    "translation": "北边",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_COMPASS · mods/Survivor_Minds/gossip/gossip_eocs.json#/0/effect/8/then/then/set_string_var\nText variable value in 'then' statement in 'then' statement in EoC 'EOC_SM_COMPASS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "d47aded65fdc718f5b83e7526af07aeb",
+    "original": "northeast",
+    "translation": "东北方",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_COMPASS · mods/Survivor_Minds/gossip/gossip_eocs.json#/0/effect/8/else/else/then/then/set_string_var\nText variable value in 'then' statement in 'then' statement in 'else' statement in 'else' statement in EoC 'EOC_SM_COMPASS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "94feb82d98f9d264c82379aaf3195793",
+    "original": "northwest",
+    "translation": "西北方",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_COMPASS · mods/Survivor_Minds/gossip/gossip_eocs.json#/0/effect/8/else/else/then/else/set_string_var\nText variable value in 'else' statement in 'then' statement in 'else' statement in 'else' statement in EoC 'EOC_SM_COMPASS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "3cf26a4d1a11e547370ce702d5d3ddd0",
+    "original": "pulled me out of it.  I owe them.",
+    "translation": "救我脱了险。我欠人家一个人情。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/3/text/0\nSnippet in category '<sm_j_ev_rescued>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "1b861fa1531dd490d859dc7316e69bfb",
+    "original": "running water, a stream",
+    "translation": "一条小溪，是活水",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_WATER · mods/Survivor_Minds/gossip/gossip_eocs.json#/3/effect/4/then/true_eocs/0/effect/1/set_string_var\nText variable value in EoC 'EOC_SM_WATER_STREAM'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "2cf4b99663b3d17f0a241e940f7a5bc6",
+    "original": "saved my life today.",
+    "translation": "今天救了我一命。",
+    "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/journal/journal_event_lines.json#/3/text/3\nSnippet in category '<sm_j_ev_rescued>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_event_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "afd9cfcf6dcbabb25d030cd6d01d642e",
+    "original": "some shallow water, boil it",
+    "translation": "一片浅水，得烧开了再喝",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_WATER · mods/Survivor_Minds/gossip/gossip_eocs.json#/3/effect/5/then/true_eocs/0/effect/1/set_string_var\nText variable value in EoC 'EOC_SM_WATER_SHALLOW'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "50fd76e33fe5b9617c5ca99008af8904",
+    "original": "south",
+    "translation": "南边",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_COMPASS · mods/Survivor_Minds/gossip/gossip_eocs.json#/0/effect/8/then/else/set_string_var\nText variable value in 'else' statement in 'then' statement in EoC 'EOC_SM_COMPASS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "fc3ae6a234c02654c52d9013f1406f34",
+    "original": "southeast",
+    "translation": "东南方",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_COMPASS · mods/Survivor_Minds/gossip/gossip_eocs.json#/0/effect/8/else/else/else/then/set_string_var\nText variable value in 'then' statement in 'else' statement in 'else' statement in 'else' statement in EoC 'EOC_SM_COMPASS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "03ab1da7bb2c35b03e31e0651454ae6d",
+    "original": "southwest",
+    "translation": "西南方",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_COMPASS · mods/Survivor_Minds/gossip/gossip_eocs.json#/0/effect/8/else/else/else/else/set_string_var\nText variable value in 'else' statement in 'else' statement in 'else' statement in 'else' statement in EoC 'EOC_SM_COMPASS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "3bcc79a1c59ac9b0a43aaf5ecaea3f2a",
+    "original": "stick of chalk",
+    "translation": "粉笔",
+    "context": "Mod Survivor_Minds · 2 处\n复数原文 · sticks of chalk\nITEM · sm_chalk · mods/Survivor_Minds/marks/marks_chalk.json#/0/name/str\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_chalk.json\nITEM · sm_chalk · mods/Survivor_Minds/marks/marks_chalk.json#/0/name/str_pl\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/marks/marks_chalk.json",
+    "stage": 0
+  },
+  {
+    "key": "53148145a9d0d15d5c4d5d70de3b8c1c",
+    "original": "survivor's journal",
+    "translation": "幸存者日记",
+    "context": "Mod Survivor_Minds · 1 处\nITEM · sm_journal · mods/Survivor_Minds/journal/journal_item.json#/0/name/str\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/journal/journal_item.json",
+    "stage": 0
+  },
+  {
+    "key": "89efebeb3d6afd9138d8ee08380e3fdf",
+    "original": "the Breakroom tap",
+    "translation": "“休息室”的水龙头",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_GOSSIP_WATER · mods/Survivor_Minds/gossip/gossip_eocs.json#/3/effect/1/true_eocs/0/effect/1/set_string_var\nText variable value in EoC 'EOC_SM_WATER_TAP'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "da4f0053a5c13882268852ae2da2e466",
+    "original": "west",
+    "translation": "西边",
+    "context": "Mod Survivor_Minds · 1 处\neffect_on_condition · EOC_SM_COMPASS · mods/Survivor_Minds/gossip/gossip_eocs.json#/0/effect/8/else/then/else/set_string_var\nText variable value in 'else' statement in 'then' statement in 'else' statement in EoC 'EOC_SM_COMPASS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/gossip_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "2f8ed7fafd3c1784a3be4da8eb3d106a",
+    "original": "…",
+    "translation": "……",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_BYE · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/10/responses/0/text\nResponse to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  }
+]
