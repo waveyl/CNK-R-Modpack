@@ -1,5 +1,10 @@
 name: Check CDDA compatibility
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'mods/**'
+      - '!mods/**/*.md'
   workflow_dispatch:
     inputs:
       version:
@@ -7,9 +12,9 @@ on:
         type: string
         default: ''
       mod:
-        description: '快测的 Mod ID（例如 NPC_kiritan），留空做合集联测。仅检查原文'
+        description: '快测的 Mod ID（例如 NPC_kiritan）。合集联测在 Mod 合入 main 时自动运行'
         type: string
-        default: ''
+        required: true
 
 permissions:
   contents: read
@@ -19,7 +24,16 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    env:
+      SELECTED: ${{ inputs.mod }}
     steps:
+      - name: Require a Mod ID for manual checks
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if [[ ! "$SELECTED" =~ [^[:space:]] ]]; then
+            echo "::error::请填写要快测的 Mod ID。"
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -52,7 +66,6 @@ jobs:
         env:
           VERSION: ${{ steps.select.outputs.version }}
           REVISION: ${{ steps.select.outputs.commit }}
-          SELECTED: ${{ inputs.mod }}
         run: uv run --locked python ci/compatibility.py original --mod="$SELECTED"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always() && steps.kit.outputs.cache-hit == 'true'
