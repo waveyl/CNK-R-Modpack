@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: '实验版号 YYYY-MM-DD-HHMM，留空使用最新发布的实验版'
+        description: '已准备的实验版号 YYYY-MM-DD-HHMM，留空选最新可用环境，缺失时停止'
         type: string
         default: ''
       mod:
@@ -15,13 +15,31 @@ permissions:
   contents: read
 
 jobs:
-  prepare:
-    uses: ./.github/workflows/prepare.yml
-    with:
-      version: ${{ inputs.version || '' }}
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.kit.outputs.version }}
+      commit: ${{ steps.kit.outputs.commit }}
+      key: ${{ steps.kit.outputs.key }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Select a verified CDDA environment
+        id: kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          KIT_HASH: ${{ hashFiles('ci/compile.sh', 'ci/experimental.py', 'ci/probes/*.cpp') }}
+        run: python3 -m ci.prepared
 
   test:
-    needs: prepare
+    needs: select
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -29,20 +47,27 @@ jobs:
       matrix:
         variant: [original, chinese]
     env:
-      VERSION: ${{ needs.prepare.outputs.version }}
-      REVISION: ${{ needs.prepare.outputs.commit }}
+      VERSION: ${{ needs.select.outputs.version }}
+      REVISION: ${{ needs.select.outputs.commit }}
       VARIANT: ${{ matrix.variant }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Restore the selected CDDA environment
+        id: kit
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/kit
+          key: ${{ needs.select.outputs.key }}
+      - name: Require an exact cache hit
+        if: steps.kit.outputs.cache-hit != 'true'
+        run: |
+          echo "::error::无法恢复选定的 CDDA $VERSION 环境。日常检查不会编译 CDDA。"
+          exit 1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.14'
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: cdda-linux-${{ env.VERSION }}
-          path: .cache/kit
       - name: Build Chinese ZIP from the committed snapshots
         if: matrix.variant == 'chinese'
         run: uv run --locked modzh build --version "$VERSION"
