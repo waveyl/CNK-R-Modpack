@@ -3,8 +3,8 @@
     "type": "scenario",
     "id": "sm_gabriel_shelter",
     "copy-from": "evacuee",
-    "name": "A Stranger in the Shelter",
-    "description": "You made it through the initial panic and finally reached a government evac shelter.  Someone's already inside.  A man in a blue scarf is sizing you up.  Looks like you'll both have to decide whether to trust each other.",
+    "name": "[Survivor Minds] Gabriel",
+    "description": "You made it through the initial panic and finally reached a government evac shelter.  Someone's already inside.  A man in a blue scarf is sizing you up.  Looks like you'll both have to decide whether to trust each other.\n\nGabriel replaces the random starting NPC.  Talk to him to recruit him.",
     "//": "CNK-R: keep the Evacuee start, but let Gabriel take the place of the random starting NPC.",
     "extend": { "flags": [ "LONE_START" ] },
     "eoc": [ "EOC_SM_GABRIEL_SHELTER" ]
