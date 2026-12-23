@@ -43,10 +43,12 @@ whether your side can take it. You hear it nearby, or over a two-way radio.
 really around: hostiles they can see, the nearest drinkable water, and any
 LOOTED mark nearby, with a compass direction.
 
-**Gabriel.** A unique NPC: a veteran brawler with a morningstar, short on words,
+**Gabriel.** A veteran fighter, short on words,
 who hates anyone who gangs up on people and never snitches. He has his own talk,
-look and sprites. For now he only comes in through a developer shortcut; his
-place in the world comes later.
+look and sprites.
+
+**CNK-R addition.** In *A Stranger in the Shelter*, Gabriel replaces the random
+starting NPC. He carries either a morningstar or a spear. Talk to him to recruit him.
 
 All of it sits under one **"Got a minute?"** entry in the follower menu.
 

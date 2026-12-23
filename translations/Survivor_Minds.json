@@ -203,6 +203,13 @@
     "stage": 0
   },
   {
+    "key": "cf0b4e98a4e48067f8f9424fbeb64915",
+    "original": "A Stranger in the Shelter",
+    "translation": "避难所里的陌生人",
+    "context": "Mod Survivor_Minds · 1 处\nscenario · sm_gabriel_shelter · mods/Survivor_Minds/gabriel/gabriel_scenario.json#/0/name\nScenario name for female\nhttps://github.com/waveyl/CNK-R-Modpack/blob/b2c7d8635b50b1de26380e982541454fee8eedcd/mods/Survivor_Minds/gabriel/gabriel_scenario.json",
+    "stage": 0
+  },
+  {
     "key": "c8e011badee7ff9c62d1747d3318057c",
     "original": "A battered notebook with a cracked spine.  Someone has been writing in it every morning: the date, how they slept, whether they ate.  Activate it to read.",
     "translation": "一本破旧的笔记本，书脊都裂开了。有人每天早晨都在上面写日记，记下当天的日期、睡得好不好、吃没吃东西。激活即可阅读。",
@@ -1393,6 +1400,13 @@
     "stage": 0
   },
   {
+    "key": "a018bf6a00c02f52d001648e8dfffacb",
+    "original": "Nice spear.",
+    "translation": "这杆长矛不错。",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_MEET · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/0/responses/1/truefalsetext/true\nAffirmative response to NPC dialogue\nhttps://github.com/waveyl/CNK-R-Modpack/blob/b2c7d8635b50b1de26380e982541454fee8eedcd/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
     "key": "e9f51304ac2c13c0d971281b81590532",
     "original": "Nice work.",
     "translation": "干得漂亮。",
@@ -1925,6 +1939,13 @@
     "stage": 0
   },
   {
+    "key": "aface6d9f2cb22c7d964b89c8e97eb4f",
+    "original": "Thanks.\nI can reach them.\nThey can't reach me.\nSeems fair.  XD",
+    "translation": "谢了。\n我够得着它们。\n它们够不着我。\n挺公平的。XD",
+    "context": "Mod Survivor_Minds · 1 处\ntalk_topic · TALK_SM_GABRIEL_WEAPON · mods/Survivor_Minds/gabriel/gabriel_dialogue.json#/3/dynamic_line/yes\nNPC dialogue line\nhttps://github.com/waveyl/CNK-R-Modpack/blob/b2c7d8635b50b1de26380e982541454fee8eedcd/mods/Survivor_Minds/gabriel/gabriel_dialogue.json",
+    "stage": 0
+  },
+  {
     "key": "d0a7a536f2921451a651070908a60711",
     "original": "Thanks.  I mean it.",
     "translation": "谢谢你。我是说真的。",
@@ -2265,6 +2286,13 @@
     "original": "You know, I think we might actually make it.",
     "translation": "你知道吗，我觉得咱们说不定真能活下来。",
     "context": "Mod Survivor_Minds · 1 处\nsnippet · — · mods/Survivor_Minds/routine/routine_lines.json#/3/text/0\nSnippet in category '<sm_r_idle_good>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/routine/routine_lines.json",
+    "stage": 0
+  },
+  {
+    "key": "dd84f6354b890776d1cef2ef0c7aa81e",
+    "original": "You made it through the initial panic and finally reached a government evac shelter.  Someone's already inside.  A man in a blue scarf is sizing you up.  Looks like you'll both have to decide whether to trust each other.",
+    "translation": "你躲过了最初的混乱，终于来到了一座政府设立的紧急避难所。里面已经有人了。一个围着蓝色围巾的男人正打量着你。看来，你们都得决定是否应该相信对方。",
+    "context": "Mod Survivor_Minds · 1 处\nscenario · sm_gabriel_shelter · mods/Survivor_Minds/gabriel/gabriel_scenario.json#/0/description\nDescription of scenario 'A Stranger in the Shelter' for female\nhttps://github.com/waveyl/CNK-R-Modpack/blob/b2c7d8635b50b1de26380e982541454fee8eedcd/mods/Survivor_Minds/gabriel/gabriel_scenario.json",
     "stage": 0
   },
   {
