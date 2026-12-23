@@ -47,7 +47,8 @@ def load_rows(path: Path, *, required=False) -> Rows:
 
 
 def usable(row: dict) -> bool:
-    return row["stage"] in (1, 3, 5, 9) and bool(row["translation"].strip())
+    # Stage 0 keeps the translation in the review queue even when it is usable.
+    return row["stage"] in (0, 1, 3, 5, 9) and bool(row["translation"].strip())
 
 
 def term_key(term: Term) -> str:
@@ -123,14 +124,12 @@ class Catalog:
                     return hit, [f"复数 {plural!r} — {issue}" for issue in problems]
         return first, issues
 
-    def plural_reviews(self, rows: Rows | None = None) -> list[dict]:
-        """Compare the effective singular (including drafts) to the old plural."""
-        if rows is None:
-            rows = self.rows
+    def plural_reviews(self) -> list[dict]:
+        """Compare the effective singular to the old plural."""
         reviews = []
         fields = ("key", "original", "translation", "stage")
         for key, old, hit in self.legacy_plurals:
-            singular = rows[key]
+            singular = self.rows[key]
             current = singular["translation"] if usable(singular) else singular["original"]
             if old["translation"] == current:
                 continue

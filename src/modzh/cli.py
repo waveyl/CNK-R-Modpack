@@ -43,8 +43,9 @@ def parser():
                 "--baseline", type=Path, help="离线对比另一个检出目录，须配合 --dry-run"
             )
             compare.add_argument("--changed-since", help="只同步指定提交至 HEAD 有变动的 Mod")
-        if name in {"check", "build"}:
+        if name == "check":
             p.add_argument("--drafts", type=Path, help="校验手工填写的待译文件目录，生成导入文件")
+        if name in {"check", "build"}:
             p.add_argument("--game", type=Path, help="额外用本地 CDDA 可执行文件检查 Mod")
         if name == "build":
             p.add_argument("--version", default="", help="目标实验版号 YYYY-MM-DD-HHMM")
@@ -147,16 +148,26 @@ def run(root: Path, args):
     if action in {"extract", "pending"}:
         for catalog in catalogs:
             export(root, catalog, action)
-    else:
-        build(
-            root,
-            catalogs,
-            pack=action == "build",
-            version=getattr(args, "version", ""),
-            single=bool(args.mod),
-            drafts=args.drafts,
-            game=args.game,
-        )
+        return
+    imports = {}
+    if action == "check" and args.drafts is not None:
+        # Validate manual edits in memory. A build always reads the original snapshots.
+        for catalog in catalogs:
+            filename = f"{catalog.mod.name}.json"
+            changes = catalog.changes(load_rows(args.drafts / filename, required=True))
+            imports[filename] = changes
+            catalog.rows.update((r["key"], r) for r in changes)
+    build(
+        root,
+        catalogs,
+        pack=action == "build",
+        version=getattr(args, "version", ""),
+        single=bool(args.mod),
+        game=args.game,
+        report_name="import-report" if imports else "report",
+    )
+    for filename, changes in imports.items():
+        atomic_write(output(root, "import", filename), encode(changes))
 
 
 def main(argv=None):

@@ -203,8 +203,11 @@ class Offline(Workspace):
         self.snapshot.write_bytes(encode(snapshot))
         self.assertIn("冲突", self.cli("check", status=1))
 
-    def test_drafts(self):
+    def test_manual_import_check_does_not_build_or_replace_a_package(self):
         original = self.snapshot.read_bytes()
+        self.cli("build")
+        package = self.package()
+        report = self.data("dist/report.json")
         self.cli("pending")
         drafts = self.data("dist/pending/测试 Mod.json")
         self.assertEqual([r["original"] for r in drafts], ["Welcome"])
@@ -217,15 +220,42 @@ class Offline(Workspace):
         self.assertEqual(len(new), 1)
         self.assertEqual(new[0]["stage"], 1)
         self.assertNotIn("current", new[0])
-        self.cli("build", "--drafts", "dist/pending")
-        output = self.package("dist/preview/CNK-R-Modpack.zip")
-        self.assertEqual(json.loads(output["mods/测试 Mod/modinfo.json"])[0]["description"], "欢迎")
+        self.assertEqual(self.package(), package)
+        self.assertEqual(self.data("dist/report.json"), report)
+        self.assertEqual(self.data("dist/import-report.json")["mods"]["测试 Mod"]["translated"], 3)
+        self.assertFalse((self.root / "dist/preview").exists())
+        with self.assertRaises(SystemExit) as exc:
+            self.cli("build", "--drafts", "dist/pending")
+        self.assertEqual(exc.exception.code, 2)
         self.assertEqual(original, self.snapshot.read_bytes())
-        self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())
         drafts[0]["key"] = "old-key"
         drafts[0]["original"] = "acorn"
         path.write_bytes(encode(drafts))
         self.cli("check", "--drafts", "dist/pending", status=1)
+
+    def test_nonempty_stage_zero_is_used_and_remains_pending_for_review(self):
+        rows = [row("Test Mod", "测试模组"), row("Welcome", "  "), row("acorn", "橡子")]
+        self.snapshot.write_bytes(encode(rows))
+        self.cli("build")
+        files = self.package()
+        meta = json.loads(files["mods/测试 Mod/modinfo.json"])[0]
+        self.assertEqual((meta["name"], meta["description"]), ("测试模组", "Welcome"))
+        self.assertEqual(
+            json.loads(files["mods/测试 Mod/items.json"])[0]["name"], {"str_sp": "橡子"}
+        )
+        report = self.data("dist/report.json")["mods"]["测试 Mod"]
+        self.assertEqual(report["translated"], 2)
+        self.assertEqual(report["untranslated"], [rows[1]["key"]])
+        self.assertEqual(self.snapshot.read_bytes(), encode(rows))
+        self.assertEqual(
+            self.package("dist/translations.zip")["translations/测试 Mod.json"], encode(rows)
+        )
+        self.cli("pending")
+        pending = self.data("dist/pending/测试 Mod.json")
+        self.assertEqual(
+            {r["key"]: r["current"] for r in pending}, {r["key"]: r["translation"] for r in rows}
+        )
+        self.assertTrue(all(r["stage"] == 0 and not r["translation"] for r in pending))
 
     def test_stage_and_unchanged_data(self):
         self.snapshot.write_bytes(
@@ -252,10 +282,12 @@ class Offline(Workspace):
         self.assertTrue(validate("%s %d", "%d %s"))
         self.assertTrue(validate("<color_red>x</color>", "</color>x<color_red>"))
         self.assertTrue(validate("<u_val:thing>", "<u_val：thing>"))
-        self.snapshot.write_bytes(encode([row("Welcome", "欢迎 %s", stage=5)]))
-        self.cli("build", status=1)
-        self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())
-        self.assertTrue(self.data("dist/report.json")["mods"]["测试 Mod"]["errors"])
+        for stage in (0, 5):
+            with self.subTest(stage=stage):
+                self.snapshot.write_bytes(encode([row("Welcome", "欢迎 %s", stage=stage)]))
+                self.cli("build", status=1)
+                self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())
+                self.assertTrue(self.data("dist/report.json")["mods"]["测试 Mod"]["errors"])
 
     def test_bad_inputs(self):
         self.snapshot.write_bytes(b"bad")

@@ -10,10 +10,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-from modzh.build import PACKAGE, build
-from modzh.catalog import load_rows, match
-from modzh.extract import scan
-from modzh.files import Error, encode, mod_dirs, source_files
+from modzh.build import PACKAGE
+from modzh.files import Error, mod_dirs, source_files
 from modzh.game import load_order, metadata, stage
 
 # Only the known typography diagnostics are advisory. The same reader also
@@ -58,31 +56,13 @@ def mod_style_warnings(text, user, files, returncode, suite):
     return count if count == text.count("ERROR :") else 0
 
 
-def build_preview(root: Path, version: str):
-    """Exercise stage-0 text through the normal draft validator, outside release output."""
-    catalogs = []
-    with tempfile.TemporaryDirectory() as tmp:
-        drafts = Path(tmp)
-        for folder in mod_dirs(root, None):
-            filename = f"{folder.name}.json"
-            catalog = match(scan(folder), load_rows(root / "translations" / filename))
-            catalogs.append(catalog)
-            rows = [
-                {**r, "translation": r["current"]}
-                for r in catalog.pending.values()
-                if r["stage"] == 0 and r["current"].strip()
-            ]
-            (drafts / filename).write_bytes(encode(rows))
-            print(f"{folder.name}  预览草稿 {len(rows)}")
-        build(root, catalogs, pack=True, version=version, drafts=drafts)
-
-
 def package(root: Path, variant: str) -> dict[str, bytes]:
-    if variant in ("chinese", "preview"):
-        folder = root / "dist" / ("preview" if variant == "preview" else "")
-        archive = folder / f"{PACKAGE}.zip"
+    if variant == "chinese":
+        archive = root / "dist" / f"{PACKAGE}.zip"
         with zipfile.ZipFile(archive) as z:
             return {name: z.read(name) for name in z.namelist() if name.startswith("mods/")}
+    if variant != "original":
+        raise Error(f"未知的兼容性测试版本 {variant}")
     return {
         f"mods/{d.name}/{name}": p.read_bytes()
         for d in mod_dirs(root, None)
@@ -212,7 +192,7 @@ def run_world(runtime, files, mods, tests, prefix):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("variant", choices=("original", "chinese", "preview"))
+    parser.add_argument("variant", choices=("original", "chinese"))
     parser.add_argument("--mod", default="", help="只检查这个 MOD_INFO id 及其依赖")
     args = parser.parse_args()
     root = Path.cwd()
@@ -220,8 +200,6 @@ def main():
     folder.mkdir(exist_ok=True, parents=True)
     version = os.environ["VERSION"]
     revision = os.environ["REVISION"]
-    if args.variant == "preview":
-        build_preview(root, version)
     files = package(root, args.variant)
     records = []
     with tempfile.TemporaryDirectory() as tmp:

@@ -10,7 +10,7 @@ from stream_zip import ZIP_32, ZIP_64, ZipError, ZipOverflowError, stream_zip
 from zlib_ng import zlib_ng
 
 from . import CDDA_REVISION, CDDA_TAG
-from .catalog import Catalog, load_rows, usable
+from .catalog import Catalog, usable
 from .extract import pointer, render
 from .files import Error, atomic_write, encode, output
 from .game import check_game, with_dependencies
@@ -40,18 +40,13 @@ def archive(files: dict[str, bytes]) -> bytes:
         raise Error(f"ZIP 打包失败 {type(exc).__name__}") from exc
 
 
-def _localized(catalog: Catalog, drafts: Path | None):
+def _localized(catalog: Catalog):
     mod = catalog.mod
-    changes = []
-    if drafts is not None:
-        path = drafts / f"{mod.name}.json"
-        changes = catalog.changes(load_rows(path, required=True))
-    rows = {**catalog.rows, **{r["key"]: r for r in changes}}
     edits = defaultdict(dict)
     errors = []
     translated = hidden = 0
     missing = []
-    for key, row in rows.items():
+    for key, row in catalog.rows.items():
         if row["stage"] == -1:
             hidden += 1
             continue
@@ -75,7 +70,7 @@ def _localized(catalog: Catalog, drafts: Path | None):
         if text != row["original"]:
             for hit in mod.terms[catalog.terms[key]]:
                 edits[hit.file][hit] = text
-    total = len(rows) - hidden
+    total = len(catalog.rows) - hidden
     report = {
         "id": mod.mod_id,
         "total": total,
@@ -84,7 +79,7 @@ def _localized(catalog: Catalog, drafts: Path | None):
         "hidden": hidden,
         "untranslated": missing,
         "obsolete": catalog.obsolete,
-        "plural_reviews": catalog.plural_reviews(rows),
+        "plural_reviews": catalog.plural_reviews(),
         "warnings": mod.warnings,
         "errors": errors,
     }
@@ -92,7 +87,7 @@ def _localized(catalog: Catalog, drafts: Path | None):
         f"mods/{mod.name}/{name}": render(data, edits.get(name, {}), f"{mod.name}/{name}")
         for name, data in mod.files.items()
     }
-    return files, report, changes
+    return files, report
 
 
 def build(
@@ -101,26 +96,23 @@ def build(
     *,
     pack: bool,
     version: str = "",
-    drafts: Path | None = None,
     game: Path | None = None,
     single: bool = False,
+    report_name: str = "report",
 ):
     if not catalogs and pack:
         raise Error("mods/ 中没有可打包的 Mod")
     if version and not re.fullmatch(r"(?:cdda-experimental-)?\d{4}-\d{2}-\d{2}-\d{4}", version):
         raise Error("实验版号格式应为 YYYY-MM-DD-HHMM，可带 cdda-experimental- 前缀")
-    dest = ("preview",) if drafts is not None else ()
     suffix = f"-{catalogs[0].mod.name}" if single else ""
     reports = {}
     files = {}
     snapshots = {}
-    imports = {}
     for catalog in catalogs:
         name = catalog.mod.name
-        localized, report, changes = _localized(catalog, drafts)
+        localized, report = _localized(catalog)
         reports[name] = report
         files.update(localized)
-        imports[name] = changes
         snapshot = root / "translations" / f"{name}.json"
         if snapshot.is_file():
             snapshots[f"translations/{name}.json"] = snapshot.read_bytes()
@@ -130,12 +122,11 @@ def build(
             f"警告 {len(report['warnings'])}  错误 {len(report['errors'])}"
         )
     count = sum(len(r["errors"]) for r in reports.values())
-    report_path = output(root, *dest, f"report{suffix}.json")
+    report_path = output(root, f"{report_name}{suffix}.json")
     summary = {
         "version": version,
         "extractor": CDDA_TAG,
         "revision": CDDA_REVISION,
-        "preview": drafts is not None,
         "mods": reports,
         "snapshots": {p: hashlib.sha256(d).hexdigest() for p, d in sorted(snapshots.items())},
     }
@@ -148,9 +139,6 @@ def build(
             with_dependencies(root, files) if single else files,
             [c.mod.mod_id for c in catalogs],
         )
-    if drafts is not None:
-        for name, changes in imports.items():
-            atomic_write(output(root, "import", f"{name}.json"), encode(changes))
     if not pack:
         return
     version_text = version or "未指定"
@@ -164,9 +152,8 @@ def build(
     files["适配版本.txt"] = (version_text + "\n").encode()
     package = archive(files)
     name = PACKAGE + suffix
-    target = output(root, *dest, name + ".zip")
-    if drafts is None:
-        atomic_write(output(root, f"translations{suffix}.zip"), archive(snapshots))
+    target = output(root, name + ".zip")
+    atomic_write(output(root, f"translations{suffix}.zip"), archive(snapshots))
     summary["sha256"] = hashlib.sha256(package).hexdigest()
     atomic_write(report_path, encode(summary))
     atomic_write(target, package)

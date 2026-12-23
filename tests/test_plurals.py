@@ -41,7 +41,9 @@ class Plurals(Workspace):
         self.assertEqual(
             self.package()["mods/测试 Mod/items.json"], (self.folder / "items.json").read_bytes()
         )
-        self.assertEqual(len(self.data("dist/report.json")["mods"]["测试 Mod"]["plural_reviews"]), 1)
+        self.assertEqual(
+            len(self.data("dist/report.json")["mods"]["测试 Mod"]["plural_reviews"]), 1
+        )
         self.cli("pending")
         path = self.root / "dist/pending/测试 Mod.json"
         drafts = self.data(path)
@@ -50,25 +52,30 @@ class Plurals(Workspace):
         self.assertEqual(draft["current"], "")
         draft["translation"] = "橡子"
         path.write_bytes(encode([draft]))
-        self.cli("build", "--drafts", "dist/pending")
+        self.cli("check", "--drafts", "dist/pending")
         imports = self.data("dist/import/测试 Mod.json")
         self.assertEqual([r["original"] for r in imports], ["acorn"])
-        output = self.package("dist/preview/CNK-R-Modpack.zip")
-        self.assertEqual(json.loads(output["mods/测试 Mod/items.json"])[0]["name"], {"str_sp": "橡子"})
-        report = self.data("dist/preview/report.json")["mods"]["测试 Mod"]
+        report = self.data("dist/import-report.json")["mods"]["测试 Mod"]
         self.assertFalse(report["plural_reviews"])
+        self.snapshot.write_bytes(encode([row("acorn", "橡子"), row("acorns", "橡子", stage=5)]))
+        self.cli("build")
+        item = json.loads(self.package()["mods/测试 Mod/items.json"])[0]
+        self.assertEqual(item["name"], {"str_sp": "橡子"})
+        self.assertFalse(self.data("dist/report.json")["mods"]["测试 Mod"]["plural_reviews"])
 
     def test_untranslated_or_intentionally_english_retains_both_forms(self):
-        for stage in (-1, 0, 2, 3):
+        for stage, text in ((-1, "旧译"), (0, ""), (0, "acorn"), (2, "旧译"), (3, "acorn")):
             with self.subTest(stage=stage):
-                singular = row("acorn", "acorn" if stage == 3 else "旧译", stage=stage)
+                singular = row("acorn", text, stage=stage)
                 self.snapshot.write_bytes(encode([singular, row("acorns", "acorns", stage=3)]))
                 self.cli("build")
                 self.assertEqual(
                     self.package()["mods/测试 Mod/items.json"],
                     (self.folder / "items.json").read_bytes(),
                 )
-                self.assertFalse(self.data("dist/report.json")["mods"]["测试 Mod"]["plural_reviews"])
+                self.assertFalse(
+                    self.data("dist/report.json")["mods"]["测试 Mod"]["plural_reviews"]
+                )
 
     def test_scope_metadata_and_independent_use_of_plural_text(self):
         data = [

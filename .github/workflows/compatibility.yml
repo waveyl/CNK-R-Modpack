@@ -1,10 +1,5 @@
 name: Check CDDA compatibility
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'mods/**'
-      - 'translations/**'
   workflow_dispatch:
     inputs:
       version:
@@ -15,10 +10,6 @@ on:
         description: '快速检查的 Mod ID（例如 NPC_kiritan），留空执行全部联测'
         type: string
         default: ''
-      preview_drafts:
-        description: '另测包含快照中未审核草稿的预览包，不影响正式包'
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -36,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: ${{ fromJSON(inputs.preview_drafts && '["original","chinese","preview"]' || '["original","chinese"]') }}
+        variant: [original, chinese]
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       REVISION: ${{ needs.prepare.outputs.commit }}
@@ -66,7 +57,6 @@ jobs:
           path: |
             dist/compatibility/
             dist/report.json
-            dist/preview/report.json
           retention-days: 14
           if-no-files-found: warn
           overwrite: true

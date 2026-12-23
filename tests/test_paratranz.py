@@ -147,7 +147,7 @@ class Platform(Workspace):
         self.assertEqual(calls, ["GET", "POST"])
 
     def test_pull_selective_and_redirect(self):
-        original = encode([row("acorn", "橡实", stage=3)])
+        original = encode([row("acorn", "橡实", stage=3), row("Welcome", "欢迎", stage=0)])
         data = archive(
             {
                 "utf8/测试 Mod.json": original,
@@ -167,6 +167,12 @@ class Platform(Workspace):
         self.assertEqual(self.snapshot.read_bytes(), original)
         self.assertFalse((self.root / "outside.json").exists())
         self.assertFalse((self.root / "translations/unrelated.json").exists())
+        self.cli("build")
+        meta = json.loads(self.package()["mods/测试 Mod/modinfo.json"])[0]
+        self.assertEqual(meta["description"], "欢迎")
+        self.assertEqual(
+            self.package("dist/translations.zip")["translations/测试 Mod.json"], original
+        )
 
     def test_pull_rejects_partial_or_bad_snapshots(self):
         fixture(self.root, "second")

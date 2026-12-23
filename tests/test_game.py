@@ -5,8 +5,11 @@ from pathlib import Path
 from subprocess import CompletedProcess
 from unittest.mock import patch
 
-from ci.compatibility import build_preview, cases, package, run_world
+from ci.compatibility import cases, package, run_world
 from ci.experimental import resolve
+from modzh.build import build
+from modzh.catalog import load_rows, match
+from modzh.extract import scan
 from modzh.files import Error, encode
 from modzh.game import check_game, load_order, stage, with_dependencies
 from tests.shared import fixture, row
@@ -29,25 +32,29 @@ class GameTest(unittest.TestCase):
             "mods/last/modinfo.json": info("parent", "dda", "optional"),
         }
 
-    def test_draft_preview_is_isolated_and_skips_disputed_and_hidden_rows(self):
-        fixture(self.root, "preview")
-        snapshot = self.root / "translations/preview.json"
+    def test_chinese_package_includes_stage_zero_but_skips_disputed_and_hidden_rows(self):
+        folder = fixture(self.root, "sample")
+        snapshot = self.root / "translations/sample.json"
         before = encode(
             [
-                row("Test Mod", "草稿", stage=0),
+                row("Test Mod", "测试模组", stage=0),
                 row("Welcome", "有疑问", stage=2),
                 row("acorn", "已隐藏", stage=-1),
             ]
         )
         snapshot.write_bytes(before)
-        build_preview(self.root, "2026-12-21-1602")
-        preview = package(self.root, "preview")
-        meta = json.loads(preview["mods/preview/modinfo.json"])[0]
-        self.assertEqual((meta["name"], meta["description"]), ("草稿", "Welcome"))
-        item = "mods/preview/items.json"
-        self.assertEqual(preview[item], package(self.root, "original")[item])
+        catalog = match(scan(folder), load_rows(snapshot))
+        build(self.root, [catalog], pack=True, version="2026-12-21-1602")
+        chinese = package(self.root, "chinese")
+        original = package(self.root, "original")
+        meta = json.loads(chinese["mods/sample/modinfo.json"])[0]
+        self.assertEqual((meta["name"], meta["description"]), ("测试模组", "Welcome"))
+        self.assertEqual(json.loads(original["mods/sample/modinfo.json"])[0]["name"], "Test Mod")
+        item = "mods/sample/items.json"
+        self.assertEqual(chinese[item], original[item])
         self.assertEqual(snapshot.read_bytes(), before)
-        self.assertFalse((self.root / "dist/CNK-R-Modpack.zip").exists())
+        with self.assertRaises(Error):
+            package(self.root, "preview")
 
     def test_graph_and_world_order(self):
         plans = list(cases(self.files))
