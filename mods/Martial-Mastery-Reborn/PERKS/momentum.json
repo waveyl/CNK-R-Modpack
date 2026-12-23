@@ -1,0 +1,99 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_MOMENTUM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Momentum I"
+    },
+    "description": "Rapid movement generates momentum stacks.  Momentum greatly favors dextrous warriors.",
+    "changes_to": [
+      "MELEE_PERK_MOMENTUM_2"
+    ],
+    "flags": "MELEE_PERK_MOMENTUM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_MOMENTUM_2",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Momentum II"
+    },
+    "description": "Rapid movement generates momentum stacks.  As long as momentum is active your attacks gain extra physical damage equal to 10% of your dexterity.  You gain a point of dexterity for every 2 momentum stacks.",
+    "flags": "MELEE_PERK_MOMENTUM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_MOMENTUM_BULLET_DODGE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Ballistic Evasion"
+    },
+    "description": "If you have at least 4 momentum stacks, gain a 5% chance to dodge any ranged attack for every point of dexterity you have.  If you have less than 4 momentum stacks, gain a 1% chance to dodge any ranged attack for every point of dexterity you have.",
+    "flags": "MELEE_PERK_MOMENTUM_BULLET_DODGE",
+    "enchantments": [
+      "melee_perk_ench_momentum_bullet_dodge"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_MOMENTUM_DODGE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Momentum Dodge"
+    },
+    "description": "A dodge that uses your movement inertia. Your momentum makes dodging while moving or attacking easier, adding dodge chance when you keep moving.",
+    "flags": "MELEE_PERK_MOMENTUM_DODGE",
+    "enchantments": [
+      "melee_perk_ench_momentum_dodge"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SHOULDER_BASH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Shoulder Bash"
+    },
+    "description": "A decisive shoulder impact meant to throw a target off balance. It becomes more effective with strength, body weight, and momentum, and may knock a foe down or push them back.",
+    "flags": "MELEE_PERK_SHOULDER_BASH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SHOVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Shove"
+    },
+    "description": "A shove that pushes an opponent back one tile. Activate it to enter a shoving stance.",
+    "flags": "MELEE_PERK_SHOVE",
+    "active": true,
+    "activated_eocs": [
+      "EOC_PERK_TOGGLE_SHOVE"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_COUNTER_SUPLEX",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Counter Suplex"
+    },
+    "description": "You can use a blocked or dodged attack to grab and slam an enemy head-first into the ground. Strength, momentum, and athleticism make this move easier and less exhausting. Lighter opponents reduce the stamina cost.  Activate it to watch for the throw: while the stance lasts you can also counter right after taking a hit.",
+    "flags": "MELEE_PERK_COUNTER_SUPLEX",
+    "active": true,
+    "activated_eocs": [
+      "EOC_PERK_TOGGLE_STANCE_SUPLEX"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_MOMENTUM_DUELIST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Duelist Form"
+    },
+    "description": "If you have more than 1 momentum stack, your momentum will be set to 1 whenever you wait a turn.",
+    "flags": "MELEE_PERK_MOMENTUM_DUELIST"
+  }
+]

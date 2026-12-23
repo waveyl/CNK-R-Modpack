@@ -1,0 +1,640 @@
+[
+  {
+    "type": "effect_type",
+    "id": "perk_ctrl_head",
+    "name": [
+      "Head Control 1",
+      "Head Control 2",
+      "Head Control 3",
+      "Head Control 4",
+      "Head Control 5"
+    ],
+    "desc": [
+      "Someone has a firm grip on this creature's head.  The more control, the slower and clumsier its head attacks become."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "speed_mod": [
+        -4
+      ]
+    },
+    "scaling_mods": {
+      "speed_mod": [
+        -4
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_ctrl_arms",
+    "name": [
+      "Arms Control 1",
+      "Arms Control 2",
+      "Arms Control 3",
+      "Arms Control 4",
+      "Arms Control 5"
+    ],
+    "desc": [
+      "Someone has a firm grip on this creature's arms."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_ctrl_legs",
+    "name": [
+      "Legs Control 1",
+      "Legs Control 2",
+      "Legs Control 3",
+      "Legs Control 4",
+      "Legs Control 5"
+    ],
+    "desc": [
+      "Someone has a firm grip on this creature's legs."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_ctrl_torso",
+    "name": [
+      "Torso Control 1",
+      "Torso Control 2",
+      "Torso Control 3",
+      "Torso Control 4",
+      "Torso Control 5"
+    ],
+    "desc": [
+      "Someone has a firm grip on this creature's torso."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_immob",
+    "name": [
+      "Immobilized 1",
+      "Immobilized 2",
+      "Immobilized 3",
+      "Immobilized 4",
+      "Immobilized 5"
+    ],
+    "desc": [
+      "Its limbs are locked by someone's hold, so it can barely move."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "speed_mod": [
+        -6
+      ]
+    },
+    "scaling_mods": {
+      "speed_mod": [
+        -6
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_grabbed",
+    "name": [
+      "Grabbed"
+    ],
+    "desc": [
+      "Someone is holding on to this creature."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": false
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_ctrl_attempts_off",
+    "name": [
+      "Control Attempts Off"
+    ],
+    "desc": [
+      "You are not trying to gain control while grabbing."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_immob_attempts_off",
+    "name": [
+      "Immobilization Attempts Off"
+    ],
+    "desc": [
+      "You are not trying to immobilize while grabbing."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_off_strikes",
+    "name": [
+      "Strikes Off"
+    ],
+    "desc": [
+      "Your strikes are not used."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_off_kicks",
+    "name": [
+      "Kicks Off"
+    ],
+    "desc": [
+      "Your kicks are not used."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_off_strong",
+    "name": [
+      "Strong Blows Off"
+    ],
+    "desc": [
+      "Your strong blows are not used."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_off_fast",
+    "name": [
+      "Fast Blows Off"
+    ],
+    "desc": [
+      "Your fast blows are not used."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_off_light",
+    "name": [
+      "Low-Stamina Blows Off"
+    ],
+    "desc": [
+      "Your low-stamina blows are not used."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_hold_head",
+    "name": [
+      "Head grip [#----]",
+      "Head grip [##---]",
+      "Head grip [###--]",
+      "Head grip [####-]",
+      "Head grip [#####]"
+    ],
+    "desc": [
+      "You are working on head control of the creature you hold.  The bar shows your current level (max 5)."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_hold_arms",
+    "name": [
+      "Arms grip [#----]",
+      "Arms grip [##---]",
+      "Arms grip [###--]",
+      "Arms grip [####-]",
+      "Arms grip [#####]"
+    ],
+    "desc": [
+      "You are working on arms control of the creature you hold.  The bar shows your current level (max 5)."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_hold_legs",
+    "name": [
+      "Legs grip [#----]",
+      "Legs grip [##---]",
+      "Legs grip [###--]",
+      "Legs grip [####-]",
+      "Legs grip [#####]"
+    ],
+    "desc": [
+      "You are working on legs control of the creature you hold.  The bar shows your current level (max 5)."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_hold_torso",
+    "name": [
+      "Torso grip [#----]",
+      "Torso grip [##---]",
+      "Torso grip [###--]",
+      "Torso grip [####-]",
+      "Torso grip [#####]"
+    ],
+    "desc": [
+      "You are working on torso control of the creature you hold.  The bar shows your current level (max 5)."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_hold_pin",
+    "name": [
+      "Immobilization [#----]",
+      "Immobilization [##---]",
+      "Immobilization [###--]",
+      "Immobilization [####-]",
+      "Immobilization [#####]"
+    ],
+    "desc": [
+      "You are locking down the limbs of the creature you hold.  The bar shows your current level (max 5)."
+    ],
+    "max_intensity": 5,
+    "max_duration": "30 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_ground_fight",
+    "name": [
+      "Ground fighting"
+    ],
+    "desc": [
+      "You are fighting on the ground while holding your opponent."
+    ],
+    "max_duration": "30 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_crouch_hold",
+    "name": [
+      "Crouched over it"
+    ],
+    "desc": [
+      "You are low and on top of the enemy you hold, so immobilizing it is easier."
+    ],
+    "max_duration": "30 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_piledriver",
+    "name": [
+      "Piledriver recovering"
+    ],
+    "desc": [
+      "You need a moment before you can drive your opponent into the ground again."
+    ],
+    "max_duration": "10 seconds",
+    "rating": "neutral",
+    "show_in_info": false
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_arm_broken",
+    "name": [
+      "Arm broken",
+      "Both arms broken"
+    ],
+    "desc": [
+      "One of its arms is broken.  It attacks much less often.",
+      "Both of its arms are broken."
+    ],
+    "max_intensity": 2,
+    "max_duration": "1 hour",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "speed_mod": [
+        -30
+      ]
+    },
+    "scaling_mods": {
+      "speed_mod": [
+        -45
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_leg_broken",
+    "name": [
+      "Leg broken",
+      "Both legs broken"
+    ],
+    "desc": [
+      "One of its legs is broken.  It moves badly.",
+      "Both of its legs are broken.  It can only drag itself."
+    ],
+    "max_intensity": 2,
+    "max_duration": "1 hour",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "speed_mod": [
+        -25
+      ]
+    },
+    "scaling_mods": {
+      "speed_mod": [
+        -45
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_holding",
+    "name": [
+      "Holding an enemy"
+    ],
+    "desc": [
+      "You are holding an enemy."
+    ],
+    "max_duration": "10 seconds",
+    "rating": "neutral",
+    "show_in_info": false
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_held_down",
+    "name": [
+      "Held down"
+    ],
+    "desc": [
+      "It is being kept on the ground."
+    ],
+    "max_duration": "5 seconds",
+    "rating": "bad",
+    "show_in_info": false
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_choking",
+    "name": [
+      "Choking an enemy"
+    ],
+    "desc": [
+      "You are keeping a choke hold on your enemy."
+    ],
+    "max_duration": "10 seconds",
+    "rating": "neutral",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_choked",
+  "flags": [ "MUTE" ],
+    "name": [
+      "Choked [#----]",
+      "Choked [##---]",
+      "Choked [###--]",
+      "Choked [####-]",
+      "Choked [#####]"
+    ],
+    "desc": [
+      "It is being choked and is getting weaker the longer this lasts."
+    ],
+    "max_intensity": 5,
+    "max_duration": "10 seconds",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "str_mod": [
+        -1
+      ],
+      "dex_mod": [
+        -1
+      ],
+      "per_mod": [
+        -1
+      ],
+      "speed_mod": [
+        -5
+      ]
+    },
+    "scaling_mods": {
+      "str_mod": [
+        -1
+      ],
+      "dex_mod": [
+        -1
+      ],
+      "per_mod": [
+        -1
+      ],
+      "speed_mod": [
+        -8
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_choked_mon",
+  "flags": [ "MUTE" ],
+    "max_intensity": 5,
+    "name": [
+      "Choked [#----]",
+      "Choked [##---]",
+      "Choked [###--]",
+      "Choked [####-]",
+      "Choked [#####]"
+    ],
+    "desc": [
+      "It is held by the neck, which restricts most of its movements."
+    ],
+    "max_duration": "10 seconds",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "speed_mod": [
+        -40
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_weapon_hindered",
+    "name": [
+      "Weapon hindered (light)",
+      "Weapon hindered (medium)",
+      "Weapon hindered (heavy)"
+    ],
+    "desc": [
+      "Being held makes it hard to use its weapon.  Piercing and one-handed weapons are hindered less than two-handed ones."
+    ],
+    "max_intensity": 3,
+    "max_duration": "10 seconds",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "dex_mod": [
+        -2
+      ],
+      "str_mod": [
+        -1
+      ],
+      "speed_mod": [
+        -5
+      ]
+    },
+    "scaling_mods": {
+      "dex_mod": [
+        -3
+      ],
+      "str_mod": [
+        -2.5
+      ],
+      "speed_mod": [
+        -10
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_turned_back",
+    "name": [
+      "Turned away"
+    ],
+    "desc": [
+      "Someone has forced this creature to face away (Turn Back).  Its attacks are drastically reduced."
+    ],
+    "max_duration": "12 seconds",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "speed_mod": [
+        -12
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_foe_behind",
+    "name": [
+      "Someone behind it"
+    ],
+    "desc": [
+      "Someone has gotten behind this creature (Back Take).  Its attacks are drastically reduced."
+    ],
+    "max_duration": "12 seconds",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "speed_mod": [
+        -12
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_turning",
+    "name": [
+      "Foe turned away"
+    ],
+    "desc": [
+      "You turned the creature you hold so it faces away.  Stacks with being behind it and with your other techniques."
+    ],
+    "max_duration": "12 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_behind",
+    "name": [
+      "Behind its back"
+    ],
+    "desc": [
+      "You are behind the creature you hold.  Stacks with turning it away and with your other techniques."
+    ],
+    "max_duration": "12 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_choke_ko",
+  "flags": [ "MUTE" ],
+    "name": [
+      "Choked unconscious"
+    ],
+    "desc": [
+      "It is out cold and still being choked.  The longer it lasts, the worse it gets."
+    ],
+    "max_intensity": 600,
+    "max_duration": "10 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_head_exposed",
+    "name": [
+      "Head exposed"
+    ],
+    "desc": [
+      "Its head protection was wrenched loose.  Hits on its head hurt more."
+    ],
+    "max_duration": "60 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cwm_off",
+    "name": [
+      "Come With Me Off"
+    ],
+    "desc": [
+      "You will not haul a held enemy along when you walk."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_prep_jaw",
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": -0.08
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_prep_neck",
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 2
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_prep_chin",
+  "incoming_damage_mod": [
+   {
+    "type": "cut",
+    "multiply": -0.07
+   },
+   {
+    "type": "stab",
+    "multiply": -0.07
+   }
+  ]
+ }
+]

@@ -1,0 +1,91 @@
+[
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V63_OPEN_PREP_MENU",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_MA_PREP"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V63_GRANT_PREP",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "if": {
+     "or": [
+      {
+       "u_has_trait": "MELEE_PERK_PREP_JAW"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_PREP_NECK"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_PREP_CHIN"
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "perk_ma_prep"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_prep"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_ma_prep"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_prep"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V63_JAW_HIT",
+  "eoc_type": "EVENT",
+  "required_event": "character_takes_damage",
+  "condition": {
+   "and": [
+    {
+     "not": "u_is_npc"
+    },
+    {
+     "u_has_trait": "MELEE_PERK_PREP_JAW_ON"
+    },
+    {
+     "x_in_y_chance": {
+      "x": 35,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "effect": [
+   {
+    "u_lose_effect": "stunned"
+   },
+   {
+    "u_lose_effect": "dazed"
+   }
+  ]
+ }
+]

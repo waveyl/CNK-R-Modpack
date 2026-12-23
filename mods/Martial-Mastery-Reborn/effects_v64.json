@@ -1,0 +1,275 @@
+[
+ {
+  "type": "effect_type",
+  "id": "perk_cd_feint_imp",
+  "name": [
+   "Feint Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "5 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_feint_plus",
+  "name": [
+   "Feint + Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_arm_feint",
+  "name": [
+   "Armed Feint Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "6 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sw_arm_hit",
+  "name": [
+   "Arm cut"
+  ],
+  "desc": [
+   "Its arms are hurt: its accuracy is worse."
+  ],
+  "max_duration": "6 seconds",
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sw_moulinet",
+  "name": [
+   "Moulinet"
+  ],
+  "desc": [
+   "Your next blow is empowered."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_long_thrust",
+  "name": [
+   "Long Thrust Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_leg",
+  "name": [
+   "Strike to the Legs Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "2 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_leg_heavy",
+  "name": [
+   "Heavy Strike to the Legs Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "3 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_overhead",
+  "name": [
+   "Overhead Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_getoff",
+  "name": [
+   "Get Off Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_slice",
+  "name": [
+   "Slice of Freedom Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_side",
+  "name": [
+   "Side Getaway Thrust Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_punch",
+  "name": [
+   "Free Punch Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "3 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sw_duelist",
+  "name": [
+   "Duelist Stance"
+  ],
+  "desc": [
+   "Sword held in both hands, slightly forward.  Good against everything: a defense bonus against armed opponents.  Weakness: you are very limited when grabbed."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sw_half",
+  "name": [
+   "Half Sword Stance"
+  ],
+  "desc": [
+   "One hand near the point, the other on the grip.  High defense and bonus against grabs; only thrusts, pommel strikes, executions and the Saw Cut are available.  Thrusts are more accurate, faster and stronger."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sw_over",
+  "name": [
+   "Over Shoulder Stance"
+  ],
+  "desc": [
+   "Sword resting over the shoulder: diagonal attacks are faster, more accurate and have 5% more critical.  Dodge goes up but defense drops drastically."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sw_one",
+  "name": [
+   "One Handed Stance"
+  ],
+  "desc": [
+   "Sword held like a one-handed sword: thrusts reach 2 tiles with a random cooldown.  Better dodge, a little less defense."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sw_oneinv",
+  "name": [
+   "One Handed Inverted Stance"
+  ],
+  "desc": [
+   "Like the one handed stance, blade down and hilt up: blade attacks can strike twice with a 3 turn cooldown, stronger pommel strikes, better dodge and defense, but crits against you go up."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_oh_reach",
+  "name": [
+   "One Handed Reach Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sw_inv_double",
+  "name": [
+   "Inverted Double Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_break_grab_better",
+  "name": [
+   "Better Grab Break Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "max_duration": "4 seconds",
+  "rating": "bad",
+  "show_in_info": false
+ }
+]

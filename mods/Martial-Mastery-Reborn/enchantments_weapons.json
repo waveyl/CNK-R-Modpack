@@ -1,0 +1,12 @@
+[
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_w_improvised_block",
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 0.06
+      }
+    ]
+  }
+]

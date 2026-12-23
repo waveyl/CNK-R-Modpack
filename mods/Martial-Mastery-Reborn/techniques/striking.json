@@ -1,0 +1,1367 @@
+[
+  {
+    "type": "technique",
+    "id": "tec_perk_jab",
+    "name": "Jab",
+    "messages": [
+      "You snap a quick jab into %s",
+      "<npcname> snaps a quick jab into %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_JAB"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 3,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_val('stamina') > 160"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_fast"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.5
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.66
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_JAB",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A quick, economical straight punch.  Little damage, but fast and barely tiring."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_uppercut",
+    "name": "Uppercut",
+    "messages": [
+      "You drive an uppercut under %s's jaw",
+      "<npcname> drives an uppercut under %s's jaw"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_UPPERCUT"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 100,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_uppercut"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 450"
+          ]
+        },
+        {
+          "math": [
+            "u_effect_intensity('buff_perk_uppercut_ready') > 0"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only triggers right after the opening created by a dodge, a block, a hit taken or a grab.  * Cannot be used again until you recover (about 10 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.05
+      }
+    ],
+    "stun_dur": 1,
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_UPPERCUT",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A rising punch under the chin.  Good to stop something that is closing in on you or trying to bite you, but it costs a lot of energy and leans heavily on raw strength."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_uppercut_def",
+    "name": "Defensive Uppercut",
+    "messages": [
+      "You keep %s away with a rising punch",
+      "<npcname> keeps %s away with a rising punch"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_UPPERCUT_DEF"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 80,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_uppercut_def"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 350"
+          ]
+        },
+        {
+          "math": [
+            "u_effect_intensity('buff_perk_uppercut_ready') > 0"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only triggers right after the opening created by a dodge, a block, a hit taken or a grab.  * Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a low-stamina blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.8
+      }
+    ],
+    "knockback_dist": 1,
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_UPPERCUT_DEF",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "An uppercut thrown the instant something gets too close: it hits as hard as any other uppercut and pushes the target back out of range."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_uppercut_off",
+    "name": "Offensive Uppercut",
+    "messages": [
+      "You smash an uppercut into %s's jaw",
+      "<npcname> smashes an uppercut into %s's jaw"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_UPPERCUT_OFF"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 10,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_uppercut_off"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 400"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 5 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.1
+      }
+    ],
+    "stun_dur": 1,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 20,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_UPPERCUT_OFF",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "An aggressive uppercut aimed at the jaw, thrown on your own initiative."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_long_punch",
+    "name": "Long Punch",
+    "messages": [
+      "You reach %s with a long straight punch",
+      "<npcname> reaches %s with a long straight punch"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_LONG_PUNCH"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_long_punch"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 300"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_fast"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.9
+      }
+    ],
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 20,
+        "duration": 45,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_LONG_PUNCH",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A long, committed straight punch.  Moderately strong, and good at interrupting whatever your opponent was about to do."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_hook",
+    "name": "Hook",
+    "messages": [
+      "You land a heavy hook on %s",
+      "<npcname> lands a heavy hook on %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_HOOK"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 30,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_hook"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 350"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a low-stamina blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.8
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.1
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_HOOK",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A powerful punch that comes from the side, thrown with the whole body behind it."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_elbow_offensive",
+    "name": "Offensive Elbows",
+    "messages": [
+      "You crack your elbow into %s",
+      "<npcname> cracks their elbow into %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_ELBOW_OFF"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 40,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_elbow_off"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 400"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.9
+      },
+      {
+        "stat": "arpen",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.5
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.2
+      }
+    ],
+    "stun_dur": 1,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 50,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_elbow"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_ELBOW_OFFENSIVE",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "Short, brutal elbow strikes.  They land through most guards and rattle whatever they hit."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_elbow_defensive",
+    "name": "Defensive Elbows",
+    "messages": [
+      "You drive your elbow into %s to make room",
+      "<npcname> drives their elbow into %s to make room"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_ELBOW_DEF"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 60,
+    "grab_break": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_elbow_def"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 300"
+          ]
+        },
+        {
+          "math": [
+            "u_effect_intensity('buff_perk_elbow_ready') > 0"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only triggers right after the opening created by a dodge, a block, a hit taken or a grab.  * Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a low-stamina blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.5
+      }
+    ],
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 30,
+        "duration": 30,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_elbow"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_ELBOW_DEFENSIVE",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "Elbow strikes thrown while you are being grabbed or hit.  Weaker than the offensive version, but they still hurt and they help you get free."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_aero_punch",
+    "name": "Aerodynamic Punch",
+    "messages": [
+      "You flick a lightning-fast punch at %s's face",
+      "<npcname> flicks a lightning-fast punch at %s's face"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_AERO_PUNCH"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 15,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_val('stamina') > 180"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_fast"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.35
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.4
+      }
+    ],
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 20,
+        "duration": 20,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_AERO_PUNCH",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A whip-fast punch to the nose and eyes.  It does almost no damage; its purpose is to distract and to break your opponent's rhythm.  Living creatures react much worse to it than the dead."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_double_jab",
+    "name": "Double Jab",
+    "messages": [
+      "You throw two quick punches at %s",
+      "<npcname> throws two quick punches at %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DOUBLE_JAB"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 5,
+    "repeat_min": 2,
+    "repeat_max": 2,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_val('stamina') > 250"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_fast"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.8
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.5
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_DOUBLE_JAB",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "Two light punches in a row, thrown as one action."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_hook_combo",
+    "name": "Hook Combo",
+    "messages": [
+      "You batter %s with two heavy hooks",
+      "<npcname> batters %s with two heavy hooks"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_HOOK_COMBO"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "crit_ok": true,
+    "repeat_min": 2,
+    "repeat_max": 2,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_hook_combo"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 700"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 4 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a low-stamina blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.8
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.05
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_HOOK_COMBO",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "Two devastating hooks in sequence.  It hits very hard and drains a lot of stamina."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_russian_hook",
+    "name": "Russian Hook",
+    "messages": [
+      "You bring a diagonal hook down onto %s",
+      "<npcname> brings a diagonal hook down onto %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_RUSSIAN_HOOK"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 90,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_russian_hook"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 450"
+          ]
+        },
+        {
+          "math": [
+            "u_effect_intensity('buff_perk_hook_ready') > 0"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only triggers right after the opening created by a dodge, a block, a hit taken or a grab.  * Cannot be used again until you recover (about 4 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      },
+      {
+        "stat": "arpen",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.5
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.15
+      }
+    ],
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 45,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_RUSSIAN_HOOK",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A diagonal punch that falls from above like a hammer instead of rising like an uppercut.  It comes down through guards and lands best right after your opponent misses."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_russian_hook_combo",
+    "name": "Russian Hook Combo",
+    "messages": [
+      "You hammer %s with two diagonal hooks",
+      "<npcname> hammers %s with two diagonal hooks"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_RUSSIAN_HOOK_COMBO"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 60,
+    "crit_ok": true,
+    "repeat_min": 2,
+    "repeat_max": 2,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_russian_hook_combo"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 800"
+          ]
+        },
+        {
+          "math": [
+            "u_effect_intensity('buff_perk_hook_ready') > 0"
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only triggers right after the opening created by a dodge, a block, a hit taken or a grab.  * Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.9
+      },
+      {
+        "stat": "arpen",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.05
+      }
+    ],
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 30,
+        "duration": 30,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_RUSSIAN_HOOK_COMBO",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "Two Russian hooks in a row.  Everything the single version does, slightly less reliable and far more exhausting."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_aero_punch_living",
+    "name": "Aerodynamic Punch (living target)",
+    "messages": [
+      "You rake a fast punch across %s's eyes",
+      "<npcname> rakes a fast punch across %s's eyes"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_AERO_PUNCH"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 25,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_val('stamina') > 180"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_species": "ZOMBIE"
+          }
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_effect": "downed"
+              }
+            },
+            {
+              "and": [
+                {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_fast"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs stamina to throw.  * Only against living creatures.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.35
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.4
+      }
+    ],
+    "tech_effects": [
+      {
+        "id": "dazed",
+        "chance": 35,
+        "duration": 30,
+        "on_damage": true
+      },
+      {
+        "id": "staggered",
+        "chance": 30,
+        "duration": 20,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_AERO_PUNCH_LIVING",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A whip-fast punch to the nose and eyes.  It does almost no damage; its purpose is to distract and to break your opponent's rhythm.  Living creatures react much worse to it than the dead."
+  }
+]

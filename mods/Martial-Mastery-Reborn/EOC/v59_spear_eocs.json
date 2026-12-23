@@ -1,0 +1,6430 @@
+[
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_EYE_RAKE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_eye_rake",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 80"
+    ]
+   },
+   {
+    "math": [
+     "_perm",
+     "=",
+     "clamp(8 + u_val('dexterity') * 0.9 + u_skill('dodge') * 0.5 + u_val('perception') * 0.3, 3, 40)"
+    ]
+   },
+   {
+    "math": [
+     "_temp",
+     "=",
+     "_perm + 26 + u_val('perception') * 0.5"
+    ]
+   },
+   {
+    "math": [
+     "_r",
+     "=",
+     "rand(99)"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": {
+       "math": [
+        "_r < _perm"
+       ]
+      },
+      "then": [
+       {
+        "if": {
+         "npc_has_effect": "perk_rake_eye_1"
+        },
+        "then": [
+         {
+          "npc_add_effect": "blind",
+          "duration": "PERMANENT"
+         },
+         {
+          "u_message": "You take its other eye: it is blind for good!",
+          "type": "good"
+         }
+        ],
+        "else": [
+         {
+          "npc_add_effect": "blind",
+          "duration": {
+           "math": [
+            "2 + rand(2)"
+           ]
+          }
+         },
+         {
+          "npc_add_effect": "perk_rake_eye_1",
+          "duration": "PERMANENT"
+         },
+         {
+          "u_message": "You ruin one of its eyes for good!",
+          "type": "good"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "_r < _temp"
+         ]
+        },
+        "then": [
+         {
+          "npc_add_effect": "blind",
+          "duration": {
+           "math": [
+            "3 + rand(4)"
+           ]
+          }
+         },
+         {
+          "u_message": "Its eyes are raked: it is blinded for a moment.",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_BACK_BONK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_back_bonk",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 60"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_LEG_STAB",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_leg_stab",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 70"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 6,
+        "y": 1000
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "npc_has_effect": "perk_sp_leg_injury"
+      },
+      "then": [
+       {
+        "npc_lose_effect": "perk_sp_leg_injury"
+       },
+       {
+        "npc_add_effect": "perk_sp_legs_gone",
+        "duration": "PERMANENT"
+       },
+       {
+        "npc_add_effect": "downed",
+        "duration": {
+         "math": [
+          "3"
+         ]
+        }
+       },
+       {
+        "u_message": "Both its legs are ruined: it can only drag itself.",
+        "type": "good"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "npc_has_effect": "perk_sp_legs_gone"
+        },
+        "then": [],
+        "else": [
+         {
+          "npc_add_effect": "perk_sp_leg_injury",
+          "duration": "PERMANENT"
+         },
+         {
+          "u_message": "You maim one of its legs for good.",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_LEG_IMPALE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_leg_impale",
+    "duration": 4
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 220"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 450,
+        "y": 1000
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "npc_has_effect": "perk_sp_leg_injury"
+      },
+      "then": [
+       {
+        "npc_lose_effect": "perk_sp_leg_injury"
+       },
+       {
+        "npc_add_effect": "perk_sp_legs_gone",
+        "duration": "PERMANENT"
+       },
+       {
+        "npc_add_effect": "downed",
+        "duration": {
+         "math": [
+          "3"
+         ]
+        }
+       },
+       {
+        "u_message": "Both its legs are ruined: it can only drag itself.",
+        "type": "good"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "npc_has_effect": "perk_sp_legs_gone"
+        },
+        "then": [],
+        "else": [
+         {
+          "npc_add_effect": "perk_sp_leg_injury",
+          "duration": "PERMANENT"
+         },
+         {
+          "u_message": "You ruin one of its legs for good: it moves slower and misses more.",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_HAND_HELP",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_hand_help",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 80"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_BASE_BLOW",
+  "effect": [
+   {
+    "u_location_variable": {
+     "context_val": "v59_uloc"
+    }
+   },
+   {
+    "u_add_effect": "perk_cd_sp_base_blow",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 80"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 50,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_knockback": 1,
+      "stun": 0,
+      "dam_mult": 1,
+      "direction_var": {
+       "context_val": "v59_uloc"
+      }
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 10,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_add_effect": "stunned",
+      "duration": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_STAB_EYES",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_eyes",
+    "duration": 4
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 100"
+    ]
+   },
+   {
+    "math": [
+     "_c",
+     "=",
+     "clamp(4 + u_val('perception') * 0.6 + u_val('dexterity') * 0.6 + u_skill('melee') * 0.5 - (n_speed() - 100) * 0.12, 3, 45)"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "math": [
+        "rand(99) < _c"
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "npc_has_effect": "perk_sp_eye_1"
+      },
+      "then": [
+       {
+        "npc_add_effect": "blind",
+        "duration": "PERMANENT"
+       },
+       {
+        "u_message": "The second eye is gone: it is blind for good!",
+        "type": "good"
+       }
+      ],
+      "else": [
+       {
+        "npc_add_effect": "perk_sp_eye_1",
+        "duration": "PERMANENT"
+       },
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "3 + rand(3)"
+         ]
+        },
+        "bodypart": "head"
+       },
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "16 seconds",
+          "intensity": 3,
+          "target_part": "head"
+         }
+        ]
+       },
+       {
+        "u_message": "The point goes into an eye!",
+        "type": "good"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_STAB_NECK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_neck",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 90"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "20 seconds",
+        "intensity": 4,
+        "target_part": "head"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "3 + rand(4)"
+         ]
+        },
+        "bodypart": "head"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_add_effect": "perk_silenced",
+      "duration": "30 seconds"
+     },
+     {
+      "npc_add_effect": "mute",
+      "duration": "30 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_FINISHER",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_finisher",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 200"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "30 seconds",
+        "intensity": 5,
+        "target_part": "torso"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "6 + rand(6)"
+         ]
+        },
+        "bodypart": "torso"
+       }
+      ]
+     },
+     {
+      "if": {
+       "x_in_y_chance": {
+        "x": 85,
+        "y": 100
+       }
+      },
+      "then": [
+       {
+        "npc_add_effect": "downed",
+        "duration": {
+         "math": [
+          "8"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_EMBED",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_embed",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 200"
+    ]
+   },
+   {
+    "u_location_variable": {
+     "context_val": "v59_uloc"
+    }
+   },
+   {
+    "npc_location_variable": {
+     "context_val": "v59_tl"
+    }
+   },
+   {
+    "math": [
+     "_dist",
+     "=",
+     "distance(_v59_uloc, _v59_tl)"
+    ]
+   },
+   {
+    "math": [
+     "_ch",
+     "=",
+     "55"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SPG_REV_ACTIVE"
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "math": [
+        "_dist <= 1"
+       ]
+      },
+      "then": [
+       {
+        "math": [
+         "_ch",
+         "=",
+         "_ch + 25"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SPG_PIKE_ACTIVE"
+      }
+     ]
+    },
+    "then": [
+     {
+      "math": [
+       "_ch",
+       "=",
+       "_ch + 12"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "math": [
+        "rand(99) < _ch"
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_sp_stuck",
+      "duration": "20 seconds"
+     },
+     {
+      "math": [
+       "v59_is_npc_g",
+       "=",
+       "0"
+      ]
+     },
+     {
+      "math": [
+       "v59_prevd_g",
+       "=",
+       "0"
+      ]
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "math": [
+         "v59_is_npc_g",
+         "=",
+         "1"
+        ]
+       },
+       {
+        "npc_set_talker": {
+         "global_val": "v59_id"
+        }
+       }
+      ]
+     },
+     {
+      "npc_location_variable": {
+       "global_val": "v59_tloc"
+      }
+     },
+     {
+      "u_location_variable": {
+       "global_val": "v59_ulprev_g"
+      }
+     },
+     {
+      "u_lose_effect": "perk_sp_deep"
+     },
+     {
+      "u_lose_effect": "perk_sp_push_cnt"
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_TARGET_HEAD"
+        }
+       ]
+      },
+      "then": [
+       {
+        "if": {
+         "x_in_y_chance": {
+          "x": 18,
+          "y": 100
+         }
+        },
+        "then": [
+         {
+          "npc_add_effect": "perk_sp_impaled",
+          "duration": "20 seconds",
+          "intensity": 1
+         },
+         {
+          "npc_add_effect": "perk_sp_i_mouth",
+          "duration": "20 seconds"
+         },
+         {
+          "u_message": "The spear goes into its mouth!",
+          "type": "good"
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "x_in_y_chance": {
+            "x": 6,
+            "y": 100
+           }
+          },
+          "then": [
+           {
+            "npc_add_effect": "perk_sp_impaled",
+            "duration": "20 seconds",
+            "intensity": 1
+           },
+           {
+            "npc_add_effect": "perk_sp_i_neck",
+            "duration": "20 seconds"
+           },
+           {
+            "u_message": "It catches the neck!",
+            "type": "good"
+           }
+          ],
+          "else": [
+           {
+            "npc_add_effect": "perk_sp_impaled",
+            "duration": "20 seconds",
+            "intensity": 1
+           },
+           {
+            "npc_add_effect": "perk_sp_i_head",
+            "duration": "20 seconds"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "and": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_TACTICAL_EMBED"
+          },
+          {
+           "u_has_trait": "MELEE_PERK_SP_TARGET_NECK"
+          }
+         ]
+        },
+        "then": [
+         {
+          "npc_add_effect": "perk_sp_impaled",
+          "duration": "20 seconds",
+          "intensity": 1
+         },
+         {
+          "npc_add_effect": "perk_sp_i_neck",
+          "duration": "20 seconds"
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "and": [
+            {
+             "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+            },
+            {
+             "u_has_trait": "MELEE_PERK_SP_TARGET_LEGS"
+            }
+           ]
+          },
+          "then": [
+           {
+            "npc_add_effect": "perk_sp_impaled",
+            "duration": "20 seconds",
+            "intensity": 1
+           },
+           {
+            "npc_add_effect": "perk_sp_i_legs",
+            "duration": "20 seconds"
+           }
+          ],
+          "else": [
+           {
+            "if": {
+             "and": [
+              {
+               "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+              },
+              {
+               "u_has_trait": "MELEE_PERK_SP_TARGET_ARMS"
+              }
+             ]
+            },
+            "then": [
+             {
+              "npc_add_effect": "perk_sp_impaled",
+              "duration": "20 seconds",
+              "intensity": 1
+             },
+             {
+              "npc_add_effect": "perk_sp_i_arms",
+              "duration": "20 seconds"
+             }
+            ],
+            "else": [
+             {
+              "npc_add_effect": "perk_sp_impaled",
+              "duration": "20 seconds",
+              "intensity": 1
+             },
+             {
+              "npc_add_effect": "perk_sp_i_torso",
+              "duration": "20 seconds"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "u_message": "The spear is embedded in the target!",
+      "type": "good"
+     },
+     {
+      "run_eocs": "EOC_V59_GRANT_MENUS"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_CHARGE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sp_charge",
+    "duration": 5
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 250"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 38,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "u_has_effect": "perk_sp_mode_on"
+      },
+      "then": [
+       {
+        "u_add_effect": "perk_sp_stuck",
+        "duration": "20 seconds"
+       },
+       {
+        "math": [
+         "v59_is_npc_g",
+         "=",
+         "0"
+        ]
+       },
+       {
+        "math": [
+         "v59_prevd_g",
+         "=",
+         "0"
+        ]
+       },
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "math": [
+           "v59_is_npc_g",
+           "=",
+           "1"
+          ]
+         },
+         {
+          "npc_set_talker": {
+           "global_val": "v59_id"
+          }
+         }
+        ]
+       },
+       {
+        "npc_location_variable": {
+         "global_val": "v59_tloc"
+        }
+       },
+       {
+        "u_location_variable": {
+         "global_val": "v59_ulprev_g"
+        }
+       },
+       {
+        "u_lose_effect": "perk_sp_deep"
+       },
+       {
+        "u_lose_effect": "perk_sp_push_cnt"
+       },
+       {
+        "if": {
+         "and": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+          },
+          {
+           "u_has_trait": "MELEE_PERK_SP_TARGET_HEAD"
+          }
+         ]
+        },
+        "then": [
+         {
+          "if": {
+           "x_in_y_chance": {
+            "x": 18,
+            "y": 100
+           }
+          },
+          "then": [
+           {
+            "npc_add_effect": "perk_sp_impaled",
+            "duration": "20 seconds",
+            "intensity": 1
+           },
+           {
+            "npc_add_effect": "perk_sp_i_mouth",
+            "duration": "20 seconds"
+           },
+           {
+            "u_message": "The spear goes into its mouth!",
+            "type": "good"
+           }
+          ],
+          "else": [
+           {
+            "if": {
+             "x_in_y_chance": {
+              "x": 6,
+              "y": 100
+             }
+            },
+            "then": [
+             {
+              "npc_add_effect": "perk_sp_impaled",
+              "duration": "20 seconds",
+              "intensity": 1
+             },
+             {
+              "npc_add_effect": "perk_sp_i_neck",
+              "duration": "20 seconds"
+             },
+             {
+              "u_message": "It catches the neck!",
+              "type": "good"
+             }
+            ],
+            "else": [
+             {
+              "npc_add_effect": "perk_sp_impaled",
+              "duration": "20 seconds",
+              "intensity": 1
+             },
+             {
+              "npc_add_effect": "perk_sp_i_head",
+              "duration": "20 seconds"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "and": [
+            {
+             "u_has_trait": "MELEE_PERK_SP_TACTICAL_EMBED"
+            },
+            {
+             "u_has_trait": "MELEE_PERK_SP_TARGET_NECK"
+            }
+           ]
+          },
+          "then": [
+           {
+            "npc_add_effect": "perk_sp_impaled",
+            "duration": "20 seconds",
+            "intensity": 1
+           },
+           {
+            "npc_add_effect": "perk_sp_i_neck",
+            "duration": "20 seconds"
+           }
+          ],
+          "else": [
+           {
+            "if": {
+             "and": [
+              {
+               "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+              },
+              {
+               "u_has_trait": "MELEE_PERK_SP_TARGET_LEGS"
+              }
+             ]
+            },
+            "then": [
+             {
+              "npc_add_effect": "perk_sp_impaled",
+              "duration": "20 seconds",
+              "intensity": 1
+             },
+             {
+              "npc_add_effect": "perk_sp_i_legs",
+              "duration": "20 seconds"
+             }
+            ],
+            "else": [
+             {
+              "if": {
+               "and": [
+                {
+                 "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+                },
+                {
+                 "u_has_trait": "MELEE_PERK_SP_TARGET_ARMS"
+                }
+               ]
+              },
+              "then": [
+               {
+                "npc_add_effect": "perk_sp_impaled",
+                "duration": "20 seconds",
+                "intensity": 1
+               },
+               {
+                "npc_add_effect": "perk_sp_i_arms",
+                "duration": "20 seconds"
+               }
+              ],
+              "else": [
+               {
+                "npc_add_effect": "perk_sp_impaled",
+                "duration": "20 seconds",
+                "intensity": 1
+               },
+               {
+                "npc_add_effect": "perk_sp_i_torso",
+                "duration": "20 seconds"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "u_message": "The charge buries the spear and you hold it in!",
+        "type": "good"
+       },
+       {
+        "run_eocs": "EOC_V59_GRANT_MENUS"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "1 + rand(2)"
+         ]
+        },
+        "bodypart": "torso"
+       },
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "14 seconds",
+          "intensity": 3,
+          "target_part": "torso"
+         }
+        ]
+       },
+       {
+        "u_message": "You rip the spear out of the body as fast as you can.",
+        "type": "mixed"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_SPEAR_HIT",
+  "condition": {
+   "u_has_wielded_with_weapon_category": "SPEARS"
+  },
+  "effect": [
+   {
+    "if": {
+     "u_has_effect": "perk_sp_stuck"
+    },
+    "then": [
+     {
+      "if": {
+       "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+      },
+      "then": [
+       {
+        "math": [
+         "u_val('stamina') -= 35"
+        ]
+       }
+      ],
+      "else": [
+       {
+        "math": [
+         "u_val('stamina') -= 70"
+        ]
+       },
+       {
+        "u_add_effect": "perk_cd_sp_atk_embed",
+        "duration": 1
+       }
+      ]
+     },
+     {
+      "u_add_effect": "perk_sp_stuck",
+      "duration": "20 seconds"
+     }
+    ]
+   },
+   {
+    "u_location_variable": {
+     "context_val": "v59_u"
+    }
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_location_variable": {
+       "context_val": "v59_t"
+      }
+     },
+     {
+      "math": [
+       "_d",
+       "=",
+       "distance(_v59_u, _v59_t)"
+      ]
+     },
+     {
+      "if": {
+       "u_has_trait": "MELEE_PERK_SPG_PIKE_ACTIVE"
+      },
+      "then": [
+       {
+        "if": {
+         "math": [
+          "_d == 2"
+         ]
+        },
+        "then": [
+         {
+          "npc_deal_damage": "pure",
+          "amount": {
+           "math": [
+            "1 + rand(1)"
+           ]
+          },
+          "bodypart": "torso"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "if": {
+       "u_has_trait": "MELEE_PERK_SPG_REV_ACTIVE"
+      },
+      "then": [
+       {
+        "if": {
+         "math": [
+          "_d <= 1"
+         ]
+        },
+        "then": [
+         {
+          "npc_deal_damage": "pure",
+          "amount": {
+           "math": [
+            "1 + rand(2)"
+           ]
+          },
+          "bodypart": "torso"
+         }
+        ],
+        "else": [
+         {
+          "u_add_effect": "perk_sp_rev_far",
+          "duration": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_NPC_LOC",
+  "effect": [
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_location_variable": {
+       "global_val": "v59_tloc"
+      }
+     },
+     {
+      "math": [
+       "v59_found_g",
+       "=",
+       "1"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_FIND",
+  "effect": [
+   {
+    "math": [
+     "v59_found_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "v59_is_npc_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "run_eocs": "EOC_V59_NPC_LOC",
+      "false_eocs": "EOC_NPCT_NOOP",
+      "beta_talker": {
+       "global_val": "v59_id"
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_run_monster_eocs": [
+       {
+        "id": "_v59_scan_mon",
+        "condition": {
+         "u_has_effect": "perk_sp_impaled"
+        },
+        "effect": [
+         {
+          "u_location_variable": {
+           "global_val": "v59_tloc"
+          }
+         },
+         {
+          "math": [
+           "v59_found_g",
+           "=",
+           "1"
+          ]
+         }
+        ]
+       }
+      ],
+      "monster_range": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_TICK_TARGET",
+  "effect": [
+   {
+    "u_location_variable": {
+     "context_val": "v59_ul"
+    }
+   },
+   {
+    "npc_location_variable": {
+     "context_val": "v59_tl"
+    }
+   },
+   {
+    "math": [
+     "_d",
+     "=",
+     "distance(_v59_ul, _v59_tl)"
+    ]
+   },
+   {
+    "math": [
+     "_pd",
+     "=",
+     "v59_prevd_g"
+    ]
+   },
+   {
+    "math": [
+     "v59_prevd_g",
+     "=",
+     "_d"
+    ]
+   },
+   {
+    "if": {
+     "or": [
+      {
+       "math": [
+        "_d >= 2"
+       ]
+      },
+      {
+       "and": [
+        {
+         "math": [
+          "_pd > 0"
+         ]
+        },
+        {
+         "math": [
+          "_d < _pd"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_add_effect": "perk_sp_held",
+      "duration": "3 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "_t",
+     "=",
+     "min(40, n_effect_intensity('perk_sp_impaled') + 1)"
+    ]
+   },
+   {
+    "npc_lose_effect": "perk_sp_impaled"
+   },
+   {
+    "npc_add_effect": "perk_sp_impaled",
+    "duration": "20 seconds",
+    "intensity": {
+     "math": [
+      "_t"
+     ]
+    }
+   },
+   {
+    "u_add_effect": "perk_sp_stuck",
+    "duration": "20 seconds"
+   },
+   {
+    "math": [
+     "_c",
+     "=",
+     "8"
+    ]
+   },
+   {
+    "if": {
+     "u_has_effect": "perk_sp_firm"
+    },
+    "then": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "_c + 37"
+      ]
+     },
+     {
+      "npc_add_effect": "perk_sp_held",
+      "duration": "3 seconds"
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_sp_i_legs"
+    },
+    "then": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "_c * 0.5"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_sp_i_arms"
+    },
+    "then": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "_c * 1.4"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "downed"
+    },
+    "then": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "_c * 0.6"
+      ]
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= _c"
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_sp_i_head"
+    },
+    "then": [
+     {
+      "math": [
+       "_dm",
+       "=",
+       "max(0, 3 - _t * 0.2)"
+      ]
+     },
+     {
+      "if": {
+       "math": [
+        "_dm >= 1"
+       ]
+      },
+      "then": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "_dm"
+         ]
+        },
+        "bodypart": "head"
+       }
+      ]
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "8 seconds",
+        "intensity": 2,
+        "target_part": "head"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_sp_i_neck"
+    },
+    "then": [
+     {
+      "math": [
+       "_dm",
+       "=",
+       "max(0, 9 - _t * 3)"
+      ]
+     },
+     {
+      "if": {
+       "math": [
+        "_dm >= 1"
+       ]
+      },
+      "then": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "_dm"
+         ]
+        },
+        "bodypart": "head"
+       }
+      ]
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 4,
+        "target_part": "head"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_sp_i_mouth"
+    },
+    "then": [
+     {
+      "npc_add_effect": "perk_restr_head",
+      "duration": "4 seconds"
+     },
+     {
+      "if": {
+       "x_in_y_chance": {
+        "x": 50,
+        "y": 100
+       }
+      },
+      "then": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "1"
+         ]
+        },
+        "bodypart": "head"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_sp_i_torso"
+    },
+    "then": [
+     {
+      "math": [
+       "_dm",
+       "=",
+       "1 + _t * 0.12"
+      ]
+     },
+     {
+      "if": {
+       "math": [
+        "_d <= 1"
+       ]
+      },
+      "then": [
+       {
+        "math": [
+         "_dm",
+         "=",
+         "_dm + 2"
+        ]
+       },
+       {
+        "u_message": "It struggles against the spear and drives it deeper!",
+        "type": "good"
+       }
+      ]
+     },
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "_dm"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "8 seconds",
+        "intensity": 2,
+        "target_part": "torso"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_sp_i_legs"
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "0.8"
+       ]
+      },
+      "bodypart": "leg_l"
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "8 seconds",
+        "intensity": 2,
+        "target_part": "leg_l"
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "_t >= 3"
+         ]
+        },
+        {
+         "not": {
+          "npc_has_effect": "perk_sp_leg_slow"
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "npc_add_effect": "perk_sp_leg_slow",
+        "duration": "PERMANENT"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_sp_i_arms"
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "0.8"
+       ]
+      },
+      "bodypart": "arm_l"
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "8 seconds",
+        "intensity": 2,
+        "target_part": "arm_l"
+       }
+      ]
+     },
+     {
+      "math": [
+       "_ac",
+       "=",
+       "8"
+      ]
+     },
+     {
+      "if": {
+       "u_has_trait": "MELEE_PERK_SP_TACTICAL_EMBED"
+      },
+      "then": [
+       {
+        "math": [
+         "_ac",
+         "=",
+         "_ac * 3"
+        ]
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "rand(99) < _ac"
+         ]
+        },
+        {
+         "math": [
+          "_t >= 2"
+         ]
+        }
+       ]
+      },
+      "then": [
+       {
+        "if": {
+         "npc_has_effect": "perk_sp_arm_1"
+        },
+        "then": [
+         {
+          "if": {
+           "not": {
+            "npc_has_effect": "perk_sp_arm_2"
+           }
+          },
+          "then": [
+           {
+            "npc_lose_effect": "perk_sp_arm_1"
+           },
+           {
+            "npc_add_effect": "perk_sp_arm_2",
+            "duration": "PERMANENT"
+           },
+           {
+            "u_message": "Both its arms are maimed.",
+            "type": "good"
+           }
+          ]
+         }
+        ],
+        "else": [
+         {
+          "npc_add_effect": "perk_sp_arm_1",
+          "duration": "PERMANENT"
+         },
+         {
+          "u_message": "The spear maims one of its arms.",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_SP_TACTICAL_EMBED"
+      },
+      {
+       "or": [
+        {
+         "npc_has_effect": "perk_sp_i_legs"
+        },
+        {
+         "npc_has_effect": "perk_sp_i_arms"
+        }
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "8 seconds",
+        "intensity": 3,
+        "target_part": "torso"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_effect": "perk_sp_deep"
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "2"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "8 seconds",
+        "intensity": 3,
+        "target_part": "torso"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_effect": "perk_sp_firm"
+    },
+    "then": [
+     {
+      "u_lose_effect": "grabbed"
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "_pd > 0"
+         ]
+        },
+        {
+         "math": [
+          "_d < _pd"
+         ]
+        }
+       ]
+      },
+      "then": [
+       {
+        "npc_add_effect": "stunned",
+        "duration": "2 seconds"
+       },
+       {
+        "if": {
+         "x_in_y_chance": {
+          "x": 40,
+          "y": 100
+         }
+        },
+        "then": [
+         {
+          "u_message": "It reels as you press forward with the spear.",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "_d <= 1"
+         ]
+        },
+        {
+         "not": {
+          "npc_has_effect": "downed"
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "npc_knockback": 1,
+        "stun": 0,
+        "dam_mult": 0,
+        "direction_var": {
+         "context_val": "v59_ul"
+        }
+       },
+       {
+        "npc_location_variable": {
+         "context_val": "v59_tl2"
+        }
+       },
+       {
+        "if": {
+         "math": [
+          "distance(_v59_tl, _v59_tl2) == 0"
+         ]
+        },
+        "then": [
+         {
+          "npc_deal_damage": "pure",
+          "amount": {
+           "math": [
+            "2 + rand(2)"
+           ]
+          },
+          "bodypart": "torso"
+         },
+         {
+          "if": "npc_is_npc",
+          "then": [
+           {
+            "npc_add_effect": "bleed",
+            "duration": "16 seconds",
+            "intensity": 5,
+            "target_part": "torso"
+           }
+          ],
+          "else": [
+           {
+            "npc_deal_damage": "pure",
+            "amount": {
+             "math": [
+              "2 + rand(2)"
+             ]
+            },
+            "bodypart": "torso"
+           }
+          ]
+         },
+         {
+          "math": [
+           "u_val('stamina') -= 20"
+          ]
+         },
+         {
+          "if": {
+           "x_in_y_chance": {
+            "x": 35,
+            "y": 100
+           }
+          },
+          "then": [
+           {
+            "u_message": "The spear crushes it against the wall!",
+            "type": "good"
+           }
+          ]
+         },
+         {
+          "u_knockback": 1,
+          "stun": 0,
+          "dam_mult": 0,
+          "target_var": {
+           "context_val": "v59_ul"
+          },
+          "direction_var": {
+           "context_val": "v59_tl"
+          }
+         },
+         {
+          "u_location_variable": {
+           "global_val": "v59_ulprev_g"
+          }
+         },
+         {
+          "math": [
+           "v59_prevd_g",
+           "=",
+           "2"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "downed"
+    },
+    "then": [
+     {
+      "npc_add_effect": "downed",
+      "duration": "3 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_UNMARK_NPC",
+  "effect": [
+   {
+    "npc_lose_effect": "perk_sp_impaled"
+   },
+   {
+    "npc_lose_effect": "perk_sp_held"
+   },
+   {
+    "npc_lose_effect": "perk_sp_i_head"
+   },
+   {
+    "npc_lose_effect": "perk_sp_i_torso"
+   },
+   {
+    "npc_lose_effect": "perk_sp_i_legs"
+   },
+   {
+    "npc_lose_effect": "perk_sp_i_arms"
+   },
+   {
+    "npc_lose_effect": "perk_sp_i_neck"
+   },
+   {
+    "npc_lose_effect": "perk_sp_i_mouth"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_RELEASE_ALL",
+  "effect": [
+   {
+    "if": {
+     "math": [
+      "v59_is_npc_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "run_eocs": "EOC_V59_UNMARK_NPC",
+      "false_eocs": "EOC_NPCT_NOOP",
+      "beta_talker": {
+       "global_val": "v59_id"
+      }
+     }
+    ]
+   },
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_v59_unmark_mon",
+      "condition": {
+       "u_has_effect": "perk_sp_impaled"
+      },
+      "effect": [
+       {
+        "u_lose_effect": "perk_sp_impaled"
+       },
+       {
+        "u_lose_effect": "perk_sp_held"
+       },
+       {
+        "u_lose_effect": "perk_sp_i_head"
+       },
+       {
+        "u_lose_effect": "perk_sp_i_torso"
+       },
+       {
+        "u_lose_effect": "perk_sp_i_legs"
+       },
+       {
+        "u_lose_effect": "perk_sp_i_arms"
+       },
+       {
+        "u_lose_effect": "perk_sp_i_neck"
+       },
+       {
+        "u_lose_effect": "perk_sp_i_mouth"
+       }
+      ]
+     }
+    ],
+    "monster_range": 30
+   },
+   {
+    "u_lose_effect": "perk_sp_stuck"
+   },
+   {
+    "u_lose_effect": "perk_sp_deep"
+   },
+   {
+    "u_lose_effect": "perk_sp_push_cnt"
+   },
+   {
+    "math": [
+     "v59_found_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "v59_is_npc_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "v59_prevd_g",
+     "=",
+     "0"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_TICK",
+  "condition": {
+   "u_has_effect": "perk_sp_stuck"
+  },
+  "recurrence": "1 seconds",
+  "effect": [
+   {
+    "run_eocs": "EOC_V59_FIND"
+   },
+   {
+    "if": {
+     "or": [
+      {
+       "math": [
+        "v59_found_g == 0"
+       ]
+      },
+      {
+       "not": {
+        "u_has_wielded_with_weapon_category": "SPEARS"
+       }
+      },
+      {
+       "math": [
+        "u_val('stamina') < 60"
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "run_eocs": "EOC_V59_RELEASE_ALL"
+     },
+     {
+      "u_message": "The spear comes free.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "u_location_variable": {
+       "global_val": "v59_uloc_g"
+      }
+     },
+     {
+      "math": [
+       "_dn",
+       "=",
+       "distance(v59_uloc_g, v59_tloc)"
+      ]
+     },
+     {
+      "math": [
+       "_pm",
+       "=",
+       "distance(v59_ulprev_g, v59_uloc_g)"
+      ]
+     },
+     {
+      "if": {
+       "math": [
+        "_dn > 2"
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_V59_RELEASE_ALL"
+       },
+       {
+        "u_message": "The target is out of reach: the spear comes free.",
+        "type": "neutral"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "and": [
+          {
+           "math": [
+            "_pm > 0"
+           ]
+          },
+          {
+           "math": [
+            "v59_prevd_g > 0"
+           ]
+          },
+          {
+           "math": [
+            "_dn > v59_prevd_g"
+           ]
+          }
+         ]
+        },
+        "then": [
+         {
+          "run_eocs": "EOC_V59_RELEASE_ALL"
+         },
+         {
+          "u_message": "You step away: the spear comes free.",
+          "type": "neutral"
+         }
+        ],
+        "else": [
+         {
+          "run_eocs": "EOC_V59_TICK_TARGET",
+          "beta_loc": {
+           "global_val": "v59_tloc"
+          }
+         },
+         {
+          "u_location_variable": {
+           "global_val": "v59_ulprev_g"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_DO_PUSH",
+  "effect": [
+   {
+    "run_eocs": "EOC_V59_FIND"
+   },
+   {
+    "if": {
+     "math": [
+      "v59_found_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "There is nothing embedded.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "not": {
+        "u_has_wielded_with_weapon_category": "SPEARS"
+       }
+      },
+      "then": [
+       {
+        "u_message": "You need the spear in your hand.",
+        "type": "bad"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "u_val('stamina') < 300"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "You are too winded for that.",
+          "type": "bad"
+         }
+        ],
+        "else": [
+         {
+          "run_eocs": "EOC_V59_PUSH",
+          "beta_loc": {
+           "global_val": "v59_tloc"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_PUSH",
+  "effect": [
+   {
+    "u_location_variable": {
+     "context_val": "v59_ul"
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 250"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_location_variable": {
+       "context_val": "v59_pb"
+      }
+     },
+     {
+      "npc_knockback": 1,
+      "stun": 0,
+      "dam_mult": 0,
+      "direction_var": {
+       "context_val": "v59_ul"
+      }
+     },
+     {
+      "if": {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      },
+      "then": [
+       {
+        "npc_knockback": 1,
+        "stun": 0,
+        "dam_mult": 0,
+        "direction_var": {
+         "context_val": "v59_ul"
+        }
+       }
+      ]
+     },
+     {
+      "npc_location_variable": {
+       "context_val": "v59_pa"
+      }
+     },
+     {
+      "npc_add_effect": "stunned",
+      "duration": "2 seconds"
+     },
+     {
+      "if": {
+       "math": [
+        "distance(_v59_pb, _v59_pa) == 0"
+       ]
+      },
+      "then": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "2 + rand(2)"
+         ]
+        },
+        "bodypart": "torso"
+       },
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "16 seconds",
+          "intensity": 5,
+          "target_part": "torso"
+         }
+        ],
+        "else": [
+         {
+          "npc_deal_damage": "pure",
+          "amount": {
+           "math": [
+            "2 + rand(2)"
+           ]
+          },
+          "bodypart": "torso"
+         }
+        ]
+       },
+       {
+        "math": [
+         "u_val('stamina') -= 20"
+        ]
+       },
+       {
+        "if": {
+         "x_in_y_chance": {
+          "x": 35,
+          "y": 100
+         }
+        },
+        "then": [
+         {
+          "u_message": "The spear crushes it against the wall!",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "1 + rand(3)"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "10 seconds",
+        "intensity": 3,
+        "target_part": "torso"
+       }
+      ]
+     },
+     {
+      "u_message": "You push the embedded spear against it.",
+      "type": "mixed"
+     },
+     {
+      "math": [
+       "_cn",
+       "=",
+       "u_effect_intensity('perk_sp_push_cnt') + 1"
+      ]
+     },
+     {
+      "u_lose_effect": "perk_sp_push_cnt"
+     },
+     {
+      "u_add_effect": "perk_sp_push_cnt",
+      "duration": "6 seconds",
+      "intensity": {
+       "math": [
+        "_cn"
+       ]
+      }
+     },
+     {
+      "math": [
+       "_dc",
+       "=",
+       "3 + _cn * 7 + n_effect_intensity('perk_sp_impaled') * 0.4"
+      ]
+     },
+     {
+      "if": {
+       "math": [
+        "rand(99) < _dc"
+       ]
+      },
+      "then": [
+       {
+        "u_add_effect": "perk_sp_deep",
+        "duration": "20 seconds"
+       },
+       {
+        "u_message": "The spear went in deeper than you meant!",
+        "type": "bad"
+       },
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "3 + rand(3)"
+         ]
+        },
+        "bodypart": "torso"
+       },
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "14 seconds",
+          "intensity": 4,
+          "target_part": "torso"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_DO_HAND",
+  "effect": [
+   {
+    "run_eocs": "EOC_V59_FIND"
+   },
+   {
+    "if": {
+     "math": [
+      "v59_found_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "There is nothing embedded.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "not": {
+        "u_has_wielded_with_weapon_category": "SPEARS"
+       }
+      },
+      "then": [
+       {
+        "u_message": "You need the spear in your hand.",
+        "type": "bad"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "u_val('stamina') < 160"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "You are too winded for that.",
+          "type": "bad"
+         }
+        ],
+        "else": [
+         {
+          "run_eocs": "EOC_V59_HAND_PUSH",
+          "beta_loc": {
+           "global_val": "v59_tloc"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_HAND_PUSH",
+  "effect": [
+   {
+    "u_location_variable": {
+     "context_val": "v59_ul"
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 150"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_knockback": 1,
+      "stun": 0,
+      "dam_mult": 0,
+      "direction_var": {
+       "context_val": "v59_ul"
+      }
+     },
+     {
+      "u_message": "You shove it back with your free hand.",
+      "type": "mixed"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_DO_DROP",
+  "effect": [
+   {
+    "run_eocs": "EOC_V59_FIND"
+   },
+   {
+    "if": {
+     "math": [
+      "v59_found_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "There is nothing embedded.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "not": {
+        "u_has_wielded_with_weapon_category": "SPEARS"
+       }
+      },
+      "then": [
+       {
+        "u_message": "You need the spear in your hand.",
+        "type": "bad"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "u_val('stamina') < 400"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "You are too winded for that.",
+          "type": "bad"
+         }
+        ],
+        "else": [
+         {
+          "run_eocs": "EOC_V59_DROP",
+          "beta_loc": {
+           "global_val": "v59_tloc"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_DROP",
+  "effect": [
+   {
+    "u_location_variable": {
+     "context_val": "v59_ul"
+    }
+   },
+   {
+    "npc_location_variable": {
+     "context_val": "v59_tl"
+    }
+   },
+   {
+    "if": {
+     "math": [
+      "distance(_v59_ul, _v59_tl) > 1"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "It is too far: you have no room to force the spear down.",
+      "type": "bad"
+     }
+    ],
+    "else": [
+     {
+      "math": [
+       "u_val('stamina') -= 300"
+      ]
+     },
+     {
+      "if": "has_beta",
+      "then": [
+       {
+        "npc_add_effect": "downed",
+        "duration": {
+         "math": [
+          "3 + rand(2)"
+         ]
+        }
+       },
+       {
+        "npc_add_effect": "perk_sp_down_hold",
+        "duration": "6 seconds"
+       },
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "2 + rand(3)"
+         ]
+        },
+        "bodypart": "torso"
+       },
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "10 seconds",
+          "intensity": 3,
+          "target_part": "torso"
+         }
+        ]
+       },
+       {
+        "u_message": "You force the spear down and it falls!",
+        "type": "good"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_DO_FINISH",
+  "effect": [
+   {
+    "run_eocs": "EOC_V59_FIND"
+   },
+   {
+    "if": {
+     "math": [
+      "v59_found_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "There is nothing embedded.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "not": {
+        "u_has_wielded_with_weapon_category": "SPEARS"
+       }
+      },
+      "then": [
+       {
+        "u_message": "You need the spear in your hand.",
+        "type": "bad"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "u_val('stamina') < 300"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "You are too winded for that.",
+          "type": "bad"
+         }
+        ],
+        "else": [
+         {
+          "run_eocs": "EOC_V59_FINISH_EMB",
+          "beta_loc": {
+           "global_val": "v59_tloc"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_FINISH_EMB",
+  "effect": [
+   {
+    "if": {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    "then": [
+     {
+      "u_message": "It has to be on the ground.",
+      "type": "bad"
+     }
+    ],
+    "else": [
+     {
+      "math": [
+       "u_val('stamina') -= 250"
+      ]
+     },
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "12 + rand(10)"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "40 seconds",
+        "intensity": 6,
+        "target_part": "torso"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "5 + rand(5)"
+         ]
+        },
+        "bodypart": "torso"
+       }
+      ]
+     },
+     {
+      "npc_add_effect": "downed",
+      "duration": "20 seconds"
+     },
+     {
+      "npc_add_effect": "perk_sp_down_hold",
+      "duration": "20 seconds"
+     },
+     {
+      "u_message": "You push the spear in and twist: it cannot get up.",
+      "type": "good"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_DO_PULL",
+  "effect": [
+   {
+    "run_eocs": "EOC_V59_FIND"
+   },
+   {
+    "if": {
+     "math": [
+      "v59_found_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "There is nothing embedded.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "not": {
+        "u_has_wielded_with_weapon_category": "SPEARS"
+       }
+      },
+      "then": [
+       {
+        "u_message": "You need the spear in your hand.",
+        "type": "bad"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "u_val('stamina') < 0"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "You are too winded for that.",
+          "type": "bad"
+         }
+        ],
+        "else": [
+         {
+          "run_eocs": "EOC_V59_PULL",
+          "beta_loc": {
+           "global_val": "v59_tloc"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_PULL",
+  "effect": [
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "1 + rand(2)"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 4,
+        "target_part": "torso"
+       }
+      ]
+     },
+     {
+      "if": {
+       "u_has_effect": "perk_sp_deep"
+      },
+      "then": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "3"
+         ]
+        },
+        "bodypart": "torso"
+       }
+      ]
+     },
+     {
+      "u_message": "You pull the spear out of the body.",
+      "type": "mixed"
+     }
+    ]
+   },
+   {
+    "run_eocs": "EOC_V59_RELEASE_ALL"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_SET_RELAXED",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sp_firm"
+   },
+   {
+    "u_add_effect": "perk_sp_mode_on",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Embed: relaxed. The target may come close; holding costs less stamina.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_SET_FIRM",
+  "effect": [
+   {
+    "u_add_effect": "perk_sp_firm",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_add_effect": "perk_sp_mode_on",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Embed: firm. The spear holds the target in place and away; holding costs more stamina.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_SET_OFF",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sp_mode_on"
+   },
+   {
+    "u_lose_effect": "perk_sp_firm"
+   },
+   {
+    "u_message": "Embed mode off.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_DO_LET_GO",
+  "effect": [
+   {
+    "run_eocs": "EOC_V59_RELEASE_ALL"
+   },
+   {
+    "u_message": "You let go of your hold on the spear.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_GRANT_MENUS",
+  "effect": [
+   {
+    "if": {
+     "u_has_wielded_with_weapon_category": "SPEARS"
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_EMBED"
+        },
+        {
+         "not": {
+          "u_has_trait": "perk_ma_spear_embed"
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_spear_embed"
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+          },
+          {
+           "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+          }
+         ]
+        },
+        {
+         "not": {
+          "u_has_trait": "perk_ma_spear_grip"
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_spear_grip"
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+        },
+        {
+         "not": {
+          "u_has_trait": "perk_ma_spear_target"
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_spear_target"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_ma_spear_embed"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_spear_embed"
+       }
+      ]
+     },
+     {
+      "if": {
+       "u_has_trait": "perk_ma_spear_grip"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_spear_grip"
+       }
+      ]
+     },
+     {
+      "if": {
+       "u_has_trait": "perk_ma_spear_target"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_spear_target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_GRANT_TICK",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "run_eocs": "EOC_V59_GRANT_MENUS"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_OPEN_EMBED_MENU",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_MA_SPEAR_EMBED_MODE"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_OPEN_GRIP_MENU",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_MA_SPEAR_GRIP"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_OPEN_TARGET_MENU",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_MA_SPEAR_TARGET"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V59_BASE_DEF_TICK",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_SP_BASE_DEFENSE"
+  },
+  "recurrence": "1 seconds",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_holding"
+      },
+      {
+       "u_has_wielded_with_weapon_category": "SPEARS"
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "MELEE_PERK_SP_BASE_DEF_ACTIVE"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "MELEE_PERK_SP_BASE_DEF_ACTIVE"
+       }
+      ]
+     },
+     {
+      "u_run_monster_eocs": [
+       {
+        "id": "_v59_head_hold",
+        "condition": {
+         "and": [
+          {
+           "u_has_effect": "perk_grabbed"
+          },
+          {
+           "u_has_effect": "perk_ctrl_head"
+          }
+         ]
+        },
+        "effect": [
+         {
+          "u_add_effect": "perk_restr_head",
+          "duration": "3 seconds"
+         }
+        ]
+       }
+      ],
+      "monster_range": 1
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "MELEE_PERK_SP_BASE_DEF_ACTIVE"
+      },
+      "then": [
+       {
+        "u_lose_trait": "MELEE_PERK_SP_BASE_DEF_ACTIVE"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_LONG_THRUST",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 30"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_ESTOCADA",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 60"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_add_effect": "perk_st_acc_3",
+      "duration": "3 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_ESTOCADA_CURTA",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_estocada_curta",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 90"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_add_effect": "perk_st_acc_8",
+      "duration": "3 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_ESTOCADA_PERNA",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 60"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 5,
+        "y": 1000
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "npc_has_effect": "perk_sp_leg_injury"
+      },
+      "then": [
+       {
+        "npc_lose_effect": "perk_sp_leg_injury"
+       },
+       {
+        "npc_add_effect": "perk_sp_legs_gone",
+        "duration": "PERMANENT"
+       },
+       {
+        "npc_add_effect": "downed",
+        "duration": {
+         "math": [
+          "3"
+         ]
+        }
+       },
+       {
+        "u_message": "Both its legs are ruined: it can only drag itself.",
+        "type": "good"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "npc_has_effect": "perk_sp_legs_gone"
+        },
+        "then": [],
+        "else": [
+         {
+          "npc_add_effect": "perk_sp_leg_injury",
+          "duration": "PERMANENT"
+         },
+         {
+          "u_message": "You maim one of its legs for good.",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_ESTOCADA_SWING",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 120"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_ESTOCADA_CARA",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 100"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "12 seconds",
+        "intensity": 2,
+        "target_part": "head"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "1 + rand(1)"
+         ]
+        },
+        "bodypart": "head"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_DIAG_DOWN",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 130"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_UPER_POMEL",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_uper_pomel",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 150"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_OVERHAUL_POMEL",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_overhaul_pomel",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 260"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SIDE_POMEL",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 70"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_BASE_SHOVE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_base_shove",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 80"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SIDE_SWING",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_side_swing",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 110"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SWING",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_swing",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 90"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_CHANGE_SIDE",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 90"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_STRONG_SIDE_SWING",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_strong_side_swing",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 200"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_STRONG_SIDE_POMEL",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_strong_side_pomel",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 260"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 20,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "3 + rand(3)"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_STRONG_DOWN_SWING",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_strong_down_swing",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 240"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SPIN_STRIKE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_spin_strike",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 150"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_COMBO_NOVATO",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_combo_novato",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 230"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_COMBO",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_combo",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 180"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_COMBO_TECNICO",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_combo_tecnico",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 140"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_COMBO_I",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_combo_i",
+    "duration": 4
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 260"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_RUSH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_rush",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 450"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "npc_add_effect": "perk_st_acc_4",
+      "duration": "3 seconds"
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 35,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "4 + rand(4)"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SWING360",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_swing360",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 240"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_ARC",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_arc",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 200"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_MONKEY_KICK",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 90"
+    ]
+   },
+   {
+    "if": {
+     "x_in_y_chance": {
+      "x": 8,
+      "y": 100
+     }
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_st_monkey_kick",
+      "duration": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_MONKEY_STRIKE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_monkey_strike",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 70"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_BOOST_KICK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_boost_kick",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 200"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SPIN_PUNCH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_spin_punch",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 170"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_location_variable": {
+       "context_val": "v60_su"
+      }
+     },
+     {
+      "npc_knockback": {
+       "math": [
+        "1"
+       ]
+      },
+      "stun": 0,
+      "dam_mult": 0,
+      "direction_var": {
+       "context_val": "v60_su"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_KICK_360",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_kick_360",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 320"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_BOOST_STOMP",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_boost_stomp",
+    "duration": 2
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 300"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_BOOST_JUMP",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_boost_jump",
+    "duration": 5
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 380"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 18,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_location_variable": {
+       "context_val": "v60_su"
+      }
+     },
+     {
+      "npc_knockback": 1,
+      "stun": 0,
+      "dam_mult": 0,
+      "direction_var": {
+       "context_val": "v60_su"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_OPEN_BASE_MENU",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_MA_STAFF_BASE"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_GRANT_STAFF",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_wielded_with_weapon_category": "QUARTERSTAVES"
+      },
+      {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "perk_ma_staff_base"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_staff_base"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_ma_staff_base"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_staff_base"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_REACH_REMOVE",
+  "effect": [
+   {
+    "u_run_inv_eocs": "all",
+    "search_data": [
+     {
+      "wielded_only": true
+     },
+     {
+      "condition": {
+       "math": [
+        "n_v60_reach_modified == 1"
+       ]
+      }
+     }
+    ],
+    "true_eocs": [
+     {
+      "id": "_v60_reach_rem",
+      "effect": [
+       {
+        "npc_unset_flag": "REACH_ATTACK"
+       },
+       {
+        "math": [
+         "n_v60_reach_modified = 0"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_STAFF_REACH",
+  "recurrence": "1 seconds",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_wielded_with_weapon_category": "QUARTERSTAVES"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_STG_LONG"
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_run_inv_eocs": "all",
+      "search_data": [
+       {
+        "wielded_only": true
+       }
+      ],
+      "true_eocs": [
+       {
+        "id": "_v60_reach_ins",
+        "effect": [
+         {
+          "if": {
+           "not": {
+            "npc_has_flag": "REACH_ATTACK"
+           }
+          },
+          "then": [
+           {
+            "npc_set_flag": "REACH_ATTACK"
+           },
+           {
+            "math": [
+             "n_v60_reach_modified = 1"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "run_eocs": "EOC_V60_REACH_REMOVE"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_STAFF_HIT",
+  "condition": {
+   "u_has_wielded_with_weapon_category": "QUARTERSTAVES"
+  },
+  "effect": [
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "u_has_trait": "MELEE_PERK_STG_TOTAL"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 6,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "1 + rand(2)"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "u_has_trait": "MELEE_PERK_STG_ONEH"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 12,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "1 + rand(2)"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "u_has_trait": "MELEE_PERK_STG_ONEHI"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 18,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "2 + rand(2)"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SPIN_MULTI",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 170"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 18,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "4 + rand(3)"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "u_message": "A second spin lands right after.",
+      "type": "good"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SPIN_COMBO",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_spin_combo",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 420"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_OPEN_SPIN_MENU",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_MA_SPIN_DEF"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_GRANT_SPIN",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "or": [
+        {
+         "u_has_wielded_with_weapon_category": "SPEARS"
+        },
+        {
+         "u_has_wielded_with_weapon_category": "QUARTERSTAVES"
+        }
+       ]
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SPIN_DEF"
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "perk_ma_spin_def"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_spin_def"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_ma_spin_def"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_spin_def"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_SPIN_TICK",
+  "condition": {
+   "or": [
+    {
+     "u_has_effect": "perk_spin_def"
+    },
+    {
+     "u_has_effect": "perk_spin_def360"
+    }
+   ]
+  },
+  "recurrence": "1 seconds",
+  "effect": [
+   {
+    "if": {
+     "not": {
+      "or": [
+       {
+        "u_has_wielded_with_weapon_category": "SPEARS"
+       },
+       {
+        "u_has_wielded_with_weapon_category": "QUARTERSTAVES"
+       }
+      ]
+     }
+    },
+    "then": [
+     {
+      "u_lose_effect": "perk_spin_def"
+     },
+     {
+      "u_lose_effect": "perk_spin_def360"
+     },
+     {
+      "u_message": "You stop spinning your weapon.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "math": [
+        "u_val('stamina') < 250"
+       ]
+      },
+      "then": [
+       {
+        "u_lose_effect": "perk_spin_def"
+       },
+       {
+        "u_lose_effect": "perk_spin_def360"
+       },
+       {
+        "u_message": "You are too tired to keep spinning.",
+        "type": "bad"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "u_has_effect": "perk_spin_def360"
+        },
+        "then": [
+         {
+          "math": [
+           "u_val('stamina') -= 35"
+          ]
+         }
+        ],
+        "else": [
+         {
+          "math": [
+           "u_val('stamina') -= 18"
+          ]
+         }
+        ]
+       },
+       {
+        "math": [
+         "v61_spin_dmg_g",
+         "=",
+         "3 + u_skill('melee') * 0.5 + u_val('strength') * 0.25"
+        ]
+       },
+       {
+        "if": {
+         "u_has_trait": "MELEE_PERK_STG_ONEHI"
+        },
+        "then": [
+         {
+          "math": [
+           "v61_spin_dmg_g",
+           "=",
+           "v61_spin_dmg_g * 1.5"
+          ]
+         }
+        ]
+       },
+       {
+        "math": [
+         "v61_hits_g",
+         "=",
+         "0"
+        ]
+       },
+       {
+        "math": [
+         "v61_done_g",
+         "=",
+         "0"
+        ]
+       },
+       {
+        "math": [
+         "v61_360_g",
+         "=",
+         "0"
+        ]
+       },
+       {
+        "if": {
+         "u_has_effect": "perk_spin_def360"
+        },
+        "then": [
+         {
+          "math": [
+           "v61_360_g",
+           "=",
+           "1"
+          ]
+         }
+        ]
+       },
+       {
+        "u_run_monster_eocs": [
+         {
+          "id": "_v61_spin_mon",
+          "condition": {
+           "not": {
+            "u_has_effect": "perk_spin_hit_cd"
+           }
+          },
+          "effect": [
+           {
+            "if": {
+             "or": [
+              {
+               "math": [
+                "v61_360_g == 1"
+               ]
+              },
+              {
+               "math": [
+                "v61_done_g == 0"
+               ]
+              }
+             ]
+            },
+            "then": [
+             {
+              "u_deal_damage": "bash",
+              "amount": {
+               "math": [
+                "v61_spin_dmg_g"
+               ]
+              }
+             },
+             {
+              "u_deal_damage": "bash",
+              "amount": {
+               "math": [
+                "v61_spin_dmg_g"
+               ]
+              }
+             },
+             {
+              "u_deal_damage": "bash",
+              "amount": {
+               "math": [
+                "v61_spin_dmg_g"
+               ]
+              }
+             },
+             {
+              "if": {
+               "x_in_y_chance": {
+                "x": 70,
+                "y": 100
+               }
+              },
+              "then": [
+               {
+                "u_add_effect": "stunned",
+                "duration": {
+                 "math": [
+                  "2 + rand(1)"
+                 ]
+                }
+               }
+              ]
+             },
+             {
+              "u_add_effect": "perk_spin_hit_cd",
+              "duration": "2 seconds"
+             },
+             {
+              "math": [
+               "v61_hits_g",
+               "=",
+               "v61_hits_g + 1"
+              ]
+             },
+             {
+              "math": [
+               "v61_done_g",
+               "=",
+               "1"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "monster_range": 1
+       },
+       {
+        "if": {
+         "math": [
+          "v61_hits_g > 0"
+         ]
+        },
+        "then": [
+         {
+          "if": {
+           "u_has_effect": "perk_spin_def360"
+          },
+          "then": [
+           {
+            "math": [
+             "u_val('stamina') -= v61_hits_g * 300"
+            ]
+           }
+          ],
+          "else": [
+           {
+            "math": [
+             "u_val('stamina') -= v61_hits_g * 220"
+            ]
+           }
+          ]
+         },
+         {
+          "u_message": "Your spinning weapon smashes whoever came close!",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_SP_STAFF_REACH",
+  "effect": [
+   {
+    "u_location_variable": {
+     "context_val": "v61_ul"
+    }
+   },
+   {
+    "npc_location_variable": {
+     "context_val": "v61_tl"
+    }
+   },
+   {
+    "if": {
+     "math": [
+      "distance(_v61_ul, _v61_tl) >= 2"
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_sp_staffreach",
+      "duration": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_SP_LIGHT_CUT",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 8,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "1"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "6 seconds",
+        "intensity": 1,
+        "target_part": "torso"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_STRANGLE_START",
+  "effect": [
+   {
+    "run_eocs": "EOC_V55_SCAN_LOC"
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "math": [
+        "v55_found_g == 1"
+       ]
+      },
+      {
+       "u_has_effect": "perk_holding"
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_strangle_on",
+      "duration": "PERMANENT"
+     },
+     {
+      "u_message": "You start strangling it.",
+      "type": "good"
+     }
+    ],
+    "else": [
+     {
+      "u_message": "You need to be holding an enemy.",
+      "type": "bad"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_STRANGLE_STOP",
+  "effect": [
+   {
+    "u_lose_effect": "perk_strangle_on"
+   },
+   {
+    "u_message": "You stop strangling.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_STRANGLE_TARGET",
+  "effect": [
+   {
+    "npc_location_variable": {
+     "context_val": "v61_tl"
+    }
+   },
+   {
+    "math": [
+     "_t",
+     "=",
+     "n_effect_intensity('perk_strangled')"
+    ]
+   },
+   {
+    "if": {
+     "not": {
+      "u_has_effect": "perk_strangle_pause"
+     }
+    },
+    "then": [
+     {
+      "math": [
+       "_t",
+       "=",
+       "min(60, _t + 1)"
+      ]
+     }
+    ]
+   },
+   {
+    "math": [
+     "_f",
+     "=",
+     "clamp(1 + (u_val('strength') - 10) * 0.08, 0.6, 2.0)"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "npc_has_effect": "downed"
+      },
+      {
+       "not": {
+        "u_has_effect": "downed"
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "math": [
+       "_f",
+       "=",
+       "_f * 1.5"
+      ]
+     }
+    ]
+   },
+   {
+    "npc_lose_effect": "perk_strangled"
+   },
+   {
+    "npc_add_effect": "perk_strangled",
+    "duration": "5 seconds",
+    "intensity": {
+     "math": [
+      "max(1, _t)"
+     ]
+    }
+   },
+   {
+    "npc_add_effect": "perk_ctrl_head",
+    "duration": "6 seconds",
+    "intensity": 3
+   },
+   {
+    "npc_add_effect": "perk_grabbed",
+    "duration": "6 seconds"
+   },
+   {
+    "math": [
+     "_dm",
+     "=",
+     "(0.3 + _t * 0.08) * _f"
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "_dm >= 1"
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "_dm"
+       ]
+      },
+      "bodypart": "head"
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "_t >= 12"
+     ]
+    },
+    "then": [
+     {
+      "npc_add_effect": "stunned",
+      "duration": "2 seconds"
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "math": [
+        "_t >= 30"
+       ]
+      },
+      "npc_is_npc"
+     ]
+    },
+    "then": [
+     {
+      "npc_add_effect": "downed",
+      "duration": "4 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 18"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_STRANGLE_TICK",
+  "condition": {
+   "u_has_effect": "perk_strangle_on"
+  },
+  "recurrence": "1 seconds",
+  "effect": [
+   {
+    "run_eocs": "EOC_V55_SCAN_LOC"
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "math": [
+        "v55_found_g == 1"
+       ]
+      },
+      {
+       "u_has_effect": "perk_holding"
+      },
+      {
+       "math": [
+        "u_val('stamina') > 80"
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "run_eocs": "EOC_V61_STRANGLE_TARGET",
+      "beta_loc": {
+       "global_val": "v55_tloc"
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_lose_effect": "perk_strangle_on"
+     },
+     {
+      "u_message": "You lose your hold.",
+      "type": "neutral"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_STRANGLE_HIT",
+  "condition": {
+   "u_has_effect": "perk_strangle_on"
+  },
+  "effect": [
+   {
+    "u_add_effect": "perk_strangle_pause",
+    "duration": "2 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_SNAP_TOGGLE",
+  "effect": [
+   {
+    "if": {
+     "u_has_effect": "perk_neck_snap_on"
+    },
+    "then": [
+     {
+      "u_lose_effect": "perk_neck_snap_on"
+     },
+     {
+      "u_message": "Neck Snap off.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_neck_snap_on",
+      "duration": "PERMANENT"
+     },
+     {
+      "u_message": "Neck Snap on.",
+      "type": "neutral"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_SNAP_TARGET",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_neck_snap",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 300"
+    ]
+   },
+   {
+    "math": [
+     "_c",
+     "=",
+     "10 + n_effect_intensity('perk_ctrl_head') * 8 + n_effect_intensity('perk_strangled') * 0.6 + (u_val('strength') - 10) * 2"
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "downed"
+    },
+    "then": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "_c + 10"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "sleep"
+    },
+    "then": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "_c + 25"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_restr_arms"
+    },
+    "then": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "_c + 10"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "perk_restr_legs"
+    },
+    "then": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "_c + 10"
+      ]
+     }
+    ]
+   },
+   {
+    "math": [
+     "_c",
+     "=",
+     "clamp(_c, 5, 95)"
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "rand(99) < _c"
+     ]
+    },
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "math": [
+         "_k",
+         "=",
+         "50"
+        ]
+       }
+      ],
+      "else": [
+       {
+        "math": [
+         "_k",
+         "=",
+         "30"
+        ]
+       }
+      ]
+     },
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "30 + rand(20)"
+       ]
+      },
+      "bodypart": "head"
+     },
+     {
+      "if": {
+       "math": [
+        "rand(99) < _k"
+       ]
+      },
+      "then": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "500"
+         ]
+        },
+        "bodypart": "head"
+       },
+       {
+        "u_message": "You snap its neck!",
+        "type": "good"
+       }
+      ],
+      "else": [
+       {
+        "npc_add_effect": "perk_neck_snapped",
+        "duration": "PERMANENT"
+       },
+       {
+        "npc_add_effect": "paralyzed",
+        "duration": "PERMANENT"
+       },
+       {
+        "if": {
+         "x_in_y_chance": {
+          "x": 8,
+          "y": 100
+         }
+        },
+        "then": [
+         {
+          "npc_add_effect": "perk_asphyxia_t",
+          "duration": "PERMANENT"
+         }
+        ]
+       },
+       {
+        "u_message": "You snap its neck: it falls paralysed!",
+        "type": "good"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "u_message": "You twist, but it holds its neck.",
+      "type": "bad"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_SNAP_DO",
+  "effect": [
+   {
+    "if": {
+     "not": {
+      "u_has_effect": "perk_neck_snap_on"
+     }
+    },
+    "then": [
+     {
+      "u_message": "Switch Neck Snap on first.",
+      "type": "bad"
+     }
+    ],
+    "else": [
+     {
+      "run_eocs": "EOC_V55_SCAN_LOC"
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "v55_found_g == 1"
+         ]
+        },
+        {
+         "u_has_effect": "perk_holding"
+        },
+        {
+         "math": [
+          "u_val('stamina') > 350"
+         ]
+        },
+        {
+         "not": {
+          "u_has_effect": "perk_cd_neck_snap"
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_V61_SNAP_TARGET",
+        "beta_loc": {
+         "global_val": "v55_tloc"
+        }
+       }
+      ],
+      "else": [
+       {
+        "u_message": "You need to hold and control the head, with stamina.",
+        "type": "bad"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_THRUST",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 55"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "math": [
+       "_x",
+       "=",
+       "rand(4)"
+      ]
+     },
+     {
+      "if": {
+       "math": [
+        "_x >= 1"
+       ]
+      },
+      "then": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "_x"
+         ]
+        },
+        "bodypart": "torso"
+       }
+      ]
+     },
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "if": {
+         "math": [
+          "_x >= 3"
+         ]
+        },
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "14 seconds",
+          "intensity": 3,
+          "target_part": "torso"
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "math": [
+            "_x >= 1"
+           ]
+          },
+          "then": [
+           {
+            "npc_add_effect": "bleed",
+            "duration": "10 seconds",
+            "intensity": 2,
+            "target_part": "torso"
+           }
+          ],
+          "else": [
+           {
+            "npc_add_effect": "bleed",
+            "duration": "6 seconds",
+            "intensity": 1,
+            "target_part": "torso"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "_x >= 1"
+         ]
+        },
+        "then": [
+         {
+          "npc_deal_damage": "pure",
+          "amount": {
+           "math": [
+            "_x * 0.6"
+           ]
+          },
+          "bodypart": "torso"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_SIDE_SWINGS",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 150"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 2,
+        "target_part": "torso"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "1 + rand(1)"
+         ]
+        },
+        "bodypart": "torso"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_DIAG_DOWN",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 175"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 3,
+        "target_part": "torso"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "2 + rand(1)"
+         ]
+        },
+        "bodypart": "torso"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_OVERHAUL",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 230"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 4,
+        "target_part": "head"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "3 + rand(2)"
+         ]
+        },
+        "bodypart": "head"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_FAST_STRIKES",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 40"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_WRIST_SPIN",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 30"
+    ]
+   },
+   {
+    "u_add_effect": "perk_wrist_ready",
+    "duration": "6 seconds"
+   },
+   {
+    "u_add_effect": "perk_wrist_just",
+    "duration": "2 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_FAST_POMMEL",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 45"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_DECAPITATION",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_sw_decapitation",
+    "duration": 3
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 260"
+    ]
+   },
+   {
+    "math": [
+     "_dc",
+     "=",
+     "clamp(6 - (n_speed() - 100) * 0.08 + u_skill('cutting') * 0.4, 2, 28)"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "math": [
+        "rand(99) < _dc"
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "500"
+       ]
+      },
+      "bodypart": "head"
+     },
+     {
+      "u_message": "A clean decapitation!",
+      "type": "good"
+     }
+    ],
+    "else": [
+     {
+      "if": "has_beta",
+      "then": [
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "20 seconds",
+          "intensity": 5,
+          "target_part": "head"
+         }
+        ],
+        "else": [
+         {
+          "npc_deal_damage": "pure",
+          "amount": {
+           "math": [
+            "4 + rand(3)"
+           ]
+          },
+          "bodypart": "head"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_NECK_CUT",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_sw_neck_cut",
+    "duration": 1
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 150"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 45,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": "has_beta",
+      "then": [
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "30 seconds",
+          "intensity": 6,
+          "target_part": "head"
+         }
+        ],
+        "else": [
+         {
+          "npc_deal_damage": "pure",
+          "amount": {
+           "math": [
+            "5 + rand(4)"
+           ]
+          },
+          "bodypart": "head"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "u_message": "It is bleeding heavily from the neck!",
+      "type": "good"
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 35,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_add_effect": "perk_silenced",
+      "duration": "30 seconds"
+     },
+     {
+      "npc_add_effect": "mute",
+      "duration": "30 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_LEG_ATTACK",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 110"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 2,
+        "target_part": "leg_l"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "1 + rand(1)"
+         ]
+        },
+        "bodypart": "leg_l"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 30,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_add_effect": "perk_sw_leg_temp",
+      "duration": "25 seconds"
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 1000
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "npc_has_effect": "perk_sp_leg_injury"
+      },
+      "then": [
+       {
+        "npc_lose_effect": "perk_sp_leg_injury"
+       },
+       {
+        "npc_add_effect": "perk_sp_legs_gone",
+        "duration": "PERMANENT"
+       },
+       {
+        "npc_add_effect": "downed",
+        "duration": {
+         "math": [
+          "3"
+         ]
+        }
+       },
+       {
+        "u_message": "Both its legs are ruined: it can only drag itself.",
+        "type": "good"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "npc_has_effect": "perk_sp_legs_gone"
+        },
+        "then": [],
+        "else": [
+         {
+          "npc_add_effect": "perk_sp_leg_injury",
+          "duration": "PERMANENT"
+         },
+         {
+          "u_message": "You maim one of its legs for good.",
+          "type": "good"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_FAST_LEG",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 60"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 2,
+        "target_part": "leg_l"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "1 + rand(1)"
+         ]
+        },
+        "bodypart": "leg_l"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_DIAG_FLOW",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_st_sw_diag_flow",
+    "duration": 5
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 40"
+    ]
+   },
+   {
+    "u_add_effect": "perk_diag_flow",
+    "duration": "5 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_DIAG_UPPER",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 130"
+    ]
+   },
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 2,
+        "target_part": "torso"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "1 + rand(1)"
+         ]
+        },
+        "bodypart": "torso"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_SW_BLOCK_SHARP_SMART",
+  "effect": [
+   {
+    "if": "has_beta",
+    "then": [
+     {
+      "if": "npc_is_npc",
+      "then": [
+       {
+        "npc_add_effect": "bleed",
+        "duration": "14 seconds",
+        "intensity": 2,
+        "target_part": "torso"
+       }
+      ],
+      "else": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "1"
+         ]
+        },
+        "bodypart": "torso"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_SW_HIT",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "u_has_effect": "perk_wrist_ready"
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_wrist_just"
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "2 + rand(2)"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "u_lose_effect": "perk_wrist_ready"
+     },
+     {
+      "u_message": "The wrist spin adds bite to the blow.",
+      "type": "good"
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "u_has_effect": "perk_diag_flow"
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "1"
+       ]
+      },
+      "bodypart": "torso"
+     },
+     {
+      "math": [
+       "u_val('stamina') += 15"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      "has_beta",
+      {
+       "u_has_trait": "MELEE_PERK_SWG_OFF"
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "1 + rand(1)"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_OPEN_GUARD_MENU",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_MA_SWORD_GUARD"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V61_GRANT_SWORD",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "or": [
+        {
+         "u_has_wielded_with_weapon_category": "MEDIUM-SWORDS"
+        },
+        {
+         "u_has_wielded_with_weapon_category": "LONG_SWORDS"
+        }
+       ]
+      },
+      {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_SW_GUARD_DUEL"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SW_GUARD_OFF"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SW_GUARD_HALF"
+        }
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "perk_ma_sword_guard"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_sword_guard"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_ma_sword_guard"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_sword_guard"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V62_OPEN_STRATEGY_MENU",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_MA_STRATEGY"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V62_GRANT_STRATEGY",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "if": {
+     "or": [
+      {
+       "u_has_trait": "MELEE_PERK_STRAT_DEF"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_STRAT_EVA"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_STRAT_OFF"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_STRAT_DIST"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_STRAT_LES"
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "perk_ma_strategy"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_strategy"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_ma_strategy"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_strategy"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V62_STRAT_HIT",
+  "effect": [
+   {
+    "u_location_variable": {
+     "context_val": "v62_u"
+    }
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_STRAT_OFF_ON"
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        "has_beta",
+        {
+         "x_in_y_chance": {
+          "x": 10,
+          "y": 100
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "npc_deal_damage": "pure",
+        "amount": {
+         "math": [
+          "2 + rand(3)"
+         ]
+        },
+        "bodypart": "torso"
+       },
+       {
+        "u_message": "A second technique follows at once!",
+        "type": "good"
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        "has_beta",
+        {
+         "x_in_y_chance": {
+          "x": 14,
+          "y": 100
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "npc_add_effect": "stunned",
+        "duration": "1 seconds"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_STRAT_DIST_ON"
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        "has_beta",
+        {
+         "x_in_y_chance": {
+          "x": 14,
+          "y": 100
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "npc_knockback": 1,
+        "stun": 0,
+        "dam_mult": 0,
+        "direction_var": {
+         "context_val": "v62_u"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_STRAT_LES_ON"
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        "has_beta",
+        {
+         "x_in_y_chance": {
+          "x": 30,
+          "y": 100
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "npc_add_effect": "stunned",
+        "duration": "2 seconds"
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        "has_beta",
+        {
+         "x_in_y_chance": {
+          "x": 20,
+          "y": 100
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "npc_add_effect": "downed",
+        "duration": "2 seconds"
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        "has_beta",
+        {
+         "x_in_y_chance": {
+          "x": 25,
+          "y": 100
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "if": "npc_is_npc",
+        "then": [
+         {
+          "npc_add_effect": "bleed",
+          "duration": "10 seconds",
+          "intensity": 2,
+          "target_part": "torso"
+         }
+        ],
+        "else": [
+         {
+          "npc_deal_damage": "pure",
+          "amount": {
+           "math": [
+            "1"
+           ]
+          },
+          "bodypart": "torso"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V62_DIST_STEP",
+  "eoc_type": "EVENT",
+  "required_event": "character_takes_damage",
+  "condition": {
+   "and": [
+    {
+     "not": "u_is_npc"
+    },
+    {
+     "u_has_trait": "MELEE_PERK_STRAT_DIST_ON"
+    },
+    "has_beta",
+    {
+     "x_in_y_chance": {
+      "x": 14,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "effect": [
+   {
+    "u_location_variable": {
+     "context_val": "v62_ul"
+    }
+   },
+   {
+    "npc_location_variable": {
+     "context_val": "v62_al"
+    }
+   },
+   {
+    "u_knockback": 1,
+    "stun": 0,
+    "dam_mult": 0,
+    "target_var": {
+     "context_val": "v62_ul"
+    },
+    "direction_var": {
+     "context_val": "v62_al"
+    }
+   },
+   {
+    "u_message": "You step back from the blow.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V60_MUTE_SCAN",
+  "recurrence": "1 seconds",
+  "effect": [
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_v60_mute_mon",
+      "condition": {
+       "or": [
+        {
+         "u_has_effect": "perk_choked"
+        },
+        {
+         "u_has_effect": "perk_choked_mon"
+        },
+        {
+         "u_has_effect": "perk_choke_ko"
+        },
+        {
+         "u_has_effect": "perk_asphyxia_t"
+        },
+        {
+         "u_has_effect": "perk_throat_ruined"
+        },
+        {
+         "u_has_effect": "perk_throat_cut"
+        },
+        {
+         "u_has_effect": "perk_restr_head"
+        },
+        {
+         "u_has_effect": "perk_neck_broken"
+        },
+        {
+         "u_has_effect": "perk_knot"
+        },
+        {
+         "u_has_effect": "perk_silenced"
+        },
+        {
+         "u_has_effect": "perk_sp_i_neck"
+        },
+        {
+         "u_has_effect": "perk_sp_i_mouth"
+        }
+       ]
+      },
+      "effect": [
+       {
+        "u_add_effect": "mute",
+        "duration": "3 seconds"
+       }
+      ]
+     }
+    ],
+    "monster_range": 20
+   }
+  ]
+ }
+]

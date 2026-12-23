@@ -1,0 +1,283 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PREP",
+  "dynamic_line": "Fight preparation.  You can have more than one active.",
+  "responses": [
+   {
+    "text": "Clenched Jaw ON.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_PREP_JAW"
+      },
+      {
+       "not": {
+        "u_has_trait": "MELEE_PERK_PREP_JAW_ON"
+       }
+      }
+     ]
+    },
+    "effect": [
+     {
+      "u_add_trait": "MELEE_PERK_PREP_JAW_ON"
+     },
+     {
+      "u_message": "You clench your jaw tight.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Clenched Jaw OFF.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_PREP_JAW_ON"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_PREP_JAW_ON"
+     },
+     {
+      "u_message": "You relax your jaw.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Neck Crack ON.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_PREP_NECK"
+      },
+      {
+       "not": {
+        "u_has_trait": "MELEE_PERK_PREP_NECK_ON"
+       }
+      }
+     ]
+    },
+    "effect": [
+     {
+      "u_add_trait": "MELEE_PERK_PREP_NECK_ON"
+     },
+     {
+      "u_message": "You turn your neck left and right and it cracks.  Your head feels sharper.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Neck Crack OFF.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_PREP_NECK_ON"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_PREP_NECK_ON"
+     },
+     {
+      "u_message": "Your neck relaxes.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Protective Chin ON.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_PREP_CHIN"
+      },
+      {
+       "not": {
+        "u_has_trait": "MELEE_PERK_PREP_CHIN_ON"
+       }
+      }
+     ]
+    },
+    "effect": [
+     {
+      "u_add_trait": "MELEE_PERK_PREP_CHIN_ON"
+     },
+     {
+      "u_message": "You tuck your chin down over your neck.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Protective Chin OFF.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_PREP_CHIN_ON"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_PREP_CHIN_ON"
+     },
+     {
+      "u_message": "You lift your chin again.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_PREPARATION",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_PREP_JAW"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_PREP_JAW>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_PREP_JAW>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_PREP_JAW>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_PREP_JAW",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs nothing",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_PREP_NECK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_PREP_NECK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_PREP_NECK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_PREP_NECK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_PREP_NECK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs nothing",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_PREP_CHIN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_PREP_CHIN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_PREP_CHIN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_PREP_CHIN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_PREP_CHIN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs nothing",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_MAIN"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ }
+]

@@ -1,0 +1,338 @@
+[
+  {
+    "type": "mutation_type",
+    "id": "perk"
+  },
+  {
+    "type": "mutation",
+    "id": "perk_ma_perk_menu",
+    "name": {
+      "str": "Practice Martial Arts"
+    },
+    "points": 0,
+    "purifiable": false,
+    "description": "Open the martial arts menu: spend your perk points on techniques and perks, and read the Help page to see how to earn XP and use Mental Training.",
+    "active": true,
+    "activated_eocs": [
+      "EOC_open_ma_perk_menu"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Melee Perk",
+      "//~": "NO_I18N"
+    },
+    "points": 0,
+    "description": {
+      "str": "We copy from this one.",
+      "//~": "NO_I18N"
+    },
+    "valid": false,
+    "purifiable": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CAREFREE_STANCE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Carefree Stance"
+    },
+    "description": "You aren't even trying.\nYou clear all combat buffs whenever you wait.",
+    "flags": "MELEE_PERK_CAREFREE_STANCE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_PRESSURE_STRIKES",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Pressure Points"
+    },
+    "description": "Your unarmed melee attacks will redeal damage to their targets after 4 turns.",
+    "flags": "MELEE_PERK_PRESSURE_STRIKES"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_MOVING_DODGE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Flowing Retreat"
+    },
+    "description": "You'll attempt to move away from your attackers when you successfully dodge an attack.  You'll gain a momentum stack if you can normally gain them.",
+    "flags": "MELEE_PERK_MOVING_DODGE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_RIPOSTE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Counter Strikes"
+    },
+    "description": "You gain +1 accuracy for two turns after a successful block.",
+    "flags": "MELEE_PERK_RIPOSTE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BLOCK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stalwart"
+    },
+    "description": "You have an extra block attempt per turn.",
+    "flags": "MELEE_PERK_BLOCK",
+    "enchantments": [
+      {
+        "values": [
+          {
+            "value": "BONUS_BLOCK",
+            "add": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SHRUG_OFF",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Shrug it off"
+    },
+    "description": "Automatically block the first attack that hits you every 15 turns.",
+    "flags": "MELEE_PERK_SHRUG_OFF",
+    "enchantments": [
+      "melee_perk_ench_shrug_off"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DODGE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spry footwork"
+    },
+    "description": "You have an extra dodge attempt per turn.",
+    "flags": "MELEE_PERK_DODGE",
+    "enchantments": [
+      {
+        "values": [
+          {
+            "value": "BONUS_DODGE",
+            "add": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_OSOTO_GARI",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "O-Soto-Gari"
+    },
+    "description": "A standing outer reap that takes the opponent's base away and leaves you standing.",
+    "flags": "MELEE_PERK_OSOTO_GARI"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_OSOTO_OTOSHI",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "O-Soto-Otoshi"
+    },
+    "description": "A simple outer drop that breaks the opponent's balance without following them to the ground.",
+    "flags": "MELEE_PERK_OSOTO_OTOSHI"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_KOSOTO_GARI",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Ko-Soto-Gari"
+    },
+    "description": "A compact outside reap that removes the opponent's support.",
+    "flags": "MELEE_PERK_KOSOTO_GARI"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BODY_LOCK_SLAM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Body Lock Slam"
+    },
+    "description": "A powerful body-lock slam. Strong and stamina-intensive, but leaves you standing.",
+    "flags": "MELEE_PERK_BODY_LOCK_SLAM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_QUICK_THIGH_TRIP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Quick Thigh Trip"
+    },
+    "description": "A very quick improvised trip using the arm and thigh. Low effort and difficult to react to.",
+    "flags": "MELEE_PERK_QUICK_THIGH_TRIP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SKULL_CRUSHING_GRIP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Skull-crushing Grip"
+    },
+    "description": "A forceful head-control takedown that breaks posture and drives the opponent to the ground.",
+    "flags": "MELEE_PERK_SKULL_CRUSHING_GRIP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_PULL_SLAM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Pull & Slam"
+    },
+    "description": "A two-stage takedown: pull the opponent in, then force their upper body down.",
+    "flags": "MELEE_PERK_PULL_SLAM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_TWO_HAND_NECK_SLAM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Two-Handed Neck Slam"
+    },
+    "description": "A brutal two-handed neck lift and slam. Requires considerable strength and effort.",
+    "flags": "MELEE_PERK_TWO_HAND_NECK_SLAM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ONE_HAND_NECK_SLAM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "One-Handed Neck Slam"
+    },
+    "description": "A faster but extremely strength-demanding one-handed neck slam.",
+    "flags": "MELEE_PERK_ONE_HAND_NECK_SLAM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_NECK_WAIST_SLAM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Neck & Waist Slam"
+    },
+    "description": "A strong two-point lift that combines neck and waist control. More manageable than a pure neck lift.",
+    "flags": "MELEE_PERK_NECK_WAIST_SLAM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_KOUCHI_GAKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Ko-Uchi-Gake"
+    },
+    "description": "A short inside leg hook that takes away the opponent's base.",
+    "flags": "MELEE_PERK_KOUCHI_GAKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DE_ASHI_HARAI",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "De-Ashi-Harai"
+    },
+    "description": "A fast timing-based foot sweep. It relies more on timing and technique than raw strength.",
+    "flags": "MELEE_PERK_DE_ASHI_HARAI"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DOUBLE_ANKLE_PULL",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Double Ankle Pull"
+    },
+    "description": "A quick double-ankle takedown that relies on timing, speed, and coordination.",
+    "flags": "MELEE_PERK_DOUBLE_ANKLE_PULL"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BODY_SLAM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Body Slam"
+    },
+    "description": "A classic body slam. Strength helps, but leverage and technique also matter.",
+    "flags": "MELEE_PERK_BODY_SLAM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_IMPROVISED_TAKEDOWN",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Improvised Takedown"
+    },
+    "description": "A crude, technique-light takedown based on balance, timing, and body control.",
+    "flags": "MELEE_PERK_IMPROVISED_TAKEDOWN"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_IMPROVISED_SLAM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Improvised Slam"
+    },
+    "description": "A rough, unrefined slam with little formal technique. Powerful but inefficient.",
+    "flags": "MELEE_PERK_IMPROVISED_SLAM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_REAR_THROW_TEST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Rear-Position Throw"
+    },
+    "description": "Unlocks a prototype directional throw that uses the CDDA-native side_switch property to move the target behind you and knock them down.",
+    "flags": "MELEE_PERK_DIRECTIONAL_REAR_THROW_TEST"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_EOC_TILE_TEST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Hip Throw"
+    },
+    "description": "Unlocks a native-style hip throw with variable knockback.",
+    "flags": "MELEE_PERK_DIRECTIONAL_EOC_TILE_TEST"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_TEST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Sweeping Reap"
+    },
+    "description": "Unlocks a sweeping reap with variable knockback.",
+    "flags": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_TEST"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_WEST_TEST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Shoulder Wheel"
+    },
+    "description": "Unlocks a heavier shoulder throw with variable knockback.",
+    "flags": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_WEST_TEST"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_EAST_TEST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Sacrifice Roll"
+    },
+    "description": "Unlocks a costly rolling takedown with longer variable displacement.",
+    "flags": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_EAST_TEST"
+  }
+]

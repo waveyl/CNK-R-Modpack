@@ -1,0 +1,82 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_O_GOSHI",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "O-Goshi (Front)"
+    },
+    "description": "A major hip throw.  You pull the target in, load them onto your hip and throw them one tile in front of you.",
+    "flags": "MELEE_PERK_DIRECTIONAL_O_GOSHI"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_SEOI_NAGE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Seoi-Nage (Front)"
+    },
+    "description": "A shoulder throw.  You drop under the target and send them flying one tile in front of you, hard enough to leave them stunned.",
+    "flags": "MELEE_PERK_DIRECTIONAL_SEOI_NAGE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_DE_ASHI_HARAI",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "De-Ashi-Harai (Side)"
+    },
+    "description": "A fast foot sweep timed to the moment the target steps.  Light on damage, quick to throw, and the target falls to the side.",
+    "flags": "MELEE_PERK_DIRECTIONAL_DE_ASHI_HARAI"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_OSOTO_GARI",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Osoto-Gari (Rear)"
+    },
+    "description": "A major outer reap.  You attack the supporting leg and the target ends up on the ground behind you.",
+    "flags": "MELEE_PERK_DIRECTIONAL_OSOTO_GARI"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIRECTIONAL_KIBISU_GAESHI",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Kibisu Gaeshi (Front/Side)"
+    },
+    "description": "A heel pick-up.  You catch the target's heel and tip them over in front of you or to your sides.",
+    "flags": "MELEE_PERK_DIRECTIONAL_KIBISU_GAESHI"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BODY_LOCK_OUTSIDE_TRIP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Body Lock Outside Trip"
+    },
+    "description": "From a tight body lock you hook the outside of the target's leg and drive them to the ground.  You stay on your feet.",
+    "flags": "MELEE_PERK_BODY_LOCK_OUTSIDE_TRIP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GERMAN_SUPLEX",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "German Suplex"
+    },
+    "description": "You lock the target from behind and throw them back over your head.  Brutal landing, but you go down for a moment too.",
+    "flags": "MELEE_PERK_GERMAN_SUPLEX"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_IMPROVISED_SUPLEX",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Improvised Suplex"
+    },
+    "description": "You grab the target any way you can and throw yourself to the ground with them, in whatever direction it goes.  You both end up down.",
+    "flags": "MELEE_PERK_IMPROVISED_SUPLEX"
+  }
+]

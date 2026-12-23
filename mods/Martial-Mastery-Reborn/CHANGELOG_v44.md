@@ -1,0 +1,5 @@
+- v44: lista "Mais ideias para o mastery" adicionada: 11 golpes de punho/palma, 14 chutes (roundhouses, giratórios, saltados, stomps), Spin Technique 1-3 + Spin Enjoyer (giro aleatório por turno), ground fighting (ground and pound, cotoveladas, pound hooks), clinch básico/forçado, Basic Grab Break, Kick Get Away / Hand Work / Quick Hands, Basic Feint e Weapon Basic Guard.
+- Novos arquivos: PERKS/new_perks.json, techniques/new_techniques.json, EOC/new_eocs.json, new_effects.json, enchantments_new.json.
+- Alterados: martial_arts.json (técnicas, buffs de spin/clinch, static/onmove EOCs), menu.json (entradas nas categorias), EOC/guards_menu_eocs.json e EOC/stance_eocs.json (Weapon Guard).
+- v49: v44 + golpes de chão pelo menu de agarre (Ground fighting: strikes). Sem antecedentes.
+- v50: passar o turno no chao segurando alguem dá um golpe de chão aleatório (EOC_PERK_GSTRIKE_ON_PAUSE).

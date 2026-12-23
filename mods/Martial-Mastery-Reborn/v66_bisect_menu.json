@@ -1,0 +1,195 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_V66_BISECT",
+  "dynamic_line": "Perk test for the background crash.  Switch a group of background perks off, play until you fight a few zombies, and see if the game still closes.  Groups you switch off can be switched back on.",
+  "responses": [
+   {
+    "text": "Strikes and tempo: switch OFF.",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bis_off_0"
+     }
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_OFF_0"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Strikes and tempo: switch back ON.",
+    "condition": {
+     "u_has_effect": "perk_bis_off_0"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_ON_0"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Kicks: switch OFF.",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bis_off_1"
+     }
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_OFF_1"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Kicks: switch back ON.",
+    "condition": {
+     "u_has_effect": "perk_bis_off_1"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_ON_1"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Takedowns and throws: switch OFF.",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bis_off_2"
+     }
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_OFF_2"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Takedowns and throws: switch back ON.",
+    "condition": {
+     "u_has_effect": "perk_bis_off_2"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_ON_2"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Grappling, clinch and ground: switch OFF.",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bis_off_3"
+     }
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_OFF_3"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Grappling, clinch and ground: switch back ON.",
+    "condition": {
+     "u_has_effect": "perk_bis_off_3"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_ON_3"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Submissions: switch OFF.",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bis_off_4"
+     }
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_OFF_4"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Submissions: switch back ON.",
+    "condition": {
+     "u_has_effect": "perk_bis_off_4"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_ON_4"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Defense, counters and footwork: switch OFF.",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bis_off_5"
+     }
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_OFF_5"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Defense, counters and footwork: switch back ON.",
+    "condition": {
+     "u_has_effect": "perk_bis_off_5"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_ON_5"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Guards and stances: switch OFF.",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bis_off_6"
+     }
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_OFF_6"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Guards and stances: switch back ON.",
+    "condition": {
+     "u_has_effect": "perk_bis_off_6"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V66_BIS_ON_6"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SUB_ARM_BREAK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Arm Break"
+    },
+    "description": "Submission.  While you hold an enemy, you can wrench its arms until they break, one at a time.  Two breaks disable both arms.  Used from the Submissions option of the grapple menu.  The chance to break depends on how much control you built on its arms first.",
+    "flags": "MELEE_PERK_SUB_ARM_BREAK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SUB_LEG_BREAK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Leg Break"
+    },
+    "description": "Submission.  While you hold an enemy, you can twist its legs until they break, one at a time.  Two breaks leave it able only to drag itself.  Used from the Submissions option of the grapple menu.  The chance to break depends on how much control you built on its legs first.",
+    "flags": "MELEE_PERK_SUB_LEG_BREAK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SUB_CHOKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Choke Hold"
+    },
+    "description": "Submission.  While you hold an enemy, you can choke it.  Against survivors it weakens them more and more until they pass out.  Zombies do not need air, but the hold restricts most of their movements.  Keep waiting to keep the choke on.  The more control you built on its head first, the faster it weakens.",
+    "flags": "MELEE_PERK_SUB_CHOKE"
+  }
+]

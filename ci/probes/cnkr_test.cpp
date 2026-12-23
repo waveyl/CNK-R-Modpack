@@ -30,7 +30,9 @@
 #include "options_helpers.h"
 #include "player_helpers.h"
 #include "profession.h"
+#include "skill.h"
 #include "talker.h"
+#include "talker_topic.h"
 #include "type_id.h"
 #include "worldfactory.h"
 
@@ -72,6 +74,127 @@ TEST_CASE( "cnkr_profession_loadouts", "[cnkr]" )
             for( const item &it : prof.items( male, traits ) ) {
                 REQUIRE_FALSE( it.is_null() );
             }
+        }
+    }
+}
+
+static void train_and_learn_strike( avatar &u )
+{
+    dialogue init( get_talker_for( u ), nullptr );
+    const effect_on_condition_id setup( "EOC_perk_ma_initialize" );
+    REQUIRE( setup.is_valid() );
+    REQUIRE( setup->activate( init ) );
+    REQUIRE( u.has_trait( trait_id( "perk_ma_perk_menu" ) ) );
+    REQUIRE( u.has_trait( trait_id( "perk_ma_mental_training" ) ) );
+
+    // Each of these skills above level 3 contributes 3% according to Help.
+    for( const char *skill : { "cutting", "bashing", "stabbing" } ) {
+        u.set_skill_level( skill_id( skill ), 4 );
+    }
+    const std::string training = "TALK_MA_TRAINING_DURATION";
+    dialogue train( get_talker_for( u ), get_talker_for( std::vector<std::string>{ training } ) );
+    train.add_topic( training );
+    train.gen_responses( train.topic_stack.back() );
+    const auto half_hour = std::find_if( train.responses.begin(), train.responses.end(),
+    []( const talk_response &choice ) {
+        return choice.truetext.translated().find( "30" ) != std::string::npos;
+    } );
+    REQUIRE( half_hour != train.responses.end() );
+    half_hour->success.apply( train );
+    REQUIRE( u.activity );
+    REQUIRE( process_activity_bounded( u, 3600, 7200 ) );
+    CHECK( u.get_value( "exp_bonus" ).dbl() == Approx( 0.09 ) );
+    REQUIRE( u.get_value( "num_ma_perks" ).dbl() == 1 );
+
+    // Follow the menu through selection and confirmation in either language.
+    const std::string strikes = "TALK_MA_PERK_MENU_STRIKING";
+    dialogue menu( get_talker_for( u ), get_talker_for( std::vector<std::string>{ strikes } ) );
+    menu.add_topic( strikes );
+    menu.gen_responses( menu.topic_stack.back() );
+    REQUIRE_FALSE( menu.responses.empty() );
+    menu.add_topic( menu.responses.front().success.apply( menu ) );
+    REQUIRE( menu.topic_stack.back().id == "TALK_MA_PERK_MENU_SELECT" );
+    const trait_id perk( menu.get_value( "trait_id" ).str() );
+    REQUIRE( perk.is_valid() );
+    REQUIRE_FALSE( u.has_trait( perk ) );
+    REQUIRE_FALSE( menu.dynamic_line( menu.topic_stack.back() ).empty() );
+    menu.gen_responses( menu.topic_stack.back() );
+    REQUIRE_FALSE( menu.responses.empty() );
+    REQUIRE( menu.responses.front().success.apply( menu ).id == "TALK_MA_PERK_MENU_MAIN" );
+    CHECK( u.has_trait( perk ) );
+    CHECK( u.get_value( "num_ma_perks" ).dbl() == 0 );
+}
+
+TEST_CASE( "cnkr_perk_melee_system_northen_raider", "[cnkr]" )
+{
+    clear_avatar();
+    clear_map_without_vision();
+    avatar &u = get_avatar();
+    SECTION( "Earn a point from mental training and learn a strike" ) {
+        train_and_learn_strike( u );
+    }
+    SECTION( "Apply character traits to mental training" ) {
+        const effect_on_condition_id finish( "EOC_MA_TRAINING_END" );
+        REQUIRE( finish.is_valid() );
+        dialogue train( get_talker_for( u ), nullptr );
+        // Smart also raises intelligence, which has its own bonus above 8.
+        const auto training_rate = [&]() {
+            REQUIRE( finish->activate( train ) );
+            return u.get_value( "ma_training_bonus" ).dbl() - 0.04 * std::max( 0, u.get_int() - 8 );
+        };
+        const double base = training_rate();
+        const auto check_trait = [&]( const char *name, double bonus ) {
+            CAPTURE( name );
+            const trait_id trait( name );
+            REQUIRE( trait.is_valid() );
+            u.set_mutation( trait );
+            REQUIRE( u.has_trait( trait ) );
+            CHECK( training_rate() - base == Approx( bonus ) );
+            u.unset_mutation( trait );
+        };
+        check_trait( "FASTLEARNER", 0.20 );
+        check_trait( "INT_UP", 0.10 );
+
+        // With no other modifiers, a half hour falls short of the first point.
+        u.set_value( "ma_training_duration", 30 );
+        check_trait( "FORGETFUL", -0.20 );
+        CHECK( u.get_value( "ma_training_progress" ).dbl() == Approx( 24.0 ) );
+        CHECK( u.get_value( "num_ma_perks" ).dbl() == 0 );
+    }
+    SECTION( "Resolve techniques that use the target's speed" ) {
+        monster &target = spawn_test_monster( "mon_zombie", u.pos_bub() + tripoint_rel_ms( 1, 0, 0 ) );
+        target.set_speed_base( 100 );
+        target.set_speed_bonus( 0 );
+        REQUIRE( target.get_speed() == 100 );
+        dialogue hit( get_talker_for( u ), get_talker_for( target ) );
+        const auto trigger = [&]( const char *id ) {
+            CAPTURE( id );
+            const effect_on_condition_id eoc( id );
+            REQUIRE( eoc.is_valid() );
+            REQUIRE( eoc->activate( hit ) );
+        };
+        SECTION( "Blanket strike" ) {
+            trigger( "EOC_V65_BLANKET_HIT" );
+            CHECK( target.get_effect_dur( efftype_id( "perk_blanketed" ) ) == 4_seconds );
+        }
+        SECTION( "Wrap a grabbed target" ) {
+            u.set_mutation( trait_id( "MELEE_PERK_BLANKET" ) );
+            item blanket( itype_id( "blanket" ), calendar::turn );
+            REQUIRE( u.wield( blanket ) );
+            trigger( "EOC_V65_TICK" );
+            REQUIRE( u.has_trait( trait_id( "MELEE_PERK_BLANKET_ACTIVE" ) ) );
+            target.add_effect( efftype_id( "perk_grabbed" ), 10_seconds );
+            trigger( "EOC_V65_BLANKET_WRAP" );
+            CHECK( target.get_effect_dur( efftype_id( "perk_blanketed" ) ) == 4_seconds );
+            u.remove_weapon();
+            trigger( "EOC_V65_TICK" );
+            CHECK_FALSE( u.has_trait( trait_id( "MELEE_PERK_BLANKET_ACTIVE" ) ) );
+        }
+        SECTION( "Spear and sword attacks" ) {
+            trigger( "EOC_V59_STAB_EYES" );
+            CHECK( u.has_effect( efftype_id( "perk_cd_sp_eyes" ) ) );
+            trigger( "EOC_V60_SW_DECAPITATION" );
+            CHECK( u.has_effect( efftype_id( "perk_cd_st_sw_decapitation" ) ) );
         }
     }
 }

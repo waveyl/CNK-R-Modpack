@@ -1,0 +1,479 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_OPORTUNIST_PUNCH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Opportunist Punch"
+    },
+    "description": "A quick punch thrown at a target lying on the ground.  Light to moderate damage, a small chance to stun it and a fair chance to keep it down.",
+    "flags": "MELEE_PERK_OPORTUNIST_PUNCH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HOOKS_TO_GROUND",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Hooks to the Ground"
+    },
+    "description": "A heavier version of the opportunist punch for targets on the ground.  Hits harder and is much better at keeping the target down.",
+    "flags": "MELEE_PERK_HOOKS_TO_GROUND"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_JUMP_PUNCH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Jump Punch"
+    },
+    "description": "You leap and punch in the same motion.  Low to moderate damage and a decent chance to stun for a turn or two.",
+    "flags": "MELEE_PERK_JUMP_PUNCH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPINNING_ELBOW",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spinning Elbow"
+    },
+    "description": "A dangerous spinning elbow.  Hits harder than a normal elbow, can open a light cut and very often stuns.  Needs a spin.",
+    "flags": "MELEE_PERK_SPINNING_ELBOW"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPINNING_BACKFIST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spinning Backfist"
+    },
+    "description": "An MMA-style spinning backfist.  Decent damage, stuns often and can drop the target.  Needs a spin.",
+    "flags": "MELEE_PERK_SPINNING_BACKFIST"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPINNING_HOOK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spinning Hook"
+    },
+    "description": "A hook with a devastating spin behind it.  Massive damage and a chance to knock the target down, but it tires you more than a normal hook.  Needs a spin.",
+    "flags": "MELEE_PERK_SPINNING_HOOK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GODEM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Godem"
+    },
+    "description": "A circular capoeira slap.  Almost no damage and a small chance to stun for one turn; meant to be combined with other blows.",
+    "flags": "MELEE_PERK_GODEM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_PALM_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Palm Strike"
+    },
+    "description": "A jab thrown with the palm.  A little less damage than a jab, but a chance that the blow ignores armor and hurts only the body part it lands on.",
+    "flags": "MELEE_PERK_PALM_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SIDE_PALM_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Side Palm Strike"
+    },
+    "description": "A palm strike thrown from the side.  A touch more damage than the palm strike, a low chance to stun or drop the target and a 30% chance to ignore armor.",
+    "flags": "MELEE_PERK_SIDE_PALM_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HOOK_PALM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Palm Hook"
+    },
+    "description": "A hook thrown with the palm.  Half the damage of a normal hook, but it throws the target off balance and drops them often, with a 40% chance to ignore armor.  A target that falls takes 1 to 4 impact damage.",
+    "flags": "MELEE_PERK_HOOK_PALM"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DIAGONAL_SLAP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Diagonal Slap"
+    },
+    "description": "A Russian hook thrown as a slap.  Does 40% less damage than the Russian hook, disorients and drops targets very often, takes 5 to 7 damage from the fall, and has a 40% chance to ignore armor.",
+    "flags": "MELEE_PERK_DIAGONAL_SLAP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ROUNDHOUSE_LOW",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Low Roundhouse"
+    },
+    "description": "A roundhouse into the legs that lands more with the ankle than the shin.  A bit more damage than a normal kick, a small chance to drop the target or interrupt its attack.",
+    "flags": "MELEE_PERK_ROUNDHOUSE_LOW"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ROUNDHOUSE_MED",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Middle Roundhouse"
+    },
+    "description": "A roundhouse aimed at the torso.  A small chance to throw the target off balance; good for combos.",
+    "flags": "MELEE_PERK_ROUNDHOUSE_MED"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ROUNDHOUSE_HIGH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "High Roundhouse"
+    },
+    "description": "A roundhouse to the head.  Fairly high damage, a medium chance to drop the target and a small to moderate chance to stun.",
+    "flags": "MELEE_PERK_ROUNDHOUSE_HIGH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPINNING_BACK_KICK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spinning Back Kick"
+    },
+    "description": "You spin and stomp backwards into the torso.  Medium to high damage that goes through armor, but the blow loses most of its force against armored targets (30%).  A small chance to hit an unprotected spot for full damage.  Needs a spin.",
+    "flags": "MELEE_PERK_SPINNING_BACK_KICK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPINNING_RH_LOW",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spinning Low Roundhouse"
+    },
+    "description": "A low roundhouse with a full spin behind it.  More damage than the low roundhouse, a small chance to cause bleeding, better odds to unbalance the target and to cancel its attack.  Needs a spin.",
+    "flags": "MELEE_PERK_SPINNING_RH_LOW"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPINNING_RH_MED",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spinning Middle Roundhouse"
+    },
+    "description": "A spinning roundhouse to the torso.  More damage than the middle roundhouse and a small chance to cancel an enemy action.  Ignores armor, but only 40% of the damage gets through against armored targets.  Needs a spin.",
+    "flags": "MELEE_PERK_SPINNING_RH_MED"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPINNING_RH_HIGH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spinning High Roundhouse"
+    },
+    "description": "A spinning roundhouse to the head.  More damage than the high roundhouse, a medium chance to stun or drop the target.  Ignores armor, but only 30% of the damage gets through against armored targets.  Needs a spin.",
+    "flags": "MELEE_PERK_SPINNING_RH_HIGH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPINNING_CRESCENT",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spinning Crescent Kick"
+    },
+    "description": "A spinning crescent kick, inside to outside.  Medium damage and a medium chance to stun.  Needs a spin.",
+    "flags": "MELEE_PERK_SPINNING_CRESCENT"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_JUMPING_HIGH_KICK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Jumping High Kick"
+    },
+    "description": "A leaping kick to the head.  Fairly high damage, a medium chance to stun and to drop the target.",
+    "flags": "MELEE_PERK_JUMPING_HIGH_KICK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_JUMPING_SPIN_BACK_KICK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Jumping Spinning Back Kick"
+    },
+    "description": "A leaping spinning back kick with far more force.  Only works on humanoids of similar or smaller size, and only hits the head (the torso if there is no head).  Medium to high damage, high stun chance, medium to high chance to drop the target.  Goes through armor at 70% of the damage, with a small chance to hit an unprotected spot for full damage.  Needs a spin.",
+    "flags": "MELEE_PERK_JUMPING_SPIN_BACK_KICK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_JUMPING_ROUNDHOUSE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Jumping Roundhouse Kick"
+    },
+    "description": "A leaping roundhouse that lands on the head or torso at random.  More damage than the high and middle roundhouses.  Low chance to land on an unprotected spot, ignoring armor completely.",
+    "flags": "MELEE_PERK_JUMPING_ROUNDHOUSE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_JUMPING_SPIN_RH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Jumping Spinning Roundhouse"
+    },
+    "description": "A leaping spinning roundhouse.  Hits harder than the jumping roundhouse, high chance to stun or drop the target, and a fallen target takes 1 to 3 damage from the impact.  Usually goes through armor at 70% damage, with a low chance to hit an unprotected spot for full damage.  Needs a spin.",
+    "flags": "MELEE_PERK_JUMPING_SPIN_RH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STOMP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stomp"
+    },
+    "description": "A stomp on a target lying down.  Low damage, a small chance to stun and a small to medium chance to keep the target down.  No recovery time.",
+    "flags": "MELEE_PERK_STOMP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BRUTAL_STOMP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Brutal Stomp"
+    },
+    "description": "A brutal stomp on the head of a fallen target.  High to massive damage, a medium to low chance to keep the target down, a medium chance to stun and a low chance to burst the skull in one blow.",
+    "flags": "MELEE_PERK_BRUTAL_STOMP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_FOOTBALL_KICK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Football Kick"
+    },
+    "description": "A soccer-style kick at a fallen target, only while you are on the move.  Moderate to low damage, a medium chance to send the target flying one tile back and a small chance to stun.",
+    "flags": "MELEE_PERK_FOOTBALL_KICK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GROUND_AND_POUND",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Ground and Pound"
+    },
+    "description": "You can strike your enemy while on the ground, as long as you are holding it down with you.  This is the basic ground punch.  (Press Tab to hold on.)\nUse it from the grapple menu: Ground fighting: strikes, while you are on the ground holding someone.\nPassing your turn while you are on the ground holding someone throws one of your ground strikes at random.",
+    "flags": "MELEE_PERK_GROUND_AND_POUND"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BACK_HAND_STRIKES",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Back Hand Strikes"
+    },
+    "description": "Backhanded blows that suit ground and pound well, without giving up much accuracy.  Low to medium damage.\nUse it from the grapple menu: Ground fighting: strikes, while you are on the ground holding someone.\nPassing your turn while you are on the ground holding someone throws one of your ground strikes at random.",
+    "flags": "MELEE_PERK_BACK_HAND_STRIKES"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ELBOW_VERTICAL",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Vertical Elbow Strikes"
+    },
+    "description": "Elbows dropped straight down on the enemy.  Medium to high damage, with a chance to open light cuts.\nUse it from the grapple menu: Ground fighting: strikes, while you are on the ground holding someone.\nPassing your turn while you are on the ground holding someone throws one of your ground strikes at random.",
+    "flags": "MELEE_PERK_ELBOW_VERTICAL"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_POUND_HOOKS",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Pound Hooks"
+    },
+    "description": "Hooks thrown while you are holding a fallen enemy.  Medium to high damage, a slight chance to stun and a medium to low chance to keep the enemy down.\nUse it from the grapple menu: Ground fighting: strikes, while you are on the ground holding someone.\nPassing your turn while you are on the ground holding someone throws one of your ground strikes at random.",
+    "flags": "MELEE_PERK_POUND_HOOKS"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ELBOW_DIAGONAL",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Diagonal Elbow Strikes"
+    },
+    "description": "Much more powerful elbows.  Medium-high to high damage, nastier cuts, a high chance to stun for 1 to 2 turns, a rare chance to knock a target out, and a small chance to hit where there is no armor, ignoring it.\nUse it from the grapple menu: Ground fighting: strikes, while you are on the ground holding someone.\nPassing your turn while you are on the ground holding someone throws one of your ground strikes at random.",
+    "flags": "MELEE_PERK_ELBOW_DIAGONAL"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BREAK_GRAB_BASIC",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Basic Grab Break"
+    },
+    "description": "Helps you break out of a hold more easily, though your lack of training keeps it from working miracles.",
+    "flags": "MELEE_PERK_BREAK_GRAB_BASIC"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_KICK_GET_AWAY",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Kick Get Away"
+    },
+    "description": "When you are down and someone holds you, you kick yourself away from them, making it easier to break the grip.",
+    "flags": "MELEE_PERK_KICK_GET_AWAY"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HAND_WORK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Hand Work"
+    },
+    "description": "Using grips and your hands to push away from the enemy while you are down, making it easier to break the hold.  Only used while you are holding the enemy and moving away.",
+    "flags": "MELEE_PERK_HAND_WORK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_QUICK_HANDS",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Quick Hands"
+    },
+    "description": "You try to tear loose even without gripping the target, with a small chance of breaking the hold the instant you are grabbed.  Only while down and held.",
+    "flags": "MELEE_PERK_QUICK_HANDS"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BASIC_FEINT",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Basic Feint"
+    },
+    "description": "A simple pretend attack.  Works on ferals and aware NPCs, barely costs stamina and is not very effective, but it lowers the opponent's defense a little and helps your next blow land.",
+    "flags": "MELEE_PERK_BASIC_FEINT"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPIN_1",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spin Technique"
+    },
+    "description": "You are learning to spin into your blows.  You can now use certain spinning attacks.  While you are spinning there is a chance each turn that a spin technique is available.",
+    "flags": "MELEE_PERK_SPIN_1"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPIN_2",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spin Technique 2"
+    },
+    "description": "You are getting the hang of spinning.  Spinning attacks do +1 damage, +1% critical chance and are a little more accurate.",
+    "flags": "MELEE_PERK_SPIN_2"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPIN_3",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spin Technique 3"
+    },
+    "description": "You can pull off even more complex blows, and normal strikes sometimes turn into a spin: Random Spin, +2 damage and +3% critical chance (4 turn cooldown).  Critical chance of spinning attacks rises by another 1%.",
+    "flags": "MELEE_PERK_SPIN_3"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPIN_ENJOYER",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spin Enjoyer"
+    },
+    "description": "You spin whenever you can: spins come up more often.  Spin damage +1, critical chance +3%, accuracy of spinning blows noticeably higher.",
+    "flags": "MELEE_PERK_SPIN_ENJOYER"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CLINCH_BASIC",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Basic Clinch"
+    },
+    "description": "While you are holding someone and standing, you get a small bonus to defense and to accuracy.",
+    "flags": "MELEE_PERK_CLINCH_BASIC"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_FORCED_CLINCH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Forced Defensive Clinch"
+    },
+    "description": "If someone grabs you while you are standing and you are not holding them, you drop into a forced clinch: a very small bonus to hit and to defend, and the enemy misses you a little more.",
+    "flags": "MELEE_PERK_FORCED_CLINCH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_WEAPON_GUARD",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Weapon Basic Guard"
+    },
+    "description": "You use your weapon as both shield and sword.  Blunt weapons block a bit better; cutting weapons hurt the attacker for 1 to 2 damage when they block and can cause light bleeding.  Very small defense bonus.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_WEAPON_GUARD",
+    "enchantments": [
+      "melee_perk_ench_guard_weapon"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SPIN_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spin Active"
+    },
+    "description": "Hidden.  Internal state.",
+    "flags": "MELEE_PERK_SPIN_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_RANDOM_SPIN_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Random Spin Active"
+    },
+    "description": "Hidden.  Internal state.",
+    "flags": "MELEE_PERK_RANDOM_SPIN_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CLINCH_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Clinch Active"
+    },
+    "description": "Hidden.  Internal state.",
+    "flags": "MELEE_PERK_CLINCH_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_FORCED_CLINCH_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Forced Clinch Active"
+    },
+    "description": "Hidden.  Internal state.",
+    "flags": "MELEE_PERK_FORCED_CLINCH_ACTIVE",
+    "player_display": false
+  }
+]

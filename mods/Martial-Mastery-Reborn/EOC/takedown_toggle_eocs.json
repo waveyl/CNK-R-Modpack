@@ -1,0 +1,140 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_TAKEDOWNS",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_takedowns_off"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You stop going for takedowns."
+      },
+      {
+        "u_add_effect": "perk_takedowns_off",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You go for takedowns again."
+      },
+      {
+        "u_lose_effect": "perk_takedowns_off"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TAKEDOWN_TOGGLE_GRANT",
+    "condition": {
+      "and": [
+        {
+          "or": [
+            {
+              "u_has_trait": "MELEE_PERK_BODY_LOCK_OUTSIDE_TRIP"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_BODY_LOCK_SLAM"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_BODY_SLAM"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_COUNTER_SUPLEX"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DE_ASHI_HARAI"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_DE_ASHI_HARAI"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_EAST_TEST"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_TEST"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_EOC_NORTH_WEST_TEST"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_EOC_TILE_TEST"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_KIBISU_GAESHI"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_OSOTO_GARI"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_O_GOSHI"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_REAR_THROW_TEST"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DIRECTIONAL_SEOI_NAGE"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_DOUBLE_ANKLE_PULL"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GERMAN_SUPLEX"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_IMPROVISED_SLAM"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_IMPROVISED_SUPLEX"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_IMPROVISED_TAKEDOWN"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_KOSOTO_GARI"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_KOUCHI_GAKE"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_NECK_WAIST_SLAM"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_ONE_HAND_NECK_SLAM"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_OSOTO_GARI"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_OSOTO_OTOSHI"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_PULL_SLAM"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_QUICK_THIGH_TRIP"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_SKULL_CRUSHING_GRIP"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_TWO_HAND_NECK_SLAM"
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_trait": "perk_ma_takedown_toggle"
+          }
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_trait": "perk_ma_takedown_toggle"
+      }
+    ]
+  }
+]

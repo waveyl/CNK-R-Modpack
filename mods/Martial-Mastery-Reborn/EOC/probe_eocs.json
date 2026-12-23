@@ -1,0 +1,36 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_PROBE_MON",
+    "//": "alpha = you.  probe_mon_g = 1 when a monster you are holding stands next to you.  The NPC lookup by tile is then skipped, since the target is not an NPC.",
+    "effect": [
+      {
+        "math": [
+          "probe_mon_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_probe_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "math": [
+                  "probe_mon_g",
+                  "=",
+                  "1"
+                ]
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      }
+    ]
+  }
+]

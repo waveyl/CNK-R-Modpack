@@ -1,0 +1,958 @@
+[
+  {
+    "type": "technique",
+    "id": "tec_perk_front_kick",
+    "name": "Front Kick",
+    "messages": [
+      "You snap a front kick into %s",
+      "<npcname> snaps a front kick into %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_FRONT_KICK"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 25,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_front_kick"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 250"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a few turns. * Needs stamina to throw. * Does not work on a downed target. * Not usable with Spear and Shield. * Kick; a low-stamina blow. Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.4
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.7
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_sole"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_FRONT_KICK",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A simple front kick. Not much damage, but it can throw off the opponent's balance and spoil their next attack.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 20,
+        "duration": 20,
+        "on_damage": true
+      },
+      {
+        "id": "perk_foe_unsteady",
+        "chance": 60,
+        "duration": 2,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_queixada",
+    "name": "Queixada",
+    "messages": [
+      "You whip a queixada across %s's head",
+      "<npcname> whips a queixada across %s's head"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_QUEIXADA"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_queixada"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 350"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a few turns. * Needs stamina to throw. * Does not work on a downed target. * Costs less stamina with momentum stacks. * Capoeira: flows with the Gingada guard.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.6
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.9
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_sole"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_QUEIXADA",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A capoeira kick: an inside-to-outside half spin that comes back with extra force. Good at disorienting, with a small chance to drop the target.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 35,
+        "duration": 30,
+        "on_damage": true
+      },
+      {
+        "id": "downed",
+        "chance": 8,
+        "duration": 2,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_armada",
+    "name": "Armada",
+    "messages": [
+      "You spin an armada into %s",
+      "<npcname> spins an armada into %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_ARMADA"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_armada"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 450"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a few turns. * Needs stamina to throw. * Does not work on a downed target. * Costs less stamina with momentum stacks. * Capoeira: flows with the Gingada guard.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.9
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.0
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_sole"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_ARMADA",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A capoeira spin kick thrown from the outside. Efficient in combos: momentum stacks make it cost less stamina.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 40,
+        "duration": 30,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_meia_lua",
+    "name": "Meia-Lua de Compasso",
+    "messages": [
+      "You swing a meia-lua de compasso into %s",
+      "<npcname> swings a meia-lua de compasso into %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_MEIA_LUA"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 18,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_meia_lua"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 550"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a while. * Needs stamina to throw. * Does not work on a downed target. * Costs less stamina with momentum stacks. * Capoeira: flows with the Gingada guard.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.1
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.1
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_sole"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_MEIA_LUA",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "An armada with a hand on the ground for extra inertia, so the spin hits harder. Best in combos: momentum stacks cut its stamina cost.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 45,
+        "duration": 30,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_martelo",
+    "name": "Martelo",
+    "messages": [
+      "You drive a martelo into %s's head",
+      "<npcname> drives a martelo into %s's head"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_MARTELO"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_martelo"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 400"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a few turns. * Needs stamina to throw. * Does not work on a downed target. * Costs less stamina with momentum stacks. * Capoeira: flows with the Gingada guard.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.7
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.95
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_sole"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_MARTELO",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A diagonal capoeira kick aimed at the head, using the swing of your base foot to hit a little harder than a front kick. Cheaper with momentum.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 30,
+        "duration": 30,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_cartwheel",
+    "name": "Cartwheel Kick",
+    "messages": [
+      "You come down on %s with a cartwheel kick",
+      "<npcname> comes down on %s with a cartwheel kick"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_CARTWHEEL"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 15,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_cartwheel"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 600"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a while. * Needs a lot of stamina. * Does not work on a downed target. * Costs 25% more stamina without momentum, less with it.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.1
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_sole"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_CARTWHEEL",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A kick thrown with the inertia of movement, one hand on the ground, flying down diagonally at the head. Hits well, but costs more stamina unless you have momentum.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 40,
+        "duration": 40,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_cross",
+    "name": "Cross",
+    "messages": [
+      "You drive a cross into %s",
+      "<npcname> drives a cross into %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_CROSS"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 5,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_val('stamina') > 200"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_fast"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs stamina to throw. * Does not work on a downed target. * Strike. Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.7
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.0
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_CROSS",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A rear-hand punch with a little hip and leg behind it. Stronger than the jab and barely more tiring, with a small chance to stun.",
+    "tech_effects": [
+      {
+        "id": "stunned",
+        "chance": 6,
+        "duration": 1,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_hammerfist",
+    "name": "Hammer Fist",
+    "messages": [
+      "You bring a hammer fist down on %s",
+      "<npcname> brings a hammer fist down on %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_HAMMERFIST"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 5,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_val('stamina') > 220"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs stamina to throw. * Does not work on a downed target. * Strike. Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.5
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.85
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_HAMMERFIST",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "An unorthodox, unexpected punch that lands badly: medium-low, variable damage, with a low to moderate chance to stun.",
+    "tech_effects": [
+      {
+        "id": "stunned",
+        "chance": 18,
+        "duration": 1,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_teep",
+    "name": "Teep",
+    "messages": [
+      "You teep %s in the face and drive them back",
+      "<npcname> teeps %s in the face and drives them back"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_TEEP"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 15,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_teep"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 350"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a few turns. * Needs stamina to throw. * Does not work on a downed target. * Knocks back 1 to 3 tiles. * Not usable with Spear and Shield.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.6
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.8
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_sole"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_TEEP",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A front kick meant to shove the opponent away, straight into the face. Can stun lightly, drop them, and push them back 1 to 3 tiles depending on your strength, weight and height.",
+    "tech_effects": [
+      {
+        "id": "stunned",
+        "chance": 20,
+        "duration": 1,
+        "on_damage": true
+      },
+      {
+        "id": "downed",
+        "chance": 12,
+        "duration": 2,
+        "on_damage": true
+      }
+    ],
+    "knockback_dist": 1,
+    "knockback_spread": 2
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_range_punch",
+    "name": "Range Punch",
+    "messages": [
+      "You throw a range punch at %s",
+      "<npcname> throws a range punch at %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_RANGE_PUNCH"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 12,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_range_punch"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 240"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a few turns. * Needs stamina to throw. * Does not work on a downed target. * Pushes back 1 tile, rarely 2.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.5
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.9
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_RANGE_PUNCH",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A punch thrown to keep the opponent from getting close, like a cross with less technique: low to medium damage, small chance to daze, pushes them back one tile (rarely two).",
+    "tech_effects": [
+      {
+        "id": "stunned",
+        "chance": 8,
+        "duration": 1,
+        "on_damage": true
+      }
+    ],
+    "knockback_dist": 1,
+    "knockback_spread": 1
+  }
+]

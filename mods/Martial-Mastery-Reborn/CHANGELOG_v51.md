@@ -1,0 +1,6 @@
+- v51: novo lote de técnicas de arma corpo a corpo (14 perks, 13 técnicas + 1 passivo), menu "Melee Weapons: General Techniques" e "Melee Weapons: By Weapon Type" (2H, 1H, facas, lanças, bastões, armas de haste, incomuns).
+- Gerais (qualquer arma de corpo a corpo): Power Strike, Quick Strike, Pommel Strike, Pommel Grab Break, Disarming Strike, Defensive Strike, Leg Strike, Head Strike, Weak Point Strike, Prepared Strike, Improvised Basic Block (passivo).
+- Específicas: Deep Thrust e Twist Inside (facas e armas perfurantes), Base Shove (bastões, lanças e armas de haste).
+- Novos arquivos: PERKS/weapon_perks.json, techniques/weapon_techniques.json, EOC/weapon_eocs.json, weapon_effects.json, enchantments_weapons.json, menu_weapons.json.
+- Alterados: martial_arts.json (13 técnicas na lista do style_none), menu.json (2 entradas no menu principal), grapple_eocs.json (seleção de alvo do agarre agora só no mesmo nível de altura), duelist_eocs.json (removido turn_cost 0.05 inválido).
+- v52: EOC_PERK_GRAB_TILE e EOC_PERK_SURPRISE_TILE protegidos com has_beta (evita 'invalid beta talker' ao mover a mira em tile vazio).

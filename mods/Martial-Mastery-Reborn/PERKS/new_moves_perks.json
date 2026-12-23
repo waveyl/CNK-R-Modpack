@@ -1,0 +1,196 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_FRONT_KICK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Front Kick"
+    },
+    "description": "A simple front kick. Not much damage, but it can throw off the opponent's balance and make their next attack less accurate.",
+    "flags": "MELEE_PERK_FRONT_KICK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_QUEIXADA",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Queixada"
+    },
+    "description": "A capoeira kick: an inside-to-outside half spin that comes back with extra force. Disorients, with a small chance to drop the target. Cheaper with momentum.",
+    "flags": "MELEE_PERK_QUEIXADA"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ARMADA",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Armada"
+    },
+    "description": "A capoeira spin kick thrown from the outside. Efficient in combos: momentum stacks make it cost less stamina.",
+    "flags": "MELEE_PERK_ARMADA"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_MEIA_LUA",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Meia-Lua de Compasso"
+    },
+    "description": "An armada with a hand on the ground for extra inertia, so the spin hits harder. Best in combos: momentum stacks cut its stamina cost.",
+    "flags": "MELEE_PERK_MEIA_LUA"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_MARTELO",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Martelo"
+    },
+    "description": "A diagonal capoeira kick aimed at the head, using the swing of your base foot to hit a little harder than a front kick. Cheaper with momentum.",
+    "flags": "MELEE_PERK_MARTELO"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CARTWHEEL",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Cartwheel Kick"
+    },
+    "description": "A kick thrown with the inertia of movement, one hand on the ground, flying down diagonally at the head. Hits well, but costs more stamina unless you have momentum.",
+    "flags": "MELEE_PERK_CARTWHEEL"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CROSS",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Cross"
+    },
+    "description": "A rear-hand punch with a little hip and leg behind it. Stronger than the jab and barely more tiring, with a small chance to stun.",
+    "flags": "MELEE_PERK_CROSS"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HAMMERFIST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Hammer Fist"
+    },
+    "description": "An unorthodox, unexpected punch that lands badly: medium-low, variable damage, with a low to moderate chance to stun.",
+    "flags": "MELEE_PERK_HAMMERFIST"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_TEEP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Teep"
+    },
+    "description": "A front kick meant to shove the opponent away, straight into the face. Can stun lightly, drop them, and push them back 1 to 3 tiles.",
+    "flags": "MELEE_PERK_TEEP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_RANGE_PUNCH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Range Punch"
+    },
+    "description": "A punch thrown to keep the opponent from getting close. Low to medium damage, small chance to daze, pushes them back one tile (rarely two).",
+    "flags": "MELEE_PERK_RANGE_PUNCH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_GINGADA",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Gingada"
+    },
+    "description": "A fluid capoeira guard built on constant lateral movement. Easier to dodge, capoeira kicks flow, and landing blows builds rhythm. But you start cold (first strike less accurate), hits can stagger you, and without rhythm the bonuses fade. Non-capoeira kicks benefit half as much.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_GINGADA",
+    "enchantments": [
+      "melee_perk_ench_guard_gingada",
+      "melee_perk_ench_gingada_rhythm",
+      "melee_perk_ench_gingada_rhythm_speed"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_GRAPPLER",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Grappler Guard"
+    },
+    "description": "A slightly low stance with hands a little low, the guard of someone who grapples. Easier to block and to grapple, but kicks are awkward: each one you throw leaves you unable to kick again for 1 to 3 turns.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_GRAPPLER",
+    "enchantments": [
+      "melee_perk_ench_guard_grappler"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_DAMBE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spear and Shield"
+    },
+    "description": "The dambe guard: one arm is the shield, the other the spear. You cannot kick, but blocking and hand strikes are excellent. Rarely, your spear hand needs a beat to reset.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_DAMBE",
+    "enchantments": [
+      "melee_perk_ench_guard_dambe"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ARMED_GRAPPLING",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Armed Grappling"
+    },
+    "description": "You can grapple while holding a one-handed weapon or item without losing grip strength. Without this, grappling with something in your hand makes everything about the grip 30% less effective.",
+    "flags": "MELEE_PERK_ARMED_GRAPPLING"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ARMED_GRAPPLING_2H",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Armed Grappling (Two-Handed)"
+    },
+    "description": "You can grapple while holding a two-handed weapon or item without losing grip strength. Without this, grappling with a two-handed item makes everything about the grip 60% less effective.",
+    "flags": "MELEE_PERK_ARMED_GRAPPLING_2H"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GINGADA_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Gingada Active"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_GINGADA_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GINGADA_COLD_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Gingada Cold Active"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_GINGADA_COLD_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DAMBE_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Spear and Shield Active"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_DAMBE_ACTIVE",
+    "player_display": false
+  }
+]

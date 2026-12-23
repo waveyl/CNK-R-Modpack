@@ -1,0 +1,3219 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_open_ma_grapple_menu",
+    "effect": [
+      {
+        "open_dialogue": {
+          "topic": "TALK_MA_GRAPPLE_MENU"
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GRAB_START",
+    "effect": [
+      {
+        "u_choose_adjacent_highlight": {
+          "context_val": "grab_loc"
+        },
+        "allow_vertical": false,
+        "message": "Select the tile of the creature to grab"
+      },
+      {
+        "if": {
+          "math": [
+            "has_var(_grab_loc)"
+          ]
+        },
+        "then": [
+          {
+            "run_eocs": "EOC_PERK_GRAB_TILE",
+            "beta_loc": {
+              "context_val": "grab_loc"
+            },
+            "false_eocs": {
+              "id": "_EOC_grab_tile_nobody",
+              "effect": [
+                {
+                  "u_message": "There is nobody on that tile to grab."
+                }
+              ]
+            }
+          }
+        ],
+        "else": [
+          {
+            "u_message": "Canceled."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GRAB_TILE",
+    "//": "alpha = you, beta = creature on the chosen tile.  Not hostile NPCs and friendly creatures ask for confirmation first; a confirmed grab on a not hostile NPC seizes them and makes them hostile.",
+    "effect": [
+      {
+        "if": "has_beta",
+        "then": [
+          {
+            "if": "npc_is_avatar",
+            "then": [
+              {
+                "u_message": "You cannot grab yourself."
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "npct_is_npc_g",
+                  "=",
+                  "0"
+                ]
+              },
+              {
+                "if": "npc_is_npc",
+                "then": [
+                  {
+                    "math": [
+                      "npct_is_npc_g",
+                      "=",
+                      "1"
+                    ]
+                  },
+                  {
+                    "npc_set_talker": {
+                      "global_val": "npct_id"
+                    }
+                  }
+                ]
+              },
+              {
+                "npc_location_variable": {
+                  "global_val": "npct_loc"
+                }
+              },
+              {
+                "if": {
+                  "npc_has_effect": "perk_grabbed"
+                },
+                "then": [
+                  {
+                    "u_message": "You already have a firm grip on them."
+                  }
+                ],
+                "else": [
+                  {
+                    "math": [
+                      "_gt_go = 1"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "_gt_sup = 0"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "and": [
+                        "npc_is_npc",
+                        {
+                          "not": "npc_hostile"
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "u_query": "This person is not hostile.  If you grab them they will notice and turn hostile.  Do you really want to grab them?",
+                          "default": false
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "_gt_sup = 1"
+                            ]
+                          }
+                        ],
+                        "else": [
+                          {
+                            "math": [
+                              "_gt_go = 0"
+                            ]
+                          },
+                          {
+                            "u_message": "You decide not to grab them."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "and": [
+                        "npc_is_monster",
+                        {
+                          "math": [
+                            "n_val('friendly') != 0"
+                          ]
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "u_query": "This creature is friendly to you.  Do you really want to grab it?",
+                          "default": false
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "_gt_go = 1"
+                            ]
+                          }
+                        ],
+                        "else": [
+                          {
+                            "math": [
+                              "_gt_go = 0"
+                            ]
+                          },
+                          {
+                            "u_message": "You decide not to grab it."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "_gt_go == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "math": [
+                            "_gt_sup == 1"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "u_lose_effect": "perk_hold_head"
+                          },
+                          {
+                            "u_lose_effect": "perk_hold_arms"
+                          },
+                          {
+                            "u_lose_effect": "perk_hold_legs"
+                          },
+                          {
+                            "u_lose_effect": "perk_hold_torso"
+                          },
+                          {
+                            "u_lose_effect": "perk_hold_pin"
+                          },
+                          {
+                            "u_lose_effect": "perk_behind"
+                          },
+                          {
+                            "u_lose_effect": "perk_turning"
+                          },
+                          {
+                            "npc_add_effect": "perk_grabbed",
+                            "duration": "6 seconds"
+                          },
+                          {
+                            "npc_add_effect": "grabbed",
+                            "duration": "6 seconds"
+                          },
+                          {
+                            "u_add_effect": "grabbing",
+                            "duration": "6 seconds"
+                          },
+                          {
+                            "u_add_effect": "perk_holding",
+                            "duration": "6 seconds"
+                          },
+                          "hostile",
+                          {
+                            "u_message": "You seize them by surprise!  They are not happy about it.",
+                            "type": "bad"
+                          }
+                        ],
+                        "else": [
+                          {
+                            "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+                          },
+                          {
+                            "if": {
+                              "math": [
+                                "rand(99) < grab_eff_g"
+                              ]
+                            },
+                            "then": [
+                              {
+                                "u_lose_effect": "perk_hold_head"
+                              },
+                              {
+                                "u_lose_effect": "perk_hold_arms"
+                              },
+                              {
+                                "u_lose_effect": "perk_hold_legs"
+                              },
+                              {
+                                "u_lose_effect": "perk_hold_torso"
+                              },
+                              {
+                                "u_lose_effect": "perk_hold_pin"
+                              },
+                              {
+                                "u_lose_effect": "perk_behind"
+                              },
+                              {
+                                "u_lose_effect": "perk_turning"
+                              },
+                              {
+                                "npc_add_effect": "perk_grabbed",
+                                "duration": "6 seconds"
+                              },
+                              {
+                                "npc_add_effect": "grabbed",
+                                "duration": "6 seconds"
+                              },
+                              {
+                                "u_add_effect": "grabbing",
+                                "duration": "6 seconds"
+                              },
+                              {
+                                "u_add_effect": "perk_holding",
+                                "duration": "6 seconds"
+                              },
+                              {
+                                "u_message": "You grab hold of the enemy.",
+                                "type": "good"
+                              },
+                              {
+                                "if": {
+                                  "math": [
+                                    "grab_eff_g < 100"
+                                  ]
+                                },
+                                "then": [
+                                  {
+                                    "u_message": "Your hands are not free: your grip is weaker.",
+                                    "type": "bad"
+                                  }
+                                ]
+                              }
+                            ],
+                            "else": [
+                              {
+                                "u_message": "You fumble the grab: what you are holding gets in the way.",
+                                "type": "bad"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "u_message": "There is nobody on that tile to grab."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GRAB_RELEASE",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_grab_release_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "u_lose_effect": "perk_grabbed"
+              },
+              {
+                "u_lose_effect": "grabbed"
+              },
+              {
+                "u_lose_effect": "perk_held_down"
+              },
+              {
+                "u_lose_effect": "perk_choked"
+              },
+              {
+                "u_lose_effect": "perk_choked_mon"
+              },
+              {
+                "u_lose_effect": "perk_immob"
+              },
+              {
+                "u_lose_effect": "perk_ctrl_head"
+              },
+              {
+                "u_lose_effect": "perk_ctrl_arms"
+              },
+              {
+                "u_lose_effect": "perk_ctrl_legs"
+              },
+              {
+                "u_lose_effect": "perk_ctrl_torso"
+              },
+              {
+                "u_lose_effect": "perk_choke_ko"
+              },
+              {
+                "u_lose_effect": "perk_head_exposed"
+              }
+            ]
+          }
+        ],
+        "monster_range": 3
+      },
+      {
+        "if": {
+          "math": [
+            "probe_mon_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_13",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "u_lose_effect": "grabbing"
+      },
+      {
+        "u_lose_effect": "perk_holding"
+      },
+      {
+        "u_lose_effect": "perk_choking"
+      },
+      {
+        "u_lose_effect": "perk_hold_head"
+      },
+      {
+        "u_lose_effect": "perk_hold_arms"
+      },
+      {
+        "u_lose_effect": "perk_hold_legs"
+      },
+      {
+        "u_lose_effect": "perk_hold_torso"
+      },
+      {
+        "u_lose_effect": "perk_hold_pin"
+      },
+      {
+        "u_lose_effect": "perk_ground_fight"
+      },
+      {
+        "u_lose_effect": "perk_crouch_hold"
+      },
+      {
+        "u_message": "You let go."
+      },
+      {
+        "math": [
+          "npct_is_npc_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "run_eocs": "EOC_PERK_CTRL_HIT_UPDATE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GRAPPLE_ON_PAUSE",
+    "condition": {
+      "u_has_trait": "MELEE_PERK_GRAPPLE_BASIC"
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "math": [
+          "grab_ctrl_ok_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_immob_ok_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_part_g",
+          "=",
+          "u_grapple_part"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_crouch_hold"
+        },
+        "then": [
+          {
+            "math": [
+              "grab_crouch_bonus_g",
+              "=",
+              "1"
+            ]
+          }
+        ],
+        "else": [
+          {
+            "math": [
+              "grab_crouch_bonus_g",
+              "=",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "math": [
+          "grab_active_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_ev_kind_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_ev_lvl_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+            },
+            {
+              "not": {
+                "u_has_effect": "perk_ctrl_attempts_off"
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "grab_ctrl_ok_g",
+              "=",
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_trait": "MELEE_PERK_GRAPPLE_IMMOBILIZE"
+            },
+            {
+              "not": {
+                "u_has_effect": "perk_immob_attempts_off"
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "grab_immob_ok_g",
+              "=",
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+      },
+      {
+        "if": {
+          "math": [
+            "rand(99) >= grab_eff_g"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "grab_ctrl_ok_g",
+              "=",
+              "0"
+            ]
+          },
+          {
+            "math": [
+              "grab_immob_ok_g",
+              "=",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_grapple_pause_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "u_add_effect": "perk_grabbed",
+                "duration": "6 seconds"
+              },
+              {
+                "u_add_effect": "grabbed",
+                "duration": "6 seconds"
+              },
+              {
+                "math": [
+                  "grab_active_g",
+                  "=",
+                  "1"
+                ]
+              },
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "grab_immob_ok_g == 1"
+                      ]
+                    },
+                    {
+                      "or": [
+                        {
+                          "math": [
+                            "grab_ctrl_ok_g == 0"
+                          ]
+                        },
+                        {
+                          "x_in_y_chance": {
+                            "x": 50,
+                            "y": 100
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_lvl",
+                      "=",
+                      "min(u_effect_intensity('perk_immob') + 1 + grab_crouch_bonus_g, 5)"
+                    ]
+                  },
+                  {
+                    "u_lose_effect": "perk_immob"
+                  },
+                  {
+                    "u_add_effect": "perk_immob",
+                    "duration": "12 seconds",
+                    "intensity": {
+                      "math": [
+                        "_lvl"
+                      ]
+                    }
+                  },
+                  {
+                    "math": [
+                      "grab_ev_kind_g",
+                      "=",
+                      "5"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_ev_lvl_g",
+                      "=",
+                      "_lvl"
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "math": [
+                        "grab_ctrl_ok_g == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "math": [
+                            "grab_part_g == 1"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "_lvl",
+                              "=",
+                              "min(u_effect_intensity('perk_ctrl_head') + 1, 5)"
+                            ]
+                          },
+                          {
+                            "u_lose_effect": "perk_ctrl_head"
+                          },
+                          {
+                            "u_add_effect": "perk_ctrl_head",
+                            "duration": "12 seconds",
+                            "intensity": {
+                              "math": [
+                                "_lvl"
+                              ]
+                            }
+                          },
+                          {
+                            "math": [
+                              "grab_ev_kind_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "math": [
+                              "grab_ev_lvl_g",
+                              "=",
+                              "_lvl"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "grab_part_g == 2"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "_lvl",
+                              "=",
+                              "min(u_effect_intensity('perk_ctrl_arms') + 1, 5)"
+                            ]
+                          },
+                          {
+                            "u_lose_effect": "perk_ctrl_arms"
+                          },
+                          {
+                            "u_add_effect": "perk_ctrl_arms",
+                            "duration": "12 seconds",
+                            "intensity": {
+                              "math": [
+                                "_lvl"
+                              ]
+                            }
+                          },
+                          {
+                            "math": [
+                              "grab_ev_kind_g",
+                              "=",
+                              "2"
+                            ]
+                          },
+                          {
+                            "math": [
+                              "grab_ev_lvl_g",
+                              "=",
+                              "_lvl"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "grab_part_g == 3"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "_lvl",
+                              "=",
+                              "min(u_effect_intensity('perk_ctrl_legs') + 1, 5)"
+                            ]
+                          },
+                          {
+                            "u_lose_effect": "perk_ctrl_legs"
+                          },
+                          {
+                            "u_add_effect": "perk_ctrl_legs",
+                            "duration": "12 seconds",
+                            "intensity": {
+                              "math": [
+                                "_lvl"
+                              ]
+                            }
+                          },
+                          {
+                            "math": [
+                              "grab_ev_kind_g",
+                              "=",
+                              "3"
+                            ]
+                          },
+                          {
+                            "math": [
+                              "grab_ev_lvl_g",
+                              "=",
+                              "_lvl"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "if": {
+                          "or": [
+                            {
+                              "math": [
+                                "grab_part_g == 4"
+                              ]
+                            },
+                            {
+                              "math": [
+                                "grab_part_g == 0"
+                              ]
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "_lvl",
+                              "=",
+                              "min(u_effect_intensity('perk_ctrl_torso') + 1, 5)"
+                            ]
+                          },
+                          {
+                            "u_lose_effect": "perk_ctrl_torso"
+                          },
+                          {
+                            "u_add_effect": "perk_ctrl_torso",
+                            "duration": "12 seconds",
+                            "intensity": {
+                              "math": [
+                                "_lvl"
+                              ]
+                            }
+                          },
+                          {
+                            "math": [
+                              "grab_ev_kind_g",
+                              "=",
+                              "4"
+                            ]
+                          },
+                          {
+                            "math": [
+                              "grab_ev_lvl_g",
+                              "=",
+                              "_lvl"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "probe_mon_g == 0"
+              ]
+            },
+            {
+              "u_has_effect": "perk_holding"
+            }
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_14",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "grab_active_g == 1"
+          ]
+        },
+        "then": [
+          {
+            "u_add_effect": "grabbing",
+            "duration": "6 seconds"
+          },
+          {
+            "u_add_effect": "perk_holding",
+            "duration": "6 seconds"
+          },
+          {
+            "if": {
+              "math": [
+                "grab_ev_kind_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "u_lose_effect": "perk_hold_head"
+              },
+              {
+                "u_add_effect": "perk_hold_head",
+                "duration": "12 seconds",
+                "intensity": {
+                  "math": [
+                    "grab_ev_lvl_g"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Head control [#----] 1/5: you tighten your grip on its head.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 2"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Head control [##---] 2/5: you tighten your grip on its head.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 3"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Head control [###--] 3/5: you tighten your grip on its head.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 4"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Head control [####-] 4/5: you tighten your grip on its head.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 5"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Head control [#####] 5/5: you tighten your grip on its head.",
+                    "type": "good"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_ev_kind_g == 2"
+              ]
+            },
+            "then": [
+              {
+                "u_lose_effect": "perk_hold_arms"
+              },
+              {
+                "u_add_effect": "perk_hold_arms",
+                "duration": "12 seconds",
+                "intensity": {
+                  "math": [
+                    "grab_ev_lvl_g"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Arms control [#----] 1/5: you tighten your grip on its arms.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 2"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Arms control [##---] 2/5: you tighten your grip on its arms.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 3"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Arms control [###--] 3/5: you tighten your grip on its arms.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 4"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Arms control [####-] 4/5: you tighten your grip on its arms.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 5"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Arms control [#####] 5/5: you tighten your grip on its arms.",
+                    "type": "good"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_ev_kind_g == 3"
+              ]
+            },
+            "then": [
+              {
+                "u_lose_effect": "perk_hold_legs"
+              },
+              {
+                "u_add_effect": "perk_hold_legs",
+                "duration": "12 seconds",
+                "intensity": {
+                  "math": [
+                    "grab_ev_lvl_g"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Legs control [#----] 1/5: you tighten your grip on its legs.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 2"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Legs control [##---] 2/5: you tighten your grip on its legs.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 3"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Legs control [###--] 3/5: you tighten your grip on its legs.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 4"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Legs control [####-] 4/5: you tighten your grip on its legs.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 5"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Legs control [#####] 5/5: you tighten your grip on its legs.",
+                    "type": "good"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_ev_kind_g == 4"
+              ]
+            },
+            "then": [
+              {
+                "u_lose_effect": "perk_hold_torso"
+              },
+              {
+                "u_add_effect": "perk_hold_torso",
+                "duration": "12 seconds",
+                "intensity": {
+                  "math": [
+                    "grab_ev_lvl_g"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Torso control [#----] 1/5: you tighten your grip on its torso.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 2"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Torso control [##---] 2/5: you tighten your grip on its torso.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 3"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Torso control [###--] 3/5: you tighten your grip on its torso.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 4"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Torso control [####-] 4/5: you tighten your grip on its torso.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 5"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Torso control [#####] 5/5: you tighten your grip on its torso.",
+                    "type": "good"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_ev_kind_g == 5"
+              ]
+            },
+            "then": [
+              {
+                "u_lose_effect": "perk_hold_pin"
+              },
+              {
+                "u_add_effect": "perk_hold_pin",
+                "duration": "12 seconds",
+                "intensity": {
+                  "math": [
+                    "grab_ev_lvl_g"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Immobilization [#----] 1/5: you lock its limbs.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 2"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Immobilization [##---] 2/5: you lock its limbs.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 3"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Immobilization [###--] 3/5: you lock its limbs.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 4"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Immobilization [####-] 4/5: you lock its limbs.",
+                    "type": "good"
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_ev_lvl_g == 5"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "Immobilization [#####] 5/5: you lock its limbs.",
+                    "type": "good"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "u_has_effect": "perk_ground_fight"
+            },
+            "then": [
+              {
+                "u_add_effect": "perk_ground_fight",
+                "duration": "12 seconds"
+              }
+            ]
+          },
+          {
+            "if": {
+              "u_has_effect": "perk_crouch_hold"
+            },
+            "then": [
+              {
+                "u_add_effect": "perk_crouch_hold",
+                "duration": "12 seconds"
+              }
+            ]
+          },
+          {
+            "if": {
+              "u_has_effect": "perk_choking"
+            },
+            "then": [
+              {
+                "u_add_effect": "perk_choking",
+                "duration": "6 seconds"
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "u_lose_effect": "grabbing"
+          },
+          {
+            "u_lose_effect": "perk_holding"
+          },
+          {
+            "u_lose_effect": "perk_choking"
+          },
+          {
+            "u_lose_effect": "perk_hold_head"
+          },
+          {
+            "u_lose_effect": "perk_hold_arms"
+          },
+          {
+            "u_lose_effect": "perk_hold_legs"
+          },
+          {
+            "u_lose_effect": "perk_hold_torso"
+          },
+          {
+            "u_lose_effect": "perk_hold_pin"
+          },
+          {
+            "u_lose_effect": "perk_ground_fight"
+          },
+          {
+            "u_lose_effect": "perk_crouch_hold"
+          }
+        ]
+      },
+      {
+        "if": {
+          "not": {
+            "u_has_effect": "perk_holding"
+          }
+        },
+        "then": [
+          {
+            "math": [
+              "npct_is_npc_g",
+              "=",
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "run_eocs": "EOC_PERK_CTRL_HIT_UPDATE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_CONTROL_BONUS_DAMAGE",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+      },
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_control_bonus_mon",
+            "condition": {
+              "and": [
+                {
+                  "u_has_effect": "perk_grabbed"
+                },
+                {
+                  "math": [
+                    "u_effect_intensity('perk_ctrl_head') + u_effect_intensity('perk_ctrl_arms') + u_effect_intensity('perk_ctrl_legs') + u_effect_intensity('perk_ctrl_torso') > 0"
+                  ]
+                }
+              ]
+            },
+            "effect": [
+              {
+                "u_deal_damage": "bash",
+                "amount": {
+                  "math": [
+                    "(u_effect_intensity('perk_ctrl_head') + u_effect_intensity('perk_ctrl_arms') + u_effect_intensity('perk_ctrl_legs') + u_effect_intensity('perk_ctrl_torso')) / 2 * grab_eff_g / 100"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "u_has_effect": "perk_head_exposed"
+                },
+                "then": [
+                  {
+                    "u_deal_damage": "bash",
+                    "amount": {
+                      "math": [
+                        "(2 + 2 * u_effect_intensity('perk_ctrl_head')) * grab_eff_g / 100"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "probe_mon_g == 0"
+              ]
+            },
+            {
+              "u_has_effect": "perk_holding"
+            }
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_15",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_CTRL_ATTEMPTS",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_ctrl_attempts_off"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You stop trying to gain control."
+      },
+      {
+        "u_add_effect": "perk_ctrl_attempts_off",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You try to gain control again."
+      },
+      {
+        "u_lose_effect": "perk_ctrl_attempts_off"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_IMMOB_ATTEMPTS",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_immob_attempts_off"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You stop trying to immobilize."
+      },
+      {
+        "u_add_effect": "perk_immob_attempts_off",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You try to immobilize again."
+      },
+      {
+        "u_lose_effect": "perk_immob_attempts_off"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_STRIKES",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_off_strikes"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You stop using strikes."
+      },
+      {
+        "u_add_effect": "perk_off_strikes",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You use strikes again."
+      },
+      {
+        "u_lose_effect": "perk_off_strikes"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_KICKS",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_off_kicks"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You stop using kicks."
+      },
+      {
+        "u_add_effect": "perk_off_kicks",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You use kicks again."
+      },
+      {
+        "u_lose_effect": "perk_off_kicks"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_STRONG",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_off_strong"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You stop using strong blows."
+      },
+      {
+        "u_add_effect": "perk_off_strong",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You use strong blows again."
+      },
+      {
+        "u_lose_effect": "perk_off_strong"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_FAST",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_off_fast"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You stop using fast blows."
+      },
+      {
+        "u_add_effect": "perk_off_fast",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You use fast blows again."
+      },
+      {
+        "u_lose_effect": "perk_off_fast"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_LIGHT",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_off_light"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You stop using low-stamina blows."
+      },
+      {
+        "u_add_effect": "perk_off_light",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You use low-stamina blows again."
+      },
+      {
+        "u_lose_effect": "perk_off_light"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_open_ma_combat_options",
+    "effect": [
+      {
+        "open_dialogue": {
+          "topic": "TALK_MA_COMBAT_OPTIONS"
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_COMBAT_OPTIONS_GRANT",
+    "condition": {
+      "not": {
+        "u_has_trait": "perk_ma_combat_options"
+      }
+    },
+    "effect": [
+      {
+        "u_add_trait": "perk_ma_combat_options"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GRAB_CHECK",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "math": [
+          "grab_chk_found_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_h_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_a_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_l_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_t_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_i_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_grab_check_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "math": [
+                  "grab_chk_found_g",
+                  "=",
+                  "1"
+                ]
+              },
+              {
+                "math": [
+                  "grab_chk_h_g",
+                  "=",
+                  "u_effect_intensity('perk_ctrl_head')"
+                ]
+              },
+              {
+                "math": [
+                  "grab_chk_a_g",
+                  "=",
+                  "u_effect_intensity('perk_ctrl_arms')"
+                ]
+              },
+              {
+                "math": [
+                  "grab_chk_l_g",
+                  "=",
+                  "u_effect_intensity('perk_ctrl_legs')"
+                ]
+              },
+              {
+                "math": [
+                  "grab_chk_t_g",
+                  "=",
+                  "u_effect_intensity('perk_ctrl_torso')"
+                ]
+              },
+              {
+                "math": [
+                  "grab_chk_i_g",
+                  "=",
+                  "u_effect_intensity('perk_immob')"
+                ]
+              }
+            ]
+          }
+        ],
+        "monster_range": 2
+      },
+      {
+        "if": {
+          "math": [
+            "probe_mon_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_16",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "grab_chk_found_g == 1"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "Your hold:",
+            "type": "neutral"
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_h_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Head control [-----] 0/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_h_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Head control [#----] 1/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_h_g == 2"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Head control [##---] 2/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_h_g == 3"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Head control [###--] 3/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_h_g == 4"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Head control [####-] 4/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_h_g == 5"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Head control [#####] 5/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_a_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Arms control [-----] 0/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_a_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Arms control [#----] 1/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_a_g == 2"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Arms control [##---] 2/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_a_g == 3"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Arms control [###--] 3/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_a_g == 4"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Arms control [####-] 4/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_a_g == 5"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Arms control [#####] 5/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_l_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Legs control [-----] 0/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_l_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Legs control [#----] 1/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_l_g == 2"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Legs control [##---] 2/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_l_g == 3"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Legs control [###--] 3/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_l_g == 4"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Legs control [####-] 4/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_l_g == 5"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Legs control [#####] 5/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_t_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Torso control [-----] 0/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_t_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Torso control [#----] 1/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_t_g == 2"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Torso control [##---] 2/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_t_g == 3"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Torso control [###--] 3/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_t_g == 4"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Torso control [####-] 4/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_t_g == 5"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Torso control [#####] 5/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_i_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Immobilization [-----] 0/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_i_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Immobilization [#----] 1/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_i_g == 2"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Immobilization [##---] 2/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_i_g == 3"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Immobilization [###--] 3/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_i_g == 4"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Immobilization [####-] 4/5"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "grab_chk_i_g == 5"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Immobilization [#####] 5/5"
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "u_message": "You are not holding anyone."
+          }
+        ]
+      },
+      {
+        "math": [
+          "dbg_n1_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "dbg_h1_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "dbg_n3_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "probe_mon_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_17",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "probe_mon_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_18",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n1_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 1 tile: 0"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n1_g == 1"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 1 tile: 1"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n1_g == 2"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 1 tile: 2"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n1_g == 3"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 1 tile: 3"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n1_g == 4"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 1 tile: 4"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n1_g == 5"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 1 tile: 5"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_h1_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] of those, with the grab marker: 0"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_h1_g == 1"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] of those, with the grab marker: 1"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_h1_g == 2"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] of those, with the grab marker: 2"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_h1_g == 3"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] of those, with the grab marker: 3"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_h1_g == 4"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] of those, with the grab marker: 4"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_h1_g == 5"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] of those, with the grab marker: 5"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n3_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 3 tiles: 0"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n3_g == 1"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 3 tiles: 1"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n3_g == 2"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 3 tiles: 2"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n3_g == 3"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 3 tiles: 3"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n3_g == 4"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 3 tiles: 4"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dbg_n3_g == 5"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "[debug] NPCs within 3 tiles: 5"
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "npct_is_npc_g == 1"
+              ]
+            },
+            {
+              "u_has_effect": "perk_holding"
+            }
+          ]
+        },
+        "then": [
+          {
+            "run_eocs": "EOC_DBG_V36_FOUND",
+            "false_eocs": "EOC_DBG_V36_NONE",
+            "beta_talker": {
+              "global_val": "npct_id"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_grab_release_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_lose_effect": "perk_grabbed"
+      },
+      {
+        "u_lose_effect": "grabbed"
+      },
+      {
+        "u_lose_effect": "perk_held_down"
+      },
+      {
+        "u_lose_effect": "perk_choked"
+      },
+      {
+        "u_lose_effect": "perk_choked_mon"
+      },
+      {
+        "u_lose_effect": "perk_immob"
+      },
+      {
+        "u_lose_effect": "perk_ctrl_head"
+      },
+      {
+        "u_lose_effect": "perk_ctrl_arms"
+      },
+      {
+        "u_lose_effect": "perk_ctrl_legs"
+      },
+      {
+        "u_lose_effect": "perk_ctrl_torso"
+      },
+      {
+        "u_lose_effect": "perk_choke_ko"
+      },
+      {
+        "u_lose_effect": "perk_head_exposed"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_grapple_pause_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "global_val": "npct_loc"
+        }
+      },
+      {
+        "u_add_effect": "perk_grabbed",
+        "duration": "6 seconds"
+      },
+      {
+        "u_add_effect": "grabbed",
+        "duration": "6 seconds"
+      },
+      {
+        "math": [
+          "grab_active_g",
+          "=",
+          "1"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "grab_immob_ok_g == 1"
+              ]
+            },
+            {
+              "or": [
+                {
+                  "math": [
+                    "grab_ctrl_ok_g == 0"
+                  ]
+                },
+                {
+                  "x_in_y_chance": {
+                    "x": 50,
+                    "y": 100
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_lvl",
+              "=",
+              "min(u_effect_intensity('perk_immob') + 1 + grab_crouch_bonus_g, 5)"
+            ]
+          },
+          {
+            "u_lose_effect": "perk_immob"
+          },
+          {
+            "u_add_effect": "perk_immob",
+            "duration": "12 seconds",
+            "intensity": {
+              "math": [
+                "_lvl"
+              ]
+            }
+          },
+          {
+            "math": [
+              "grab_ev_kind_g",
+              "=",
+              "5"
+            ]
+          },
+          {
+            "math": [
+              "grab_ev_lvl_g",
+              "=",
+              "_lvl"
+            ]
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "math": [
+                "grab_ctrl_ok_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "math": [
+                    "grab_part_g == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_lvl",
+                      "=",
+                      "min(u_effect_intensity('perk_ctrl_head') + 1, 5)"
+                    ]
+                  },
+                  {
+                    "u_lose_effect": "perk_ctrl_head"
+                  },
+                  {
+                    "u_add_effect": "perk_ctrl_head",
+                    "duration": "12 seconds",
+                    "intensity": {
+                      "math": [
+                        "_lvl"
+                      ]
+                    }
+                  },
+                  {
+                    "math": [
+                      "grab_ev_kind_g",
+                      "=",
+                      "1"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_ev_lvl_g",
+                      "=",
+                      "_lvl"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_part_g == 2"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_lvl",
+                      "=",
+                      "min(u_effect_intensity('perk_ctrl_arms') + 1, 5)"
+                    ]
+                  },
+                  {
+                    "u_lose_effect": "perk_ctrl_arms"
+                  },
+                  {
+                    "u_add_effect": "perk_ctrl_arms",
+                    "duration": "12 seconds",
+                    "intensity": {
+                      "math": [
+                        "_lvl"
+                      ]
+                    }
+                  },
+                  {
+                    "math": [
+                      "grab_ev_kind_g",
+                      "=",
+                      "2"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_ev_lvl_g",
+                      "=",
+                      "_lvl"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_part_g == 3"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_lvl",
+                      "=",
+                      "min(u_effect_intensity('perk_ctrl_legs') + 1, 5)"
+                    ]
+                  },
+                  {
+                    "u_lose_effect": "perk_ctrl_legs"
+                  },
+                  {
+                    "u_add_effect": "perk_ctrl_legs",
+                    "duration": "12 seconds",
+                    "intensity": {
+                      "math": [
+                        "_lvl"
+                      ]
+                    }
+                  },
+                  {
+                    "math": [
+                      "grab_ev_kind_g",
+                      "=",
+                      "3"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_ev_lvl_g",
+                      "=",
+                      "_lvl"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "or": [
+                    {
+                      "math": [
+                        "grab_part_g == 4"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "grab_part_g == 0"
+                      ]
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_lvl",
+                      "=",
+                      "min(u_effect_intensity('perk_ctrl_torso') + 1, 5)"
+                    ]
+                  },
+                  {
+                    "u_lose_effect": "perk_ctrl_torso"
+                  },
+                  {
+                    "u_add_effect": "perk_ctrl_torso",
+                    "duration": "12 seconds",
+                    "intensity": {
+                      "math": [
+                        "_lvl"
+                      ]
+                    }
+                  },
+                  {
+                    "math": [
+                      "grab_ev_kind_g",
+                      "=",
+                      "4"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_ev_lvl_g",
+                      "=",
+                      "_lvl"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_control_bonus_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "and": [
+            {
+              "u_has_effect": "perk_grabbed"
+            },
+            {
+              "math": [
+                "u_effect_intensity('perk_ctrl_head') + u_effect_intensity('perk_ctrl_arms') + u_effect_intensity('perk_ctrl_legs') + u_effect_intensity('perk_ctrl_torso') > 0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_deal_damage": "bash",
+        "amount": {
+          "math": [
+            "(u_effect_intensity('perk_ctrl_head') + u_effect_intensity('perk_ctrl_arms') + u_effect_intensity('perk_ctrl_legs') + u_effect_intensity('perk_ctrl_torso')) / 2"
+          ]
+        }
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_head_exposed"
+        },
+        "then": [
+          {
+            "u_deal_damage": "bash",
+            "amount": {
+              "math": [
+                "2 + 2 * u_effect_intensity('perk_ctrl_head')"
+              ]
+            },
+            "bodypart": "head"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_grab_check_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "grab_chk_found_g",
+          "=",
+          "1"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_h_g",
+          "=",
+          "u_effect_intensity('perk_ctrl_head')"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_a_g",
+          "=",
+          "u_effect_intensity('perk_ctrl_arms')"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_l_g",
+          "=",
+          "u_effect_intensity('perk_ctrl_legs')"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_t_g",
+          "=",
+          "u_effect_intensity('perk_ctrl_torso')"
+        ]
+      },
+      {
+        "math": [
+          "grab_chk_i_g",
+          "=",
+          "u_effect_intensity('perk_immob')"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_dbg_npc1",
+    "condition": "u_is_npc",
+    "effect": [
+      {
+        "math": [
+          "dbg_n1_g",
+          "=",
+          "dbg_n1_g + 1"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_grabbed"
+        },
+        "then": [
+          {
+            "math": [
+              "dbg_h1_g",
+              "=",
+              "dbg_h1_g + 1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_dbg_npc3",
+    "condition": "u_is_npc",
+    "effect": [
+      {
+        "math": [
+          "dbg_n3_g",
+          "=",
+          "dbg_n3_g + 1"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_NOOP",
+    "effect": [
+      {
+        "math": [
+          "npct_noop_g",
+          "=",
+          "0"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_13",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_grab_release_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_14",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_grapple_pause_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_15",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_control_bonus_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_16",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_grab_check_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_17",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_dbg_npc1",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_18",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_dbg_npc3",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_DBG_V36_NONE",
+    "effect": [
+      {
+        "u_message": "[v36 debug] nao ha criatura no tile guardado do agarre (nunca agarrou, ou o alvo saiu do lugar)"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_DBG_V36_FOUND",
+    "effect": [
+      {
+        "if": {
+          "npc_has_effect": "perk_grabbed"
+        },
+        "then": [
+          {
+            "u_message": "[v36 debug] achei o alvo guardado e ELE TEM perk_grabbed"
+          }
+        ],
+        "else": [
+          {
+            "u_message": "[v36 debug] achei uma criatura no tile guardado, mas ela NAO tem perk_grabbed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_CWM",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_cwm_off"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "Come With Me is now OFF: you will let go when you walk away.",
+        "type": "neutral"
+      },
+      {
+        "u_add_effect": "perk_cwm_off",
+        "duration": "PERMANENT"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "Come With Me is now ON: you can haul a held enemy along while standing.",
+        "type": "neutral"
+      },
+      {
+        "u_lose_effect": "perk_cwm_off"
+      }
+    ]
+  }
+]

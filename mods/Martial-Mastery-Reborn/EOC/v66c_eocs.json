@@ -1,0 +1,1300 @@
+[
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_OFF_0",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_ATTITUDE_AGGRESSION"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BODY_BLOW"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BODY_JAB"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BODY_LONG_PUNCH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BRUTALITY"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BRUTAL_CORE_1"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BRUTAL_CORE_2"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BRUT_BITE_EYES"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BRUT_RIP_FLESH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BRUT_SMASH_GROUND"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_COMBAT_TEMPO"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CROSS"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DESPERATION_1"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DOUBLE_JAB"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_ELBOW_DEF"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_ELBOW_OFF"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_EXECUTION"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_EYE_RAKE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_EYE_SCRATCH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GROIN_RIP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HAMMERFIST"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HEADBUTT"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HEADBUTT_BRUTISH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HEADBUTT_TACTICAL"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HOOK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HOOK_COMBO"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_JAB"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_KO_1"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_KO_2"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_LETHAL"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_LONG_PUNCH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_MOMENTUM"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_MOVING_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_PALM_STRIKE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_RUSSIAN_HOOK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SHOULDER_BASH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SHRUG_OFF"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SLEDGE_FIST"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPINNING_ELBOW"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_STRETCHING"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_STRONG_GRIP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TACKLE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TEMPO_THROW"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_THROAT_STRIKE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TRACHEA_RIP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_UPPERCUT"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_UPPERCUT_DEF"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_UPPERCUT_OFF"
+   },
+   {
+    "u_add_effect": "perk_bis_off_0",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Perk test: Strikes and tempo switched OFF.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_ON_0",
+  "effect": [
+   {
+    "u_add_trait": "MELEE_PERK_ATTITUDE_AGGRESSION"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BODY_BLOW"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BODY_JAB"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BODY_LONG_PUNCH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BRUTALITY"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BRUTAL_CORE_1"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BRUTAL_CORE_2"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BRUT_BITE_EYES"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BRUT_RIP_FLESH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BRUT_SMASH_GROUND"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_COMBAT_TEMPO"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CROSS"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DESPERATION_1"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DOUBLE_JAB"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_ELBOW_DEF"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_ELBOW_OFF"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_EXECUTION"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_EYE_RAKE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_EYE_SCRATCH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GROIN_RIP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HAMMERFIST"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HEADBUTT"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HEADBUTT_BRUTISH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HEADBUTT_TACTICAL"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HOOK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HOOK_COMBO"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_JAB"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_KO_1"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_KO_2"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_LETHAL"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_LONG_PUNCH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_MOMENTUM"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_MOVING_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_PALM_STRIKE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_RUSSIAN_HOOK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SHOULDER_BASH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SHRUG_OFF"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SLEDGE_FIST"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPINNING_ELBOW"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_STRETCHING"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_STRONG_GRIP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TACKLE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TEMPO_THROW"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_THROAT_STRIKE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TRACHEA_RIP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_UPPERCUT"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_UPPERCUT_DEF"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_UPPERCUT_OFF"
+   },
+   {
+    "u_lose_effect": "perk_bis_off_0"
+   },
+   {
+    "u_message": "Perk test: Strikes and tempo switched ON.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_OFF_1",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_ARMADA"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_AXE_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BRUTAL_STOMP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CARTWHEEL"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FLYING_KNEE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FOOTBALL_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FRONTAL_JUMP_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FRONT_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HIGH_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HIGH_SHIN"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_JUMPED_AXE_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_JUMPING_HIGH_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_JUMPING_ROUNDHOUSE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_JUMPING_SPIN_BACK_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_KNEE_STOMP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_LEG_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_LEG_KICK_STRONG"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_MARTELO"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_MEIA_LUA"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_QUEIXADA"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_ROUNDHOUSE_HIGH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_ROUNDHOUSE_LOW"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_ROUNDHOUSE_MED"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SHIN_CLASH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SHIN_HIP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPINED_AXE_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPINNING_BACK_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPINNING_CRESCENT"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPINNING_RH_HIGH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPINNING_RH_LOW"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPINNING_RH_MED"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_STOMP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TORQUED_AXE_KICK"
+   },
+   {
+    "u_add_effect": "perk_bis_off_1",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Perk test: Kicks switched OFF.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_ON_1",
+  "effect": [
+   {
+    "u_add_trait": "MELEE_PERK_ARMADA"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_AXE_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BRUTAL_STOMP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CARTWHEEL"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FLYING_KNEE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FOOTBALL_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FRONTAL_JUMP_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FRONT_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HIGH_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HIGH_SHIN"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_JUMPED_AXE_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_JUMPING_HIGH_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_JUMPING_ROUNDHOUSE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_JUMPING_SPIN_BACK_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_KNEE_STOMP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_LEG_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_LEG_KICK_STRONG"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_MARTELO"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_MEIA_LUA"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_QUEIXADA"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_ROUNDHOUSE_HIGH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_ROUNDHOUSE_LOW"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_ROUNDHOUSE_MED"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SHIN_CLASH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SHIN_HIP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPINED_AXE_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPINNING_BACK_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPINNING_CRESCENT"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPINNING_RH_HIGH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPINNING_RH_LOW"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPINNING_RH_MED"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_STOMP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TORQUED_AXE_KICK"
+   },
+   {
+    "u_lose_effect": "perk_bis_off_1"
+   },
+   {
+    "u_message": "Perk test: Kicks switched ON.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_OFF_2",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_BODY_LOCK_OUTSIDE_TRIP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BODY_LOCK_SLAM"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BODY_SLAM"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_COUNTER_SUPLEX"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DE_ASHI_HARAI"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DIRECTIONAL_DE_ASHI_HARAI"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DIRECTIONAL_KIBISU_GAESHI"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DIRECTIONAL_OSOTO_GARI"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DIRECTIONAL_O_GOSHI"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DIRECTIONAL_SEOI_NAGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DOUBLE_ANKLE_PULL"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GERMAN_SUPLEX"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_KOSOTO_GARI"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_KOUCHI_GAKE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_NECK_WAIST_SLAM"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_ONE_HAND_NECK_SLAM"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_OSOTO_GARI"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_OSOTO_OTOSHI"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_PULL_SLAM"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_QUICK_THIGH_TRIP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SKULL_CRUSHING_GRIP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_THROW_BASIC"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_THROW_BRUTAL_BACK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_THROW_CONSTANT"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_THROW_RELEASE_SUPLEX"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_THROW_SUPLEX"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_THROW_TOMOE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TWO_HAND_NECK_SLAM"
+   },
+   {
+    "u_add_effect": "perk_bis_off_2",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Perk test: Takedowns and throws switched OFF.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_ON_2",
+  "effect": [
+   {
+    "u_add_trait": "MELEE_PERK_BODY_LOCK_OUTSIDE_TRIP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BODY_LOCK_SLAM"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BODY_SLAM"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_COUNTER_SUPLEX"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DE_ASHI_HARAI"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DIRECTIONAL_DE_ASHI_HARAI"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DIRECTIONAL_KIBISU_GAESHI"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DIRECTIONAL_OSOTO_GARI"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DIRECTIONAL_O_GOSHI"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DIRECTIONAL_SEOI_NAGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DOUBLE_ANKLE_PULL"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GERMAN_SUPLEX"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_KOSOTO_GARI"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_KOUCHI_GAKE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_NECK_WAIST_SLAM"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_ONE_HAND_NECK_SLAM"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_OSOTO_GARI"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_OSOTO_OTOSHI"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_PULL_SLAM"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_QUICK_THIGH_TRIP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SKULL_CRUSHING_GRIP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_THROW_BASIC"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_THROW_BRUTAL_BACK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_THROW_CONSTANT"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_THROW_RELEASE_SUPLEX"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_THROW_SUPLEX"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_THROW_TOMOE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TWO_HAND_NECK_SLAM"
+   },
+   {
+    "u_lose_effect": "perk_bis_off_2"
+   },
+   {
+    "u_message": "Perk test: Takedowns and throws switched ON.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_OFF_3",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_BACK_HAND_STRIKES"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BETTER_TRY"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BREAK_GRAB_BASIC"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BREAK_GRAB_BETTER"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CLINCH_BASIC"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CLINCH_BETTER"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CLOTHES_ADV"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_ELBOW_VERTICAL"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FORCED_CLINCH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GRAPPLE_BASIC"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GRAPPLE_FROM_BEHIND"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GRAPPLE_IMMOBILIZE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GRAPPLE_ORBIT_HOLD"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GRAPPLE_TURN_BACK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GROUND_AND_POUND"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GROUND_DISARMOR"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HAND_WORK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_KICK_GET_AWAY"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_KNEE_STRIKES"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_POUND_HOOKS"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_QUICK_HANDS"
+   },
+   {
+    "u_add_effect": "perk_bis_off_3",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Perk test: Grappling, clinch and ground switched OFF.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_ON_3",
+  "effect": [
+   {
+    "u_add_trait": "MELEE_PERK_BACK_HAND_STRIKES"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BETTER_TRY"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BREAK_GRAB_BASIC"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BREAK_GRAB_BETTER"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CLINCH_BASIC"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CLINCH_BETTER"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CLOTHES_ADV"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_ELBOW_VERTICAL"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FORCED_CLINCH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GRAPPLE_BASIC"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GRAPPLE_FROM_BEHIND"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GRAPPLE_IMMOBILIZE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GRAPPLE_ORBIT_HOLD"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GRAPPLE_TURN_BACK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GROUND_AND_POUND"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GROUND_DISARMOR"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HAND_WORK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_KICK_GET_AWAY"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_KNEE_STRIKES"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_POUND_HOOKS"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_QUICK_HANDS"
+   },
+   {
+    "u_lose_effect": "perk_bis_off_3"
+   },
+   {
+    "u_message": "Perk test: Grappling, clinch and ground switched ON.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_OFF_4",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_NECK_SNAP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_ARM_BAR"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_ARM_BREAK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_CHOKE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_FLYING_ARM_BAR"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_FLY_LEG_LOCK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_IMPROV"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_LEG_BREAK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_LEG_LOCK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SUB_STRANGLE"
+   },
+   {
+    "u_add_effect": "perk_bis_off_4",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Perk test: Submissions switched OFF.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_ON_4",
+  "effect": [
+   {
+    "u_add_trait": "MELEE_PERK_NECK_SNAP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_ARM_BAR"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_ARM_BREAK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_CHOKE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_FLYING_ARM_BAR"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_FLY_LEG_LOCK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_IMPROV"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_LEG_BREAK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_LEG_LOCK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SUB_STRANGLE"
+   },
+   {
+    "u_lose_effect": "perk_bis_off_4"
+   },
+   {
+    "u_message": "Perk test: Submissions switched ON.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_OFF_5",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_BASE_SWITCH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BASIC_FEINT"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BLOCK_FOREARM"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BLOCK_FOREARM_NOV"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BLOCK_PALM_BEG"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CTR_BASIC"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CTR_BREAK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CTR_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CTR_DUCK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_CTR_SIDE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DEF_BACKSIDE_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DEF_BACK_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DEF_BASIC_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DEF_DUCK_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DEF_FRONTSIDE_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DEF_HEAD_MOVEMENT"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DEF_SIDE_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DEF_UNBALANCING_DODGE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DYNAMIC_POSTURE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FEINT_IMP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FOOTWORK_1"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FOOTWORK_2"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FOOTWORK_3"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HIP_TWIST"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_RANGE_PUNCH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SHOVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPIN_1"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_SPIN_2"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TEEP"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TEST_KICK"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TORQUE_1"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_TORQUE_2"
+   },
+   {
+    "u_add_effect": "perk_bis_off_5",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Perk test: Defense, counters and footwork switched OFF.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_ON_5",
+  "effect": [
+   {
+    "u_add_trait": "MELEE_PERK_BASE_SWITCH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BASIC_FEINT"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BLOCK_FOREARM"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BLOCK_FOREARM_NOV"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_BLOCK_PALM_BEG"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CTR_BASIC"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CTR_BREAK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CTR_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CTR_DUCK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_CTR_SIDE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DEF_BACKSIDE_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DEF_BACK_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DEF_BASIC_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DEF_DUCK_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DEF_FRONTSIDE_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DEF_HEAD_MOVEMENT"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DEF_SIDE_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DEF_UNBALANCING_DODGE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_DYNAMIC_POSTURE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FEINT_IMP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FOOTWORK_1"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FOOTWORK_2"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_FOOTWORK_3"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_HIP_TWIST"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_RANGE_PUNCH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SHOVE"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPIN_1"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_SPIN_2"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TEEP"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TEST_KICK"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TORQUE_1"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_TORQUE_2"
+   },
+   {
+    "u_lose_effect": "perk_bis_off_5"
+   },
+   {
+    "u_message": "Perk test: Defense, counters and footwork switched ON.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_OFF_6",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_GUARD_ELBOW"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GUARD_GINGADA"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GUARD_GRAPPLER"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GUARD_HIGH"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_STANCE_GINGA"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_STANCE_JUMPING"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_STANCE_LOW"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_STANCE_POWER"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_STANCE_SIDED"
+   },
+   {
+    "u_add_effect": "perk_bis_off_6",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_message": "Perk test: Guards and stances switched OFF.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_BIS_ON_6",
+  "effect": [
+   {
+    "u_add_trait": "MELEE_PERK_GUARD_ELBOW"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GUARD_GINGADA"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GUARD_GRAPPLER"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_GUARD_HIGH"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_STANCE_GINGA"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_STANCE_JUMPING"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_STANCE_LOW"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_STANCE_POWER"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_STANCE_SIDED"
+   },
+   {
+    "u_lose_effect": "perk_bis_off_6"
+   },
+   {
+    "u_message": "Perk test: Guards and stances switched ON.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_OPEN_BISECT",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_V66_BISECT"
+    }
+   }
+  ]
+ }
+]

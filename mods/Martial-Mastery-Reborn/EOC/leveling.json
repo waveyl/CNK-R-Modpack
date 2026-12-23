@@ -1,0 +1,103 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_perk_ma_open_perk_menu",
+    "effect": [ { "open_dialogue": { "topic": "TALK_MA_PERK_MENU_MAIN" } } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_perk_ma_level_up",
+    "condition": { "math": [ "u_ma_available_exp > u_ma_exp_to_perk" ] },
+    "effect": [
+      { "u_message": "Your experience with martial arts has increased!" },
+      { "run_eocs": "EOC_give_ma_perk_point" },
+      { "math": [ "u_ma_used_exp", "+=", "u_ma_exp_to_perk" ] },
+      { "math": [ "u_ma_available_exp = u_val('exp') - u_ma_used_exp" ] },
+      { "math": [ "u_ma_exp_to_perk", "+=", "u_ma_exp_per_level" ] },
+      { "math": [ "u_ma_current_level", "+=", "1" ] }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_perk_ma_level_up_notification",
+    "condition": { "math": [ "u_no_notifications != 1" ] },
+    "effect": [ { "open_dialogue": { "topic": "TALK_MA_PERK_MENU_MAIN" } } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_perk_ma_kill_check_exp",
+    "eoc_type": "EVENT",
+    "required_event": "character_kills_monster",
+    "//": "Kill counters live here because the game has no math aspect for kill counts by species.",
+    "effect": [
+      { "math": [ "u_ma_available_exp = u_val('exp') - u_ma_used_exp" ] },
+      { "math": [ "u_ma_kills_total++" ] },
+      {
+        "if": "has_beta",
+        "then": [
+          {
+            "if": { "npc_has_species": "ZOMBIE" },
+            "then": [ { "math": [ "u_ma_kills_zombie++" ] } ],
+            "else": [
+              {
+                "if": { "npc_has_species": "HUMAN" },
+                "then": [ { "math": [ "u_ma_kills_human++" ] } ],
+                "else": [ { "math": [ "u_ma_kills_animal++" ] } ]
+              }
+            ]
+          }
+        ]
+      },
+      { "run_eocs": "EOC_perk_ma_level_up" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_perk_ma_initialize",
+    "eoc_type": "EVENT",
+    "required_event": "game_begin",
+    "condition": { "and": [ { "not": { "u_has_trait": "perk_ma_perk_menu" } } ] },
+    "effect": [
+      {
+        "u_message": "Martial Mastery Reborn mod is active.  Interact with the \"Practice Martial Arts\" and \"Mental Training\" traits from the mutation menu to learn new techniques and perks.  Kill enemies or use Mental Training to earn perk points; the Help page of the menu explains how."
+      },
+      { "math": [ "u_ma_perks = 0" ] },
+      { "math": [ "u_ma_exp_to_perk = 100" ] },
+      { "math": [ "u_ma_exp_per_level = 300" ] },
+      { "math": [ "u_ma_available_exp = 0" ] },
+      { "math": [ "u_ma_current_level = 0" ] },
+      { "math": [ "u_num_ma_perks = 0" ] },
+      { "math": [ "u_ma_training_progress = 0" ] },
+      { "math": [ "u_ma_training_points_gained = 0" ] },
+      { "u_add_trait": "perk_ma_perk_menu" },
+      { "u_add_trait": "perk_ma_mental_training" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_perk_ma_grant_mental_training",
+    "recurrence": "1 minutes",
+    "condition": {
+      "and": [ { "u_has_trait": "perk_ma_perk_menu" }, { "not": { "u_has_trait": "perk_ma_mental_training" } } ]
+    },
+    "effect": [
+      { "u_add_trait": "perk_ma_mental_training" },
+      { "u_message": "You can now practice your martial arts mentally." }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_give_ma_perk_point",
+    "effect": [ { "math": [ "u_num_ma_perks++" ] } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_perk_ma_convert_training_progress",
+    "condition": { "math": [ "u_ma_training_progress >= 30" ] },
+    "effect": [
+      { "math": [ "u_num_ma_perks++" ] },
+      { "math": [ "u_ma_training_progress -= 30" ] },
+      { "math": [ "u_ma_training_points_gained++" ] }
+    ]
+  }
+]

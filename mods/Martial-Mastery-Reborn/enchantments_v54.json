@@ -1,0 +1,208 @@
+[
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_stance_flexed",
+    "condition": {
+      "u_has_effect": "perk_stance_flexed"
+    },
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 0.04
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_stance_ginga",
+    "condition": {
+      "u_has_effect": "perk_stance_ginga"
+    },
+    "values": [
+      {
+        "value": "DODGE_CHANCE",
+        "add": -1
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_stance_power",
+    "condition": {
+      "and": [
+        {
+          "u_has_effect": "perk_stance_power"
+        },
+        {
+          "u_has_effect": "perk_holding"
+        }
+      ]
+    },
+    "values": [
+      {
+        "value": "BONUS_BLOCK",
+        "add": 1
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_block_forearm",
+    "condition": {
+      "and": [
+        {
+          "u_has_trait": "MELEE_PERK_BLOCK_FOREARM"
+        },
+        {
+          "not": {
+            "u_has_trait": "MELEE_PERK_BLOCK_FOREARM_NOV"
+          }
+        }
+      ]
+    },
+    "values": [
+      {
+        "value": "BONUS_BLOCK",
+        "add": 1
+      },
+      {
+        "value": "FORCEFIELD",
+        "add": 0.02
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_block_palm_beg",
+    "condition": {
+      "and": [
+        {
+          "u_has_trait": "MELEE_PERK_BLOCK_PALM_BEG"
+        },
+        {
+          "not": {
+            "u_has_trait": "MELEE_PERK_BLOCK_PALM_NOV"
+          }
+        }
+      ]
+    },
+    "values": [
+      {
+        "value": "BONUS_BLOCK",
+        "add": 1
+      },
+      {
+        "value": "FORCEFIELD",
+        "add": 0.01
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_block_forearm_nov",
+    "condition": {
+      "u_has_trait": "MELEE_PERK_BLOCK_FOREARM_NOV"
+    },
+    "values": [
+      {
+        "value": "BONUS_BLOCK",
+        "add": 2
+      },
+      {
+        "value": "FORCEFIELD",
+        "add": 0.04
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_block_palm_nov",
+    "condition": {
+      "u_has_trait": "MELEE_PERK_BLOCK_PALM_NOV"
+    },
+    "values": [
+      {
+        "value": "BONUS_BLOCK",
+        "add": 1
+      },
+      {
+        "value": "FORCEFIELD",
+        "add": 0.03
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_origin_block",
+    "condition": {
+      "math": [
+        "u_origin_block_ready",
+        "==",
+        "1"
+      ]
+    },
+    "name": {
+      "str": "Origin Block"
+    },
+    "description": "You stop the source of the next attack that hits you, negating it completely.",
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 1
+      }
+    ],
+    "hit_me_effect": [
+      {
+        "id": "sp_origin_block_hit",
+        "hit_self": true,
+        "message": "You stop the attack at its source.",
+        "npc_message": "%1$s stops the attack at its source."
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_stretch_1",
+    "condition": {
+      "math": [
+        "u_effect_intensity('perk_stretched') >= 1"
+      ]
+    },
+    "values": [
+      {
+        "value": "DODGE_CHANCE",
+        "add": 1
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_stretch_2",
+    "condition": {
+      "math": [
+        "u_effect_intensity('perk_stretched') >= 2"
+      ]
+    },
+    "values": [
+      {
+        "value": "DODGE_CHANCE",
+        "add": 1
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_stretch_3",
+    "condition": {
+      "math": [
+        "u_effect_intensity('perk_stretched') >= 3"
+      ]
+    },
+    "values": [
+      {
+        "value": "DODGE_CHANCE",
+        "add": 1
+      }
+    ]
+  }
+]

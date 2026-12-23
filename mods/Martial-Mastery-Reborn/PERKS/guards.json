@@ -1,0 +1,67 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_KNEE_ARMS",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Knee and Arms Guard"
+    },
+    "description": "A Muay Thai guard: forearms and shins absorb the hits.  Better chance to block, a little less damage taken, and a chance to answer a block with an elbow.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_KNEE_ARMS",
+    "enchantments": [
+      "melee_perk_ench_guard_knee_arms"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_PALM_DISTANCE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Distance Palm Guard"
+    },
+    "description": "A lead arm extended with the palm toward the opponent to measure distance.  Enemies miss you more often and you can answer blocks and dodges with a palm strike.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_PALM_DISTANCE",
+    "enchantments": [
+      "melee_perk_ench_guard_palm_distance"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_OPEN_PALMS",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Open Palms Guard"
+    },
+    "description": "Both hands up with open palms, like someone trying to calm another person down: a guard in disguise.  Much better blocking, enemies miss a little more, and you can answer with a palm strike.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_OPEN_PALMS",
+    "enchantments": [
+      "melee_perk_ench_guard_open_palms"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_ELBOW",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Elbow Guard"
+    },
+    "description": "Like the high guard, but you use your elbows to hurt whoever attacks you.  Slightly weaker torso defense, in exchange for a good chance to answer with a poking elbow.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_ELBOW",
+    "enchantments": [
+      "melee_perk_ench_guard_elbow"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_SPLIT",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Split Guard"
+    },
+    "description": "A split-hands guard like some boxers use.  Better chance to block and dodge, some protection for the torso, but you cannot kick for a moment after blocking or dodging.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_SPLIT",
+    "enchantments": [
+      "melee_perk_ench_guard_split"
+    ]
+  }
+]

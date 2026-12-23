@@ -1,0 +1,450 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_HOLD_DOWN_TICK",
+    "recurrence": "1 seconds",
+    "condition": {
+      "u_has_effect": "perk_holding"
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "math": [
+          "tick_found_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "tick_ctrl_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "tick_imm_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_hd_scan_mon",
+            "condition": {
+              "and": [
+                {
+                  "u_has_effect": "perk_grabbed"
+                },
+                {
+                  "or": [
+                    {
+                      "u_has_effect": "downed"
+                    },
+                    {
+                      "u_has_effect": "perk_held_down"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "math": [
+                        "u_effect_intensity('perk_immob') >= 1"
+                      ]
+                    },
+                    {
+                      "math": [
+                        "max(max(u_effect_intensity('perk_ctrl_head'), u_effect_intensity('perk_ctrl_arms')), max(u_effect_intensity('perk_ctrl_legs'), u_effect_intensity('perk_ctrl_torso'))) >= 1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "effect": [
+              {
+                "math": [
+                  "tick_found_g",
+                  "=",
+                  "1"
+                ]
+              },
+              {
+                "math": [
+                  "tick_ctrl_g",
+                  "=",
+                  "max(max(u_effect_intensity('perk_ctrl_head'), u_effect_intensity('perk_ctrl_arms')), max(u_effect_intensity('perk_ctrl_legs'), u_effect_intensity('perk_ctrl_torso')))"
+                ]
+              },
+              {
+                "math": [
+                  "tick_imm_g",
+                  "=",
+                  "u_effect_intensity('perk_immob')"
+                ]
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      },
+      {
+        "if": {
+          "math": [
+            "probe_mon_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_10",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "tick_found_g == 1"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "tick_drain_g",
+              "=",
+              "max(0, 4 - max(tick_ctrl_g, tick_imm_g)) * 65"
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "u_val('stamina') >= tick_drain_g"
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "math": [
+                    "tick_drain_g > 0"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_val('stamina') -= tick_drain_g"
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "tick_imm_g == 5"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_val('stamina') += 60"
+                    ]
+                  }
+                ]
+              },
+              {
+                "u_run_monster_eocs": [
+                  {
+                    "id": "_hd_keep_mon",
+                    "condition": {
+                      "and": [
+                        {
+                          "u_has_effect": "perk_grabbed"
+                        },
+                        {
+                          "or": [
+                            {
+                              "u_has_effect": "downed"
+                            },
+                            {
+                              "u_has_effect": "perk_held_down"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "effect": [
+                      {
+                        "u_add_effect": "perk_held_down",
+                        "duration": "3 seconds"
+                      },
+                      {
+                        "u_add_effect": "downed",
+                        "duration": "2 seconds"
+                      }
+                    ]
+                  }
+                ],
+                "monster_range": 1
+              },
+              {
+                "if": {
+                  "math": [
+                    "probe_mon_g == 0"
+                  ]
+                },
+                "then": [
+                  {
+                    "if": {
+                      "and": [
+                        {
+                          "math": [
+                            "npct_is_npc_g == 1"
+                          ]
+                        },
+                        {
+                          "u_has_effect": "perk_holding"
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "run_eocs": "EOC_NPCT_RUN_11",
+                        "false_eocs": "EOC_NPCT_NOOP",
+                        "beta_talker": {
+                          "global_val": "npct_id"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "u_run_monster_eocs": [
+                  {
+                    "id": "_hd_free_mon",
+                    "condition": {
+                      "u_has_effect": "perk_held_down"
+                    },
+                    "effect": [
+                      {
+                        "u_lose_effect": "perk_held_down"
+                      }
+                    ]
+                  }
+                ],
+                "monster_range": 1
+              },
+              {
+                "if": {
+                  "math": [
+                    "probe_mon_g == 0"
+                  ]
+                },
+                "then": [
+                  {
+                    "if": {
+                      "and": [
+                        {
+                          "math": [
+                            "npct_is_npc_g == 1"
+                          ]
+                        },
+                        {
+                          "u_has_effect": "perk_holding"
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "run_eocs": "EOC_NPCT_RUN_12",
+                        "false_eocs": "EOC_NPCT_NOOP",
+                        "beta_talker": {
+                          "global_val": "npct_id"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "u_message": "You are too exhausted to keep it down.",
+                "type": "bad"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_hd_scan_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "and": [
+            {
+              "u_has_effect": "perk_grabbed"
+            },
+            {
+              "or": [
+                {
+                  "u_has_effect": "downed"
+                },
+                {
+                  "u_has_effect": "perk_held_down"
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "math": [
+                    "u_effect_intensity('perk_immob') >= 1"
+                  ]
+                },
+                {
+                  "math": [
+                    "max(max(u_effect_intensity('perk_ctrl_head'), u_effect_intensity('perk_ctrl_arms')), max(u_effect_intensity('perk_ctrl_legs'), u_effect_intensity('perk_ctrl_torso'))) >= 1"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "tick_found_g",
+          "=",
+          "1"
+        ]
+      },
+      {
+        "math": [
+          "tick_ctrl_g",
+          "=",
+          "max(max(u_effect_intensity('perk_ctrl_head'), u_effect_intensity('perk_ctrl_arms')), max(u_effect_intensity('perk_ctrl_legs'), u_effect_intensity('perk_ctrl_torso')))"
+        ]
+      },
+      {
+        "math": [
+          "tick_imm_g",
+          "=",
+          "u_effect_intensity('perk_immob')"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_hd_keep_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "and": [
+            {
+              "u_has_effect": "perk_grabbed"
+            },
+            {
+              "or": [
+                {
+                  "u_has_effect": "downed"
+                },
+                {
+                  "u_has_effect": "perk_held_down"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_effect": "perk_held_down",
+        "duration": "3 seconds"
+      },
+      {
+        "u_add_effect": "downed",
+        "duration": "2 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_hd_free_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_held_down"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_lose_effect": "perk_held_down"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_10",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_hd_scan_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_11",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_hd_keep_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_12",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_hd_free_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  }
+]

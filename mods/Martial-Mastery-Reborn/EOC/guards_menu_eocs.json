@@ -1,0 +1,65 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_open_ma_guards_menu",
+    "effect": [
+      {
+        "open_dialogue": {
+          "topic": "TALK_MA_GUARDS_MENU"
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARDS_GRANT_SELECTOR",
+    "condition": {
+      "and": [
+        {
+          "or": [
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_HIGH"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_KNEE_ARMS"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_PALM_DISTANCE"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_OPEN_PALMS"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_ELBOW"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_SPLIT"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_WEAPON_GUARD"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_GINGADA"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_GRAPPLER"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_GUARD_DAMBE"
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_trait": "perk_ma_guards_menu"
+          }
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_trait": "perk_ma_guards_menu"
+      }
+    ]
+  }
+]

@@ -1,0 +1,526 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_JAB",
+    "effect": [
+      {
+        "math": [
+          "u_val('stamina') -= 60 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_UPPERCUT",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_uppercut",
+        "duration": {
+          "math": [
+            "max(1, 10 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 350 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_UPPERCUT_DEF",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_uppercut_def",
+        "duration": {
+          "math": [
+            "max(1, 3 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 250 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_UPPERCUT_OFF",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_uppercut_off",
+        "duration": {
+          "math": [
+            "max(1, 5 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_LONG_PUNCH",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_long_punch",
+        "duration": {
+          "math": [
+            "max(1, 3 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 200 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_HOOK",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_hook",
+        "duration": {
+          "math": [
+            "max(1, 2 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 250 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_ELBOW_OFFENSIVE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_elbow_off",
+        "duration": {
+          "math": [
+            "max(1, 2 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_ELBOW_DEFENSIVE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_elbow_def",
+        "duration": {
+          "math": [
+            "max(1, 1 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 200 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_AERO_PUNCH",
+    "effect": [
+      {
+        "math": [
+          "u_val('stamina') -= 80 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_DOUBLE_JAB",
+    "effect": [
+      {
+        "math": [
+          "u_val('stamina') -= 150 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_HOOK_COMBO",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_hook_combo",
+        "duration": {
+          "math": [
+            "max(1, 4 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 600 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_RUSSIAN_HOOK",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_russian_hook",
+        "duration": {
+          "math": [
+            "max(1, 4 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 350 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_RUSSIAN_HOOK_COMBO",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_russian_hook_combo",
+        "duration": {
+          "math": [
+            "max(1, 6 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 700 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_LEG_KICK",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_leg_kick",
+        "duration": {
+          "math": [
+            "max(1, 5 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_LEG_KICK_STRONG",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_leg_kick_strong",
+        "duration": {
+          "math": [
+            "max(1, 6 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 450 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_KNEE_STOMP",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_knee_stomp",
+        "duration": {
+          "math": [
+            "max(1, 4 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 350 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_FLYING_KNEE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_flying_knee",
+        "duration": {
+          "math": [
+            "max(1, 12 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 700 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_SHIN_CLASH",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_shin_clash",
+        "duration": {
+          "math": [
+            "max(1, 3 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_SHIN_HIP",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_shin_hip",
+        "duration": {
+          "math": [
+            "max(1, 3 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_HIGH_SHIN",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_high_shin",
+        "duration": {
+          "math": [
+            "max(1, 6 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 500 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_HIGH_KICK",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_high_kick",
+        "duration": {
+          "math": [
+            "max(1, 5 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 450 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_AERO_PUNCH_LIVING",
+    "effect": [
+      {
+        "math": [
+          "u_val('stamina') -= 80 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_HIGH_SHIN_LIVING",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_high_shin",
+        "duration": {
+          "math": [
+            "max(1, 6 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 500 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_HIGH_KICK_LIVING",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_high_kick",
+        "duration": {
+          "math": [
+            "max(1, 5 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 450 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_SHIN_CLASH_SELF",
+    "condition": {
+      "math": [
+        "u_skill('unarmed') < 4"
+      ]
+    },
+    "effect": [
+      {
+        "u_message": "Your own shin screams from the impact.",
+        "type": "bad"
+      },
+      {
+        "u_add_effect": "winded",
+        "duration": "12 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STRIKE_READY_DODGE",
+    "effect": [
+      {
+        "u_add_effect": "buff_perk_uppercut_ready",
+        "duration": "2 seconds"
+      },
+      {
+        "u_add_effect": "buff_perk_hook_ready",
+        "duration": "2 seconds"
+      },
+      {
+        "u_add_effect": "buff_perk_elbow_ready",
+        "duration": "2 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STRIKE_READY_BLOCK",
+    "effect": [
+      {
+        "u_add_effect": "buff_perk_uppercut_ready",
+        "duration": "2 seconds"
+      },
+      {
+        "u_add_effect": "buff_perk_hook_ready",
+        "duration": "2 seconds"
+      },
+      {
+        "u_add_effect": "buff_perk_elbow_ready",
+        "duration": "2 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STRIKE_READY_GETHIT",
+    "effect": [
+      {
+        "u_add_effect": "buff_perk_uppercut_ready",
+        "duration": "2 seconds"
+      },
+      {
+        "u_add_effect": "buff_perk_elbow_ready",
+        "duration": "2 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STRIKE_READY_HIT",
+    "effect": [
+      {
+        "u_add_effect": "buff_perk_uppercut_ready",
+        "duration": "2 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STRIKE_READY_GRABBED",
+    "effect": [
+      {
+        "u_add_effect": "buff_perk_uppercut_ready",
+        "duration": "2 seconds"
+      },
+      {
+        "u_add_effect": "buff_perk_elbow_ready",
+        "duration": "2 seconds"
+      },
+      {
+        "u_add_effect": "buff_perk_knee_ready",
+        "duration": "2 seconds"
+      }
+    ],
+    "condition": {
+      "u_has_effect": "grabbed"
+    }
+  }
+]

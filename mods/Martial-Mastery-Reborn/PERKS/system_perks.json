@@ -1,0 +1,12 @@
+[
+  {
+    "type": "mutation",
+    "id": "perk_ma_mental_training",
+    "name": { "str": "Mental Training" },
+    "points": 0,
+    "purifiable": false,
+    "description": "Practice your martial arts in your head for 5 to 60 minutes.  Every 30 minutes of progress gives you a perk point.  Training is faster with intelligence, good mood, melee and unarmed skill and the enemies you have killed, and slower with low focus or bad mood.",
+    "active": true,
+    "activated_eocs": [ "EOC_start_ma_mental_training" ]
+  }
+]

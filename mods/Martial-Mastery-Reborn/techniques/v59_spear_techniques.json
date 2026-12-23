@@ -1,0 +1,5126 @@
+[
+ {
+  "type": "technique",
+  "id": "tec_perk_eye_rake",
+  "name": "Eye Rake",
+  "messages": [
+   "You rake your fingers across %s's eyes",
+   "<npcname> rakes at %s's eyes"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_EYE_RAKE"
+  ],
+  "crit_ok": true,
+  "weighting": 10,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_eye_rake"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 120"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 2 turns. * Needs stamina. * Agility and dexterity help.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.05
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.15
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V59_EYE_RAKE"
+  ],
+  "description": "A quick rake at the eyes. Small damage, may blind.",
+  "unarmed_allowed": true,
+  "strictly_unarmed": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_back_bonk",
+  "name": "Back Bonk",
+  "messages": [
+   "You bonk %s with the butt of your spear",
+   "<npcname> bonks %s with the butt of their spear"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_BACK_BONK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 200,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_back_bonk"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only after a miss. * 1 turn cooldown.",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 1.2
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.5
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_BACK_BONK"
+  ],
+  "description": "Emergency butt strike after a miss.",
+  "miss_recovery": true,
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 22,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 22,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 8,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_back_bonk_opt",
+  "name": "Back Bonk (chosen)",
+  "messages": [
+   "You bonk %s with the butt of your spear",
+   "<npcname> bonks %s with the butt of their spear"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_BACK_BONK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 7,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_back_bonk"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.25
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_BACK_BONK"
+  ],
+  "description": "The same butt strike, used on purpose.",
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_side_thrust",
+  "name": "Side Embed",
+  "messages": [
+   "You thrust to the side at %s",
+   "<npcname> thrusts to the side at %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_SIDE_THRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_sp_stuck"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Best against very close targets.",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 0.6
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.1
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.1
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A thrust to the side at a very close target."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_fast_strike",
+  "name": "Fast Strike",
+  "messages": [
+   "You jab %s very fast",
+   "<npcname> jabs %s very fast"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_FAST_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_sp_stuck"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Very fast, little damage, barely tiring.",
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.55
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.55
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.55
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.55
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A very fast jab with much less damage."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_embed",
+  "name": "Embed",
+  "messages": [
+   "You drive the spear into %s",
+   "<npcname> drives the spear into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_EMBED"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 250,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "u_has_effect": "perk_sp_mode_on"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_embed"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sp_stuck"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a spear. * 3 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.15
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.15
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_EMBED"
+  ],
+  "description": "A thrust that may leave the spear embedded."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_embed_reach",
+  "name": "Embed (reach)",
+  "messages": [
+   "You drive the spear into %s from a distance",
+   "<npcname> drives the spear into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_EMBED"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 250,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "u_has_effect": "perk_sp_mode_on"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_embed"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sp_stuck"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a spear. * Works at 2 tiles. * 3 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.15
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.15
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_EMBED"
+  ],
+  "description": "A long thrust (2 tiles) that may leave the spear embedded.",
+  "reach_tec": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_leg_stab",
+  "name": "Leg Stab",
+  "messages": [
+   "You stab %s in the legs",
+   "<npcname> stabs %s in the legs"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_LEG_STAB"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_leg_stab"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 120"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 2 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.85
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_LEG_STAB"
+  ],
+  "description": "A stab at the legs.",
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 14,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_leg_impale",
+  "name": "Leg Impale",
+  "messages": [
+   "You impale %s's legs",
+   "<npcname> impales %s's legs"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_LEG_IMPALE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_leg_impale"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 4 turn cooldown. * Needs stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.3
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.3
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_LEG_IMPALE"
+  ],
+  "description": "A strong thrust at the legs.",
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 60,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_charge",
+  "name": "Charge Impale",
+  "messages": [
+   "You charge and impale %s",
+   "<npcname> charges and impales %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_CHARGE_IMPALE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_charge"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 350"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sp_stuck"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only while running (moved at least 1 tile). * 5 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.5
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.5
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_CHARGE"
+  ],
+  "description": "An impaling blow made at a run.",
+  "required_buffs_any": [
+   "buff_perk_momentum"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_hand_help",
+  "name": "Hand to Help",
+  "messages": [
+   "You push %s away with your free hand",
+   "<npcname> pushes %s away"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_HAND_HELP"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 130,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_hand_help"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only while you are grabbed. * 2 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.1
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.1
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_HAND_HELP"
+  ],
+  "description": "Push the enemy away with your free hand.",
+  "grab_break": true,
+  "knockback_dist": 1,
+  "knockback_spread": 1
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_stab_eyes",
+  "name": "Stab to the Eyes",
+  "messages": [
+   "You thrust the point at %s's eyes",
+   "<npcname> thrusts at %s's eyes"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_STAB_EYES"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_eyes"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 4 turn cooldown. * Perception, agility and dexterity decide.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.12
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.12
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_STAB_EYES"
+  ],
+  "description": "A quick thrust at the eyes."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_stab_neck",
+  "name": "Stab to the Neck",
+  "messages": [
+   "You stab %s in the neck",
+   "<npcname> stabs %s in the neck"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_STAB_NECK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_neck"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 3 turn cooldown. * Ignores armor.",
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "stab",
+    "scale": 99
+   },
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 99
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.88
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.88
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_STAB_NECK"
+  ],
+  "description": "A thrust that ignores armor."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_finisher",
+  "name": "Finisher",
+  "messages": [
+   "You drive the spear into the fallen %s with all your strength",
+   "<npcname> finishes %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_FINISHER"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 400,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_finisher"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only on a fallen target. * 3 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.9
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_FINISHER"
+  ],
+  "description": "A merciless thrust at a fallen target."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sp_base_blow",
+  "name": "Base Blow",
+  "messages": [
+   "You smash %s's face with the butt of your spear",
+   "<npcname> smashes %s's face with the butt"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SP_BASE_BLOW"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 145,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_base_blow"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "u_has_effect": "perk_sp_stuck"
+       }
+      },
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+        },
+        {
+         "or": [
+          {
+           "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_sp_atk_embed"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only while you are grabbed. * 3 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.4
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.1
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.1
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V59_BASE_BLOW"
+  ],
+  "description": "A butt strike to free yourself from a grab.",
+  "grab_break": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_long_thrust",
+  "name": "Long Thrust",
+  "messages": [
+   "You use Long Thrust on %s",
+   "<npcname> uses Long Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_LONG_THRUST",
+   "MELEE_PERK_STG_LONG"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 30,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs Long Base active. * Range 2.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_LONG_THRUST"
+  ],
+  "description": "A thrust with the staff that reaches as far as a spear. Medium-low impact damage, used only at long range, little stamina.",
+  "reach_tec": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_estocada",
+  "name": "Short Thrust",
+  "messages": [
+   "You use Short Thrust on %s",
+   "<npcname> uses Short Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_ESTOCADA"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.6
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.55
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_ESTOCADA"
+  ],
+  "description": "A fast thrust at short range: less damage, but it takes accuracy from the enemy while you attack."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_estocada_curta",
+  "name": "Quick Double Thrust",
+  "messages": [
+   "You use Quick Double Thrust on %s",
+   "<npcname> uses Quick Double Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_ESTOCADA_CURTA"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_estocada_curta"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.4
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_ESTOCADA_CURTA"
+  ],
+  "description": "Two very fast short thrusts with little damage. They nearly cancel the enemy's attack by wrecking its accuracy. Medium stun chance. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_estocada_perna",
+  "name": "Leg Thrust",
+  "messages": [
+   "You use Leg Thrust on %s",
+   "<npcname> uses Leg Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_ESTOCADA_PERNA"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.55
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_ESTOCADA_PERNA"
+  ],
+  "description": "A fast thrust at the leg: high chance to unbalance, medium-high chance to knock down, little damage, a micro chance of a leg injury.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 42,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_estocada_swing",
+  "name": "Thrust into Swing",
+  "messages": [
+   "You use Thrust into Swing on %s",
+   "<npcname> uses Thrust into Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_ESTOCADA_SWING"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_ESTOCADA_SWING"
+  ],
+  "description": "A thrust followed by a blow: a little less damage than a normal swing, high chance to stun for 1-2 turns.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 60,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 25,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_estocada_cara",
+  "name": "Face Thrust",
+  "messages": [
+   "You use Face Thrust on %s",
+   "<npcname> uses Face Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_ESTOCADA_CARA"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_ESTOCADA_CARA"
+  ],
+  "description": "A thrust to the face: high chance to stun for 1-3 turns, normal damage with medium bleeding (many veins near the nose), medium-low chance to knock down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 60,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 25,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 22,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_diag_down",
+  "name": "Diagonal Down Strike",
+  "messages": [
+   "You use Diagonal Down Strike on %s",
+   "<npcname> uses Diagonal Down Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_DIAG_DOWN"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_DIAG_DOWN"
+  ],
+  "description": "A diagonal strike from above: medium damage with increased critical, a reasonable amount of stamina."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_uper_pomel",
+  "name": "Upper Diagonal Pommel Hit",
+  "messages": [
+   "You use Upper Diagonal Pommel Hit on %s",
+   "<npcname> uses Upper Diagonal Pommel Hit on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_UPER_POMEL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_uper_pomel"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_UPER_POMEL"
+  ],
+  "description": "An upward diagonal blow with the staff held evenly: high chance to knock down or stun for 1 turn (maybe both). Medium to medium-high damage, a bit more stamina. Cooldown 1. Also breaks grabs.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 55,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "grab_break": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_overhaul_pomel",
+  "name": "Overhaul Diagonal Pommel Hit",
+  "messages": [
+   "You use Overhaul Diagonal Pommel Hit on %s",
+   "<npcname> uses Overhaul Diagonal Pommel Hit on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_OVERHAUL_POMEL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_overhaul_pomel"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_OVERHAUL_POMEL"
+  ],
+  "description": "Like the upper one, but downward: more damage, more energy, guaranteed fall and stun. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 100,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_side_pomel",
+  "name": "Side Pommel Strike",
+  "messages": [
+   "You use Side Pommel Strike on %s",
+   "<npcname> uses Side Pommel Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SIDE_POMEL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SIDE_POMEL"
+  ],
+  "description": "A very fast strike with the grip end: medium damage, medium-low chance to unbalance and knock down, medium stun chance.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 18,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_base_shove",
+  "name": "Base Push",
+  "messages": [
+   "You use Base Push on %s",
+   "<npcname> uses Base Push on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_BASE_SHOVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 150,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_base_shove"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    }
+   ]
+  },
+  "condition_desc": "* Only while you are grabbed.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.05
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_BASE_SHOVE"
+  ],
+  "description": "Arms stretched on the staff, you push the target away: made to break grabs. Normally no damage (1-2 if any), pushes 1 tile, medium-low chance of a 1 turn stun.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "knockback_dist": 1,
+  "grab_break": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_side_swing",
+  "name": "Side Swing",
+  "messages": [
+   "You use Side Swing on %s",
+   "<npcname> uses Side Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SIDE_SWING"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_side_swing"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.35
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SIDE_SWING"
+  ],
+  "description": "A powerful swing: more damage than normal, medium-low stun chance, minimal chance to knock down. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 28,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 4,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_swing",
+  "name": "Swing",
+  "messages": [
+   "You use Swing on %s",
+   "<npcname> uses Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SWING"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 13,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_swing"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.15
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SWING"
+  ],
+  "description": "A simple swing: medium to slightly high damage, medium-low stun chance, low chance to knock down. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 28,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 10,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_change_side",
+  "name": "Change Side Strike",
+  "messages": [
+   "You use Change Side Strike on %s",
+   "<npcname> uses Change Side Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_CHANGE_SIDE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_CHANGE_SIDE"
+  ],
+  "description": "Switch sides on the staff (right hand forward becomes left) and hit: medium-low damage but it stuns 1-3 turns.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 70,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 14,
+    "duration": 3,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_strong_side_swing",
+  "name": "Strong Side Swing",
+  "messages": [
+   "You use Strong Side Swing on %s",
+   "<npcname> uses Strong Side Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_STRONG_SIDE_SWING"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_strong_side_swing"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_STRONG_SIDE_SWING"
+  ],
+  "description": "A strong blow to the sides: high damage, high stun chance for 1-4 turns, medium chance to knock down. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 60,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 8,
+    "duration": 4,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_strong_side_pomel",
+  "name": "Strong Side Pommel Strike",
+  "messages": [
+   "You use Strong Side Pommel Strike on %s",
+   "<npcname> uses Strong Side Pommel Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_STRONG_SIDE_POMEL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 7,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_strong_side_pomel"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_STRONG_SIDE_POMEL"
+  ],
+  "description": "A devastating pommel strike to the side: high damage (sometimes even higher), stun 1-4 turns. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 55,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 28,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 14,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 7,
+    "duration": 4,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_strong_down_swing",
+  "name": "Strong Down Diagonal Swing",
+  "messages": [
+   "You use Strong Down Diagonal Swing on %s",
+   "<npcname> uses Strong Down Diagonal Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_STRONG_DOWN_SWING"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 7,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_strong_down_swing"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_STRONG_DOWN_SWING"
+  ],
+  "description": "A diagonal swing downward: high damage, guaranteed stun of 1-3 turns, medium chance to knock down. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_spin_strike",
+  "name": "Spin Strike",
+  "messages": [
+   "You use Spin Strike on %s",
+   "<npcname> uses Spin Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SPIN_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_spin_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SPIN_STRIKE"
+  ],
+  "description": "Spin the weapon in your hands and strike: more damage than normal, a little more tiring but a little faster. Cooldown 2."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_combo_novato",
+  "name": "Novice Combo",
+  "messages": [
+   "You use Novice Combo on %s",
+   "<npcname> uses Novice Combo on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_COMBO_NOVATO"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_combo_novato"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_COMBO"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_COMBO_NOVATO"
+  ],
+  "description": "Two attacks in a single turn; they use a bit more stamina. Cooldown 2.",
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_combo",
+  "name": "Combo",
+  "messages": [
+   "You use Combo on %s",
+   "<npcname> uses Combo on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_COMBO"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_combo"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_COMBO_TECNICO"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_COMBO"
+  ],
+  "description": "Like the novice combo but without the extra stamina cost. Replaces the novice combo. Cooldown 2.",
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_combo_tecnico",
+  "name": "Technical Combo",
+  "messages": [
+   "You use Technical Combo on %s",
+   "<npcname> uses Technical Combo on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_COMBO_TECNICO"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_combo_tecnico"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_COMBO_TECNICO"
+  ],
+  "description": "Like the earlier combos but with a bit less stamina cost. Replaces the other two. Cooldown 2.",
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_combo_i",
+  "name": "Combo I",
+  "messages": [
+   "You use Combo I on %s",
+   "<npcname> uses Combo I on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_COMBO_I"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 7,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_combo_i"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_COMBO_I"
+  ],
+  "description": "A combo of 3 attacks (separate from the technical combo). Cooldown 4.",
+  "repeat_min": 3,
+  "repeat_max": 3
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_rush",
+  "name": "Rush Strikes",
+  "messages": [
+   "You use Rush Strikes on %s",
+   "<npcname> uses Rush Strikes on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_RUSH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 7,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_rush"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 500"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_RUSH"
+  ],
+  "description": "Several blows, mostly medium-low damage and rarely one very high: 4 attacks, high stamina cost, but they take 30% of your target's accuracy for 3 turns. Medium stun chance. Cooldown 3.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "repeat_min": 4,
+  "repeat_max": 4
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_swing360",
+  "name": "360 Swing",
+  "messages": [
+   "You use 360 Swing on %s",
+   "<npcname> uses 360 Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SWING360"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_swing360"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "math": [
+      "u_monsters_nearby('radius': 1) > 1"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs more than one enemy next to you.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SWING360"
+  ],
+  "description": "Hits every creature in the tiles around you: medium to high damage, medium stun chance of 1-2 turns, minimal chance to knock down. Cooldown 3. Triggers when more hostiles are close.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 5,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "aoe": "spin"
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_arc",
+  "name": "Arc Strike",
+  "messages": [
+   "You use Arc Strike on %s",
+   "<npcname> uses Arc Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_ARC"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_arc"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.35
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_ARC"
+  ],
+  "description": "Hits your target and the creatures beside it: medium to high damage on up to 3 enemies. Medium stun chance of 1-2 turns, minimal chance to knock down. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 5,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "aoe": "wide"
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_monkey_kick",
+  "name": "Monkey Kick",
+  "messages": [
+   "You use Monkey Kick on %s",
+   "<npcname> uses Monkey Kick on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_MONKEY_KICK",
+   "MELEE_PERK_STG_MONKEY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_monkey_kick"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_V60_MONKEY_KICK"
+  ],
+  "description": "A kick with the staff in hand. Rarely 1 turn of cooldown.",
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "knockback_dist": 1
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_monkey_strike",
+  "name": "Monkey Strike",
+  "messages": [
+   "You use Monkey Strike on %s",
+   "<npcname> uses Monkey Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_MONKEY_STRIKE",
+   "MELEE_PERK_STG_MONKEY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_monkey_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V60_MONKEY_STRIKE"
+  ],
+  "description": "A punch or strike with your free hand while holding the staff. 1-2 turn cooldown.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_boost_kick",
+  "name": "Boost and Kick",
+  "messages": [
+   "You use Boost and Kick on %s",
+   "<npcname> uses Boost and Kick on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_BOOST_KICK",
+   "MELEE_PERK_STG_MONKEY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 25,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_boost_kick"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_V60_BOOST_KICK"
+  ],
+  "description": "Vault off the ground with the staff and kick: not much damage but the target flies back 1-2 tiles; medium-high chance of stunning 1-3 turns. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 55,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 3,
+    "on_damage": true
+   }
+  ],
+  "knockback_dist": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_spin_punch",
+  "name": "Spin Strike + Punch",
+  "messages": [
+   "You use Spin Strike + Punch on %s",
+   "<npcname> uses Spin Strike + Punch on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SPIN_PUNCH",
+   "MELEE_PERK_STG_MONKEY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 25,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_spin_punch"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SPIN_PUNCH"
+  ],
+  "description": "A punch, then a spin of the staff and a strike in the same turn: guaranteed stun of 2-3 turns, medium chance to throw the enemy 1-2 tiles diagonally aside. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 50,
+    "duration": 3,
+    "on_damage": true
+   }
+  ],
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_kick_360",
+  "name": "Kick + 360 Swing",
+  "messages": [
+   "You use Kick + 360 Swing on %s",
+   "<npcname> uses Kick + 360 Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_KICK_360",
+   "MELEE_PERK_STG_MONKEY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 25,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_kick_360"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "math": [
+      "u_monsters_nearby('radius': 1) > 1"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs more than one enemy next to you.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_V60_KICK_360"
+  ],
+  "description": "A swing hitting every creature around you plus a kick at the creature you attack (a random kick you know). High stamina use. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "knockback_dist": 1,
+  "aoe": "spin"
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_boost_stomp",
+  "name": "Boost and Stomp",
+  "messages": [
+   "You use Boost and Stomp on %s",
+   "<npcname> uses Boost and Stomp on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_BOOST_STOMP",
+   "MELEE_PERK_STG_MONKEY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 22,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_boost_stomp"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_V60_BOOST_STOMP"
+  ],
+  "description": "Hold yourself up on the staff and stomp the creatures beside you: it works on enemies lined up next to each other. Medium-high stamina, low damage, stun 2-3 turns. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 3,
+    "on_damage": true
+   }
+  ],
+  "aoe": "wide"
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_boost_jump",
+  "name": "Boost Jump and Strike",
+  "messages": [
+   "You use Boost Jump and Strike on %s",
+   "<npcname> uses Boost Jump and Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_BOOST_JUMP",
+   "MELEE_PERK_STG_MONKEY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 45,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_boost_jump"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_BOOST_JUMP"
+  ],
+  "description": "Run, vault with the staff and land a diagonal strike: high damage, guaranteed stun of 2-3 turns, high chance to knock down, small chance to push 1 tile. Only while running. Cooldown 5.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 50,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 70,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "required_buffs_any": [
+   "buff_perk_momentum"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_spin_multi",
+  "name": "Spin Multi Hits",
+  "messages": [
+   "You use Spin Multi Hits on %s",
+   "<npcname> uses Spin Multi Hits on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SPIN_MULTI"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES",
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.3
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.3
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SPIN_MULTI"
+  ],
+  "description": "Spin your weapon and attack with no fixed pattern, as fluidly as possible: medium to high damage, a little more stamina than normal and a small chance of landing a second hit at once."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_spin_combo",
+  "name": "Spin Combos",
+  "messages": [
+   "You use Spin Combos on %s",
+   "<npcname> uses Spin Combos on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SPIN_COMBO"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES",
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_spin_combo"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 450"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.25
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.25
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.25
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SPIN_COMBO"
+  ],
+  "description": "Spin the weapon and try combos: medium to high damage, 2 to 3 hits (3 is rarer), high stamina cost, stun of 2 to 3 turns. Cooldown 3.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 70,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 3,
+    "on_damage": true
+   }
+  ],
+  "repeat_min": 2,
+  "repeat_max": 3
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_diag_down_sp",
+  "name": "Diagonal Down Strike",
+  "messages": [
+   "You use Diagonal Down Strike on %s",
+   "<npcname> uses Diagonal Down Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_DIAG_DOWN",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_DIAG_DOWN",
+   "EOC_V61_SP_STAFF_REACH",
+   "EOC_V61_SP_LIGHT_CUT"
+  ],
+  "description": "A diagonal strike from above: medium damage with increased critical, a reasonable amount of stamina.",
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_uper_pomel_sp",
+  "name": "Upper Diagonal Pommel Hit",
+  "messages": [
+   "You use Upper Diagonal Pommel Hit on %s",
+   "<npcname> uses Upper Diagonal Pommel Hit on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_UPER_POMEL",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_uper_pomel"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_UPER_POMEL",
+   "EOC_V61_SP_STAFF_REACH"
+  ],
+  "description": "An upward diagonal blow with the staff held evenly: high chance to knock down or stun for 1 turn (maybe both). Medium to medium-high damage, a bit more stamina. Cooldown 1. Also breaks grabs.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 55,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "grab_break": true,
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_overhaul_pomel_sp",
+  "name": "Overhaul Diagonal Pommel Hit",
+  "messages": [
+   "You use Overhaul Diagonal Pommel Hit on %s",
+   "<npcname> uses Overhaul Diagonal Pommel Hit on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_OVERHAUL_POMEL",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_overhaul_pomel"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_OVERHAUL_POMEL",
+   "EOC_V61_SP_STAFF_REACH"
+  ],
+  "description": "Like the upper one, but downward: more damage, more energy, guaranteed fall and stun. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 100,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_side_pomel_sp",
+  "name": "Side Pommel Strike",
+  "messages": [
+   "You use Side Pommel Strike on %s",
+   "<npcname> uses Side Pommel Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SIDE_POMEL",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SIDE_POMEL",
+   "EOC_V61_SP_STAFF_REACH"
+  ],
+  "description": "A very fast strike with the grip end: medium damage, medium-low chance to unbalance and knock down, medium stun chance.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 18,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_side_swing_sp",
+  "name": "Side Swing",
+  "messages": [
+   "You use Side Swing on %s",
+   "<npcname> uses Side Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SIDE_SWING",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_side_swing"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.35
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SIDE_SWING",
+   "EOC_V61_SP_STAFF_REACH",
+   "EOC_V61_SP_LIGHT_CUT"
+  ],
+  "description": "A powerful swing: more damage than normal, medium-low stun chance, minimal chance to knock down. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 28,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 4,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_swing_sp",
+  "name": "Swing",
+  "messages": [
+   "You use Swing on %s",
+   "<npcname> uses Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SWING",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 13,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_swing"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.15
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SWING",
+   "EOC_V61_SP_STAFF_REACH",
+   "EOC_V61_SP_LIGHT_CUT"
+  ],
+  "description": "A simple swing: medium to slightly high damage, medium-low stun chance, low chance to knock down. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 28,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 10,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_change_side_sp",
+  "name": "Change Side Strike",
+  "messages": [
+   "You use Change Side Strike on %s",
+   "<npcname> uses Change Side Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_CHANGE_SIDE",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_CHANGE_SIDE",
+   "EOC_V61_SP_STAFF_REACH"
+  ],
+  "description": "Switch sides on the staff (right hand forward becomes left) and hit: medium-low damage but it stuns 1-3 turns.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 70,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 14,
+    "duration": 3,
+    "on_damage": true
+   }
+  ],
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_strong_side_swing_sp",
+  "name": "Strong Side Swing",
+  "messages": [
+   "You use Strong Side Swing on %s",
+   "<npcname> uses Strong Side Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_STRONG_SIDE_SWING",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_strong_side_swing"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_STRONG_SIDE_SWING",
+   "EOC_V61_SP_STAFF_REACH",
+   "EOC_V61_SP_LIGHT_CUT"
+  ],
+  "description": "A strong blow to the sides: high damage, high stun chance for 1-4 turns, medium chance to knock down. Cooldown 1.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 60,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 8,
+    "duration": 4,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_strong_side_pomel_sp",
+  "name": "Strong Side Pommel Strike",
+  "messages": [
+   "You use Strong Side Pommel Strike on %s",
+   "<npcname> uses Strong Side Pommel Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_STRONG_SIDE_POMEL",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 7,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_strong_side_pomel"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_STRONG_SIDE_POMEL",
+   "EOC_V61_SP_STAFF_REACH"
+  ],
+  "description": "A devastating pommel strike to the side: high damage (sometimes even higher), stun 1-4 turns. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 55,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 28,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 14,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 7,
+    "duration": 4,
+    "on_damage": true
+   }
+  ],
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_strong_down_swing_sp",
+  "name": "Strong Down Diagonal Swing",
+  "messages": [
+   "You use Strong Down Diagonal Swing on %s",
+   "<npcname> uses Strong Down Diagonal Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_STRONG_DOWN_SWING",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 7,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_strong_down_swing"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_STRONG_DOWN_SWING",
+   "EOC_V61_SP_STAFF_REACH",
+   "EOC_V61_SP_LIGHT_CUT"
+  ],
+  "description": "A diagonal swing downward: high damage, guaranteed stun of 1-3 turns, medium chance to knock down. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_spin_strike_sp",
+  "name": "Spin Strike",
+  "messages": [
+   "You use Spin Strike on %s",
+   "<npcname> uses Spin Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SPIN_STRIKE",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_spin_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SPIN_STRIKE",
+   "EOC_V61_SP_STAFF_REACH",
+   "EOC_V61_SP_LIGHT_CUT"
+  ],
+  "description": "Spin the weapon in your hands and strike: more damage than normal, a little more tiring but a little faster. Cooldown 2.",
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_swing360_sp",
+  "name": "360 Swing",
+  "messages": [
+   "You use 360 Swing on %s",
+   "<npcname> uses 360 Swing on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SWING360",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_swing360"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "math": [
+      "u_monsters_nearby('radius': 1) > 1"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs more than one enemy next to you. * With a spear: needs Staff Techniques.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SWING360",
+   "EOC_V61_SP_STAFF_REACH",
+   "EOC_V61_SP_LIGHT_CUT"
+  ],
+  "description": "Hits every creature in the tiles around you: medium to high damage, medium stun chance of 1-2 turns, minimal chance to knock down. Cooldown 3. Triggers when more hostiles are close.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 5,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "aoe": "spin",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_arc_sp",
+  "name": "Arc Strike",
+  "messages": [
+   "You use Arc Strike on %s",
+   "<npcname> uses Arc Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_ARC",
+   "MELEE_PERK_SP_STAFF_TECH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "SPEARS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_arc"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sp_staffreach"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.35
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_ARC",
+   "EOC_V61_SP_STAFF_REACH",
+   "EOC_V61_SP_LIGHT_CUT"
+  ],
+  "description": "Hits your target and the creatures beside it: medium to high damage on up to 3 enemies. Medium stun chance of 1-2 turns, minimal chance to knock down. Cooldown 2.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 5,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "aoe": "wide",
+  "reach_ok": true,
+  "condition_desc": "* With a spear: needs Staff Techniques."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_thrust",
+  "name": "Thrust",
+  "messages": [
+   "You use Thrust on %s",
+   "<npcname> uses Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_THRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 90"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_THRUST"
+  ],
+  "description": "Just a thrust with the sword: it can do anything from little damage to a higher damage, and the bleeding varies too but follows the damage. It does not use much stamina and it is neither so fast nor so slow."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_side_swings",
+  "name": "Side Swings",
+  "messages": [
+   "You use Side Swings on %s",
+   "<npcname> uses Side Swings on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_SIDE_SWINGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.25
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_SIDE_SWINGS"
+  ],
+  "description": "Horizontal blows from the sides: more damage than normal, more stamina, more bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_diag_down",
+  "name": "Diagonal Down Swings",
+  "messages": [
+   "You use Diagonal Down Swings on %s",
+   "<npcname> uses Diagonal Down Swings on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_DIAG_DOWN"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.45
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_DIAG_DOWN"
+  ],
+  "description": "Diagonal blows downward: high damage and bleeding, more stamina."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_overhaul",
+  "name": "Overhaul Strike",
+  "messages": [
+   "You use Overhaul Strike on %s",
+   "<npcname> uses Overhaul Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_OVERHAUL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.75
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_OVERHAUL"
+  ],
+  "description": "A vertical blow from above straight at the skull: high damage, high bleeding, fairly high stamina cost."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_fast_strikes",
+  "name": "Fast Strikes (sword)",
+  "messages": [
+   "You use Fast Strikes (sword) on %s",
+   "<npcname> uses Fast Strikes (sword) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_FAST_STRIKES"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.7
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_FAST_STRIKES"
+  ],
+  "description": "Quick blows: less damage and a little less bleeding, and they use less stamina."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_wrist_spin",
+  "name": "Wrist Spin",
+  "messages": [
+   "You use Wrist Spin on %s",
+   "<npcname> uses Wrist Spin on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_WRIST_SPIN"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 50"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.8
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.65
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_WRIST_SPIN"
+  ],
+  "description": "A turn of the wrist as you attack: the next attack made after it gets bonus damage and critical chance. Very little stamina, fast."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_fast_pommel",
+  "name": "Fast Pommel Strike",
+  "messages": [
+   "You use Fast Pommel Strike on %s",
+   "<npcname> uses Fast Pommel Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_FAST_POMMEL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.95
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.65
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_FAST_POMMEL"
+  ],
+  "description": "A quick blow with the pommel: medium impact damage, a chance to interrupt an attack, medium-low chance to stun, less stamina.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 25,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_decapitation",
+  "name": "Decapitation",
+  "messages": [
+   "You use Decapitation on %s",
+   "<npcname> uses Decapitation on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_DECAPITATION"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 6,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_sw_decapitation"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 99
+   },
+   {
+    "stat": "arpen",
+    "type": "stab",
+    "scale": 99
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_DECAPITATION"
+  ],
+  "description": "A strong, precise blow aimed to cut the head off. A small chance (it depends on the enemy's speed) of a clean decapitation that kills in one blow. Otherwise medium to high damage and a lot of bleeding. Ignores all armor. Cooldown 3."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_neck_cut",
+  "name": "Neck Strike",
+  "messages": [
+   "You use Neck Strike on %s",
+   "<npcname> uses Neck Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_NECK_CUT"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_sw_neck_cut"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.35
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_NECK_CUT"
+  ],
+  "description": "Medium-high damage, but the bleeding is what hurts most: a medium chance of maximum bleeding. Easier to land than the decapitation. Cooldown 1."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_leg_attack",
+  "name": "Attack to the Legs",
+  "messages": [
+   "You use Attack to the Legs on %s",
+   "<npcname> uses Attack to the Legs on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_LEG_ATTACK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_LEG_ATTACK"
+  ],
+  "description": "A standard attack at the legs: slightly more bleeding than a normal blow, medium chance to knock down, medium-low chance of a temporary leg injury and a low chance of a permanent one.",
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_fast_leg",
+  "name": "Fast Attack to the Legs",
+  "messages": [
+   "You use Fast Attack to the Legs on %s",
+   "<npcname> uses Fast Attack to the Legs on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_FAST_LEG"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.65
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.65
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_FAST_LEG"
+  ],
+  "description": "A faster attack at the legs: less damage, but the bleeding stays almost intact.",
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 18,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_diag_flow",
+  "name": "Diagonal Flow",
+  "messages": [
+   "You use Diagonal Flow on %s",
+   "<npcname> uses Diagonal Flow on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_DIAG_FLOW"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_st_sw_diag_flow"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_DIAG_FLOW"
+  ],
+  "description": "Diagonal attacks use a little less stamina, are more precise, do a little more damage and have +5% critical chance for 4 turns. Cooldown 5."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_diag_upper",
+  "name": "Diagonal Upper Strikes",
+  "messages": [
+   "You use Diagonal Upper Strikes on %s",
+   "<npcname> uses Diagonal Upper Strikes on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_DIAG_UPPER"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.2
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_DIAG_UPPER"
+  ],
+  "description": "Diagonal blows from below to above: an unpleasant but not so deadly damage, medium to slightly high, medium stamina loss, not so high bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_block_sharp",
+  "name": "Sharp Block",
+  "messages": [
+   "You use Sharp Block on %s",
+   "<npcname> uses Sharp Block on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_BLOCK_SHARP"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 25,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.55
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "Block holding the weapon and defending with the sharp edge itself: it hurts an unarmed opponent when it hits you, wears an armed opponent's weapon (and yours) faster, and gives a block bonus against everyone.",
+  "block_counter": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_block_hard",
+  "name": "Hard Block",
+  "messages": [
+   "You use Hard Block on %s",
+   "<npcname> uses Hard Block on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_BLOCK_HARD"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 22,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.45
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "Block with the blunt side of the blade: a little less wear and a little less defense bonus (the edge often points at you), and a small block bonus against armed targets.",
+  "block_counter": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_block_sharp_smart",
+  "name": "Smart Sharp Block",
+  "messages": [
+   "You use Smart Sharp Block on %s",
+   "<npcname> uses Smart Sharp Block on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_BLOCK_SHARP_SMART"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 27,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SWG_HALF"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V60_SW_BLOCK_SHARP_SMART"
+  ],
+  "description": "Your sharp block is better with a micro defense bonus and more reflected damage: you push the blade against the attack for a deeper cut, with a small chance of blocking an armed attack and reflecting the damage.",
+  "block_counter": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_st_sw_block_side",
+  "name": "Side Block",
+  "messages": [
+   "You use Side Block on %s",
+   "<npcname> uses Side Block on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ST_SW_BLOCK_SIDE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 24,
+  "weapon_categories_allowed": [
+   "MEDIUM-SWORDS",
+   "LONG_SWORDS"
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.35
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "Block with the blade pushing it to the sides like a duelist: a high bonus against armed targets, a micro bonus against unarmed ones.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "block_counter": true
+ }
+]

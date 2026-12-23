@@ -1,0 +1,1235 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GRAPPLE_ON_MOVE",
+    "//": "alpha = you, runs after each step. Drops the grab when you walk away.  Orbit Hold keeps it while you stay in the 8 tiles around the target.  Come With Me (NPCs only, engine cannot teleport monsters) drags it to the tile you left.",
+    "effect": [
+      {
+        "if": {
+          "u_has_effect": "perk_holding"
+        },
+        "then": [
+          {
+            "run_eocs": "EOC_PERK_PROBE_MON"
+          },
+          {
+            "math": [
+              "gm_near_g",
+              "=",
+              "0"
+            ]
+          },
+          {
+            "u_location_variable": {
+              "global_val": "gm_me_loc"
+            }
+          },
+          {
+            "if": {
+              "math": [
+                "probe_mon_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "math": [
+                  "gm_near_g",
+                  "=",
+                  "1"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "distance(gm_me_loc, npct_loc) <= 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "gm_near_g",
+                      "=",
+                      "1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "gm_near_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "u_has_trait": "MELEE_PERK_GRAPPLE_ORBIT_HOLD"
+                },
+                "then": [
+                  {
+                    "u_run_monster_eocs": [
+                      {
+                        "id": "_gm_keep_mon_a",
+                        "condition": {
+                          "u_has_effect": "perk_grabbed"
+                        },
+                        "effect": [
+                          {
+                            "u_add_effect": "perk_grabbed",
+                            "duration": "6 seconds"
+                          },
+                          {
+                            "u_add_effect": "grabbed",
+                            "duration": "6 seconds"
+                          }
+                        ]
+                      }
+                    ],
+                    "monster_range": 1
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "probe_mon_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "and": [
+                            {
+                              "math": [
+                                "npct_is_npc_g == 1"
+                              ]
+                            },
+                            {
+                              "u_has_effect": "perk_holding"
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "run_eocs": "EOC_NPCT_RUN_GMK",
+                            "false_eocs": "EOC_NPCT_NOOP",
+                            "beta_talker": {
+                              "global_val": "npct_id"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "u_add_effect": "grabbing",
+                    "duration": "6 seconds"
+                  },
+                  {
+                    "u_add_effect": "perk_holding",
+                    "duration": "6 seconds"
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "u_has_effect": "perk_behind"
+                    },
+                    "then": [
+                      {
+                        "u_run_monster_eocs": [
+                          {
+                            "id": "_gm_keep_mon_b",
+                            "condition": {
+                              "u_has_effect": "perk_grabbed"
+                            },
+                            "effect": [
+                              {
+                                "u_add_effect": "perk_grabbed",
+                                "duration": "6 seconds"
+                              },
+                              {
+                                "u_add_effect": "grabbed",
+                                "duration": "6 seconds"
+                              }
+                            ]
+                          }
+                        ],
+                        "monster_range": 1
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "probe_mon_g == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "if": {
+                              "and": [
+                                {
+                                  "math": [
+                                    "npct_is_npc_g == 1"
+                                  ]
+                                },
+                                {
+                                  "u_has_effect": "perk_holding"
+                                }
+                              ]
+                            },
+                            "then": [
+                              {
+                                "run_eocs": "EOC_NPCT_RUN_GMK",
+                                "false_eocs": "EOC_NPCT_NOOP",
+                                "beta_talker": {
+                                  "global_val": "npct_id"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "u_add_effect": "grabbing",
+                        "duration": "6 seconds"
+                      },
+                      {
+                        "u_add_effect": "perk_holding",
+                        "duration": "6 seconds"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "u_message": "You lose your grip as you shift around it.",
+                        "type": "bad"
+                      },
+                      {
+                        "run_eocs": "EOC_PERK_GRAB_RELEASE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "and": [
+                    {
+                      "u_has_trait": "MELEE_PERK_GRAPPLE_COME_WITH_ME"
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "perk_cwm_off"
+                      }
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "perk_ground_fight"
+                      }
+                    },
+                    {
+                      "not": {
+                        "u_has_effect": "perk_crouch_hold"
+                      }
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "gm_mon_far_g",
+                      "=",
+                      "0"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "gm_found_g",
+                      "=",
+                      "0"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "gm_cost_g",
+                      "=",
+                      "0"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "gm_moved_g",
+                      "=",
+                      "0"
+                    ]
+                  },
+                  {
+                    "u_run_monster_eocs": [
+                      {
+                        "id": "_gm_far_mon",
+                        "condition": {
+                          "u_has_effect": "perk_grabbed"
+                        },
+                        "effect": [
+                          {
+                            "math": [
+                              "gm_mon_far_g",
+                              "=",
+                              "1"
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "monster_range": 4
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "gm_mon_far_g == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_message": "You cannot haul that creature along; you lose your hold.",
+                        "type": "bad"
+                      },
+                      {
+                        "run_eocs": "EOC_PERK_GRAB_RELEASE"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "if": {
+                          "math": [
+                            "distance(gm_me_loc, npct_loc) <= 3"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "if": {
+                              "and": [
+                                {
+                                  "math": [
+                                    "npct_is_npc_g == 1"
+                                  ]
+                                },
+                                {
+                                  "u_has_effect": "perk_holding"
+                                }
+                              ]
+                            },
+                            "then": [
+                              {
+                                "run_eocs": "EOC_NPCT_RUN_GMS",
+                                "false_eocs": "EOC_NPCT_NOOP",
+                                "beta_talker": {
+                                  "global_val": "npct_id"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "if": {
+                          "and": [
+                            {
+                              "math": [
+                                "gm_found_g == 1"
+                              ]
+                            },
+                            {
+                              "math": [
+                                "distance(gm_prev_loc, gm_me_loc) == 1"
+                              ]
+                            },
+                            {
+                              "math": [
+                                "distance(gm_prev_loc, npct_loc) == 1"
+                              ]
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "if": {
+                              "math": [
+                                "u_val('stamina') >= gm_cost_g"
+                              ]
+                            },
+                            "then": [
+                              {
+                                "if": {
+                                  "and": [
+                                    {
+                                      "math": [
+                                        "npct_is_npc_g == 1"
+                                      ]
+                                    },
+                                    {
+                                      "u_has_effect": "perk_holding"
+                                    }
+                                  ]
+                                },
+                                "then": [
+                                  {
+                                    "run_eocs": "EOC_NPCT_RUN_GMP",
+                                    "false_eocs": "EOC_NPCT_NOOP",
+                                    "beta_talker": {
+                                      "global_val": "npct_id"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "if": {
+                                  "math": [
+                                    "gm_moved_g == 1"
+                                  ]
+                                },
+                                "then": [
+                                  {
+                                    "math": [
+                                      "u_val('stamina') -= gm_cost_g"
+                                    ]
+                                  },
+                                  {
+                                    "u_add_effect": "grabbing",
+                                    "duration": "6 seconds"
+                                  },
+                                  {
+                                    "u_add_effect": "perk_holding",
+                                    "duration": "6 seconds"
+                                  },
+                                  {
+                                    "u_message": "You haul it along with you.",
+                                    "type": "good"
+                                  }
+                                ],
+                                "else": [
+                                  {
+                                    "u_message": "It resists and you lose your hold.",
+                                    "type": "bad"
+                                  },
+                                  {
+                                    "run_eocs": "EOC_PERK_GRAB_RELEASE"
+                                  }
+                                ]
+                              }
+                            ],
+                            "else": [
+                              {
+                                "u_message": "You are too tired to drag it along; you lose your hold.",
+                                "type": "bad"
+                              },
+                              {
+                                "run_eocs": "EOC_PERK_GRAB_RELEASE"
+                              }
+                            ]
+                          }
+                        ],
+                        "else": [
+                          {
+                            "u_message": "You lose your grip as you move away.",
+                            "type": "bad"
+                          },
+                          {
+                            "run_eocs": "EOC_PERK_GRAB_RELEASE"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "u_message": "You lose your grip as you move away.",
+                    "type": "bad"
+                  },
+                  {
+                    "run_eocs": "EOC_PERK_GRAB_RELEASE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "u_location_variable": {
+          "global_val": "gm_prev_loc"
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_gm_keep_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "global_val": "npct_loc"
+        }
+      },
+      {
+        "u_add_effect": "perk_grabbed",
+        "duration": "6 seconds"
+      },
+      {
+        "u_add_effect": "grabbed",
+        "duration": "6 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_GMK",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_gm_keep_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_gm_scan_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "gm_found_g",
+          "=",
+          "1"
+        ]
+      },
+      {
+        "math": [
+          "gm_cost_g",
+          "=",
+          "60 + 30 * u_val('size') + 2 * u_val('strength')"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_GMS",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_gm_scan_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_gm_pull_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_teleport": {
+          "global_val": "gm_prev_loc"
+        }
+      },
+      {
+        "u_location_variable": {
+          "global_val": "gm_now_loc"
+        }
+      },
+      {
+        "if": {
+          "math": [
+            "distance(gm_now_loc, gm_prev_loc) == 0"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "gm_moved_g",
+              "=",
+              "1"
+            ]
+          },
+          {
+            "u_location_variable": {
+              "global_val": "npct_loc"
+            }
+          },
+          {
+            "u_add_effect": "perk_grabbed",
+            "duration": "6 seconds"
+          },
+          {
+            "u_add_effect": "grabbed",
+            "duration": "6 seconds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_GMP",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_gm_pull_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_CTRL_HIT_UPDATE",
+    "//": "alpha = you.  More control over any part of the held target -> more accurate attacks (hidden traits MELEE_PERK_CTRL_HIT_1..5 feed static buffs).",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "math": [
+          "gm_cs_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_holding"
+        },
+        "then": [
+          {
+            "u_run_monster_eocs": [
+              {
+                "id": "_gm_cs_mon",
+                "condition": {
+                  "u_has_effect": "perk_grabbed"
+                },
+                "effect": [
+                  {
+                    "math": [
+                      "gm_cs_g",
+                      "=",
+                      "u_effect_intensity('perk_ctrl_head') + u_effect_intensity('perk_ctrl_arms') + u_effect_intensity('perk_ctrl_legs') + u_effect_intensity('perk_ctrl_torso')"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "monster_range": 1
+          },
+          {
+            "if": {
+              "math": [
+                "probe_mon_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "npct_is_npc_g == 1"
+                      ]
+                    },
+                    {
+                      "u_has_effect": "perk_holding"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "run_eocs": "EOC_NPCT_RUN_CS",
+                    "false_eocs": "EOC_NPCT_NOOP",
+                    "beta_talker": {
+                      "global_val": "npct_id"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "math": [
+          "gm_tier_new_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "gm_cs_g >= 1"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "gm_tier_new_g",
+              "=",
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "gm_cs_g >= 4"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "gm_tier_new_g",
+              "=",
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "gm_cs_g >= 7"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "gm_tier_new_g",
+              "=",
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "gm_cs_g >= 10"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "gm_tier_new_g",
+              "=",
+              "4"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "gm_cs_g >= 13"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "gm_tier_new_g",
+              "=",
+              "5"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "not": {
+            "math": [
+              "gm_tier_new_g == gm_hit_tier_g"
+            ]
+          }
+        },
+        "then": [
+          {
+            "u_lose_trait": "MELEE_PERK_CTRL_HIT_1"
+          },
+          {
+            "u_lose_trait": "MELEE_PERK_CTRL_HIT_2"
+          },
+          {
+            "u_lose_trait": "MELEE_PERK_CTRL_HIT_3"
+          },
+          {
+            "u_lose_trait": "MELEE_PERK_CTRL_HIT_4"
+          },
+          {
+            "u_lose_trait": "MELEE_PERK_CTRL_HIT_5"
+          },
+          {
+            "if": {
+              "math": [
+                "gm_tier_new_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "u_add_trait": "MELEE_PERK_CTRL_HIT_1"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "gm_tier_new_g == 2"
+              ]
+            },
+            "then": [
+              {
+                "u_add_trait": "MELEE_PERK_CTRL_HIT_2"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "gm_tier_new_g == 3"
+              ]
+            },
+            "then": [
+              {
+                "u_add_trait": "MELEE_PERK_CTRL_HIT_3"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "gm_tier_new_g == 4"
+              ]
+            },
+            "then": [
+              {
+                "u_add_trait": "MELEE_PERK_CTRL_HIT_4"
+              }
+            ]
+          },
+          {
+            "if": {
+              "math": [
+                "gm_tier_new_g == 5"
+              ]
+            },
+            "then": [
+              {
+                "u_add_trait": "MELEE_PERK_CTRL_HIT_5"
+              }
+            ]
+          },
+          {
+            "math": [
+              "gm_hit_tier_g",
+              "=",
+              "gm_tier_new_g"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_cs_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_location_variable": {
+          "global_val": "npct_loc"
+        }
+      },
+      {
+        "math": [
+          "gm_cs_g",
+          "=",
+          "u_effect_intensity('perk_ctrl_head') + u_effect_intensity('perk_ctrl_arms') + u_effect_intensity('perk_ctrl_legs') + u_effect_intensity('perk_ctrl_torso')"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_CS",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_cs_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_CTRL_HIT_TICK",
+    "recurrence": "1 seconds",
+    "condition": {
+      "and": [
+        {
+          "u_has_trait": "MELEE_PERK_GRAPPLE_BASIC"
+        },
+        {
+          "or": [
+            {
+              "u_has_effect": "perk_holding"
+            },
+            {
+              "math": [
+                "gm_hit_tier_g > 0"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_CTRL_HIT_UPDATE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_DISARMOR",
+    "//": "alpha = you.  Try to strip the head protection of the held creature.  Chance grows with head control and arm control.",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "math": [
+          "dis_found_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "dis_head_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "dis_arms_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_dis_scan_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "math": [
+                  "dis_found_g",
+                  "=",
+                  "1"
+                ]
+              },
+              {
+                "math": [
+                  "dis_head_g",
+                  "=",
+                  "u_effect_intensity('perk_ctrl_head')"
+                ]
+              },
+              {
+                "math": [
+                  "dis_arms_g",
+                  "=",
+                  "u_effect_intensity('perk_ctrl_arms')"
+                ]
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "math": [
+                "probe_mon_g == 0"
+              ]
+            },
+            {
+              "u_has_effect": "perk_holding"
+            }
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_DS",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "dis_found_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "u_message": "You are not holding anyone.",
+            "type": "neutral"
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "math": [
+                "dis_head_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "You need a grip on its head first.",
+                "type": "bad"
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "u_val('stamina') < 150"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "You are too tired to try.",
+                    "type": "bad"
+                  }
+                ],
+                "else": [
+                  {
+                    "math": [
+                      "u_val('stamina') -= 150"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "x_in_y_chance": {
+                        "x": {
+                          "math": [
+                            "min(85, 10 + 14 * dis_head_g + 6 * dis_arms_g)"
+                          ]
+                        },
+                        "y": 100
+                      }
+                    },
+                    "then": [
+                      {
+                        "u_run_monster_eocs": [
+                          {
+                            "id": "_dis_apply_mon",
+                            "condition": {
+                              "u_has_effect": "perk_grabbed"
+                            },
+                            "effect": [
+                              {
+                                "u_add_effect": "perk_head_exposed",
+                                "duration": "60 seconds"
+                              }
+                            ]
+                          }
+                        ],
+                        "monster_range": 1
+                      },
+                      {
+                        "if": {
+                          "and": [
+                            {
+                              "math": [
+                                "probe_mon_g == 0"
+                              ]
+                            },
+                            {
+                              "u_has_effect": "perk_holding"
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "if": {
+                              "and": [
+                                {
+                                  "math": [
+                                    "npct_is_npc_g == 1"
+                                  ]
+                                },
+                                {
+                                  "u_has_effect": "perk_holding"
+                                }
+                              ]
+                            },
+                            "then": [
+                              {
+                                "run_eocs": "EOC_NPCT_RUN_DA",
+                                "false_eocs": "EOC_NPCT_NOOP",
+                                "beta_talker": {
+                                  "global_val": "npct_id"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "u_message": "You wrench its head protection loose.  Its head is exposed.",
+                        "type": "good"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "u_message": "It twists its head away and you fail to pull anything loose.",
+                        "type": "bad"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_ds_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "dis_found_g",
+          "=",
+          "1"
+        ]
+      },
+      {
+        "math": [
+          "dis_head_g",
+          "=",
+          "u_effect_intensity('perk_ctrl_head')"
+        ]
+      },
+      {
+        "math": [
+          "dis_arms_g",
+          "=",
+          "u_effect_intensity('perk_ctrl_arms')"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_DS",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_ds_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_da_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_effect": "perk_head_exposed",
+        "duration": "60 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_DA",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_da_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  }
+]

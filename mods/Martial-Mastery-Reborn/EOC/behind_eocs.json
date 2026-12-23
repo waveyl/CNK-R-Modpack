@@ -1,0 +1,1298 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TURN_BACK",
+    "//": "alpha = you.  Turn the held creature around without moving.  Stamina cost and success depend on its size (and strength for NPCs).",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "math": [
+          "bt_found_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "bt_already_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "bt_cost_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "bt_chance_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "bt_psize_g",
+          "=",
+          "u_val('size')"
+        ]
+      },
+      {
+        "math": [
+          "bt_skill_g",
+          "=",
+          "u_skill('unarmed') * 3 + u_val('strength')"
+        ]
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_bt_scan_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "math": [
+                  "bt_found_g",
+                  "=",
+                  "1"
+                ]
+              },
+              {
+                "math": [
+                  "bt_already_g",
+                  "=",
+                  "min(1, u_effect_intensity('perk_turned_back'))"
+                ]
+              },
+              {
+                "math": [
+                  "bt_cost_g",
+                  "=",
+                  "250 + 150 * u_val('size')"
+                ]
+              },
+              {
+                "math": [
+                  "bt_chance_g",
+                  "=",
+                  "max(10, min(90, 25 + bt_skill_g + 10 * u_effect_intensity('perk_ctrl_torso') - 12 * max(0, u_val('size') - bt_psize_g)))"
+                ]
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_holding"
+        },
+        "then": [
+          {
+            "if": {
+              "math": [
+                "probe_mon_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "npct_is_npc_g == 1"
+                      ]
+                    },
+                    {
+                      "u_has_effect": "perk_holding"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "run_eocs": "EOC_NPCT_RUN_TB",
+                    "false_eocs": "EOC_NPCT_NOOP",
+                    "beta_talker": {
+                      "global_val": "npct_id"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "bt_found_g == 1"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "math": [
+                "bt_already_g == 1"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "It is already facing away from you."
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "u_val('stamina') >= bt_cost_g"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_val('stamina') -= bt_cost_g"
+                    ]
+                  },
+                  {
+                    "if": {
+                      "x_in_y_chance": {
+                        "x": {
+                          "math": [
+                            "bt_chance_g"
+                          ]
+                        },
+                        "y": 100
+                      }
+                    },
+                    "then": [
+                      {
+                        "run_eocs": "EOC_PERK_TURN_APPLY"
+                      },
+                      {
+                        "u_message": "You wrench it around and force its back toward you.",
+                        "type": "good"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "u_message": "It twists against you and keeps facing you.",
+                        "type": "bad"
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "u_message": "You are too winded to turn it around."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "u_message": "You are not holding anyone."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_tb_scan_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "bt_found_g",
+          "=",
+          "1"
+        ]
+      },
+      {
+        "math": [
+          "bt_already_g",
+          "=",
+          "min(1, u_effect_intensity('perk_turned_back'))"
+        ]
+      },
+      {
+        "math": [
+          "bt_cost_g",
+          "=",
+          "250 + 150 * u_val('size') + 5 * u_val('strength')"
+        ]
+      },
+      {
+        "math": [
+          "bt_chance_g",
+          "=",
+          "max(10, min(90, 25 + bt_skill_g + 10 * u_effect_intensity('perk_ctrl_torso') - 12 * max(0, u_val('size') - bt_psize_g) - 3 * u_val('strength')))"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_TB",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_tb_scan_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_FROM_BEHIND",
+    "//": "alpha = you.  Pick a free tile touching the held creature on the far side from you (2 tiles from you) and move there.",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "math": [
+          "fb_found_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "fb_already_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "math": [
+          "fb_cost_g",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_fb_scan_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "math": [
+                  "fb_found_g",
+                  "=",
+                  "1"
+                ]
+              },
+              {
+                "math": [
+                  "fb_already_g",
+                  "=",
+                  "min(1, u_effect_intensity('perk_foe_behind'))"
+                ]
+              },
+              {
+                "math": [
+                  "fb_cost_g",
+                  "=",
+                  "100 + 50 * u_val('size')"
+                ]
+              },
+              {
+                "u_location_variable": {
+                  "global_val": "fb_enemy_loc"
+                }
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_holding"
+        },
+        "then": [
+          {
+            "if": {
+              "math": [
+                "probe_mon_g == 0"
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "and": [
+                    {
+                      "math": [
+                        "npct_is_npc_g == 1"
+                      ]
+                    },
+                    {
+                      "u_has_effect": "perk_holding"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "run_eocs": "EOC_NPCT_RUN_FB",
+                    "false_eocs": "EOC_NPCT_NOOP",
+                    "beta_talker": {
+                      "global_val": "npct_id"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "fb_found_g == 1"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "fb_already_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_behind"
+                }
+              ]
+            },
+            "then": [
+              {
+                "u_message": "You are already behind it."
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "u_val('stamina') >= fb_cost_g"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "fb_dir_g",
+                      "=",
+                      "0"
+                    ]
+                  },
+                  {
+                    "u_location_variable": {
+                      "global_val": "fb_me"
+                    }
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_t"
+                        }
+                      },
+                      {
+                        "location_variable_adjust": {
+                          "global_val": "fb_t"
+                        },
+                        "x_adjust": -1,
+                        "y_adjust": -1
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_t, fb_enemy_loc) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "fb_dir_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "location_variable_adjust": {
+                              "global_val": "fb_t"
+                            },
+                            "x_adjust": -1,
+                            "y_adjust": -1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_t"
+                        }
+                      },
+                      {
+                        "location_variable_adjust": {
+                          "global_val": "fb_t"
+                        },
+                        "x_adjust": -1,
+                        "y_adjust": 0
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_t, fb_enemy_loc) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "fb_dir_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "location_variable_adjust": {
+                              "global_val": "fb_t"
+                            },
+                            "x_adjust": -1,
+                            "y_adjust": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_t"
+                        }
+                      },
+                      {
+                        "location_variable_adjust": {
+                          "global_val": "fb_t"
+                        },
+                        "x_adjust": -1,
+                        "y_adjust": 1
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_t, fb_enemy_loc) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "fb_dir_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "location_variable_adjust": {
+                              "global_val": "fb_t"
+                            },
+                            "x_adjust": -1,
+                            "y_adjust": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_t"
+                        }
+                      },
+                      {
+                        "location_variable_adjust": {
+                          "global_val": "fb_t"
+                        },
+                        "x_adjust": 0,
+                        "y_adjust": -1
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_t, fb_enemy_loc) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "fb_dir_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "location_variable_adjust": {
+                              "global_val": "fb_t"
+                            },
+                            "x_adjust": 0,
+                            "y_adjust": -1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_t"
+                        }
+                      },
+                      {
+                        "location_variable_adjust": {
+                          "global_val": "fb_t"
+                        },
+                        "x_adjust": 0,
+                        "y_adjust": 1
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_t, fb_enemy_loc) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "fb_dir_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "location_variable_adjust": {
+                              "global_val": "fb_t"
+                            },
+                            "x_adjust": 0,
+                            "y_adjust": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_t"
+                        }
+                      },
+                      {
+                        "location_variable_adjust": {
+                          "global_val": "fb_t"
+                        },
+                        "x_adjust": 1,
+                        "y_adjust": -1
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_t, fb_enemy_loc) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "fb_dir_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "location_variable_adjust": {
+                              "global_val": "fb_t"
+                            },
+                            "x_adjust": 1,
+                            "y_adjust": -1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_t"
+                        }
+                      },
+                      {
+                        "location_variable_adjust": {
+                          "global_val": "fb_t"
+                        },
+                        "x_adjust": 1,
+                        "y_adjust": 0
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_t, fb_enemy_loc) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "fb_dir_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "location_variable_adjust": {
+                              "global_val": "fb_t"
+                            },
+                            "x_adjust": 1,
+                            "y_adjust": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_t"
+                        }
+                      },
+                      {
+                        "location_variable_adjust": {
+                          "global_val": "fb_t"
+                        },
+                        "x_adjust": 1,
+                        "y_adjust": 1
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_t, fb_enemy_loc) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "fb_dir_g",
+                              "=",
+                              "1"
+                            ]
+                          },
+                          {
+                            "location_variable_adjust": {
+                              "global_val": "fb_t"
+                            },
+                            "x_adjust": 1,
+                            "y_adjust": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "fb_dir_g == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "u_teleport": {
+                          "global_val": "fb_t"
+                        },
+                        "fail_message": "There is no room behind it to apply this move."
+                      },
+                      {
+                        "u_location_variable": {
+                          "global_val": "fb_now"
+                        }
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "distance(fb_now, fb_t) == 0"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "math": [
+                              "u_val('stamina') -= fb_cost_g"
+                            ]
+                          },
+                          {
+                            "run_eocs": "EOC_PERK_BEHIND_APPLY"
+                          },
+                          {
+                            "u_message": "You slip around behind it.",
+                            "type": "good"
+                          }
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "u_message": "You cannot find a way around it."
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "u_message": "You are too winded to move around it."
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "u_message": "You are not holding anyone."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_fb_scan_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "fb_found_g",
+          "=",
+          "1"
+        ]
+      },
+      {
+        "math": [
+          "fb_already_g",
+          "=",
+          "min(1, u_effect_intensity('perk_foe_behind'))"
+        ]
+      },
+      {
+        "math": [
+          "fb_cost_g",
+          "=",
+          "100 + 50 * u_val('size') + 3 * u_val('strength')"
+        ]
+      },
+      {
+        "u_location_variable": {
+          "global_val": "fb_enemy_loc"
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_FB",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_fb_scan_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TURN_APPLY",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_turn_apply_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "u_add_effect": "perk_turned_back",
+                "duration": "12 seconds"
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      },
+      {
+        "if": {
+          "math": [
+            "probe_mon_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_TA",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "u_add_effect": "perk_turning",
+        "duration": "12 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_turn_apply_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_effect": "perk_turned_back",
+        "duration": "12 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_TA",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_turn_apply_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_BEHIND_APPLY",
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "u_run_monster_eocs": [
+          {
+            "id": "_behind_apply_mon",
+            "condition": {
+              "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+              {
+                "u_add_effect": "perk_foe_behind",
+                "duration": "12 seconds"
+              }
+            ]
+          }
+        ],
+        "monster_range": 1
+      },
+      {
+        "if": {
+          "math": [
+            "probe_mon_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_BA",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "u_add_effect": "perk_behind",
+        "duration": "12 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_bh_apply_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_effect": "perk_foe_behind",
+        "duration": "12 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_BA",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_bh_apply_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_BEHIND_TICK",
+    "recurrence": "1 seconds",
+    "condition": {
+      "or": [
+        {
+          "u_has_effect": "perk_behind"
+        },
+        {
+          "u_has_effect": "perk_turning"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_holding"
+        },
+        "then": [
+          {
+            "if": {
+              "u_has_effect": "perk_behind"
+            },
+            "then": [
+              {
+                "u_add_effect": "perk_behind",
+                "duration": "12 seconds"
+              }
+            ]
+          },
+          {
+            "if": {
+              "u_has_effect": "perk_turning"
+            },
+            "then": [
+              {
+                "u_add_effect": "perk_turning",
+                "duration": "12 seconds"
+              }
+            ]
+          },
+          {
+            "u_run_monster_eocs": [
+              {
+                "id": "_bh_keep_mon",
+                "condition": {
+                  "u_has_effect": "perk_grabbed"
+                },
+                "effect": [
+                  {
+                    "if": {
+                      "u_has_effect": "perk_turned_back"
+                    },
+                    "then": [
+                      {
+                        "u_add_effect": "perk_turned_back",
+                        "duration": "12 seconds"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "u_has_effect": "perk_foe_behind"
+                    },
+                    "then": [
+                      {
+                        "u_add_effect": "perk_foe_behind",
+                        "duration": "12 seconds"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "monster_range": 2
+          },
+          {
+            "if": {
+              "u_has_effect": "perk_holding"
+            },
+            "then": [
+              {
+                "if": {
+                  "math": [
+                    "probe_mon_g == 0"
+                  ]
+                },
+                "then": [
+                  {
+                    "if": {
+                      "and": [
+                        {
+                          "math": [
+                            "npct_is_npc_g == 1"
+                          ]
+                        },
+                        {
+                          "u_has_effect": "perk_holding"
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "run_eocs": "EOC_NPCT_RUN_BK",
+                        "false_eocs": "EOC_NPCT_NOOP",
+                        "beta_talker": {
+                          "global_val": "npct_id"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "u_lose_effect": "perk_behind"
+          },
+          {
+            "u_lose_effect": "perk_turning"
+          },
+          {
+            "u_run_monster_eocs": [
+              {
+                "id": "_bh_clear_mon",
+                "condition": {
+                  "or": [
+                    {
+                      "u_has_effect": "perk_turned_back"
+                    },
+                    {
+                      "u_has_effect": "perk_foe_behind"
+                    }
+                  ]
+                },
+                "effect": [
+                  {
+                    "u_lose_effect": "perk_turned_back"
+                  },
+                  {
+                    "u_lose_effect": "perk_foe_behind"
+                  }
+                ]
+              }
+            ],
+            "monster_range": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_bh_keep_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "u_has_effect": "perk_turned_back"
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_turned_back",
+            "duration": "12 seconds"
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_foe_behind"
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_foe_behind",
+            "duration": "12 seconds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_BK",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_bh_keep_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_bh_clear_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "or": [
+            {
+              "u_has_effect": "perk_turned_back"
+            },
+            {
+              "u_has_effect": "perk_foe_behind"
+            }
+          ]
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_lose_effect": "perk_turned_back"
+      },
+      {
+        "u_lose_effect": "perk_foe_behind"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_BC",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_bh_clear_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  }
+]

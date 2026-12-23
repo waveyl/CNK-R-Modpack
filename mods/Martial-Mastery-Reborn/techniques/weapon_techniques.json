@@ -1,0 +1,967 @@
+[
+ {
+  "type": "technique",
+  "id": "tec_perk_w_power_strike",
+  "name": "Power Strike",
+  "messages": [
+   "You put your weight behind a heavy blow against %s",
+   "<npcname> puts their weight behind a heavy blow against %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_POWER_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 60,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_power_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 500"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 45,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.  * 2 turn cooldown.  * Does not trigger while you are downed.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.25
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.25
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.25
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.15
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_POWER_STRIKE"
+  ],
+  "description": "A heavy blow with your wielded weapon.  Deals 25% more damage and costs extra stamina.  2 turn recovery."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_quick_strike",
+  "name": "Quick Strike",
+  "messages": [
+   "You snap a quick strike at %s",
+   "<npcname> snaps a quick strike at %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_QUICK_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 50,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_quick_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 40,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a little stamina.  * 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.5
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.5
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.5
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.55
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_QUICK_STRIKE"
+  ],
+  "description": "A fast jab with your wielded weapon.  Deals half of the weapon's damage but is much quicker and tires you less."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_pommel_strike",
+  "name": "Pommel Strike",
+  "messages": [
+   "You drive the pommel of your weapon into %s",
+   "<npcname> drives the pommel of their weapon into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_POMMEL_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_pommel_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 35,
+      "y": 100
+     }
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.  * 2 turn cooldown.  * Damage scales with strength and dexterity.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.6
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 10,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_POMMEL_STRIKE"
+  ],
+  "description": "Strike with the grip or pommel of your weapon.  The damage is bashing and scales with your strength and dexterity instead of the blade.  Small chance to stun."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_pommel_grab_break",
+  "name": "Pommel Grab Break",
+  "messages": [
+   "You smash the pommel of your weapon into %s to break free",
+   "<npcname> smashes their weapon pommel into %s to break free"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_POMMEL_GRAB_BREAK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 150,
+  "grab_break": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_pommel_grab_break"
+     }
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only works while you are grabbed.  * 3 turn cooldown.  * Needs stamina.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_POMMEL_GRAB_BREAK"
+  ],
+  "description": "When someone has you in their grip, hit them with the pommel of your weapon to make them let go.  Bashing damage and a light bleed."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_base_shove",
+  "name": "Base Shove",
+  "messages": [
+   "You shove %s away with the shaft of your weapon",
+   "<npcname> shoves %s away with the shaft of their weapon"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_BASE_SHOVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 150,
+  "weapon_categories_allowed": [
+   "QUARTERSTAVES",
+   "SPEARS",
+   "POLEARMS"
+  ],
+  "grab_break": true,
+  "knockback_dist": 1,
+  "knockback_spread": 1,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_base_shove"
+     }
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only works while you are grabbed.  * Needs a staff, spear or polearm.  * 3 turn cooldown.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 8,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_BASE_SHOVE"
+  ],
+  "description": "With the shaft of a staff, spear or polearm, shove away whoever is grabbing you.  Frees you from the grip, pushes the enemy back 1 to 2 tiles and has a small chance to knock it down.  Little damage, depends on your strength."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_disarming_strike",
+  "name": "Disarming Strike",
+  "messages": [
+   "You strike at the arms of %s to knock their weapon away",
+   "<npcname> strikes at the arms of %s to knock their weapon away"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_DISARMING_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 30,
+  "disarms": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_disarming_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 30,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.  * 3 turn cooldown.  * Tries to disarm.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.95
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.95
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.95
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_DISARMING_STRIKE"
+  ],
+  "description": "A strike aimed at the arms that tries to disarm the target.  Deals the weapon's damage with a small bonus.  Against people, part of the damage goes to one of their arms."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_deep_thrust",
+  "name": "Deep Thrust",
+  "messages": [
+   "You drive your weapon deep into %s",
+   "<npcname> drives their weapon deep into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_DEEP_THRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SPEARS",
+   "LONG_THRUSTING_SWORDS"
+  ],
+  "weapon_damage_requirements": [
+   {
+    "type": "stab",
+    "min": 4
+   }
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_deep_thrust"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 500"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 40,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife or piercing weapon.  * Needs stamina.  * 3 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.35
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_DEEP_THRUST"
+  ],
+  "description": "Drive a knife or other piercing weapon in with much more force.  Costs more stamina but deals more damage and opens a deeper wound."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_twist_inside",
+  "name": "Twist Inside",
+  "messages": [
+   "You twist your blade inside %s",
+   "<npcname> twists their blade inside %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_TWIST_INSIDE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 15,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SPEARS",
+   "LONG_THRUSTING_SWORDS",
+   "MEDIUM-SWORDS"
+  ],
+  "weapon_damage_requirements": [
+   {
+    "type": "stab",
+    "min": 4
+   }
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_twist_inside"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 25,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife or piercing weapon.  * Random chance on a stab.  * 4 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_TWIST_INSIDE"
+  ],
+  "description": "Sometimes a stab ends with a twist of the blade inside the target.  Causes a much heavier bleed and 4 to 8 points of internal damage."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_defensive_strike",
+  "name": "Defensive Strike",
+  "messages": [
+   "You strike the limb of %s that was about to hit you",
+   "<npcname> strikes the limb of %s that was about to hit them"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_DEFENSIVE_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 100,
+  "block_counter": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_defensive_strike"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Triggers when you block.  * 4 turn cooldown.  * The target's next attack is likely to miss.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_DEFENSIVE_STRIKE"
+  ],
+  "description": "Strike the limb that was about to hit you, right as you block.  The enemy is thrown off and its next attack is almost certain to miss.  4 turn recovery."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_leg_strike",
+  "name": "Leg Strike",
+  "messages": [
+   "You hit the legs of %s",
+   "<npcname> hits the legs of %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_LEG_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_leg_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 40,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.  * 2 turn cooldown.  * Does not work on a target that is already down.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.85
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.85
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 8,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_LEG_STRIKE"
+  ],
+  "description": "A blow aimed at the legs.  High chance to knock the target down and a small chance to stun it."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_head_strike",
+  "name": "Head Strike",
+  "messages": [
+   "You aim a blow at the head of %s",
+   "<npcname> aims a blow at the head of %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_HEAD_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 35,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_head_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 35,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.  * 3 turn cooldown.  * Slightly harder to hit.",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": -1.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.0
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_HEAD_STRIKE"
+  ],
+  "description": "A blow aimed at the head.  Harder to land, but with a medium to high chance to knock the target down and a medium chance to stun it."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_weak_point",
+  "name": "Weak Point Strike",
+  "messages": [
+   "You strike an unprotected spot on %s",
+   "<npcname> strikes an unprotected spot on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_WEAK_POINT"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 45,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_weak_point"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 40,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.  * 1 turn cooldown.  * Ignores armor.",
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   },
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 1000
+   },
+   {
+    "stat": "arpen",
+    "type": "stab",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.95
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.95
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.95
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_WEAK_POINT"
+  ],
+  "description": "Hit a spot the armor does not cover, ignoring protection and dealing pure damage to the part hit.  1 turn recovery."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_w_prepared_strike",
+  "name": "Prepared Strike",
+  "messages": [
+   "You set yourself and strike %s",
+   "<npcname> sets themselves and strikes %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_W_PREPARED_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_w_prepared_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 40,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.  * 2 turn cooldown.  * Slower.  * The wind-up may be blocked more easily (cancelled by a feint).",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.12
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.12
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.12
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.5
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_W_PREPARED_STRIKE"
+  ],
+  "description": "Set yourself before striking.  Much better accuracy and a medium-low damage bonus, but slower.  Against people the wind-up can sometimes be read and blocked a little more easily, unless they were feinted."
+ }
+]

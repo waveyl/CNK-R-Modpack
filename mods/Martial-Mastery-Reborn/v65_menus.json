@@ -1,0 +1,46 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_V65_LH_STANCES",
+  "dynamic_line": "Long hafted weapon stances.",
+  "responses": [
+   {
+    "text": "Knight Stance.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_LH_KNIGHT"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V65_LH_SET_KNIGHT"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Half Grip Stance.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_LH_HALFGRIP"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V65_LH_SET_HALF"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Drop the stance.",
+    "effect": [
+     {
+      "run_eocs": "EOC_V65_LH_STANCE_NONE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ }
+]

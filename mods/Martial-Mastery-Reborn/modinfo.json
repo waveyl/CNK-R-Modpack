@@ -1,0 +1,18 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "perk_melee_system_northen_raider",
+    "name": "Martial Mastery Reborn v66.8",
+    "authors": [
+      "northen_raider"
+    ],
+    "maintainers": [
+      "northen_raider"
+    ],
+    "description": "Martial Mastery Reborn is a heavily reworked fork of Martial Mastery by John-Candlebury.  A much broader and more complex system for learning martial arts techniques, covering almost any existing fighting style, including submissions.  Earn perk points by killing enemies or with Mental Training, then learn techniques, stances, feints, strikes, kicks, takedowns, grappling and submissions, plus special moves for swords, spears, long hafted weapons and unusual weapons.  Open the Practice Martial Arts mutation and read Help.  Version v66.8.",
+    "category": "misc_additions",
+    "dependencies": [
+      "dda"
+    ]
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_JAB",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Jab"
+    },
+    "description": "A quick, economical straight punch.  Little damage, but fast and barely tiring.",
+    "flags": "MELEE_PERK_JAB"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_UPPERCUT",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Uppercut"
+    },
+    "description": "A rising punch under the chin.  Good to stop something that is closing in on you or trying to bite you, but it costs a lot of energy and leans heavily on raw strength.",
+    "flags": "MELEE_PERK_UPPERCUT"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_UPPERCUT_DEF",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Defensive Uppercut"
+    },
+    "description": "An uppercut thrown the instant something gets too close: it hits as hard as any other uppercut and pushes the target back out of range.",
+    "flags": "MELEE_PERK_UPPERCUT_DEF"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_UPPERCUT_OFF",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Offensive Uppercut"
+    },
+    "description": "An aggressive uppercut aimed at the jaw, thrown on your own initiative.",
+    "flags": "MELEE_PERK_UPPERCUT_OFF"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_LONG_PUNCH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Long Punch"
+    },
+    "description": "A long, committed straight punch.  Moderately strong, and good at interrupting whatever your opponent was about to do.",
+    "flags": "MELEE_PERK_LONG_PUNCH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HOOK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Hook"
+    },
+    "description": "A powerful punch that comes from the side, thrown with the whole body behind it.",
+    "flags": "MELEE_PERK_HOOK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ELBOW_OFF",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Offensive Elbows"
+    },
+    "description": "Short, brutal elbow strikes.  They land through most guards and rattle whatever they hit.",
+    "flags": "MELEE_PERK_ELBOW_OFF"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ELBOW_DEF",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Defensive Elbows"
+    },
+    "description": "Elbow strikes thrown while you are being grabbed or hit.  Weaker than the offensive version, but they still hurt and they help you get free.",
+    "flags": "MELEE_PERK_ELBOW_DEF"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_AERO_PUNCH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Aerodynamic Punch"
+    },
+    "description": "A whip-fast punch to the nose and eyes.  It does almost no damage; its purpose is to distract and to break your opponent's rhythm.  Living creatures react much worse to it than the dead.",
+    "flags": "MELEE_PERK_AERO_PUNCH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DOUBLE_JAB",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Double Jab"
+    },
+    "description": "Two light punches in a row, thrown as one action.",
+    "flags": "MELEE_PERK_DOUBLE_JAB"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HOOK_COMBO",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Hook Combo"
+    },
+    "description": "Two devastating hooks in sequence.  It hits very hard and drains a lot of stamina.",
+    "flags": "MELEE_PERK_HOOK_COMBO"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_RUSSIAN_HOOK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Russian Hook"
+    },
+    "description": "A diagonal punch that falls from above like a hammer instead of rising like an uppercut.  It comes down through guards and lands best right after your opponent misses.",
+    "flags": "MELEE_PERK_RUSSIAN_HOOK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_RUSSIAN_HOOK_COMBO",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Russian Hook Combo"
+    },
+    "description": "Two Russian hooks in a row.  Everything the single version does, slightly less reliable and far more exhausting.",
+    "flags": "MELEE_PERK_RUSSIAN_HOOK_COMBO"
+  }
+]

@@ -1,0 +1,694 @@
+[
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_FAIL_FEINT",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 20"
+    ]
+   },
+   {
+    "u_add_effect": "perk_feint_edge",
+    "duration": "3 seconds"
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_FEINT_REPOS"
+        },
+        {
+         "x_in_y_chance": {
+          "x": 15,
+          "y": 100
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_repos_lock"
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_repos_lock",
+      "duration": "2 seconds"
+     },
+     {
+      "set_string_var": {
+       "mutator": "valid_technique"
+      },
+      "target_var": {
+       "context_val": "random_attack"
+      }
+     },
+     {
+      "u_attack": {
+       "context_val": "random_attack"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_FEINT_IMP",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_feint_imp",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 18"
+    ]
+   },
+   {
+    "u_add_effect": "perk_feint_edge",
+    "duration": "3 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_FEINT_PLUS_MISS",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 3"
+    ]
+   },
+   {
+    "u_add_effect": "perk_feint_edge",
+    "duration": "4 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_FEINT_PLUS",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_feint_plus",
+    "duration": "1 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 10"
+    ]
+   },
+   {
+    "u_add_effect": "perk_feint_edge",
+    "duration": "4 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_ARM_FEINT_BASIC",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_arm_feint",
+    "duration": "3 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 30"
+    ]
+   },
+   {
+    "u_add_effect": "perk_feint_edge",
+    "duration": "3 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_ARM_FEINT",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_arm_feint",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 22"
+    ]
+   },
+   {
+    "u_add_effect": "perk_feint_edge",
+    "duration": "3 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_ARM_FAIL_FEINT",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 18"
+    ]
+   },
+   {
+    "u_add_effect": "perk_feint_edge",
+    "duration": "3 seconds"
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_ARM_FEINT_REP"
+        },
+        {
+         "x_in_y_chance": {
+          "x": 15,
+          "y": 100
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_repos_lock"
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_repos_lock",
+      "duration": "2 seconds"
+     },
+     {
+      "set_string_var": {
+       "mutator": "valid_technique"
+      },
+      "target_var": {
+       "context_val": "random_attack"
+      }
+     },
+     {
+      "u_attack": {
+       "context_val": "random_attack"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_DIAG_FLOW",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 10"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_MOULINET",
+  "effect": [
+   {
+    "u_add_effect": "perk_sw_moulinet",
+    "duration": "4 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_MOULINET_END",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sw_moulinet"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_LONG_THRUST",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_long_thrust",
+    "duration": "3 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SW_LEG",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_leg",
+    "duration": "1 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SW_LEG_HEAVY",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_leg_heavy",
+    "duration": "2 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SW_OVERHEAD",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_overhead",
+    "duration": "3 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 60"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_GET_OFF",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_getoff",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 40"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SLICE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_slice",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 40"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SIDE_GETAWAY",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_side",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 40"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_FREE_PUNCH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_punch",
+    "duration": "1 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 25"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SET_DUELIST",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sw_duelist"
+   },
+   {
+    "u_lose_effect": "perk_sw_half"
+   },
+   {
+    "u_lose_effect": "perk_sw_over"
+   },
+   {
+    "u_lose_effect": "perk_sw_one"
+   },
+   {
+    "u_lose_effect": "perk_sw_oneinv"
+   },
+   {
+    "u_message": "You take the Duelist Stance.",
+    "type": "good"
+   },
+   {
+    "u_add_effect": "perk_sw_duelist",
+    "duration": "PERMANENT"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SET_HALF",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sw_duelist"
+   },
+   {
+    "u_lose_effect": "perk_sw_half"
+   },
+   {
+    "u_lose_effect": "perk_sw_over"
+   },
+   {
+    "u_lose_effect": "perk_sw_one"
+   },
+   {
+    "u_lose_effect": "perk_sw_oneinv"
+   },
+   {
+    "u_message": "You take the Half Sword Stance.",
+    "type": "good"
+   },
+   {
+    "u_add_effect": "perk_sw_half",
+    "duration": "PERMANENT"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SET_OVER",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sw_duelist"
+   },
+   {
+    "u_lose_effect": "perk_sw_half"
+   },
+   {
+    "u_lose_effect": "perk_sw_over"
+   },
+   {
+    "u_lose_effect": "perk_sw_one"
+   },
+   {
+    "u_lose_effect": "perk_sw_oneinv"
+   },
+   {
+    "u_message": "You take the Over Shoulder Stance.",
+    "type": "good"
+   },
+   {
+    "u_add_effect": "perk_sw_over",
+    "duration": "PERMANENT"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SET_ONE",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sw_duelist"
+   },
+   {
+    "u_lose_effect": "perk_sw_half"
+   },
+   {
+    "u_lose_effect": "perk_sw_over"
+   },
+   {
+    "u_lose_effect": "perk_sw_one"
+   },
+   {
+    "u_lose_effect": "perk_sw_oneinv"
+   },
+   {
+    "u_message": "You take the One Handed Stance.",
+    "type": "good"
+   },
+   {
+    "u_add_effect": "perk_sw_one",
+    "duration": "PERMANENT"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SET_ONEINV",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sw_duelist"
+   },
+   {
+    "u_lose_effect": "perk_sw_half"
+   },
+   {
+    "u_lose_effect": "perk_sw_over"
+   },
+   {
+    "u_lose_effect": "perk_sw_one"
+   },
+   {
+    "u_lose_effect": "perk_sw_oneinv"
+   },
+   {
+    "u_message": "You take the One Handed Inverted Stance.",
+    "type": "good"
+   },
+   {
+    "u_add_effect": "perk_sw_oneinv",
+    "duration": "PERMANENT"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_SW_STANCE_NONE",
+  "effect": [
+   {
+    "u_lose_effect": "perk_sw_duelist"
+   },
+   {
+    "u_lose_effect": "perk_sw_half"
+   },
+   {
+    "u_lose_effect": "perk_sw_over"
+   },
+   {
+    "u_lose_effect": "perk_sw_one"
+   },
+   {
+    "u_lose_effect": "perk_sw_oneinv"
+   },
+   {
+    "u_message": "You drop your sword stance.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_OPEN_SW_STANCES",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_V64_SW_STANCES"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_GRANT_SW_STANCES",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "if": {
+     "or": [
+      {
+       "u_has_trait": "MELEE_PERK_SW_ST_DUELIST"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SW_ST_HALF"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SW_ST_OVER"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SW_ST_ONE"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SW_ST_ONEINV"
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "perk_sw_stances"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_sw_stances"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_sw_stances"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_sw_stances"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_ONE_REACH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_oh_reach",
+    "duration": {
+     "math": [
+      "1 + rand(2)"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_INV_DOUBLE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_sw_inv_double",
+    "duration": "3 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_BETTER_BREAK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_break_grab_better",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 30"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V64_CLINCH_UPDATE",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_CLINCH_BETTER_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BPC_HEAD_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BPC_ARMS_ACTIVE"
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_CLINCH_BETTER"
+      },
+      {
+       "u_has_effect": "perk_holding"
+      },
+      {
+       "not": {
+        "u_has_effect": "downed"
+       }
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_ground_fight"
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_trait": "MELEE_PERK_CLINCH_BETTER_ACTIVE"
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_BPC"
+        },
+        {
+         "u_has_effect": "perk_hold_head"
+        }
+       ]
+      },
+      "then": [
+       {
+        "u_add_trait": "MELEE_PERK_BPC_HEAD_ACTIVE"
+       }
+      ]
+     },
+     {
+      "if": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_BPC"
+        },
+        {
+         "u_has_effect": "perk_hold_arms"
+        }
+       ]
+      },
+      "then": [
+       {
+        "u_add_trait": "MELEE_PERK_BPC_ARMS_ACTIVE"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

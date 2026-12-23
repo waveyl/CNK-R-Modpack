@@ -1,0 +1,3556 @@
+[
+ {
+  "type": "technique",
+  "id": "tec_perk_frontal_jump_kick",
+  "name": "Frontal Jumping Kick",
+  "messages": [
+   "You jump into a front kick on %s",
+   "<npcname> jumps into a front kick on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_FRONTAL_JUMP_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 14,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_fjk"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 500"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs lots of stamina. * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_FJK",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "A jump into a front kick with the same leg: twice the damage of a front kick.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 25,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_axe_kick",
+  "name": "Axe Kick",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 16,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_axe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.65
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_AXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_axe_kick_down",
+  "name": "Axe Kick (fallen target)",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 22,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_axe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.95
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_AXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_taxe_kick",
+  "name": "Torqued Axe Kick",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_TORQUED_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 14,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_taxe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_TAXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 75,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_taxe_kick_down",
+  "name": "Torqued Axe Kick (fallen target)",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_TORQUED_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 20,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_taxe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_TAXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 75,
+    "duration": 3,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_saxe_kick",
+  "name": "Spined Axe Kick",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINED_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 12,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_saxe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.95
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_SAXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 85,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 60,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_saxe_kick_down",
+  "name": "Spined Axe Kick (fallen target)",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINED_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 18,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_saxe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.25
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_SAXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 85,
+    "duration": 3,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jaxe_kick",
+  "name": "Jumped Axe Kick",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPED_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 12,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jaxe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.05
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_JAXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 75,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 60,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jaxe_kick_down",
+  "name": "Jumped Axe Kick (fallen target)",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPED_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 18,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jaxe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.35
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_JAXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 75,
+    "duration": 3,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jsaxe_kick",
+  "name": "Jump Spinning Axe Kick",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMP_SPIN_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 10,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jsaxe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_JSAXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 4,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 90,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jsaxe_kick_down",
+  "name": "Jump Spinning Axe Kick (fallen target)",
+  "messages": [
+   "You chop an axe kick down on %s",
+   "<npcname> chops an axe kick down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMP_SPIN_AXE_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 16,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_guard_dambe"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_grappler_kick_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jsaxe"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "math": [
+      "u_val('size') >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * You cannot axe-kick someone taller than you. * If you are hit mid-kick you may fall.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_JSAXE",
+   "EOC_PERK_GRAPPLER_KICK_HOOK"
+  ],
+  "description": "The leg goes straight up and comes straight down.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 4,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sledge_fist",
+  "name": "Sledgehammer Punch",
+  "messages": [
+   "You bring a sledgehammer fist down on %s's head",
+   "<npcname> brings a sledgehammer fist down on %s's head"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SLEDGE_FIST"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 8,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sledge"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 220"
+     ]
+    },
+    {
+     "math": [
+      "u_val('strength') >= 14"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina and a very strong build (strength 14+).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.2
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.05
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_SLEDGE",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A closed fist hammered down on the top of the head.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 28,
+    "duration": 2,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_mech_punch",
+  "name": "Mechanical Punch",
+  "messages": [
+   "You whip a mechanical punch into %s's head",
+   "<npcname> whips a mechanical punch into %s's head"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_MECH_PUNCH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 9,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_mech"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * Torque and body intelligence make it deadlier.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.9
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_MECH",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "The forearm whips around like a stone on a rope.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_back_fist",
+  "name": "Back Fist",
+  "messages": [
+   "You flick a back fist into %s",
+   "<npcname> flicks a back fist into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BACK_FIST"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 12,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_backfist"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina. * Your next blow is more accurate.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.4
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_BACKFIST",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A back-of-the-hand punch that sets up combos."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_side_fist",
+  "name": "Side Fist",
+  "messages": [
+   "You chop a side fist into %s",
+   "<npcname> chops a side fist into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SIDE_FIST"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 10,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sidefist"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 170"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.7
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.95
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_SIDEFIST",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A closed-fist chop with the side of the hand.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 8,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_side_strong_fist",
+  "name": "Side Strong Fist",
+  "messages": [
+   "You swing a side strong fist into %s",
+   "<npcname> swings a side strong fist into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SIDE_STRONG_FIST"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 9,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sidestrong"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 220"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * Strength, agility and perception help.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.95
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_SIDESTRONG",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A side fist with a counter-turn to maximize force.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_quick_twist_slap",
+  "name": "Quick Twist Slap",
+  "messages": [
+   "You twist %s's head with a quick slap",
+   "<npcname> twists %s's head with a quick slap"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_QUICK_TWIST_SLAP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 14,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_twistslap"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs a little stamina. * May do no damage and still stun.",
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.15
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_TWISTSLAP",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A fast slap that twists the target's head.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 50,
+    "duration": 2,
+    "on_damage": false
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_quick_slap",
+  "name": "Quick Slap",
+  "messages": [
+   "You slap %s quickly",
+   "<npcname> slaps %s quickly"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_QUICK_SLAP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 16,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_qslap"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Barely costs stamina. * Often does no damage.",
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.1
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_QSLAP",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A very fast slap to the face.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": false
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_strong_slap",
+  "name": "Strong Slap",
+  "messages": [
+   "You land a strong slap on %s",
+   "<npcname> lands a strong slap on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_STRONG_SLAP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 10,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sslap"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 180"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for a few turns. * Needs stamina.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V55_TEC_SSLAP",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A hard slap to the face.",
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 55,
+    "duration": 3,
+    "on_damage": false
+   },
+   {
+    "id": "downed",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": false
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_diagonal_chop",
+  "name": "Diagonal Chop",
+  "messages": [
+   "You chop %s's neck diagonally",
+   "<npcname> chops %s's neck diagonally"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_DIAGONAL_CHOP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 10,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_dchop"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 120"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for 2 turns. * Needs stamina. * Can fail completely.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V57_DCHOP",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A karate-style chop to the side of the neck."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_throat_strike",
+  "name": "Throat Strike",
+  "messages": [
+   "You strike %s's throat with the edge of your hand",
+   "<npcname> strikes %s's throat"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_THROAT_STRIKE"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 9,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_throat"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again for 3 turns. * Needs stamina. * Dexterity and perception help.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.2
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.3
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V57_THROAT",
+   "EOC_PERK_DAMBE_PUNCH_HOOK"
+  ],
+  "description": "A strike to the throat with the inside of the hand."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_switch_stab",
+  "name": "Switch and Stab",
+  "messages": [
+   "You flip the knife in your hand and stab %s",
+   "<npcname> flips the knife and stabs %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_SWITCH_STAB"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 18,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_switch"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 30,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "or": [
+      {
+       "u_has_trait": "MELEE_PERK_GRIP_REV_ACTIVE"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_GRIP_FWD_ACTIVE"
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife and an active grip. * 2 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.1
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.1
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_SWITCH_STAB"
+  ],
+  "description": "Switch the grip to strike, then go back to the original grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_downed_stab",
+  "name": "Downed Stab",
+  "messages": [
+   "You stab down into the fallen %s",
+   "<npcname> stabs down into the fallen %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_DOWNED_STABS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 22,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_downed"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 55,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "npc_has_effect": "downed"
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * Needs the target on the ground. * Costs a bit more stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.4
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_DOWNED_STAB"
+  ],
+  "description": "A more accurate and deadlier stab on a fallen target.",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 1.5
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_down_stab",
+  "name": "Down Stab",
+  "messages": [
+   "You stab down hard into %s",
+   "<npcname> stabs down hard into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_DOWN_STAB"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_down"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 30,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.25
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.25
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_DOWN_STAB"
+  ],
+  "description": "A stab from above to below."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_hook_stab",
+  "name": "Hook Stab",
+  "messages": [
+   "You hook the knife into %s",
+   "<npcname> hooks the knife into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_HOOK_STAB"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_hook"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 25,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 3 turn cooldown. * Needs stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.7
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_HOOK_STAB"
+  ],
+  "description": "A hook-style stab with a knife: very high damage and bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_stab_rush_1",
+  "name": "Stab Rush",
+  "messages": [
+   "You rush %s with a flurry of stabs",
+   "<npcname> rushes %s with a flurry of stabs"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_STAB_RUSH_1"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 21,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_rush"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 30,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 3 turn cooldown. * Needs lots of stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_STAB_RUSH_1"
+  ],
+  "description": "A quick, brutal set of stabs in one turn. Each stab rolls its own accuracy."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_stab_rush_2",
+  "name": "Stab Rush II",
+  "messages": [
+   "You rush %s with a flurry of stabs",
+   "<npcname> rushes %s with a flurry of stabs"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_STAB_RUSH_2"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 22,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_rush"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 30,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 3 turn cooldown. * Needs lots of stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_STAB_RUSH_2"
+  ],
+  "description": "A quick, brutal set of stabs in one turn. Each stab rolls its own accuracy."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_stab_rush_3",
+  "name": "Stab Rush III",
+  "messages": [
+   "You rush %s with a flurry of stabs",
+   "<npcname> rushes %s with a flurry of stabs"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_STAB_RUSH_3"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 23,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_rush"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 30,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 3 turn cooldown. * Needs lots of stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_STAB_RUSH_3"
+  ],
+  "description": "A quick, brutal set of stabs in one turn. Each stab rolls its own accuracy."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_end_strike",
+  "name": "End Strike",
+  "messages": [
+   "You drive the knife with all your strength into %s's skull",
+   "<npcname> stabs %s's skull"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_END_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_end"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 500"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 12,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 6 turn cooldown. * Needs stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 2.5
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 2.5
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_END_STRIKE"
+  ],
+  "description": "A stab with all your strength into the skull."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_throat_cut",
+  "name": "Throat Cut",
+  "messages": [
+   "You cut %s's throat",
+   "<npcname> cuts %s's throat"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_THROAT_CUT"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_cut"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 30,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_THROAT_CUT"
+  ],
+  "description": "A fast cut to the throat: bleeding and suffocation."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_neck_stab",
+  "name": "Neck Stab",
+  "messages": [
+   "You stab %s hard in the neck",
+   "<npcname> stabs %s in the neck"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_NECK_STAB"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_neck"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 25,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 3 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.9
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_NECK_STAB"
+  ],
+  "description": "A strong stab to the neck."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_tactical_stab",
+  "name": "Tactical Stab",
+  "messages": [
+   "You stab at %s's knee",
+   "<npcname> stabs at %s's knee"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_TACTICAL_STAB"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 18,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_tact"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 120"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 45,
+      "y": 100
+     }
+    },
+    {
+     "or": [
+      {
+       "u_has_effect": "downed"
+      },
+      {
+       "u_has_effect": "perk_ground_fight"
+      },
+      {
+       "u_has_effect": "perk_crouch_hold"
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * You must be down, crouched or on the ground fighting. * 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.9
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_TACTICAL_STAB"
+  ],
+  "description": "A stab at the knee to bring the target down."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_embed",
+  "name": "Embedded Strike",
+  "messages": [
+   "You sink the knife into %s and it sticks",
+   "<npcname> sinks the knife into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_ENCRAVADA"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_k_embed"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_knife_stuck"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 20,
+      "y": 100
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a knife. * 2 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.4
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_TEC_PERK_K_EMBED"
+  ],
+  "description": "A strong stab that may leave the knife stuck."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_k_pull",
+  "name": "Pull Knife",
+  "messages": [
+   "You pull the knife out of %s",
+   "<npcname> pulls the knife out of %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KNIFE_ENCRAVADA"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 500,
+  "weapon_categories_allowed": [
+   "KNIVES",
+   "SHIVS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "u_has_effect": "perk_knife_stuck"
+    }
+   ]
+  },
+  "condition_desc": "* Only while your knife is stuck.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.5
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.5
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V57_K_PULL"
+  ],
+  "description": "Pull the stuck knife out."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_basic",
+  "name": "Counter Attack Basic",
+  "messages": [
+   "You dodge and counter %s",
+   "<npcname> dodges and counters %s"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_basic"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 60,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 2 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "description": "A basic counter after a dodge.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_BASIC"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_BASIC"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_break",
+  "name": "Basic Break Counter",
+  "messages": [
+   "You catch %s's extended arm and wrench it",
+   "<npcname> catches %s's arm and wrenches it"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_break"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 40,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 4 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.2
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "description": "A quick arm break counter.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_BREAK"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_BREAK"
+  ],
+  "block_counter": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_palm",
+  "name": "Palm Deflection Counter",
+  "messages": [
+   "You deflect with the palm and strike %s",
+   "<npcname> deflects with the palm and strikes %s"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_palm"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 55,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 3 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.25
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "description": "Deflect with the palm and strike right after.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_PALM"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_PALM"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_dodge",
+  "name": "Dodge and Counter",
+  "messages": [
+   "You dodge and answer %s with more momentum",
+   "<npcname> dodges and answers %s"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_dodge"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 55,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 4 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.25
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "description": "A dodge and a counter with the inertia of the body.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_DODGE"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_DODGE"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_side",
+  "name": "Side Dodge Counter",
+  "messages": [
+   "You slip to the side and counter %s",
+   "<npcname> slips to the side and counters %s"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_side"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 50,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 3 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.25
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "description": "Dodge to the sides with the torso and counter.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_SIDE"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_SIDE"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_duck",
+  "name": "Duck Counter",
+  "messages": [
+   "You duck under and uppercut %s",
+   "<npcname> ducks under and uppercuts %s"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_duck"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 50,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 3 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.25
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   },
+   {
+    "stat": "hit",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "description": "Lean forward to avoid the blow and answer with an uppercut.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_DUCK"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_DUCK"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_back",
+  "name": "Withdrawing Counter",
+  "messages": [
+   "You lean back out of reach and counter %s",
+   "<npcname> leans back and counters %s"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_back"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 65,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 2 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.2
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.75
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "description": "Lean the torso back to get out of the way and counter.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_BACK"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_BACK"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_backsides",
+  "name": "Back and Sides Counter",
+  "messages": [
+   "You slip back and aside and kick %s",
+   "<npcname> slips back and aside and kicks %s"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_backsides"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 40,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 3 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_sole"
+  ],
+  "description": "A fluid back and side dodge that favors a kick.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_BACKSIDES"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_BACKSIDES"
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ctr_frontsides",
+  "name": "Front and Sides Counter",
+  "messages": [
+   "You slip forward and aside and strike %s",
+   "<npcname> slips forward and aside and strikes %s"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "dodge_counter": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "not": {
+      "u_has_effect": "perk_cd_ctr_frontsides"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "x_in_y_chance": {
+      "x": 40,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cooldown of 3 turns. * Not guaranteed: you are still learning this.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "dex",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "description": "A fluid forward and side dodge that favors a punch.",
+  "required_char_flags_all": [
+   "MELEE_PERK_CTR_FRONTSIDES"
+  ],
+  "eocs": [
+   "EOC_V58_TEC_PERK_CTR_FRONTSIDES"
+  ]
+ }
+]

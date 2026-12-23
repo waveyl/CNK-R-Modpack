@@ -1,0 +1,15 @@
+[
+  {
+    "type": "mutation",
+    "id": "perk_ma_guards_menu",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Guards"
+    },
+    "description": "Choose which guard you keep up.  The guard stays up until you pick another one or choose No Guard.",
+    "active": true,
+    "activated_eocs": [
+      "EOC_open_ma_guards_menu"
+    ]
+  }
+]

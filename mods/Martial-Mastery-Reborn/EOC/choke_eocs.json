@@ -1,0 +1,1209 @@
+[
+  {
+   "type": "effect_on_condition",
+   "id": "EOC_PERK_CHOKE_TICK",
+   "recurrence": "1 seconds",
+   "condition": {
+    "u_has_effect": "perk_choking"
+   },
+   "effect": [
+    {
+     "math": [
+      "v58_gar_g",
+      "=",
+      "u_effect_intensity('perk_garrote_on')"
+     ]
+    },
+    {
+     "math": [
+      "v58_ko_g",
+      "=",
+      "0"
+     ]
+    },
+    {
+     "if": {
+      "math": [
+       "v58_gar_g > 0"
+      ]
+     },
+     "then": [
+      {
+       "math": [
+        "v57_item_g",
+        "=",
+        "v58_gar_g"
+       ]
+      },
+      {
+       "run_eocs": "EOC_V58_GARROTE_STATS"
+      },
+      {
+       "u_lose_effect": "perk_garrote_on"
+      },
+      {
+       "u_add_effect": "perk_garrote_on",
+       "duration": "2 seconds",
+       "intensity": {
+        "math": [
+         "v58_gar_g"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "run_eocs": "EOC_PERK_PROBE_MON"
+    },
+    {
+     "math": [
+      "choke_msg_g",
+      "=",
+      "0"
+     ]
+    },
+    {
+     "math": [
+      "choke_lvl_g",
+      "=",
+      "0"
+     ]
+    },
+    {
+     "math": [
+      "choke_kind_g",
+      "=",
+      "0"
+     ]
+    },
+    {
+     "math": [
+      "choke_found_g",
+      "=",
+      "0"
+     ]
+    },
+    {
+     "math": [
+      "choke_ko_g",
+      "=",
+      "0"
+     ]
+    },
+    {
+     "u_run_monster_eocs": [
+      {
+       "id": "_choke_tick_mon",
+       "condition": {
+        "and": [
+         {
+          "u_has_effect": "perk_grabbed"
+         },
+         {
+          "or": [
+           {
+            "u_has_effect": "perk_choked"
+           },
+           {
+            "u_has_effect": "perk_choked_mon"
+           },
+           {
+            "u_has_effect": "perk_choke_ko"
+           }
+          ]
+         }
+        ]
+       },
+       "effect": [
+        {
+         "math": [
+          "choke_found_g",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "u_add_effect": "perk_grabbed",
+         "duration": "6 seconds"
+        },
+        {
+         "if": "u_is_character",
+         "then": [
+          {
+           "if": {
+            "u_has_effect": "perk_choke_ko"
+           },
+           "then": [
+            {
+             "math": [
+              "choke_kind_g",
+              "=",
+              "3"
+             ]
+            },
+            {
+             "math": [
+              "_k",
+              "=",
+              "min(u_effect_intensity('perk_choke_ko') + 1, 600)"
+             ]
+            },
+            {
+             "math": [
+              "_r",
+              "=",
+              "20 + 2 * u_val('strength')"
+             ]
+            },
+            {
+             "math": [
+              "_d",
+              "=",
+              "_r + 150"
+             ]
+            },
+            {
+             "u_lose_effect": "perk_choke_ko"
+            },
+            {
+             "u_add_effect": "perk_choke_ko",
+             "duration": "6 seconds",
+             "intensity": {
+              "math": [
+               "_k"
+              ]
+             }
+            },
+            {
+             "if": {
+              "math": [
+               "_k > _d"
+              ]
+             },
+             "then": [
+              {
+               "math": [
+                "_t",
+                "=",
+                "_k - _d"
+               ]
+              },
+              {
+               "if": {
+                "x_in_y_chance": {
+                 "x": 60,
+                 "y": 100
+                }
+               },
+               "then": [
+                {
+                 "if": {
+                  "math": [
+                   "_t <= 40"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "u_deal_damage": "pure",
+                   "amount": 1,
+                   "bodypart": "torso"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "and": [
+                   {
+                    "math": [
+                     "_t > 40"
+                    ]
+                   },
+                   {
+                    "math": [
+                     "_t <= 80"
+                    ]
+                   }
+                  ]
+                 },
+                 "then": [
+                  {
+                   "u_deal_damage": "pure",
+                   "amount": 2,
+                   "bodypart": "torso"
+                  }
+                 ]
+                },
+                {
+                 "if": {
+                  "math": [
+                   "_t > 80"
+                  ]
+                 },
+                 "then": [
+                  {
+                   "u_deal_damage": "pure",
+                   "amount": 3,
+                   "bodypart": "torso"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "u_add_effect": "downed",
+             "duration": "10 seconds"
+            },
+            {
+             "u_add_effect": "stunned",
+             "duration": "10 seconds"
+            },
+            {
+             "if": {
+              "math": [
+               "_k <= _r"
+              ]
+             },
+             "then": [
+              {
+               "u_add_effect": "sleep",
+               "duration": "5 seconds"
+              }
+             ]
+            },
+            {
+             "if": {
+              "and": [
+               {
+                "math": [
+                 "_k > _r"
+                ]
+               },
+               {
+                "math": [
+                 "_k <= _d"
+                ]
+               }
+              ]
+             },
+             "then": [
+              {
+               "u_add_effect": "sleep",
+               "duration": "20 seconds"
+              }
+             ]
+            },
+            {
+             "if": {
+              "math": [
+               "_k > _d"
+              ]
+             },
+             "then": [
+              {
+               "u_add_effect": "sleep",
+               "duration": "30 seconds"
+              }
+             ]
+            },
+            {
+             "if": {
+              "math": [
+               "_k == _r + 1"
+              ]
+             },
+             "then": [
+              {
+               "math": [
+                "choke_msg_g",
+                "=",
+                "1"
+               ]
+              }
+             ]
+            },
+            {
+             "if": {
+              "math": [
+               "_k == _d + 1"
+              ]
+             },
+             "then": [
+              {
+               "math": [
+                "choke_msg_g",
+                "=",
+                "2"
+               ]
+              }
+             ]
+            }
+           ],
+           "else": [
+            {
+             "math": [
+              "choke_kind_g",
+              "=",
+              "1"
+             ]
+            },
+            {
+             "math": [
+              "_n",
+              "=",
+              "u_effect_intensity('perk_choked')"
+             ]
+            },
+            {
+             "if": {
+              "x_in_y_chance": {
+               "x": {
+                "math": [
+                 "min(95, 25 + 15 * u_effect_intensity('perk_ctrl_head') + (v58_gar_g > 0) * 10 * v58_lvl_g)"
+                ]
+               },
+               "y": 100
+              }
+             },
+             "then": [
+              {
+               "math": [
+                "_n1",
+                "=",
+                "min(_n + 1, 5)"
+               ]
+              }
+             ],
+             "else": [
+              {
+               "math": [
+                "_n1",
+                "=",
+                "_n"
+               ]
+              }
+             ]
+            },
+            {
+             "u_lose_effect": "perk_choked"
+            },
+            {
+             "u_add_effect": "perk_choked",
+             "duration": "6 seconds",
+             "intensity": {
+              "math": [
+               "_n1"
+              ]
+             }
+            },
+            {
+             "if": {
+              "math": [
+               "v58_gar_g > 0"
+              ]
+             },
+             "then": [
+              {
+               "u_deal_damage": "pure",
+               "amount": {
+                "math": [
+                 "max(1, floor(v58_dmg_g / 3))"
+                ]
+               },
+               "bodypart": "head"
+              }
+             ]
+            },
+            {
+             "if": {
+              "math": [
+               "_n1 >= 5"
+              ]
+             },
+             "then": [
+              {
+               "u_lose_effect": "perk_choked"
+              },
+              {
+               "u_add_effect": "stunned",
+               "duration": "30 seconds"
+              },
+              {
+               "u_add_effect": "downed",
+               "duration": "30 seconds"
+              },
+              {
+               "math": [
+                "choke_ko_g",
+                "=",
+                "1"
+               ]
+              },
+              {
+               "u_add_effect": "sleep",
+               "duration": "1 minute"
+              },
+              {
+               "u_add_effect": "perk_choke_ko",
+               "duration": "6 seconds",
+               "intensity": 1
+              }
+             ]
+            },
+            {
+             "math": [
+              "choke_lvl_g",
+              "=",
+              "_n1"
+             ]
+            }
+           ]
+          }
+         ],
+         "else": [
+          {
+           "math": [
+            "choke_kind_g",
+            "=",
+            "2"
+           ]
+          },
+          {
+           "math": [
+            "_m",
+            "=",
+            "u_effect_intensity('perk_choked_mon')"
+           ]
+          },
+          {
+           "if": {
+            "math": [
+             "v58_gar_g > 0"
+            ]
+           },
+           "then": [
+            {
+             "if": {
+              "x_in_y_chance": {
+               "x": {
+                "math": [
+                 "min(95, 25 + 15 * u_effect_intensity('perk_ctrl_head') + 10 * v58_lvl_g)"
+                ]
+               },
+               "y": 100
+              }
+             },
+             "then": [
+              {
+               "math": [
+                "_m",
+                "=",
+                "min(5, _m + 1)"
+               ]
+              }
+             ]
+            },
+            {
+             "u_deal_damage": "pure",
+             "amount": {
+              "math": [
+               "max(1, floor(v58_dmg_g / 3))"
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "u_lose_effect": "perk_choked_mon"
+          },
+          {
+           "u_add_effect": "perk_choked_mon",
+           "duration": "6 seconds",
+           "intensity": {
+            "math": [
+             "max(1, _m)"
+            ]
+           }
+          },
+          {
+           "if": {
+            "and": [
+             {
+              "math": [
+               "v58_gar_g > 0"
+              ]
+             },
+             {
+              "math": [
+               "_m >= 5"
+              ]
+             }
+            ]
+           },
+           "then": [
+            {
+             "u_add_effect": "stunned",
+             "duration": "30 seconds"
+            },
+            {
+             "u_add_effect": "downed",
+             "duration": "30 seconds"
+            },
+            {
+             "math": [
+              "v58_ko_g",
+              "=",
+              "1"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "monster_range": 1
+    },
+    {
+     "if": {
+      "math": [
+       "probe_mon_g == 0"
+      ]
+     },
+     "then": [
+      {
+       "if": {
+        "and": [
+         {
+          "math": [
+           "npct_is_npc_g == 1"
+          ]
+         },
+         {
+          "u_has_effect": "perk_holding"
+         }
+        ]
+       },
+       "then": [
+        {
+         "run_eocs": "EOC_NPCT_RUN_9",
+         "false_eocs": "EOC_NPCT_NOOP",
+         "beta_talker": {
+          "global_val": "npct_id"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "if": {
+      "and": [
+       {
+        "math": [
+         "v58_gar_g > 0"
+        ]
+       },
+       {
+        "math": [
+         "choke_found_g == 1"
+        ]
+       }
+      ]
+     },
+     "then": [
+      {
+       "u_add_effect": "grabbing",
+       "duration": "6 seconds"
+      },
+      {
+       "u_add_effect": "perk_holding",
+       "duration": "6 seconds"
+      },
+      {
+       "u_add_effect": "perk_choking",
+       "duration": "6 seconds"
+      }
+     ]
+    },
+    {
+     "if": {
+      "math": [
+       "choke_lvl_g > choke_prev_g"
+      ]
+     },
+     "then": [
+      {
+       "u_message": "Its struggling weakens (<global_val:choke_lvl_g>/5).",
+       "type": "good"
+      },
+      {
+       "math": [
+        "choke_prev_g",
+        "=",
+        "choke_lvl_g"
+       ]
+      }
+     ]
+    },
+    {
+     "if": {
+      "math": [
+       "choke_msg_g == 1"
+      ]
+     },
+     "then": [
+      {
+       "u_message": "Its air reserve is spent and its lips turn blue.  They will be out cold for a long while even if you let go now.",
+       "type": "bad"
+      }
+     ]
+    },
+    {
+     "if": {
+      "math": [
+       "choke_msg_g == 2"
+      ]
+     },
+     "then": [
+      {
+       "u_message": "Its brain is starving for air and it starts to suffocate!  Let go now or you will kill it.",
+       "type": "bad"
+      }
+     ]
+    },
+    {
+     "if": {
+      "math": [
+       "v58_ko_g == 1"
+      ]
+     },
+     "then": [
+      {
+       "u_message": "It goes limp and slumps, out cold.",
+       "type": "good"
+      }
+     ]
+    },
+    {
+     "if": {
+      "math": [
+       "choke_ko_g == 1"
+      ]
+     },
+     "then": [
+      {
+       "u_message": "They go limp in your arms.  Let go now and they will come around; keep the choke on and it gets much worse.",
+       "type": "good"
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "math": [
+         "choke_found_g == 0"
+        ]
+       },
+       "then": [
+        {
+         "u_lose_effect": "perk_choking"
+        },
+        {
+         "u_message": "You lose your hold on its neck (target not found)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "effect_on_condition",
+   "id": "EOC_NPCT_choke_tick_npc",
+   "condition": {
+    "and": [
+     "u_is_npc",
+     {
+      "and": [
+       {
+        "u_has_effect": "perk_grabbed"
+       },
+       {
+        "or": [
+         {
+          "u_has_effect": "perk_choked"
+         },
+         {
+          "u_has_effect": "perk_choked_mon"
+         },
+         {
+          "u_has_effect": "perk_choke_ko"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "effect": [
+    {
+     "math": [
+      "choke_found_g",
+      "=",
+      "1"
+     ]
+    },
+    {
+     "u_add_effect": "perk_grabbed",
+     "duration": "6 seconds"
+    },
+    {
+     "if": "u_is_character",
+     "then": [
+      {
+       "if": {
+        "u_has_effect": "perk_choke_ko"
+       },
+       "then": [
+        {
+         "math": [
+          "choke_kind_g",
+          "=",
+          "3"
+         ]
+        },
+        {
+         "math": [
+          "_k",
+          "=",
+          "min(u_effect_intensity('perk_choke_ko') + 1, 600)"
+         ]
+        },
+        {
+         "math": [
+          "_r",
+          "=",
+          "20 + 2 * u_val('strength')"
+         ]
+        },
+        {
+         "math": [
+          "_d",
+          "=",
+          "_r + 150"
+         ]
+        },
+        {
+         "u_lose_effect": "perk_choke_ko"
+        },
+        {
+         "u_add_effect": "perk_choke_ko",
+         "duration": "6 seconds",
+         "intensity": {
+          "math": [
+           "_k"
+          ]
+         }
+        },
+        {
+         "if": {
+          "math": [
+           "_k > _d"
+          ]
+         },
+         "then": [
+          {
+           "math": [
+            "_t",
+            "=",
+            "_k - _d"
+           ]
+          },
+          {
+           "if": {
+            "x_in_y_chance": {
+             "x": 60,
+             "y": 100
+            }
+           },
+           "then": [
+            {
+             "if": {
+              "math": [
+               "_t <= 40"
+              ]
+             },
+             "then": [
+              {
+               "u_deal_damage": "pure",
+               "amount": 1,
+               "bodypart": "torso"
+              }
+             ]
+            },
+            {
+             "if": {
+              "and": [
+               {
+                "math": [
+                 "_t > 40"
+                ]
+               },
+               {
+                "math": [
+                 "_t <= 80"
+                ]
+               }
+              ]
+             },
+             "then": [
+              {
+               "u_deal_damage": "pure",
+               "amount": 2,
+               "bodypart": "torso"
+              }
+             ]
+            },
+            {
+             "if": {
+              "math": [
+               "_t > 80"
+              ]
+             },
+             "then": [
+              {
+               "u_deal_damage": "pure",
+               "amount": 3,
+               "bodypart": "torso"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "u_add_effect": "downed",
+         "duration": "10 seconds"
+        },
+        {
+         "u_add_effect": "stunned",
+         "duration": "10 seconds"
+        },
+        {
+         "if": {
+          "math": [
+           "_k <= _r"
+          ]
+         },
+         "then": [
+          {
+           "u_add_effect": "sleep",
+           "duration": "5 seconds"
+          }
+         ]
+        },
+        {
+         "if": {
+          "and": [
+           {
+            "math": [
+             "_k > _r"
+            ]
+           },
+           {
+            "math": [
+             "_k <= _d"
+            ]
+           }
+          ]
+         },
+         "then": [
+          {
+           "u_add_effect": "sleep",
+           "duration": "20 seconds"
+          }
+         ]
+        },
+        {
+         "if": {
+          "math": [
+           "_k > _d"
+          ]
+         },
+         "then": [
+          {
+           "u_add_effect": "sleep",
+           "duration": "30 seconds"
+          }
+         ]
+        },
+        {
+         "if": {
+          "math": [
+           "_k == _r + 1"
+          ]
+         },
+         "then": [
+          {
+           "math": [
+            "choke_msg_g",
+            "=",
+            "1"
+           ]
+          }
+         ]
+        },
+        {
+         "if": {
+          "math": [
+           "_k == _d + 1"
+          ]
+         },
+         "then": [
+          {
+           "math": [
+            "choke_msg_g",
+            "=",
+            "2"
+           ]
+          }
+         ]
+        }
+       ],
+       "else": [
+        {
+         "math": [
+          "choke_kind_g",
+          "=",
+          "1"
+         ]
+        },
+        {
+         "math": [
+          "_n",
+          "=",
+          "u_effect_intensity('perk_choked')"
+         ]
+        },
+        {
+         "if": {
+          "x_in_y_chance": {
+           "x": {
+            "math": [
+             "min(95, 25 + 15 * u_effect_intensity('perk_ctrl_head') + (v58_gar_g > 0) * 10 * v58_lvl_g)"
+            ]
+           },
+           "y": 100
+          }
+         },
+         "then": [
+          {
+           "math": [
+            "_n1",
+            "=",
+            "min(_n + 1, 5)"
+           ]
+          }
+         ],
+         "else": [
+          {
+           "math": [
+            "_n1",
+            "=",
+            "_n"
+           ]
+          }
+         ]
+        },
+        {
+         "u_lose_effect": "perk_choked"
+        },
+        {
+         "u_add_effect": "perk_choked",
+         "duration": "6 seconds",
+         "intensity": {
+          "math": [
+           "_n1"
+          ]
+         }
+        },
+        {
+         "if": {
+          "math": [
+           "v58_gar_g > 0"
+          ]
+         },
+         "then": [
+          {
+           "u_deal_damage": "pure",
+           "amount": {
+            "math": [
+             "max(1, floor(v58_dmg_g / 3))"
+            ]
+           },
+           "bodypart": "head"
+          }
+         ]
+        },
+        {
+         "if": {
+          "math": [
+           "_n1 >= 5"
+          ]
+         },
+         "then": [
+          {
+           "u_lose_effect": "perk_choked"
+          },
+          {
+           "u_add_effect": "stunned",
+           "duration": "30 seconds"
+          },
+          {
+           "u_add_effect": "downed",
+           "duration": "30 seconds"
+          },
+          {
+           "math": [
+            "choke_ko_g",
+            "=",
+            "1"
+           ]
+          },
+          {
+           "u_add_effect": "sleep",
+           "duration": "1 minute"
+          },
+          {
+           "u_add_effect": "perk_choke_ko",
+           "duration": "6 seconds",
+           "intensity": 1
+          }
+         ]
+        },
+        {
+         "math": [
+          "choke_lvl_g",
+          "=",
+          "_n1"
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "math": [
+        "choke_kind_g",
+        "=",
+        "2"
+       ]
+      },
+      {
+       "math": [
+        "_m",
+        "=",
+        "u_effect_intensity('perk_choked_mon')"
+       ]
+      },
+      {
+       "if": {
+        "math": [
+         "v58_gar_g > 0"
+        ]
+       },
+       "then": [
+        {
+         "if": {
+          "x_in_y_chance": {
+           "x": {
+            "math": [
+             "min(95, 25 + 15 * u_effect_intensity('perk_ctrl_head') + 10 * v58_lvl_g)"
+            ]
+           },
+           "y": 100
+          }
+         },
+         "then": [
+          {
+           "math": [
+            "_m",
+            "=",
+            "min(5, _m + 1)"
+           ]
+          }
+         ]
+        },
+        {
+         "u_deal_damage": "pure",
+         "amount": {
+          "math": [
+           "max(1, floor(v58_dmg_g / 3))"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "u_lose_effect": "perk_choked_mon"
+      },
+      {
+       "u_add_effect": "perk_choked_mon",
+       "duration": "6 seconds",
+       "intensity": {
+        "math": [
+         "max(1, _m)"
+        ]
+       }
+      },
+      {
+       "if": {
+        "and": [
+         {
+          "math": [
+           "v58_gar_g > 0"
+          ]
+         },
+         {
+          "math": [
+           "_m >= 5"
+          ]
+         }
+        ]
+       },
+       "then": [
+        {
+         "u_add_effect": "stunned",
+         "duration": "30 seconds"
+        },
+        {
+         "u_add_effect": "downed",
+         "duration": "30 seconds"
+        },
+        {
+         "math": [
+          "v58_ko_g",
+          "=",
+          "1"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_9",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_choke_tick_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  }
+]

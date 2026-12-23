@@ -1,0 +1,889 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_GRAPPLE_THROWS",
+  "dynamic_line": "Throws.  Which one do you try?",
+  "responses": [
+   {
+    "text": "Grab and throw: heave it away (choose the direction).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_BASIC"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THROW_BASIC"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Face shove: send it stumbling back.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_THROW_FACE"
+      },
+      {
+       "not": {
+        "u_has_trait": "MELEE_PERK_THROW_FACE_PLUS"
+       }
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THROW_FACE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Face shove+: send it stumbling in any direction.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_FACE_PLUS"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THROW_FACE_PLUS"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Suplex: hoist it and slam it down behind you.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_SUPLEX"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THROW_SUPLEX"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Tomoe nage: fall back and throw it over you (you keep holding it).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_TOMOE"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THROW_TOMOE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Release suplex: throw it 2 tiles (choose the direction).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_RELEASE_SUPLEX"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THROW_RELEASE_SUPLEX_2"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Release suplex: throw it 3 tiles (choose the direction).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_RELEASE_SUPLEX"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THROW_RELEASE_SUPLEX_3"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Brutal throw back: lift it by the legs and drive it headfirst into the ground.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_BRUTAL_BACK"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THROW_BRUTAL_BACK"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Smart smash: its arm against a wall or tree.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_SMART_SMASH"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_SMART_SMASH_ARMS"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Smart smash: its head against a wall or tree.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_SMART_SMASH"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_SMART_SMASH_HEAD"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Smart smash: its torso against a wall or tree.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_THROW_SMART_SMASH"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_SMART_SMASH_TORSO"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Back.",
+    "topic": "TALK_MA_GRAPPLE_MENU"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_GRAPPLE_BRUTALITY",
+  "dynamic_line": "Brutality.  What do you do?",
+  "responses": [
+   {
+    "text": "Rip flesh off.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_BRUT_RIP_FLESH"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_RIP_FLESH"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Bite eyes off.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_BRUT_BITE_EYES"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_BITE_EYES"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Bite face off.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_BRUT_BITE_FACE"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_BITE_FACE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Thumb smash on the eyes.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_BRUT_THUMB_EYES"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_THUMB_EYES"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Smash on the ground: START (pass turns to smash the part you control).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_BRUT_SMASH_GROUND"
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_smash_mode"
+       }
+      }
+     ]
+    },
+    "effect": [
+     {
+      "u_add_effect": "perk_smash_mode",
+      "duration": "PERMANENT"
+     },
+     {
+      "u_message": "You start smashing: each turn you pass, you smash the part you control against the ground."
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Smash on the ground: STOP.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_BRUT_SMASH_GROUND"
+      },
+      {
+       "u_has_effect": "perk_smash_mode"
+      }
+     ]
+    },
+    "effect": [
+     {
+      "u_lose_effect": "perk_smash_mode"
+     },
+     {
+      "u_message": "You stop smashing."
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Back.",
+    "topic": "TALK_MA_GRAPPLE_MENU"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_GRAPPLE_ROPES",
+  "dynamic_line": "Cords.  What do you do?",
+  "responses": [
+   {
+    "text": "Garrote with cord.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_GARROTE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "rope_6"
+        },
+        {
+         "u_has_item": "rope_30"
+        },
+        {
+         "u_has_item": "rope_makeshift_6"
+        },
+        {
+         "u_has_item": "rope_makeshift_30"
+        },
+        {
+         "u_has_item": "vine_6"
+        },
+        {
+         "u_has_item": "vine_30"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_GARROTE_CORD"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Tie it with cord (the item stays on the target).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_ROPE_TIE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "rope_6"
+        },
+        {
+         "u_has_item": "rope_30"
+        },
+        {
+         "u_has_item": "rope_makeshift_6"
+        },
+        {
+         "u_has_item": "rope_makeshift_30"
+        },
+        {
+         "u_has_item": "vine_6"
+        },
+        {
+         "u_has_item": "vine_30"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_TIE_CORD"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Garrote with nylon line.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_GARROTE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "string_36"
+        },
+        {
+         "u_has_item": "string_6"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_GARROTE_NYLON"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Tie it with nylon line (the item stays on the target).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_ROPE_TIE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "string_36"
+        },
+        {
+         "u_has_item": "string_6"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_TIE_NYLON"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Garrote with barbed wire.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_GARROTE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "wire_barbed"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_GARROTE_BARBED"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Tie it with barbed wire (the item stays on the target).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_ROPE_TIE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "wire_barbed"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_TIE_BARBED"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Garrote with steel wire.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_GARROTE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "wire"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_GARROTE_WIRE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Tie it with steel wire (the item stays on the target).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_ROPE_TIE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "wire"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_TIE_WIRE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Garrote with cloth.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_GARROTE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "scarf"
+        },
+        {
+         "u_has_item": "scarf_long"
+        },
+        {
+         "u_has_item": "bandana"
+        },
+        {
+         "u_has_item": "rag"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_GARROTE_CLOTH"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Tie it with cloth (the item stays on the target).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_ROPE_TIE"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "scarf"
+        },
+        {
+         "u_has_item": "scarf_long"
+        },
+        {
+         "u_has_item": "bandana"
+        },
+        {
+         "u_has_item": "rag"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_TIE_CLOTH"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Restrain completely (long rope).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_RESTRAINMENT"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "rope_30"
+        },
+        {
+         "u_has_item": "rope_makeshift_30"
+        },
+        {
+         "u_has_item": "vine_30"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_RESTRAIN_LONG"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Restrain the legs (short rope).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_RESTRAINMENT"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "rope_6"
+        },
+        {
+         "u_has_item": "rope_makeshift_6"
+        },
+        {
+         "u_has_item": "vine_6"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_RESTRAIN_LEGS"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Restrain the arms (short rope).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_RESTRAINMENT"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "rope_6"
+        },
+        {
+         "u_has_item": "rope_makeshift_6"
+        },
+        {
+         "u_has_item": "vine_6"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_RESTRAIN_ARMS"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Restrain the mouth (short rope).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_RESTRAINMENT"
+      },
+      {
+       "or": [
+        {
+         "u_has_item": "rope_6"
+        },
+        {
+         "u_has_item": "rope_makeshift_6"
+        },
+        {
+         "u_has_item": "vine_6"
+        }
+       ]
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_RESTRAIN_HEAD"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Back.",
+    "topic": "TALK_MA_GRAPPLE_MENU"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_GRAPPLE_KNIFE",
+  "dynamic_line": "Knife.  What do you do?",
+  "responses": [
+   {
+    "text": "Stab rush: START (pass turns to rush the held target).",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_KNIFE_GRABBED_RUSH"
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_rush_mode"
+       }
+      }
+     ]
+    },
+    "effect": [
+     {
+      "u_add_effect": "perk_rush_mode",
+      "duration": "PERMANENT"
+     },
+     {
+      "u_message": "You start rushing: each turn you pass, you stab the held target."
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Stab rush: STOP.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_KNIFE_GRABBED_RUSH"
+      },
+      {
+       "u_has_effect": "perk_rush_mode"
+      }
+     ]
+    },
+    "effect": [
+     {
+      "u_lose_effect": "perk_rush_mode"
+     },
+     {
+      "u_message": "You stop rushing."
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Execution strike (target on the ground).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_KNIFE_EXECUTION"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_K_EXECUTION"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Back.",
+    "topic": "TALK_MA_GRAPPLE_MENU"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_KNIFE_GRIP",
+  "dynamic_line": "Choose your knife grip.",
+  "responses": [
+   {
+    "text": "Reverse grip.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_GRIP_FWD_ACTIVE"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_GRIP_REV_ACTIVE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Forward grip.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_GRIP_REV_ACTIVE"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_GRIP_FWD_ACTIVE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "No special grip.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_GRIP_REV_ACTIVE"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_GRIP_FWD_ACTIVE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_BITE_SETTINGS",
+  "dynamic_line": "Choose which targets you will bite.",
+  "responses": [
+   {
+    "text": "Bite zombies: ON (switch OFF).",
+    "condition": {
+     "u_has_effect": "perk_bite_ok_z"
+    },
+    "effect": [
+     {
+      "u_lose_effect": "perk_bite_ok_z"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Bite zombies: OFF (switch ON).",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bite_ok_z"
+     }
+    },
+    "effect": [
+     {
+      "u_add_effect": "perk_bite_ok_z",
+      "duration": "PERMANENT"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Bite ferals: ON (switch OFF).",
+    "condition": {
+     "u_has_effect": "perk_bite_ok_f"
+    },
+    "effect": [
+     {
+      "u_lose_effect": "perk_bite_ok_f"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Bite ferals: OFF (switch ON).",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bite_ok_f"
+     }
+    },
+    "effect": [
+     {
+      "u_add_effect": "perk_bite_ok_f",
+      "duration": "PERMANENT"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Bite NPCs: ON (switch OFF).",
+    "condition": {
+     "not": {
+      "u_has_effect": "perk_bite_no_n"
+     }
+    },
+    "effect": [
+     {
+      "u_add_effect": "perk_bite_no_n",
+      "duration": "PERMANENT"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Bite NPCs: OFF (switch ON).",
+    "condition": {
+     "u_has_effect": "perk_bite_no_n"
+    },
+    "effect": [
+     {
+      "u_lose_effect": "perk_bite_no_n"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "activity_type",
+  "id": "ACT_MA_STRONG_GRIP",
+  "verb": "training your grip",
+  "activity_level": "LIGHT_EXERCISE",
+  "based_on": "time",
+  "completion_eoc": "EOC_MA_GRIP_END",
+  "can_resume": false
+ }
+]

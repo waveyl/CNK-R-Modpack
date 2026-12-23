@@ -1,0 +1,352 @@
+[
+  {
+    "type": "effect_type",
+    "id": "perk_cd_uppercut",
+    "name": [
+      "Uppercut Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing uppercut again."
+    ],
+    "max_duration": "20 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_uppercut_def",
+    "name": [
+      "Defensive Uppercut Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing defensive uppercut again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_uppercut_off",
+    "name": [
+      "Offensive Uppercut Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing offensive uppercut again."
+    ],
+    "max_duration": "10 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_long_punch",
+    "name": [
+      "Long Punch Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing long punch again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_hook",
+    "name": [
+      "Hook Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing hook again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_elbow_off",
+    "name": [
+      "Offensive Elbows Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing offensive elbows again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_elbow_def",
+    "name": [
+      "Defensive Elbows Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing defensive elbows again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_hook_combo",
+    "name": [
+      "Hook Combo Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing hook combo again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_russian_hook",
+    "name": [
+      "Russian Hook Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing russian hook again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_russian_hook_combo",
+    "name": [
+      "Russian Hook Combo Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing russian hook combo again."
+    ],
+    "max_duration": "12 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_leg_kick",
+    "name": [
+      "Leg Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing leg kick again."
+    ],
+    "max_duration": "10 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_leg_kick_strong",
+    "name": [
+      "Strong Leg Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing strong leg kick again."
+    ],
+    "max_duration": "12 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_knee_stomp",
+    "name": [
+      "Knee Smash Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing knee smash again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_flying_knee",
+    "name": [
+      "Flying Knee Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing flying knee again."
+    ],
+    "max_duration": "24 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_shin_clash",
+    "name": [
+      "Shin Clash Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing shin clash again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_shin_hip",
+    "name": [
+      "Hip Shin Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing hip shin strike again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_high_shin",
+    "name": [
+      "High Shin Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing high shin kick again."
+    ],
+    "max_duration": "12 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_high_kick",
+    "name": [
+      "High Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing high kick again."
+    ],
+    "max_duration": "10 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "buff_perk_uppercut_ready",
+    "name": [
+      "Uppercut Opening"
+    ],
+    "desc": [
+      "Someone left themselves open: your uppercut is ready."
+    ],
+    "max_duration": "2 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "buff_perk_elbow_ready",
+    "name": [
+      "Elbow Opening"
+    ],
+    "desc": [
+      "You are close enough and pressed enough to answer with elbows."
+    ],
+    "max_duration": "2 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "buff_perk_hook_ready",
+    "name": [
+      "Hook Opening"
+    ],
+    "desc": [
+      "Your opponent overcommitted: a falling hook will land."
+    ],
+    "max_duration": "2 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "buff_perk_knee_ready",
+    "name": [
+      "Knee Opening"
+    ],
+    "desc": [
+      "Your opponent lunged at you: a knee will meet them."
+    ],
+    "max_duration": "2 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_shove",
+    "name": [
+      "Shove Stance"
+    ],
+    "desc": [
+      "You are ready to shove opponents backward."
+    ],
+    "max_duration": "2 minutes",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_suplex",
+    "name": [
+      "Suplex Stance"
+    ],
+    "desc": [
+      "You are waiting for the moment to take someone off their feet, even right after being hit."
+    ],
+    "max_duration": "2 minutes",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_attitude_aggression",
+    "name": [
+      "Aggressive Attitude"
+    ],
+    "desc": [
+      "You are pressing forward and hitting harder, at the cost of precision."
+    ],
+    "max_duration": "5 minutes",
+    "rating": "good",
+    "show_in_info": true,
+    "base_mods": {
+      "str_mod": [
+        1
+      ],
+      "dex_mod": [
+        -1
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_high",
+    "name": [
+      "High Guard"
+    ],
+    "desc": [
+      "Hands up, elbows in.  Better blocking and slightly sharper strikes."
+    ],
+    "rating": "good",
+    "show_in_info": true,
+    "base_mods": {
+      "dex_mod": [
+        1
+      ]
+    }
+  }
+]

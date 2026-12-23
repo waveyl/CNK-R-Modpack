@@ -1,0 +1,568 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_ATTITUDE_AGGRESSION",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_attitude_aggression"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You set your mind on pressing the attack.",
+        "type": "good"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_add_effect": "perk_attitude_aggression",
+        "duration": "5 minutes"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You drop the aggressive mindset."
+      },
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_STANCE_SUPLEX",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_stance_suplex"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You start watching for the moment to take them off their feet.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_suplex",
+        "duration": "2 minutes"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You stop looking for a suplex."
+      },
+      {
+        "u_lose_effect": "perk_stance_suplex"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_TOGGLE_SHOVE",
+    "condition": {
+      "not": {
+        "u_has_effect": "perk_stance_shove"
+      }
+    },
+    "effect": [
+      {
+        "u_message": "You enter a shoving stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_shove",
+        "duration": "2 minutes"
+      }
+    ],
+    "false_effect": [
+      {
+        "u_message": "You leave your shoving stance."
+      },
+      {
+        "u_lose_effect": "perk_stance_shove"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_COUNTER_SUPLEX_READY_GETHIT",
+    "condition": {
+      "and": [
+        {
+          "u_has_trait": "MELEE_PERK_COUNTER_SUPLEX"
+        },
+        {
+          "u_has_effect": "perk_stance_suplex"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_effect": "buff_perk_counter_suplex_ready",
+        "duration": "2 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_HIGH",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_message": "You raise your high guard.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_high",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_KNEE_ARMS",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_message": "You bring your forearms and shins up.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_knee_arms",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_PALM_DISTANCE",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_message": "You extend your lead palm to measure the distance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_palm_distance",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_OPEN_PALMS",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_message": "You raise your open palms.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_open_palms",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_ELBOW",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_message": "You tuck in and point your elbows out.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_elbow",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_SPLIT",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_message": "You split your hands.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_split",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_NONE",
+    "effect": [
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_message": "You drop your guard."
+      }
+    ]
+  }
+]

@@ -1,0 +1,193 @@
+[
+  {
+    "type": "activity_type",
+    "id": "ACT_MA_MENTAL_TRAINING",
+    "verb": "mental training",
+    "activity_level": "LIGHT_EXERCISE",
+    "based_on": "time",
+    "completion_eoc": "EOC_MA_TRAINING_END",
+    "can_resume": false
+  },
+  {
+    "id": "EOC_MA_START_TRAINING_5M",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_assign_activity": "ACT_MA_MENTAL_TRAINING", "duration": "5 minutes" }
+    ]
+  },
+  {
+    "id": "EOC_MA_START_TRAINING_10M",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_assign_activity": "ACT_MA_MENTAL_TRAINING", "duration": "10 minutes" }
+    ]
+  },
+  {
+    "id": "EOC_MA_START_TRAINING_15M",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_assign_activity": "ACT_MA_MENTAL_TRAINING", "duration": "15 minutes" }
+    ]
+  },
+  {
+    "id": "EOC_MA_START_TRAINING_30M",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_assign_activity": "ACT_MA_MENTAL_TRAINING", "duration": "30 minutes" }
+    ]
+  },
+  {
+    "id": "EOC_MA_START_TRAINING_60M",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_assign_activity": "ACT_MA_MENTAL_TRAINING", "duration": "60 minutes" }
+    ]
+  },
+  {
+    "id": "EOC_MA_TRAINING_END",
+    "type": "effect_on_condition",
+    "effect": [
+      { "math": [ "u_ma_training_points_before = u_num_ma_perks" ] },
+      { "math": [ "u_ma_training_bonus = 1" ] },
+      { "math": [ "u_mood_bonus = 0" ] },
+      { "math": [ "u_focus_bonus = 0" ] },
+      { "math": [ "u_exp_bonus = 0" ] },
+      { "math": [ "u_kill_bonus = 0" ] },
+      {
+        "if": { "math": [ "u_morale() > 50" ] },
+        "then": [ { "math": [ "u_mood_bonus = 0.25" ] } ],
+        "else": [
+          {
+            "if": { "math": [ "u_morale() < -50" ] },
+            "then": [ { "math": [ "u_mood_bonus = -0.10" ] } ]
+          }
+        ]
+      },
+      {
+        "if": { "math": [ "u_val('focus') < 40" ] },
+        "then": [ { "math": [ "u_focus_bonus = -0.05" ] } ]
+      },
+      {
+        "if": { "math": [ "u_skill('melee') > 4" ] },
+        "then": [ { "math": [ "u_exp_bonus += 0.10" ] } ],
+        "else": [ { "math": [ "u_exp_bonus += u_skill('melee') * 0.02" ] } ]
+      },
+      {
+        "if": { "math": [ "u_skill('unarmed') > 4" ] },
+        "then": [ { "math": [ "u_exp_bonus += 0.10" ] } ],
+        "else": [ { "math": [ "u_exp_bonus += u_skill('unarmed') * 0.02" ] } ]
+      },
+      {
+        "if": { "math": [ "u_skill('cutting') > 3" ] },
+        "then": [ { "math": [ "u_exp_bonus += 0.03" ] } ]
+      },
+      {
+        "if": { "math": [ "u_skill('bashing') > 3" ] },
+        "then": [ { "math": [ "u_exp_bonus += 0.03" ] } ]
+      },
+      {
+        "if": { "math": [ "u_skill('stabbing') > 3" ] },
+        "then": [ { "math": [ "u_exp_bonus += 0.03" ] } ]
+      },
+      {
+        "if": { "math": [ "u_skill('survival') > 2" ] },
+        "then": [ { "math": [ "u_exp_bonus += 0.02" ] } ]
+      },
+      {
+        "if": { "math": [ "u_ma_kills_zombie >= 70" ] },
+        "then": [ { "math": [ "u_kill_bonus += 0.06" ] } ],
+        "else": [
+          {
+            "if": { "math": [ "u_ma_kills_zombie >= 50" ] },
+            "then": [ { "math": [ "u_kill_bonus += 0.05" ] } ],
+            "else": [
+              {
+                "if": { "math": [ "u_ma_kills_zombie >= 20" ] },
+                "then": [ { "math": [ "u_kill_bonus += 0.04" ] } ],
+                "else": [
+                  {
+                    "if": { "math": [ "u_ma_kills_zombie >= 6" ] },
+                    "then": [ { "math": [ "u_kill_bonus += 0.03" ] } ],
+                    "else": [
+                      {
+                        "if": { "math": [ "u_ma_kills_zombie >= 3" ] },
+                        "then": [ { "math": [ "u_kill_bonus += 0.02" ] } ],
+                        "else": [
+                          {
+                            "if": { "math": [ "u_ma_kills_zombie >= 1" ] },
+                            "then": [ { "math": [ "u_kill_bonus += 0.01" ] } ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": { "math": [ "u_ma_kills_animal >= 20" ] },
+        "then": [ { "math": [ "u_kill_bonus += 0.015" ] } ],
+        "else": [
+          {
+            "if": { "math": [ "u_ma_kills_animal >= 5" ] },
+            "then": [ { "math": [ "u_kill_bonus += 0.01" ] } ],
+            "else": [
+              {
+                "if": { "math": [ "u_ma_kills_animal >= 1" ] },
+                "then": [ { "math": [ "u_kill_bonus += 0.005" ] } ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": { "math": [ "u_ma_kills_human >= 20" ] },
+        "then": [ { "math": [ "u_kill_bonus += 0.008" ] } ],
+        "else": [
+          {
+            "if": { "math": [ "u_ma_kills_human >= 5" ] },
+            "then": [ { "math": [ "u_kill_bonus += 0.005" ] } ],
+            "else": [
+              {
+                "if": { "math": [ "u_ma_kills_human >= 1" ] },
+                "then": [ { "math": [ "u_kill_bonus += 0.002" ] } ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": { "math": [ "u_ma_kills_total >= 100" ] },
+        "then": [ { "math": [ "u_kill_bonus += 0.02" ] } ]
+      },
+      {
+        "if": { "math": [ "u_val('intelligence') > 8" ] },
+        "then": [ { "math": [ "u_ma_training_bonus += (u_val('intelligence') - 8) * 0.04" ] } ]
+      },
+      {
+        "if": { "u_has_trait": "FASTLEARNER" },
+        "then": [ { "math": [ "u_ma_training_bonus += 0.20" ] } ]
+      },
+      {
+        "if": { "u_has_trait": "INT_UP" },
+        "then": [ { "math": [ "u_ma_training_bonus += 0.10" ] } ]
+      },
+      {
+        "if": { "u_has_trait": "FORGETFUL" },
+        "then": [ { "math": [ "u_ma_training_bonus -= 0.20" ] } ]
+      },
+      { "math": [ "u_ma_training_bonus += u_mood_bonus + u_focus_bonus + u_exp_bonus + u_kill_bonus" ] },
+      { "math": [ "u_ma_training_progress += u_ma_training_duration * u_ma_training_bonus" ] },
+      { "run_eocs": "EOC_perk_ma_convert_training_progress", "iterations": 10 },
+      { "math": [ "u_ma_training_points_gained = u_num_ma_perks - u_ma_training_points_before" ] },
+      {
+        "if": { "math": [ "u_ma_training_points_gained > 0" ] },
+        "then": [ { "u_message": "Your mental training paid off! You gained a perk point." } ],
+        "else": [ { "u_message": "You finished your mental training." } ]
+      }
+    ]
+  }
+]

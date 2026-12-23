@@ -1,0 +1,565 @@
+[
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_o_goshi",
+    "name": "O-Goshi",
+    "messages": [
+      "You load %s onto your hip and throw them forward",
+      "<npcname> loads %s onto their hip and throws them forward"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_O_GOSHI"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 8,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.5
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.1
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A major hip throw.  You pull the target in, load them onto your hip and throw them one tile in front of you.",
+    "knockback_dist": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_seoi_nage",
+    "name": "Seoi-Nage",
+    "messages": [
+      "You drop under %s and throw them over your shoulder",
+      "<npcname> drops under %s and throws them over their shoulder"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_SEOI_NAGE"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 7,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.6
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.25
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.15
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A shoulder throw.  You drop under the target and send them flying one tile in front of you, hard enough to leave them stunned.",
+    "knockback_dist": 1,
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_de_ashi_harai",
+    "name": "De-Ashi-Harai",
+    "messages": [
+      "You sweep %s's foot as they step and drop them to the side",
+      "<npcname> sweeps %s's foot as they step and drops them to the side"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_DE_ASHI_HARAI"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 14,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.3
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.35
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.9
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A fast foot sweep timed to the moment the target steps.  Light on damage, quick to throw, and the target falls to the side.",
+    "knockback_dist": 1,
+    "knockback_spread": 2
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_osoto_gari",
+    "name": "Osoto-Gari",
+    "messages": [
+      "You reap %s's leg and send them crashing behind you",
+      "<npcname> reaps %s's leg and sends them crashing behind them"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_OSOTO_GARI"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 10,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.55
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.0
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A major outer reap.  You attack the supporting leg and the target ends up on the ground behind you.",
+    "side_switch": true
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_kibisu_gaeshi",
+    "name": "Kibisu Gaeshi",
+    "messages": [
+      "You hook %s's heel and tip them over",
+      "<npcname> hooks %s's heel and tips them over"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_KIBISU_GAESHI"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 9,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.35
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.4
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.1
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A heel pick-up.  You catch the target's heel and tip them over in front of you or to your sides.",
+    "knockback_dist": 1,
+    "knockback_spread": 2
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_body_lock_outside_trip",
+    "name": "Body Lock Outside Trip",
+    "messages": [
+      "You lock %s's body and trip them from the outside",
+      "<npcname> locks %s's body and trips them from the outside"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_BODY_LOCK_OUTSIDE_TRIP"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 9,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.5
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.25
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.1
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "From a tight body lock you hook the outside of the target's leg and drive them to the ground.  You stay on your feet."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_german_suplex",
+    "name": "German Suplex",
+    "messages": [
+      "You clamp %s from behind and bridge them over your head",
+      "<npcname> clamps %s from behind and bridges them over their head"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_GERMAN_SUPLEX"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 5,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 600"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Needs stamina to throw.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.3
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.4
+      }
+    ],
+    "down_dur": 4,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "You lock the target from behind and throw them back over your head.  Brutal landing, but you go down for a moment too.",
+    "stun_dur": 1,
+    "eocs": [
+      "EOC_PERK_GERMAN_SUPLEX_SELF_FALL"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_improvised_suplex",
+    "name": "Improvised Suplex",
+    "messages": [
+      "You grab %s any way you can and throw yourselves to the ground",
+      "<npcname> grabs %s any way they can and throws themselves to the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_IMPROVISED_SUPLEX"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 6,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 500"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Needs stamina to throw.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.8
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.3
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "You grab the target any way you can and throw yourself to the ground with them, in whatever direction it goes.  You both end up down.",
+    "knockback_dist": 1,
+    "knockback_spread": 3,
+    "eocs": [
+      "EOC_PERK_IMPROVISED_SUPLEX_SELF_FALL"
+    ]
+  }
+]

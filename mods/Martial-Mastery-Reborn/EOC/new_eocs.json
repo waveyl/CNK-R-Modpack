@@ -1,0 +1,989 @@
+[
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_OPORTUNIST_PUNCH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_oportunist_punch",
+    "duration": {
+     "math": [
+      "max(1, 1 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 150 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_HOOKS_TO_GROUND",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_hooks_to_ground",
+    "duration": {
+     "math": [
+      "max(1, 2 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 220 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_JUMP_PUNCH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_jump_punch",
+    "duration": {
+     "math": [
+      "max(1, 9 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 400 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SPINNING_ELBOW",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_spinning_elbow",
+    "duration": {
+     "math": [
+      "max(1, 6 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 330 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SPINNING_BACKFIST",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_spinning_backfist",
+    "duration": {
+     "math": [
+      "max(1, 5 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SPINNING_HOOK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_spinning_hook",
+    "duration": {
+     "math": [
+      "max(1, 12 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 550 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_GODEM",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_godem",
+    "duration": {
+     "math": [
+      "max(1, 1 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 100 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_PALM_STRIKE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_palm_strike",
+    "duration": {
+     "math": [
+      "max(1, 1 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 120 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SIDE_PALM_STRIKE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_side_palm_strike",
+    "duration": {
+     "math": [
+      "max(1, 1 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 170 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_HOOK_PALM",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_hook_palm",
+    "duration": {
+     "math": [
+      "max(1, 2 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 200 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "downed"
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "rand(3) + 1"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_DIAGONAL_SLAP",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_diagonal_slap",
+    "duration": {
+     "math": [
+      "max(1, 4 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 280 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "downed"
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "rand(2) + 5"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_ROUNDHOUSE_LOW",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_roundhouse_low",
+    "duration": {
+     "math": [
+      "max(1, 2 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 280 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_ROUNDHOUSE_MED",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_roundhouse_med",
+    "duration": {
+     "math": [
+      "max(1, 1 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_ROUNDHOUSE_HIGH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_roundhouse_high",
+    "duration": {
+     "math": [
+      "max(1, 2 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 380 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SPINNING_BACK_KICK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_spinning_back_kick",
+    "duration": {
+     "math": [
+      "max(1, 6 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 420 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SPINNING_RH_LOW",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_spinning_rh_low",
+    "duration": {
+     "math": [
+      "max(1, 7 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 400 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SPINNING_RH_MED",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_spinning_rh_med",
+    "duration": {
+     "math": [
+      "max(1, 6 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 440 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SPINNING_RH_HIGH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_spinning_rh_high",
+    "duration": {
+     "math": [
+      "max(1, 7 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 500 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_SPINNING_CRESCENT",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_spinning_crescent",
+    "duration": {
+     "math": [
+      "max(1, 6 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 400 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_JUMPING_HIGH_KICK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_jumping_high_kick",
+    "duration": {
+     "math": [
+      "max(1, 9 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 550 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_JUMPING_SPIN_BACK_KICK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_jumping_spin_back_kick",
+    "duration": {
+     "math": [
+      "max(1, 9 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 650 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_JUMPING_ROUNDHOUSE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_jumping_roundhouse",
+    "duration": {
+     "math": [
+      "max(1, 9 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 600 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_JUMPING_SPIN_RH",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_jumping_spin_rh",
+    "duration": {
+     "math": [
+      "max(1, 12 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 700 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   },
+   {
+    "if": {
+     "npc_has_effect": "downed"
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": {
+       "math": [
+        "rand(2) + 1"
+       ]
+      },
+      "bodypart": "torso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_STOMP",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 140 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_BRUTAL_STOMP",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_brutal_stomp",
+    "duration": {
+     "math": [
+      "max(1, 2 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 380 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "npc_has_effect": "downed"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 3,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "npc_deal_damage": "pure",
+      "amount": 30,
+      "bodypart": "head"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_FOOTBALL_KICK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_football_kick",
+    "duration": {
+     "math": [
+      "max(1, 2 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 320 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_GROUND_AND_POUND",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 150 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_BACK_HAND_STRIKES",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 90 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_ELBOW_VERTICAL",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_elbow_vertical",
+    "duration": {
+     "math": [
+      "max(1, 1 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 180 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_POUND_HOOKS",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_pound_hooks",
+    "duration": {
+     "math": [
+      "max(1, 1 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 200 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_ELBOW_DIAGONAL",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_elbow_diagonal",
+    "duration": {
+     "math": [
+      "max(1, 1 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 260 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   },
+   {
+    "if": {
+     "x_in_y_chance": {
+      "x": 2,
+      "y": 100
+     }
+    },
+    "then": [
+     {
+      "npc_add_effect": "stunned",
+      "duration": "20 seconds"
+     },
+     {
+      "npc_add_effect": "downed",
+      "duration": "20 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_BREAK_GRAB_BASIC",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_break_grab_basic",
+    "duration": {
+     "math": [
+      "max(1, 3 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 80 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_KICK_GET_AWAY",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_kick_get_away",
+    "duration": {
+     "math": [
+      "max(1, 3 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 110 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_HAND_WORK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_hand_work",
+    "duration": {
+     "math": [
+      "max(1, 3 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 100 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_QUICK_HANDS",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_quick_hands",
+    "duration": {
+     "math": [
+      "max(1, 2 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 80 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_BASIC_FEINT",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_basic_feint",
+    "duration": {
+     "math": [
+      "max(1, 3 - u_skill('unarmed') * 0.4)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 30 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+    ]
+   },
+   {
+    "u_add_effect": "perk_feint_edge",
+    "duration": "3 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_TEC_PERK_WEAPON_GUARD_RIPOSTE",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 0"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_SPIN_ROLL",
+  "//": "Roda a cada turno (static_eocs).  Decide se voce esta 'girando' neste turno; os golpes giratorios e os bonus de Spin dependem do traco oculto.",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_SPIN_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_RANDOM_SPIN_ACTIVE"
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_SPIN_1"
+    },
+    "then": [
+     {
+      "math": [
+       "u_perk_spin_chance = 30"
+      ]
+     },
+     {
+      "if": {
+       "u_has_trait": "MELEE_PERK_SPIN_3"
+      },
+      "then": [
+       {
+        "math": [
+         "u_perk_spin_chance += 10"
+        ]
+       }
+      ]
+     },
+     {
+      "if": {
+       "u_has_trait": "MELEE_PERK_SPIN_ENJOYER"
+      },
+      "then": [
+       {
+        "math": [
+         "u_perk_spin_chance += 15"
+        ]
+       }
+      ]
+     },
+     {
+      "if": {
+       "math": [
+        "rand(100) < u_perk_spin_chance"
+       ]
+      },
+      "then": [
+       {
+        "u_add_trait": "MELEE_PERK_SPIN_ACTIVE"
+       },
+       {
+        "if": {
+         "and": [
+          {
+           "u_has_trait": "MELEE_PERK_SPIN_3"
+          },
+          {
+           "not": {
+            "u_has_effect": "perk_cd_random_spin"
+           }
+          }
+         ]
+        },
+        "then": [
+         {
+          "u_add_trait": "MELEE_PERK_RANDOM_SPIN_ACTIVE"
+         },
+         {
+          "u_add_effect": "perk_cd_random_spin",
+          "duration": "4 seconds"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_CLINCH_UPDATE",
+  "effect": [
+   {
+    "u_lose_trait": "MELEE_PERK_CLINCH_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_FORCED_CLINCH_ACTIVE"
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_CLINCH_BASIC"
+      },
+      {
+       "u_has_effect": "perk_holding"
+      },
+      {
+       "not": {
+        "u_has_effect": "downed"
+       }
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_ground_fight"
+       }
+      },
+      {
+       "not": {
+        "u_has_trait": "MELEE_PERK_CLINCH_BETTER"
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_trait": "MELEE_PERK_CLINCH_ACTIVE"
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_FORCED_CLINCH"
+      },
+      {
+       "u_has_effect": "grabbed"
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_holding"
+       }
+      },
+      {
+       "not": {
+        "u_has_effect": "downed"
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_trait": "MELEE_PERK_FORCED_CLINCH_ACTIVE"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_MOVING_MARK",
+  "effect": [
+   {
+    "u_add_effect": "perk_moving",
+    "duration": "2 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_GUARD_SET_WEAPON",
+  "effect": [
+   {
+    "u_lose_effect": "perk_attitude_aggression"
+   },
+   {
+    "u_lose_effect": "perk_guard_high"
+   },
+   {
+    "u_lose_effect": "perk_guard_knee_arms"
+   },
+   {
+    "u_lose_effect": "perk_guard_palm_distance"
+   },
+   {
+    "u_lose_effect": "perk_guard_open_palms"
+   },
+   {
+    "u_lose_effect": "perk_guard_elbow"
+   },
+   {
+    "u_lose_effect": "perk_guard_split"
+   },
+   {
+    "u_lose_effect": "perk_guard_gingada"
+   },
+   {
+    "u_lose_effect": "perk_guard_grappler"
+   },
+   {
+    "u_lose_effect": "perk_guard_dambe"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+   },
+   {
+    "u_lose_effect": "perk_gingada_rhythm"
+   },
+   {
+    "u_lose_effect": "perk_gingada_cold"
+   },
+   {
+    "u_message": "You hold your weapon up as a guard.",
+    "type": "good"
+   },
+   {
+    "u_add_effect": "perk_guard_weapon",
+    "duration": "PERMANENT"
+   }
+  ]
+ }
+]

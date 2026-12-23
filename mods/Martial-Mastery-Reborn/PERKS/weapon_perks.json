@@ -1,0 +1,145 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_POWER_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Power Strike"
+    },
+    "description": "A heavy blow with your wielded weapon.  Deals 25% more damage and costs extra stamina.  2 turn recovery.",
+    "flags": "MELEE_PERK_W_POWER_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_QUICK_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Quick Strike"
+    },
+    "description": "A fast jab with your wielded weapon.  Deals half of the weapon's damage but is much quicker and tires you less.",
+    "flags": "MELEE_PERK_W_QUICK_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_POMMEL_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Pommel Strike"
+    },
+    "description": "Strike with the grip or pommel of your weapon.  The damage is bashing and scales with your strength and dexterity instead of the blade.  Small chance to stun.",
+    "flags": "MELEE_PERK_W_POMMEL_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_POMMEL_GRAB_BREAK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Pommel Grab Break"
+    },
+    "description": "When someone has you in their grip, hit them with the pommel of your weapon to make them let go.  Bashing damage and a light bleed.",
+    "flags": "MELEE_PERK_W_POMMEL_GRAB_BREAK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_BASE_SHOVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Base Shove"
+    },
+    "description": "With the shaft of a staff, spear or polearm, shove away whoever is grabbing you.  Frees you from the grip, pushes the enemy back 1 to 2 tiles and has a small chance to knock it down.  Little damage, depends on your strength.",
+    "flags": "MELEE_PERK_W_BASE_SHOVE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_DISARMING_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Disarming Strike"
+    },
+    "description": "A strike aimed at the arms that tries to disarm the target.  Deals the weapon's damage with a small bonus.  Against people, part of the damage goes to one of their arms.",
+    "flags": "MELEE_PERK_W_DISARMING_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_DEEP_THRUST",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Deep Thrust"
+    },
+    "description": "Drive a knife or other piercing weapon in with much more force.  Costs more stamina but deals more damage and opens a deeper wound.",
+    "flags": "MELEE_PERK_W_DEEP_THRUST"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_TWIST_INSIDE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Twist Inside"
+    },
+    "description": "Sometimes a stab ends with a twist of the blade inside the target.  Causes a much heavier bleed and 4 to 8 points of internal damage.",
+    "flags": "MELEE_PERK_W_TWIST_INSIDE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_DEFENSIVE_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Defensive Strike"
+    },
+    "description": "Strike the limb that was about to hit you, right as you block.  The enemy is thrown off and its next attack is almost certain to miss.  4 turn recovery.",
+    "flags": "MELEE_PERK_W_DEFENSIVE_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_LEG_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Leg Strike"
+    },
+    "description": "A blow aimed at the legs.  High chance to knock the target down and a small chance to stun it.",
+    "flags": "MELEE_PERK_W_LEG_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_HEAD_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Head Strike"
+    },
+    "description": "A blow aimed at the head.  Harder to land, but with a medium to high chance to knock the target down and a medium chance to stun it.",
+    "flags": "MELEE_PERK_W_HEAD_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_WEAK_POINT",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Weak Point Strike"
+    },
+    "description": "Hit a spot the armor does not cover, ignoring protection and dealing pure damage to the part hit.  1 turn recovery.",
+    "flags": "MELEE_PERK_W_WEAK_POINT"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_PREPARED_STRIKE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Prepared Strike"
+    },
+    "description": "Set yourself before striking.  Much better accuracy and a medium-low damage bonus, but slower.  Against people the wind-up can sometimes be read and blocked a little more easily, unless they were feinted.",
+    "flags": "MELEE_PERK_W_PREPARED_STRIKE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_W_IMPROV_BLOCK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Improvised Basic Block"
+    },
+    "description": "A clumsy but useful block with whatever you are holding.  Gives a small bonus to your defense.  Does not work miracles.",
+    "flags": "MELEE_PERK_W_IMPROV_BLOCK",
+    "enchantments": [
+      "melee_perk_ench_w_improvised_block"
+    ]
+  }
+]

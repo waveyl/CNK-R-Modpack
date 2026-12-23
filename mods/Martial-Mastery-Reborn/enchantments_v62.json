@@ -1,0 +1,142 @@
+[
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_strat_def",
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": -3
+   },
+   {
+    "value": "BONUS_BLOCK",
+    "add": 2
+   }
+  ],
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": -0.05
+   },
+   {
+    "type": "cut",
+    "multiply": -0.05
+   },
+   {
+    "type": "stab",
+    "multiply": -0.05
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_strat_eva",
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 10
+   },
+   {
+    "value": "BONUS_BLOCK",
+    "add": -1
+   }
+  ],
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": 0.04
+   },
+   {
+    "type": "cut",
+    "multiply": 0.04
+   },
+   {
+    "type": "stab",
+    "multiply": 0.04
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_strat_off",
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": -10
+   },
+   {
+    "value": "BONUS_BLOCK",
+    "add": -2
+   }
+  ],
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": 0.1
+   },
+   {
+    "type": "cut",
+    "multiply": 0.1
+   },
+   {
+    "type": "stab",
+    "multiply": 0.1
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_strat_dist",
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": -2
+   },
+   {
+    "value": "BONUS_BLOCK",
+    "add": -1
+   }
+  ],
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": 0.02
+   },
+   {
+    "type": "cut",
+    "multiply": 0.02
+   },
+   {
+    "type": "stab",
+    "multiply": 0.02
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_strat_les",
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": -7
+   },
+   {
+    "value": "BONUS_BLOCK",
+    "add": -2
+   }
+  ],
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": 0.06
+   },
+   {
+    "type": "cut",
+    "multiply": 0.06
+   },
+   {
+    "type": "stab",
+    "multiply": 0.06
+   }
+  ]
+ }
+]

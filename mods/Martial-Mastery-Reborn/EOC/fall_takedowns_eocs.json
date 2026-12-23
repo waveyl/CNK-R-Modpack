@@ -1,0 +1,36 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GERMAN_SUPLEX_SELF_FALL",
+    "effect": [
+      {
+        "math": [
+          "u_val('stamina')",
+          "-=",
+          "600"
+        ]
+      },
+      {
+        "u_add_effect": "downed",
+        "duration": "1 seconds"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_IMPROVISED_SUPLEX_SELF_FALL",
+    "effect": [
+      {
+        "math": [
+          "u_val('stamina')",
+          "-=",
+          "500"
+        ]
+      },
+      {
+        "u_add_effect": "downed",
+        "duration": "2 seconds"
+      }
+    ]
+  }
+]

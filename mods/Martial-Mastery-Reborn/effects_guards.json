@@ -1,0 +1,99 @@
+[
+  {
+    "type": "effect_type",
+    "id": "perk_guard_knee_arms",
+    "name": [
+      "Knee and Arms Guard"
+    ],
+    "desc": [
+      "Forearms and shins up.  Better blocking, slightly less damage, elbow counters."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_palm_distance",
+    "name": [
+      "Distance Palm Guard"
+    ],
+    "desc": [
+      "Lead palm out, measuring the distance.  Enemies miss more often."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_open_palms",
+    "name": [
+      "Open Palms Guard"
+    ],
+    "desc": [
+      "Open palms up.  Better blocking and a disguised guard."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_elbow",
+    "name": [
+      "Elbow Guard"
+    ],
+    "desc": [
+      "Elbows out.  Slightly weaker defense but elbow counters."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_split",
+    "name": [
+      "Split Guard"
+    ],
+    "desc": [
+      "Split hands.  Better blocking and dodging, no kicks right after a block or dodge."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_elbow_cd",
+    "name": [
+      "Elbow Poke Cooldown"
+    ],
+    "desc": [
+      "You cannot throw another guard elbow yet."
+    ],
+    "max_duration": "3 seconds",
+    "rating": "neutral"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_splitguard_nokick",
+    "name": [
+      "No Kicks"
+    ],
+    "desc": [
+      "Your hands are busy: you cannot kick right after blocking or dodging."
+    ],
+    "max_duration": "1 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_takedowns_off",
+    "name": [
+      "Takedowns Off"
+    ],
+    "desc": [
+      "You are not going for takedowns."
+    ],
+    "rating": "neutral",
+    "show_in_info": true
+  }
+]

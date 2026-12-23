@@ -1,0 +1,73 @@
+[
+  {
+    "type": "talk_topic",
+    "id": "TALK_MA_GRAPPLE_GROUND_STRIKES",
+    "dynamic_line": "Which blow do you throw from the ground?",
+    "responses": [
+      {
+        "text": "Ground and Pound.",
+        "condition": {
+          "u_has_trait": "MELEE_PERK_GROUND_AND_POUND"
+        },
+        "effect": [
+          {
+            "run_eocs": "EOC_PERK_GSTRIKE_GROUND_AND_POUND"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Back Hand Strikes.",
+        "condition": {
+          "u_has_trait": "MELEE_PERK_BACK_HAND_STRIKES"
+        },
+        "effect": [
+          {
+            "run_eocs": "EOC_PERK_GSTRIKE_BACK_HAND_STRIKES"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Vertical Elbow Strikes.",
+        "condition": {
+          "u_has_trait": "MELEE_PERK_ELBOW_VERTICAL"
+        },
+        "effect": [
+          {
+            "run_eocs": "EOC_PERK_GSTRIKE_ELBOW_VERTICAL"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Pound Hooks.",
+        "condition": {
+          "u_has_trait": "MELEE_PERK_POUND_HOOKS"
+        },
+        "effect": [
+          {
+            "run_eocs": "EOC_PERK_GSTRIKE_POUND_HOOKS"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Diagonal Elbow Strikes.",
+        "condition": {
+          "u_has_trait": "MELEE_PERK_ELBOW_DIAGONAL"
+        },
+        "effect": [
+          {
+            "run_eocs": "EOC_PERK_GSTRIKE_ELBOW_DIAGONAL"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Back.",
+        "topic": "TALK_MA_GRAPPLE_MENU"
+      }
+    ]
+  }
+]

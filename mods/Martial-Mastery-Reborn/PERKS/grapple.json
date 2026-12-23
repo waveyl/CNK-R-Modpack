@@ -1,0 +1,76 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GRAPPLE_BASIC",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Basic Grab"
+    },
+    "description": "You know how to grab, you just do not know what to do next.  Activate this mutation to grab a creature on a tile you choose, release your grip, check how good your hold is, or change your grappling options.  While you hold an enemy, waiting a turn tightens your grip.",
+    "flags": "MELEE_PERK_GRAPPLE_BASIC",
+    "active": true,
+    "activated_eocs": [
+      "EOC_open_ma_grapple_menu"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GRAPPLE_CONTROL",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Controlled Grip"
+    },
+    "description": "While you hold an enemy and wait, you take control of one of its body parts (head, arms, legs or torso, 5 levels).  Controlled enemies take extra damage from your hits.  You choose the part in the grab menu.",
+    "flags": "MELEE_PERK_GRAPPLE_CONTROL"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GRAPPLE_IMMOBILIZE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Immobilizing Grip"
+    },
+    "description": "While you hold an enemy and wait, you lock its limbs to immobilize it (5 levels), which slows it more and more.  Works on its own or alongside Controlled Grip: with both active, each wait picks one of the two.",
+    "flags": "MELEE_PERK_GRAPPLE_IMMOBILIZE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GRAPPLE_TURN_BACK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Turn Back"
+    },
+    "description": "Technique.  While you hold an enemy, you try to turn it around so its back faces you, without moving from your tile.  Costs a lot of stamina, more the bigger and stronger the target, and can fail; more control on its torso helps.  While it faces away its attacks are drastically reduced, and you can keep using your other grappling techniques.  Used from the grapple menu.",
+    "flags": "MELEE_PERK_GRAPPLE_TURN_BACK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GRAPPLE_FROM_BEHIND",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Back Take"
+    },
+    "description": "Technique.  While you hold an enemy, you move to the tile directly behind it.  Cheaper in stamina than Turn Back, but it moves you.  If that tile is occupied or blocked there is no room and the move is cancelled.  While you are behind it, its attacks are drastically reduced, and it stacks with Turn Back and with your other grappling techniques.  Used from the grapple menu.",
+    "flags": "MELEE_PERK_GRAPPLE_FROM_BEHIND"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GRAPPLE_ORBIT_HOLD",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Orbit Hold"
+    },
+    "description": "Technique.  Your grip no longer breaks when you step.  While you move through the 8 tiles around the enemy you hold, you keep your hold.  Step out of that ring and the grip is broken for good.  Without this perk, any step breaks your grip.",
+    "flags": "MELEE_PERK_GRAPPLE_ORBIT_HOLD"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GRAPPLE_COME_WITH_ME",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Come With Me"
+    },
+    "description": "Technique.  While standing, you can walk away and haul the person you hold along, into the tile you just left.  Costs stamina every step, more for bigger or stronger targets, and you let go if you run out.  Only works on people: animals and the undead cannot be dragged.  Can be switched off in the grapple menu.",
+    "flags": "MELEE_PERK_GRAPPLE_COME_WITH_ME"
+  }
+]

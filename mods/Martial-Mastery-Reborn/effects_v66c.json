@@ -1,0 +1,86 @@
+[
+ {
+  "type": "effect_type",
+  "id": "perk_bis_off_0",
+  "name": [
+   "Perk test: Strikes and tempo off"
+  ],
+  "desc": [
+   "This group of perks is switched off for testing."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bis_off_1",
+  "name": [
+   "Perk test: Kicks off"
+  ],
+  "desc": [
+   "This group of perks is switched off for testing."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bis_off_2",
+  "name": [
+   "Perk test: Takedowns and throws off"
+  ],
+  "desc": [
+   "This group of perks is switched off for testing."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bis_off_3",
+  "name": [
+   "Perk test: Grappling, clinch and ground off"
+  ],
+  "desc": [
+   "This group of perks is switched off for testing."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bis_off_4",
+  "name": [
+   "Perk test: Submissions off"
+  ],
+  "desc": [
+   "This group of perks is switched off for testing."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bis_off_5",
+  "name": [
+   "Perk test: Defense, counters and footwork off"
+  ],
+  "desc": [
+   "This group of perks is switched off for testing."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bis_off_6",
+  "name": [
+   "Perk test: Guards and stances off"
+  ],
+  "desc": [
+   "This group of perks is switched off for testing."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ }
+]

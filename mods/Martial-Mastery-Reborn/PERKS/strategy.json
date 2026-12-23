@@ -1,0 +1,12 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BASIC_STRATEGY",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Basic Strategy"
+    },
+    "description": "You start to think about what kind of blow you want to throw.  Adds options in Combat Options to switch strong, fast and low-stamina blows on or off.",
+    "flags": "MELEE_PERK_BASIC_STRATEGY"
+  }
+]

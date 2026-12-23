@@ -1,0 +1,296 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_POWER_STRIKE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_power_strike",
+        "duration": 2
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 350"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_QUICK_STRIKE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_quick_strike",
+        "duration": 1
+      },
+      {
+        "math": [
+          "u_val('stamina') += 80"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_POMMEL_STRIKE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_pommel_strike",
+        "duration": 2
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 150"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_POMMEL_GRAB_BREAK",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_pommel_grab_break",
+        "duration": 3
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 150"
+        ]
+      },
+      {
+        "if": "npc_is_npc",
+        "then": [
+          {
+            "npc_add_effect": "bleed",
+            "duration": "5 seconds",
+            "intensity": 1,
+            "target_part": "RANDOM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_BASE_SHOVE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_base_shove",
+        "duration": 3
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 200"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_DISARMING_STRIKE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_disarming_strike",
+        "duration": 3
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 180"
+        ]
+      },
+      {
+        "if": "npc_is_npc",
+        "then": [
+          {
+            "if": {
+              "x_in_y_chance": {
+                "x": 1,
+                "y": 2
+              }
+            },
+            "then": [
+              {
+                "npc_deal_damage": "bash",
+                "amount": {
+                  "math": [
+                    "max(3, u_val('strength') / 2)"
+                  ]
+                },
+                "bodypart": "arm_l"
+              }
+            ],
+            "else": [
+              {
+                "npc_deal_damage": "bash",
+                "amount": {
+                  "math": [
+                    "max(3, u_val('strength') / 2)"
+                  ]
+                },
+                "bodypart": "arm_r"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_DEEP_THRUST",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_deep_thrust",
+        "duration": 3
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 220"
+        ]
+      },
+      {
+        "if": "npc_is_npc",
+        "then": [
+          {
+            "npc_add_effect": "bleed",
+            "duration": "8 seconds",
+            "intensity": 2,
+            "target_part": "torso"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_TWIST_INSIDE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_twist_inside",
+        "duration": 4
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 120"
+        ]
+      },
+      {
+        "npc_deal_damage": "pure",
+        "amount": {
+          "math": [
+            "rand(4) + 4"
+          ]
+        },
+        "bodypart": "torso"
+      },
+      {
+        "if": "npc_is_npc",
+        "then": [
+          {
+            "npc_add_effect": "bleed",
+            "duration": "15 seconds",
+            "intensity": 3,
+            "target_part": "torso"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_DEFENSIVE_STRIKE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_defensive_strike",
+        "duration": 4
+      },
+      {
+        "npc_add_effect": "perk_w_miss_next",
+        "duration": 1
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_LEG_STRIKE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_leg_strike",
+        "duration": 2
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 130"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_HEAD_STRIKE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_head_strike",
+        "duration": 3
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 180"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_WEAK_POINT",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_weak_point",
+        "duration": 1
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 150"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_W_PREPARED_STRIKE",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_w_prepared_strike",
+        "duration": 2
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 120"
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "not": {
+                "npc_has_effect": "perk_feinted"
+              }
+            },
+            {
+              "x_in_y_chance": {
+                "x": 1,
+                "y": 3
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "npc_add_effect": "perk_w_wary_block",
+            "duration": 2
+          }
+        ]
+      }
+    ]
+  }
+]

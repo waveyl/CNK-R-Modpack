@@ -1,0 +1,500 @@
+[
+  {
+    "type": "effect_type",
+    "id": "perk_cd_oportunist_punch",
+    "name": [
+      "Opportunist Punch Recovery"
+    ],
+    "desc": [
+      "You need a moment before using opportunist punch again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_hooks_to_ground",
+    "name": [
+      "Hooks to the Ground Recovery"
+    ],
+    "desc": [
+      "You need a moment before using hooks to the ground again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_jump_punch",
+    "name": [
+      "Jump Punch Recovery"
+    ],
+    "desc": [
+      "You need a moment before using jump punch again."
+    ],
+    "max_duration": "20 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_spinning_elbow",
+    "name": [
+      "Spinning Elbow Recovery"
+    ],
+    "desc": [
+      "You need a moment before using spinning elbow again."
+    ],
+    "max_duration": "14 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_spinning_backfist",
+    "name": [
+      "Spinning Backfist Recovery"
+    ],
+    "desc": [
+      "You need a moment before using spinning backfist again."
+    ],
+    "max_duration": "12 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_spinning_hook",
+    "name": [
+      "Spinning Hook Recovery"
+    ],
+    "desc": [
+      "You need a moment before using spinning hook again."
+    ],
+    "max_duration": "26 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_godem",
+    "name": [
+      "Godem Recovery"
+    ],
+    "desc": [
+      "You need a moment before using godem again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_palm_strike",
+    "name": [
+      "Palm Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using palm strike again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_side_palm_strike",
+    "name": [
+      "Side Palm Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using side palm strike again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_hook_palm",
+    "name": [
+      "Palm Hook Recovery"
+    ],
+    "desc": [
+      "You need a moment before using palm hook again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_diagonal_slap",
+    "name": [
+      "Diagonal Slap Recovery"
+    ],
+    "desc": [
+      "You need a moment before using diagonal slap again."
+    ],
+    "max_duration": "10 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_roundhouse_low",
+    "name": [
+      "Low Roundhouse Recovery"
+    ],
+    "desc": [
+      "You need a moment before using low roundhouse again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_roundhouse_med",
+    "name": [
+      "Middle Roundhouse Recovery"
+    ],
+    "desc": [
+      "You need a moment before using middle roundhouse again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_roundhouse_high",
+    "name": [
+      "High Roundhouse Recovery"
+    ],
+    "desc": [
+      "You need a moment before using high roundhouse again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_spinning_back_kick",
+    "name": [
+      "Spinning Back Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before using spinning back kick again."
+    ],
+    "max_duration": "14 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_spinning_rh_low",
+    "name": [
+      "Spinning Low Roundhouse Recovery"
+    ],
+    "desc": [
+      "You need a moment before using spinning low roundhouse again."
+    ],
+    "max_duration": "16 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_spinning_rh_med",
+    "name": [
+      "Spinning Middle Roundhouse Recovery"
+    ],
+    "desc": [
+      "You need a moment before using spinning middle roundhouse again."
+    ],
+    "max_duration": "14 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_spinning_rh_high",
+    "name": [
+      "Spinning High Roundhouse Recovery"
+    ],
+    "desc": [
+      "You need a moment before using spinning high roundhouse again."
+    ],
+    "max_duration": "16 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_spinning_crescent",
+    "name": [
+      "Spinning Crescent Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before using spinning crescent kick again."
+    ],
+    "max_duration": "14 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_jumping_high_kick",
+    "name": [
+      "Jumping High Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before using jumping high kick again."
+    ],
+    "max_duration": "20 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_jumping_spin_back_kick",
+    "name": [
+      "Jumping Spinning Back Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before using jumping spinning back kick again."
+    ],
+    "max_duration": "20 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_jumping_roundhouse",
+    "name": [
+      "Jumping Roundhouse Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before using jumping roundhouse kick again."
+    ],
+    "max_duration": "20 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_jumping_spin_rh",
+    "name": [
+      "Jumping Spinning Roundhouse Recovery"
+    ],
+    "desc": [
+      "You need a moment before using jumping spinning roundhouse again."
+    ],
+    "max_duration": "26 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_brutal_stomp",
+    "name": [
+      "Brutal Stomp Recovery"
+    ],
+    "desc": [
+      "You need a moment before using brutal stomp again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_football_kick",
+    "name": [
+      "Football Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before using football kick again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_elbow_vertical",
+    "name": [
+      "Vertical Elbow Strikes Recovery"
+    ],
+    "desc": [
+      "You need a moment before using vertical elbow strikes again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_pound_hooks",
+    "name": [
+      "Pound Hooks Recovery"
+    ],
+    "desc": [
+      "You need a moment before using pound hooks again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_elbow_diagonal",
+    "name": [
+      "Diagonal Elbow Strikes Recovery"
+    ],
+    "desc": [
+      "You need a moment before using diagonal elbow strikes again."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_break_grab_basic",
+    "name": [
+      "Basic Grab Break Recovery"
+    ],
+    "desc": [
+      "You need a moment before using basic grab break again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_kick_get_away",
+    "name": [
+      "Kick Get Away Recovery"
+    ],
+    "desc": [
+      "You need a moment before using kick get away again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_hand_work",
+    "name": [
+      "Hand Work Recovery"
+    ],
+    "desc": [
+      "You need a moment before using hand work again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_quick_hands",
+    "name": [
+      "Quick Hands Recovery"
+    ],
+    "desc": [
+      "You need a moment before using quick hands again."
+    ],
+    "max_duration": "6 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_basic_feint",
+    "name": [
+      "Basic Feint Recovery"
+    ],
+    "desc": [
+      "You need a moment before using basic feint again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_moving",
+    "name": [
+      "On the move"
+    ],
+    "desc": [
+      "You are moving."
+    ],
+    "max_duration": "3 seconds",
+    "rating": "good",
+    "show_in_info": false
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_random_spin",
+    "name": [
+      "Random Spin Recovery"
+    ],
+    "desc": [
+      "Your body needs a moment before it spins on its own again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": false
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_feinted",
+    "name": [
+      "Feinted"
+    ],
+    "desc": [
+      "It bought a feint and its defense is lowered a little."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "dex_mod": [
+        -1
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_feint_edge",
+    "name": [
+      "Feint opening"
+    ],
+    "desc": [
+      "Your feint opened a gap: your next blow is a bit more accurate."
+    ],
+    "max_duration": "4 seconds",
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_weapon",
+    "name": [
+      "Weapon Basic Guard"
+    ],
+    "desc": [
+      "Your weapon is your shield and your sword."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  }
+]

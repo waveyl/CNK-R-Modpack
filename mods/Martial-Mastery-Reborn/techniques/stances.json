@@ -1,0 +1,146 @@
+[
+  {
+    "type": "technique",
+    "id": "tec_perk_counter_suplex_block",
+    "name": "Counter Suplex (block)",
+    "messages": [
+      "You turn %s's blocked attack into a slam",
+      "<npcname> turns %s's blocked attack into a slam"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_COUNTER_SUPLEX"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "miss_recovery": true,
+    "block_counter": true,
+    "weighting": 100,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "math": [
+            "u_effect_intensity('buff_perk_counter_suplex_ready') > 0"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_counter_suplex_cooldown"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Triggered by a successful block; cannot be used while on cooldown.",
+    "description": "The same counter takedown, off a block instead of a dodge.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.35
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.25
+      }
+    ],
+    "down_dur": 3,
+    "eocs": [
+      "EOC_PERK_COUNTER_SUPLEX_COOLDOWN"
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_counter_suplex_hit",
+    "name": "Retaliation Suplex",
+    "messages": [
+      "Still reeling from the hit, you grab %s and slam them head-first into the ground",
+      "<npcname> grabs %s and slams them head-first into the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_COUNTER_SUPLEX"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "miss_recovery": true,
+    "weighting": 100,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "u_has_effect": "perk_stance_suplex"
+        },
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "math": [
+            "u_effect_intensity('buff_perk_counter_suplex_ready') > 0"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_counter_suplex_cooldown"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only while the <info>Suplex Stance</info> is active, on your next attack after being hit, blocking or dodging.",
+    "description": "While you are looking for the throw, even a hit you just took becomes an opening.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.35
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.3
+      }
+    ],
+    "down_dur": 3,
+    "eocs": [
+      "EOC_PERK_COUNTER_SUPLEX_COOLDOWN"
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  }
+]

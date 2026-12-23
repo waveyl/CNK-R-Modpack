@@ -1,0 +1,4319 @@
+[
+ {
+  "type": "technique",
+  "id": "tec_perk_oportunist_punch",
+  "name": "Opportunist Punch",
+  "messages": [
+   "You throw an opportunistic punch at the fallen %s",
+   "<npcname> throws an opportunistic punch at the fallen %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_OPORTUNIST_PUNCH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_oportunist_punch"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_ground_fight"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Only works on a target lying on the ground, and you must be standing.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.6
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.95
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 30,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_OPORTUNIST_PUNCH"
+  ],
+  "description": "A quick punch thrown at a target lying on the ground.  Light to moderate damage, a small chance to stun it and a fair chance to keep it down."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_hooks_to_ground",
+  "name": "Hooks to the Ground",
+  "messages": [
+   "You hammer a hook down onto the fallen %s",
+   "<npcname> hammers a hook down onto the fallen %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HOOKS_TO_GROUND"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 50,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_hooks_to_ground"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_ground_fight"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Only works on a target lying on the ground, and you must be standing.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.9
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.15
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 25,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_HOOKS_TO_GROUND"
+  ],
+  "description": "A heavier version of the opportunist punch for targets on the ground.  Hits harder and is much better at keeping the target down."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jump_punch",
+  "name": "Jump Punch",
+  "messages": [
+   "You leap and drive a punch into %s",
+   "<npcname> leaps and drives a punch into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMP_PUNCH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 25,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jump_punch"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 750"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 9 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Needs plenty of stamina for the leap.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 50,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JUMP_PUNCH"
+  ],
+  "description": "You leap and punch in the same motion.  Low to moderate damage and a decent chance to stun for a turn or two."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_elbow",
+  "name": "Spinning Elbow",
+  "messages": [
+   "You whip around and slam your elbow into %s",
+   "<npcname> whips around and slams their elbow into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_ELBOW",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 40,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_elbow"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 500"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.1
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 75,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_elbow"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_ELBOW"
+  ],
+  "description": "A dangerous spinning elbow.  Hits harder than a normal elbow, can open a light cut and very often stuns.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_backfist",
+  "name": "Spinning Backfist",
+  "messages": [
+   "You spin and snap a backfist across %s",
+   "<npcname> spins and snaps a backfist across %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_BACKFIST",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 40,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_backfist"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 420"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 5 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.9
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 50,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 30,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_BACKFIST"
+  ],
+  "description": "An MMA-style spinning backfist.  Decent damage, stuns often and can drop the target.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_hook",
+  "name": "Spinning Hook",
+  "messages": [
+   "You spin into a devastating hook against %s",
+   "<npcname> spins into a devastating hook against %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_HOOK",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 30,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_hook"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 700"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 12 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.7
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.5
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "staggered",
+    "chance": 40,
+    "duration": 30,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_HOOK"
+  ],
+  "description": "A hook with a devastating spin behind it.  Massive damage and a chance to knock the target down, but it tires you more than a normal hook.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_godem",
+  "name": "Godem",
+  "messages": [
+   "You swing a circular slap at %s",
+   "<npcname> swings a circular slap at %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_GODEM"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 35,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_godem"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.5
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 18,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_GODEM"
+  ],
+  "description": "A circular capoeira slap.  Almost no damage and a small chance to stun for one turn; meant to be combined with other blows."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_palm_strike",
+  "name": "Palm Strike",
+  "messages": [
+   "You drive your palm into %s",
+   "<npcname> drives their palm into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_PALM_STRIKE"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 34,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_palm_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 180"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.45
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_PALM_STRIKE"
+  ],
+  "description": "A jab thrown with the palm.  A little less damage than a jab, but a chance that the blow ignores armor and hurts only the body part it lands on."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_palm_strike_pierce",
+  "name": "Palm Strike",
+  "messages": [
+   "You drive your palm into %s, slipping past the armor",
+   "<npcname> drives their palm into %s, slipping past the armor"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_PALM_STRIKE"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 11,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_palm_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 180"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.45
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_PALM_STRIKE"
+  ],
+  "description": "A jab thrown with the palm.  A little less damage than a jab, but a chance that the blow ignores armor and hurts only the body part it lands on."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_side_palm_strike",
+  "name": "Side Palm Strike",
+  "messages": [
+   "You swing a palm strike into %s from the side",
+   "<npcname> swings a palm strike into %s from the side"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SIDE_PALM_STRIKE"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 24,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_side_palm_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 240"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 15,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SIDE_PALM_STRIKE"
+  ],
+  "description": "A palm strike thrown from the side.  A touch more damage than the palm strike, a low chance to stun or drop the target and a 30% chance to ignore armor."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_side_palm_strike_pierce",
+  "name": "Side Palm Strike",
+  "messages": [
+   "You swing a palm strike into %s, slipping past the armor from the side",
+   "<npcname> swings a palm strike into %s, slipping past the armor from the side"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SIDE_PALM_STRIKE"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 10,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_side_palm_strike"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 240"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 15,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SIDE_PALM_STRIKE"
+  ],
+  "description": "A palm strike thrown from the side.  A touch more damage than the palm strike, a low chance to stun or drop the target and a 30% chance to ignore armor."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_hook_palm",
+  "name": "Palm Hook",
+  "messages": [
+   "You swing an open-palm hook into %s",
+   "<npcname> swings an open-palm hook into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HOOK_PALM"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 18,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_hook_palm"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.4
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.55
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_HOOK_PALM"
+  ],
+  "description": "A hook thrown with the palm.  Half the damage of a normal hook, but it throws the target off balance and drops them often, with a 40% chance to ignore armor.  A target that falls takes 1 to 4 impact damage."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_hook_palm_pierce",
+  "name": "Palm Hook",
+  "messages": [
+   "You swing an open-palm hook into %s, slipping past the armor",
+   "<npcname> swings an open-palm hook into %s, slipping past the armor"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HOOK_PALM"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 12,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_hook_palm"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.4
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.55
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_HOOK_PALM"
+  ],
+  "description": "A hook thrown with the palm.  Half the damage of a normal hook, but it throws the target off balance and drops them often, with a 40% chance to ignore armor.  A target that falls takes 1 to 4 impact damage."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_diagonal_slap",
+  "name": "Diagonal Slap",
+  "messages": [
+   "You bring a diagonal slap down across %s",
+   "<npcname> brings a diagonal slap down across %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_DIAGONAL_SLAP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 24,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_diagonal_slap"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 400"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 4 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.6
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.69
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "staggered",
+    "chance": 70,
+    "duration": 30,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 65,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_DIAGONAL_SLAP"
+  ],
+  "description": "A Russian hook thrown as a slap.  Does 40% less damage than the Russian hook, disorients and drops targets very often, takes 5 to 7 damage from the fall, and has a 40% chance to ignore armor."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_diagonal_slap_pierce",
+  "name": "Diagonal Slap",
+  "messages": [
+   "You bring a diagonal slap down across %s, slipping past the armor",
+   "<npcname> brings a diagonal slap down across %s, slipping past the armor"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_DIAGONAL_SLAP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 16,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_diagonal_slap"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 400"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 4 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.6
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.69
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "staggered",
+    "chance": 70,
+    "duration": 30,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 65,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_DIAGONAL_SLAP"
+  ],
+  "description": "A Russian hook thrown as a slap.  Does 40% less damage than the Russian hook, disorients and drops targets very often, takes 5 to 7 damage from the fall, and has a 40% chance to ignore armor."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_roundhouse_low",
+  "name": "Low Roundhouse",
+  "messages": [
+   "You whip a low roundhouse into %s",
+   "<npcname> whips a low roundhouse into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ROUNDHOUSE_LOW"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 35,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_roundhouse_low"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 380"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.7
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.95
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "staggered",
+    "chance": 35,
+    "duration": 30,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 25,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_shin"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_ROUNDHOUSE_LOW"
+  ],
+  "description": "A roundhouse into the legs that lands more with the ankle than the shin.  A bit more damage than a normal kick, a small chance to drop the target or interrupt its attack."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_roundhouse_med",
+  "name": "Middle Roundhouse",
+  "messages": [
+   "You swing a roundhouse into %s's torso",
+   "<npcname> swings a roundhouse into %s's torso"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ROUNDHOUSE_MED"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 35,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_roundhouse_med"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 420"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.9
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "staggered",
+    "chance": 35,
+    "duration": 30,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_shin"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_ROUNDHOUSE_MED"
+  ],
+  "description": "A roundhouse aimed at the torso.  A small chance to throw the target off balance; good for combos."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_roundhouse_high",
+  "name": "High Roundhouse",
+  "messages": [
+   "You whip a high roundhouse into %s's head",
+   "<npcname> whips a high roundhouse into %s's head"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ROUNDHOUSE_HIGH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 30,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_roundhouse_high"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 520"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.1
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 28,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_shin"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_ROUNDHOUSE_HIGH"
+  ],
+  "description": "A roundhouse to the head.  Fairly high damage, a medium chance to drop the target and a small to moderate chance to stun."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_back_kick",
+  "name": "Spinning Back Kick",
+  "messages": [
+   "You spin and drive a back kick into %s",
+   "<npcname> spins and drives a back kick into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_BACK_KICK",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 28,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_back_kick"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 600"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.2
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.375
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 20,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_BACK_KICK"
+  ],
+  "description": "You spin and stomp backwards into the torso.  Medium to high damage that goes through armor, but the blow loses most of its force against armored targets (30%).  A small chance to hit an unprotected spot for full damage.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_back_kick_gap",
+  "name": "Spinning Back Kick",
+  "messages": [
+   "You spin and drive a back kick into %s where there is no armor",
+   "<npcname> spins and drives a back kick into %s where there is no armor"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_BACK_KICK",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 2,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_back_kick"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 600"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.2
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.25
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 20,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_BACK_KICK"
+  ],
+  "description": "You spin and stomp backwards into the torso.  Medium to high damage that goes through armor, but the blow loses most of its force against armored targets (30%).  A small chance to hit an unprotected spot for full damage.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_rh_low",
+  "name": "Spinning Low Roundhouse",
+  "messages": [
+   "You spin a low roundhouse into %s's legs",
+   "<npcname> spins a low roundhouse into %s's legs"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_RH_LOW",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 30,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_rh_low"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 560"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 7 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.95
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "staggered",
+    "chance": 55,
+    "duration": 30,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 15,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_shin"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_RH_LOW"
+  ],
+  "description": "A low roundhouse with a full spin behind it.  More damage than the low roundhouse, a small chance to cause bleeding, better odds to unbalance the target and to cancel its attack.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_rh_med",
+  "name": "Spinning Middle Roundhouse",
+  "messages": [
+   "You spin a roundhouse into %s's torso",
+   "<npcname> spins a roundhouse into %s's torso"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_RH_MED",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 28,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_rh_med"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 620"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.15
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.52
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "staggered",
+    "chance": 25,
+    "duration": 30,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_shin"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_RH_MED"
+  ],
+  "description": "A spinning roundhouse to the torso.  More damage than the middle roundhouse and a small chance to cancel an enemy action.  Ignores armor, but only 40% of the damage gets through against armored targets.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_rh_med_gap",
+  "name": "Spinning Middle Roundhouse",
+  "messages": [
+   "You spin a roundhouse into %s where there is no armor's torso",
+   "<npcname> spins a roundhouse into %s where there is no armor's torso"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_RH_MED",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 2,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_rh_med"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 620"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.15
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "staggered",
+    "chance": 25,
+    "duration": 30,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_shin"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_RH_MED"
+  ],
+  "description": "A spinning roundhouse to the torso.  More damage than the middle roundhouse and a small chance to cancel an enemy action.  Ignores armor, but only 40% of the damage gets through against armored targets.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_rh_high",
+  "name": "Spinning High Roundhouse",
+  "messages": [
+   "You spin a roundhouse into %s's head",
+   "<npcname> spins a roundhouse into %s's head"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_RH_HIGH",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 23,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_rh_high"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 700"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 7 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.35
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.42
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_shin"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_RH_HIGH"
+  ],
+  "description": "A spinning roundhouse to the head.  More damage than the high roundhouse, a medium chance to stun or drop the target.  Ignores armor, but only 30% of the damage gets through against armored targets.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_rh_high_gap",
+  "name": "Spinning High Roundhouse",
+  "messages": [
+   "You spin a roundhouse into %s where there is no armor's head",
+   "<npcname> spins a roundhouse into %s where there is no armor's head"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_RH_HIGH",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 2,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_rh_high"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 700"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 7 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.35
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_shin"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_RH_HIGH"
+  ],
+  "description": "A spinning roundhouse to the head.  More damage than the high roundhouse, a medium chance to stun or drop the target.  Ignores armor, but only 30% of the damage gets through against armored targets.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_spinning_crescent",
+  "name": "Spinning Crescent Kick",
+  "messages": [
+   "You spin a crescent kick across %s",
+   "<npcname> spins a crescent kick across %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SPINNING_CRESCENT",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 30,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_spinning_crescent"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 560"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.0
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_SPINNING_CRESCENT"
+  ],
+  "description": "A spinning crescent kick, inside to outside.  Medium damage and a medium chance to stun.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jumping_high_kick",
+  "name": "Jumping High Kick",
+  "messages": [
+   "You leap and kick %s in the head",
+   "<npcname> leaps and kicks %s in the head"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPING_HIGH_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 25,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jumping_high_kick"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 1000"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 9 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Needs plenty of stamina for the leap.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.25
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JUMPING_HIGH_KICK"
+  ],
+  "description": "A leaping kick to the head.  Fairly high damage, a medium chance to stun and to drop the target."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jumping_spin_back_kick",
+  "name": "Jumping Spinning Back Kick",
+  "messages": [
+   "You leap, spin and drive your heel into %s's head",
+   "<npcname> leaps, spins and drives their heel into %s's head"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPING_SPIN_BACK_KICK",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 21,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jumping_spin_back_kick"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 1100"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 9 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).  * Needs plenty of stamina for the leap.  * Only against humanoids of similar or smaller size.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.35
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.945
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 65,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JUMPING_SPIN_BACK_KICK"
+  ],
+  "description": "A leaping spinning back kick with far more force.  Only works on humanoids of similar or smaller size, and only hits the head (the torso if there is no head).  Medium to high damage, high stun chance, medium to high chance to drop the target.  Goes through armor at 70% of the damage, with a small chance to hit an unprotected spot for full damage.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jumping_spin_back_kick_gap",
+  "name": "Jumping Spinning Back Kick",
+  "messages": [
+   "You leap, spin and drive your heel into %s where there is no armor's head",
+   "<npcname> leaps, spins and drives their heel into %s where there is no armor's head"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPING_SPIN_BACK_KICK",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 1,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jumping_spin_back_kick"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 1100"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 9 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).  * Needs plenty of stamina for the leap.  * Only against humanoids of similar or smaller size.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.35
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.35
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 65,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JUMPING_SPIN_BACK_KICK"
+  ],
+  "description": "A leaping spinning back kick with far more force.  Only works on humanoids of similar or smaller size, and only hits the head (the torso if there is no head).  Medium to high damage, high stun chance, medium to high chance to drop the target.  Goes through armor at 70% of the damage, with a small chance to hit an unprotected spot for full damage.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jumping_roundhouse",
+  "name": "Jumping Roundhouse Kick",
+  "messages": [
+   "You leap and swing a roundhouse into %s",
+   "<npcname> leaps and swings a roundhouse into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPING_ROUNDHOUSE"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 22,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jumping_roundhouse"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 1050"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 9 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Needs plenty of stamina for the leap.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.25
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JUMPING_ROUNDHOUSE"
+  ],
+  "description": "A leaping roundhouse that lands on the head or torso at random.  More damage than the high and middle roundhouses.  Low chance to land on an unprotected spot, ignoring armor completely."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jumping_roundhouse_pierce",
+  "name": "Jumping Roundhouse Kick",
+  "messages": [
+   "You leap and swing a roundhouse into %s, slipping past the armor",
+   "<npcname> leaps and swings a roundhouse into %s, slipping past the armor"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPING_ROUNDHOUSE"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 2,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jumping_roundhouse"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 1050"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 9 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Needs plenty of stamina for the leap.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.25
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 30,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JUMPING_ROUNDHOUSE"
+  ],
+  "description": "A leaping roundhouse that lands on the head or torso at random.  More damage than the high and middle roundhouses.  Low chance to land on an unprotected spot, ignoring armor completely."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jumping_spin_rh",
+  "name": "Jumping Spinning Roundhouse",
+  "messages": [
+   "You leap and spin a roundhouse into %s",
+   "<npcname> leaps and spins a roundhouse into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPING_SPIN_RH",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 19,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jumping_spin_rh"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 1150"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 12 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).  * Needs plenty of stamina for the leap.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.5
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.015
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 60,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 65,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JUMPING_SPIN_RH"
+  ],
+  "description": "A leaping spinning roundhouse.  Hits harder than the jumping roundhouse, high chance to stun or drop the target, and a fallen target takes 1 to 3 damage from the impact.  Usually goes through armor at 70% damage, with a low chance to hit an unprotected spot for full damage.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_jumping_spin_rh_gap",
+  "name": "Jumping Spinning Roundhouse",
+  "messages": [
+   "You leap and spin a roundhouse into %s where there is no armor",
+   "<npcname> leaps and spins a roundhouse into %s where there is no armor"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_JUMPING_SPIN_RH",
+   "MELEE_PERK_SPIN_1"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 1,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_jumping_spin_rh"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 1150"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_trait": "MELEE_PERK_SPIN_ACTIVE"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_splitguard_nokick"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 12 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Only while you are spinning (a chance each turn).  * Needs plenty of stamina for the leap.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.5
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.45
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 60,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 65,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JUMPING_SPIN_RH"
+  ],
+  "description": "A leaping spinning roundhouse.  Hits harder than the jumping roundhouse, high chance to stun or drop the target, and a fallen target takes 1 to 3 damage from the impact.  Usually goes through armor at 70% damage, with a low chance to hit an unprotected spot for full damage.  Needs a spin."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_stomp",
+  "name": "Stomp",
+  "messages": [
+   "You stomp on the fallen %s",
+   "<npcname> stomps on the fallen %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_STOMP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 55,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_ground_fight"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina to throw.  * Only works on a target lying on the ground, and you must be standing.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 35,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_STOMP"
+  ],
+  "description": "A stomp on a target lying down.  Low damage, a small chance to stun and a small to medium chance to keep the target down.  No recovery time."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_brutal_stomp",
+  "name": "Brutal Stomp",
+  "messages": [
+   "You bring your heel down brutally on the head of %s",
+   "<npcname> brings their heel down brutally on the head of %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BRUTAL_STOMP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 40,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_brutal_stomp"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 500"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_ground_fight"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Only works on a target lying on the ground, and you must be standing.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.9
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.6
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_BRUTAL_STOMP"
+  ],
+  "description": "A brutal stomp on the head of a fallen target.  High to massive damage, a medium to low chance to keep the target down, a medium chance to stun and a low chance to burst the skull in one blow."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_football_kick",
+  "name": "Football Kick",
+  "messages": [
+   "You run up and punt %s like a football",
+   "<npcname> runs up and punts %s like a football"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_FOOTBALL_KICK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 35,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_football_kick"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 450"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    },
+    {
+     "not": {
+      "u_has_effect": "downed"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_ground_fight"
+     }
+    },
+    {
+     "u_has_effect": "perk_moving"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Only works on a target lying on the ground, and you must be standing.  * Only while you are on the move.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "knockback_dist": 1,
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_FOOTBALL_KICK"
+  ],
+  "description": "A soccer-style kick at a fallen target, only while you are on the move.  Moderate to low damage, a medium chance to send the target flying one tile back and a small chance to stun."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_ground_and_pound",
+  "name": "Ground and Pound",
+  "messages": [
+   "You pound %s from the ground",
+   "<npcname> pounds %s from the ground"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_GROUND_AND_POUND"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "u_has_effect": "perk_ground_fight"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina to throw.  * Only while you are on the ground holding your enemy.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.55
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_GROUND_AND_POUND"
+  ],
+  "description": "You can strike your enemy while on the ground, as long as you are holding it down with you.  This is the basic ground punch.  (Press Tab to hold on.)"
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_back_hand_strikes",
+  "name": "Back Hand Strikes",
+  "messages": [
+   "You backhand %s",
+   "<npcname> backhands %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BACK_HAND_STRIKES"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 55,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 140"
+     ]
+    },
+    {
+     "u_has_effect": "perk_ground_fight"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina to throw.  * Only while you are on the ground holding your enemy.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.7
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_BACK_HAND_STRIKES"
+  ],
+  "description": "Backhanded blows that suit ground and pound well, without giving up much accuracy.  Low to medium damage."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_elbow_vertical",
+  "name": "Vertical Elbow Strikes",
+  "messages": [
+   "You drop your elbow down onto %s",
+   "<npcname> drops their elbow down onto %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ELBOW_VERTICAL"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 45,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_elbow_vertical"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 260"
+     ]
+    },
+    {
+     "u_has_effect": "perk_ground_fight"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Only while you are on the ground holding your enemy.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.1
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.25
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 35,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_elbow"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_ELBOW_VERTICAL"
+  ],
+  "description": "Elbows dropped straight down on the enemy.  Medium to high damage, with a chance to open light cuts."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_pound_hooks",
+  "name": "Pound Hooks",
+  "messages": [
+   "You throw a pounding hook into %s",
+   "<npcname> throws a pounding hook into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_POUND_HOOKS"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 45,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_pound_hooks"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 280"
+     ]
+    },
+    {
+     "u_has_effect": "perk_ground_fight"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Only while you are on the ground holding your enemy.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.05
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 18,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_POUND_HOOKS"
+  ],
+  "description": "Hooks thrown while you are holding a fallen enemy.  Medium to high damage, a slight chance to stun and a medium to low chance to keep the enemy down."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_elbow_diagonal",
+  "name": "Diagonal Elbow Strikes",
+  "messages": [
+   "You bring a diagonal elbow down into %s",
+   "<npcname> brings a diagonal elbow down into %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ELBOW_DIAGONAL"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 32,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_elbow_diagonal"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 360"
+     ]
+    },
+    {
+     "u_has_effect": "perk_ground_fight"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Only while you are on the ground holding your enemy.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.35
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 70,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_elbow"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_ELBOW_DIAGONAL"
+  ],
+  "description": "Much more powerful elbows.  Medium-high to high damage, nastier cuts, a high chance to stun for 1 to 2 turns, a rare chance to knock a target out, and a small chance to hit where there is no armor, ignoring it."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_elbow_diagonal_pierce",
+  "name": "Diagonal Elbow Strikes",
+  "messages": [
+   "You bring a diagonal elbow down into %s, slipping past the armor",
+   "<npcname> brings a diagonal elbow down into %s, slipping past the armor"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ELBOW_DIAGONAL"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 4,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_elbow_diagonal"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 360"
+     ]
+    },
+    {
+     "u_has_effect": "perk_ground_fight"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strong"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 1 turns, less with unarmed skill).  * Needs stamina to throw.  * Only while you are on the ground holding your enemy.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.35
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1000
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 70,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_elbow"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_ELBOW_DIAGONAL"
+  ],
+  "description": "Much more powerful elbows.  Medium-high to high damage, nastier cuts, a high chance to stun for 1 to 2 turns, a rare chance to knock a target out, and a small chance to hit where there is no armor, ignoring it."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_break_grab_basic",
+  "name": "Basic Grab Break",
+  "messages": [
+   "You wrench yourself out of %s's grip",
+   "<npcname> wrenches out of %s's grip"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BREAK_GRAB_BASIC"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "grab_break": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_break_grab_basic"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 120"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_flag": "MELEE_PERK_BREAK_GRAB_BETTER"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Only while you are being held.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_BREAK_GRAB_BASIC"
+  ],
+  "description": "Helps you break out of a hold more easily, though your lack of training keeps it from working miracles."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_kick_get_away",
+  "name": "Kick Get Away",
+  "messages": [
+   "You kick off %s to break away",
+   "<npcname> kicks off %s to break away"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_KICK_GET_AWAY"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "grab_break": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_kick_get_away"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 160"
+     ]
+    },
+    {
+     "u_has_effect": "downed"
+    },
+    {
+     "or": [
+      {
+       "u_has_effect": "grabbed"
+      },
+      {
+       "u_has_effect": "perk_holding"
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_kicks"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Only while you are being held.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.6
+   }
+  ],
+  "knockback_dist": 1,
+  "attack_vectors": [
+   "vector_foot_heel"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_KICK_GET_AWAY"
+  ],
+  "description": "When you are down and someone holds you, you kick yourself away from them, making it easier to break the grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_hand_work",
+  "name": "Hand Work",
+  "messages": [
+   "You work your hands free of %s",
+   "<npcname> works their hands free of %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HAND_WORK"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 60,
+  "crit_ok": true,
+  "grab_break": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_hand_work"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 140"
+     ]
+    },
+    {
+     "u_has_effect": "downed"
+    },
+    {
+     "or": [
+      {
+       "u_has_effect": "grabbed"
+      },
+      {
+       "u_has_effect": "perk_holding"
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Only while you are being held.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.15
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.4
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_HAND_WORK"
+  ],
+  "description": "Using grips and your hands to push away from the enemy while you are down, making it easier to break the hold.  Only used while you are holding the enemy and moving away."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_quick_hands",
+  "name": "Quick Hands",
+  "messages": [
+   "You tear your hands loose from %s",
+   "<npcname> tears their hands loose from %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_QUICK_HANDS"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 70,
+  "crit_ok": true,
+  "grab_break": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_quick_hands"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 120"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "u_has_effect": "downed"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Only while you are being held.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.1
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.3
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_QUICK_HANDS"
+  ],
+  "description": "You try to tear loose even without gripping the target, with a small chance of breaking the hold the instant you are grabbed.  Only while down and held."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_basic_feint",
+  "name": "Basic Feint",
+  "messages": [
+   "You feint at %s",
+   "<npcname> feints at %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BASIC_FEINT"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 25,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_basic_feint"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_flag": "MELEE_PERK_BASIC_FEINT"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.6
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "perk_feinted",
+    "chance": 60,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_BASIC_FEINT"
+  ],
+  "description": "A simple pretend attack.  Works on ferals and aware NPCs, barely costs stamina and is not very effective, but it lowers the opponent's defense a little and helps your next blow land."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_weapon_guard_riposte",
+  "name": "Weapon Guard Riposte",
+  "messages": [
+   "Your blade bites into %s as you block",
+   "<npcname>'s blade bites into %s as they block"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_WEAPON_GUARD"
+  ],
+  "melee_allowed": true,
+  "weighting": 100,
+  "crit_ok": true,
+  "block_counter": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "u_has_effect": "perk_guard_weapon"
+    },
+    {
+     "math": [
+      "u_perk_mymelee_cut > u_perk_mymelee_bash"
+     ]
+    },
+    {
+     "x_in_y_chance": {
+      "x": 30,
+      "y": 100
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Does not work on a downed target.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.3
+   }
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_WEAPON_GUARD_RIPOSTE"
+  ],
+  "description": "Cutting weapons used as a guard injure the attacker a little when you block."
+ }
+]

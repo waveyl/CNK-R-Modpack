@@ -1,0 +1,1 @@
+- v43f: os espelhos de NPC agora são chamados pelo character_id guardado no agarre (npct_id, via npc_set_talker + beta_talker), e não mais pela posição guardada (npct_loc), que ficava velha quando o NPC se mexia ou morria (causa dos "no valid talker" em BEHIND_TICK, WEAPON_HINDER_TICK, HOLD_DOWN_TICK...). NPC inexistente (morto) cai no false_eocs documentado.

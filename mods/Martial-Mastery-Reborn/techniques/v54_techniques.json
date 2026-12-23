@@ -1,0 +1,198 @@
+[
+  {
+    "type": "technique",
+    "id": "tec_perk_eye_scratch",
+    "name": "Eye Scratch",
+    "messages": [
+      "You claw at %s's eyes",
+      "<npcname> claws at %s's eyes"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_EYE_SCRATCH"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 12,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_eye_scratch"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 150"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strikes"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_dambe_punch_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again for a few turns. * Needs stamina. * Does not work on a downed target.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.1
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.2
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_EYE_SCRATCH",
+      "EOC_PERK_DAMBE_PUNCH_HOOK"
+    ],
+    "description": "A desperate attempt to claw at the enemy's eyes."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_groin_rip",
+    "name": "Groin Rip",
+    "messages": [
+      "You tear at %s's groin",
+      "<npcname> tears at %s's groin"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_GROIN_RIP"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 400,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_effect_intensity('perk_desp_streak') >= 5"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_groin_rip"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 100"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only after being hit 5 times in a row without blocking or dodging. * Rarely works on zombies.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.3
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_GROIN_RIP"
+    ],
+    "description": "A pure-survival technique, used when you are being overwhelmed."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_trachea_rip",
+    "name": "Trachea Rip",
+    "messages": [
+      "You go for %s's throat",
+      "<npcname> goes for %s's throat"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_TRACHEA_RIP"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 25,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "not": {
+            "u_has_effect": "perk_cd_trachea_rip"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 500"
+          ]
+        },
+        {
+          "u_has_effect": "perk_holding"
+        },
+        {
+          "npc_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "condition_desc": "* Only against a creature you are holding. * Needs a lot of stamina. * Can fail in three ways.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.3
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.5
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_TRACHEA_RIP"
+    ],
+    "description": "Try to tear out the trachea of a creature you hold."
+  }
+]

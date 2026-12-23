@@ -1,0 +1,82 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_TORQUE_1",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Torque I"
+    },
+    "description": "You gain more control over the rotation of your torso, putting more of your body behind each strike.\n+1 damage and +1% critical chance with any melee attack, armed or unarmed.",
+    "flags": "MELEE_PERK_TORQUE_1"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_TORQUE_2",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Torque II"
+    },
+    "description": "A brutal twist.  You know how to use your torso to maximize your attacks.\n+1 additional damage with any melee attack, armed or unarmed.",
+    "flags": "MELEE_PERK_TORQUE_2"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_TORQUE_3",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Torque III"
+    },
+    "description": "Your torque is now second nature.\n+5% additional critical chance with any melee attack, armed or unarmed.",
+    "flags": "MELEE_PERK_TORQUE_3"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_CHANGER",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stance Changer"
+    },
+    "description": "You swap legs and stances more fluidly.\nYour attacks are slightly more accurate.",
+    "flags": "MELEE_PERK_STANCE_CHANGER"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DYNAMIC_STRIKES",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Dynamic Strikes"
+    },
+    "description": "Your strikes are less rigid and follow your intent more closely.\nA small bonus to accuracy.",
+    "flags": "MELEE_PERK_DYNAMIC_STRIKES"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HOMING_STRIKES",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Homing Strikes"
+    },
+    "description": "Your strikes chase the target even more, making your opponent's agility a little less useful against you.\nA small bonus to accuracy.",
+    "flags": "MELEE_PERK_HOMING_STRIKES"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DYNAMIC_POSTURE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Dynamic Posture"
+    },
+    "description": "Tiny, constant shifts in your posture.\nA very small bonus to dodge.",
+    "flags": "MELEE_PERK_DYNAMIC_POSTURE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DUCK_REFLEX",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Duck Reflex"
+    },
+    "description": "When something looks like it is about to hit you, you flinch low without breaking your posture.\nA very small bonus to dodge.",
+    "flags": "MELEE_PERK_DUCK_REFLEX"
+  }
+]

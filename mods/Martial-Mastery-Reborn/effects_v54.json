@@ -1,0 +1,257 @@
+[
+  {
+    "type": "effect_type",
+    "id": "perk_stance_base",
+    "name": [
+      "Base Stance"
+    ],
+    "desc": [
+      "One foot forward, one back, a base for striking. A microscopic bonus to hit with punches and kicks."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_jumping",
+    "name": [
+      "Jumping Stance"
+    ],
+    "desc": [
+      "Constant small hops to stay warm and make blows a little more inertial. A microscopic bonus to critical chance."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_sided",
+    "name": [
+      "Sided Stance"
+    ],
+    "desc": [
+      "Like the base stance, but the lead foot turns to the side. Ideal for kicks: they cost a little less stamina."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_flexed",
+    "name": [
+      "Flexed Stance"
+    ],
+    "desc": [
+      "Like the base stance, but with straighter, flexed legs for a stronger base. A micro bonus to defense and to hit with strikes (less for strikes than for defense). It is a little rigid: strikes and kicks rarely get an extra cooldown."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_ginga",
+    "name": [
+      "Ginga Stance"
+    ],
+    "desc": [
+      "Capoeira stance: feet side by side and slightly apart, knees soft, torso a touch forward, so the pendulum movement comes easily. A micro bonus to hit and to critical chance, kicks cost a little less stamina, but a micro penalty to defense."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_low",
+    "name": [
+      "Low Stance"
+    ],
+    "desc": [
+      "A grappler's stance, like the base stance but lower and more flexed. Better grappling actions and takedowns, a small bonus to control. Kicks become much harder: 1 to 3 turns of cooldown."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_low_split",
+    "name": [
+      "Low Split Stance"
+    ],
+    "desc": [
+      "A BJJ posture, lower than the low stance, feet spread to the sides. Strong bonus to submissions, control and immobilizing. Striking and kicking become very hard: a large accuracy penalty and 2 to 5 turns of cooldown."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stance_power",
+    "name": [
+      "Power Stance"
+    ],
+    "desc": [
+      "Feet apart to the sides, legs barely bent: it looks like the person is not fighting, but they are. Favors clinching and powerful arm blows: slightly higher critical chance, a rare chance for a strike to deal 1 extra damage, a little better clinch defense. Kicks decay: 2 to 4 turns of cooldown."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_one_eye_blind",
+    "name": [
+      "Blind in One Eye"
+    ],
+    "desc": [
+      "One eye is gone: worse attacks and bad depth perception."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "base_mods": {
+      "dex_mod": [
+        -2
+      ],
+      "per_mod": [
+        -3
+      ],
+      "speed_mod": [
+        -5
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_scratch_pain",
+    "name": [
+      "Jammed Fingers"
+    ],
+    "desc": [
+      "You hurt your hand clawing at the face."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "6 seconds",
+    "base_mods": {
+      "dex_mod": [
+        -1
+      ],
+      "speed_mod": [
+        -5
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_agony",
+    "name": [
+      "Agony"
+    ],
+    "desc": [
+      "Terrible pain slows and shakes you."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "10 seconds",
+    "base_mods": {
+      "dex_mod": [
+        -3
+      ],
+      "speed_mod": [
+        -25
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_asphyxia_t",
+  "flags": [ "MUTE" ],
+    "name": [
+      "Windpipe Gone"
+    ],
+    "desc": [
+      "You cannot breathe."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "20 seconds",
+    "base_mods": {
+      "dex_mod": [
+        -4
+      ],
+      "speed_mod": [
+        -40
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_desp_streak",
+    "name": [
+      "Overwhelmed"
+    ],
+    "desc": [
+      "You are taking hits you cannot stop."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "8 seconds",
+    "max_intensity": 10
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_eye_scratch",
+    "name": [
+      "Eye Scratch Recovery"
+    ],
+    "desc": [
+      "You need a moment."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "10 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_groin_rip",
+    "name": [
+      "Groin Rip Recovery"
+    ],
+    "desc": [
+      "You need a moment."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "20 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_trachea_rip",
+    "name": [
+      "Trachea Rip Recovery"
+    ],
+    "desc": [
+      "You need a moment."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "20 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_stretched",
+    "name": [
+      "Limber"
+    ],
+    "desc": [
+      "Stretching has loosened you up: better agility and dodge."
+    ],
+    "rating": "good",
+    "show_in_info": true,
+    "max_duration": "2 hours",
+    "max_intensity": 3,
+    "base_mods": {
+      "dex_mod": [
+        1
+      ]
+    }
+  }
+]

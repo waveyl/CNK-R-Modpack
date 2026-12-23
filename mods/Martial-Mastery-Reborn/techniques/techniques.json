@@ -1,0 +1,2435 @@
+[
+  {
+    "type": "technique",
+    "id": "tec_perk_feint",
+    "name": "Feint",
+    "messages": [
+      "You fake a strike at %s",
+      "<npcname> fakes a strike at %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_FEINT"
+    ],
+    "melee_allowed": true,
+    "defensive": true,
+    "miss_recovery": true,
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.8
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_stagger_strike",
+    "name": "Staggering Strike",
+    "weapon_damage_requirements": [
+      {
+        "type": "bash",
+        "min": 12
+      }
+    ],
+    "melee_allowed": true,
+    "crit_ok": true,
+    "stun_dur": 3,
+    "weighting": 1,
+    "required_char_flags_all": [
+      "MELEE_PERK_STAGGER_STRIKE"
+    ],
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_effect_intensity('mabuff:buff_perk_tempo') > 2"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "stunned"
+          }
+        }
+      ]
+    },
+    "messages": [
+      "You deliver a stunning strike to %s",
+      "<npcname> delivers a stunning strike to %s"
+    ],
+    "condition_desc": "* Only works on a <info>non-stunned</info> target of <info>similar or smaller</info> size.",
+    "description": "Stun for 1 turn",
+    "attack_vectors": [
+      "vector_null"
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.5
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_fore",
+    "name": "Brutal Swing",
+    "required_char_flags_all": [
+      "MELEE_PERK_FORE"
+    ],
+    "weapon_damage_requirements": [
+      {
+        "type": "bash",
+        "min": 15
+      }
+    ],
+    "melee_allowed": true,
+    "crit_ok": true,
+    "knockback_dist": 3,
+    "weighting": -4,
+    "messages": [
+      "You send %s reeling with a brutal strike",
+      "<npcname> sends %s reeling"
+    ],
+    "description": "Three tile knockback",
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_fore_stunned",
+    "name": "Brutal Swing (Stunned target)",
+    "required_char_flags_all": [
+      "MELEE_PERK_FORE"
+    ],
+    "weapon_damage_requirements": [
+      {
+        "type": "bash",
+        "min": 15
+      }
+    ],
+    "melee_allowed": true,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "npc_has_effect": "stunned"
+        }
+      ]
+    },
+    "knockback_dist": 3,
+    "weighting": 100,
+    "messages": [
+      "You send %s reeling with a brutal strike",
+      "<npcname> sends %s reeling"
+    ],
+    "description": "Three tile knockback",
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_shoulder_tackle",
+    "name": "Shoulder tackle",
+    "messages": [
+      "You ground %s with a shoulder bash",
+      "<npcname> drops %s with a shoulder bash"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_TACKLE"
+    ],
+    "required_buffs_any": [
+      "buff_perk_momentum"
+    ],
+    "weighting": 100,
+    "crit_ok": true,
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_effect_intensity('mabuff:buff_perk_momentum') > 2"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "or": [
+            {
+              "npc_bodytype": "human"
+            },
+            {
+              "npc_bodytype": "angel"
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_flag": "FLIES"
+              }
+            },
+            {
+              "npc_has_flag": "DISABLE_FLIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.75
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.8
+      }
+    ],
+    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar or smaller</info> size incapable of flight. Requires <info>momentum(3)</info> or higher to trigger.",
+    "down_dur": 2,
+    "eocs": [
+      "EOC_CLEAR_MOMENTUM"
+    ],
+    "attack_vectors": [
+      "vector_shoulder"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_shoulder_bash",
+    "name": "Shoulder Bash",
+    "messages": [
+      "You drive your shoulder into %s and throw them off balance",
+      "<npcname> slams their shoulder into %s and throws them off balance"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_SHOULDER_BASH"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "miss_recovery": true,
+    "weighting": 50,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "math": [
+            "u_effect_intensity('mabuff:buff_perk_momentum') > 0"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "or": [
+            {
+              "npc_bodytype": "human"
+            },
+            {
+              "npc_bodytype": "angel"
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_flag": "FLIES"
+              }
+            },
+            {
+              "npc_has_flag": "DISABLE_FLIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar or smaller</info> size incapable of flight. Works best when momentum is active and your strength is high.",
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.6
+      },
+      {
+        "stat": "movecost",
+        "scale": 0.8
+      }
+    ],
+    "down_dur": 1,
+    "knockback_dist": 1,
+    "attack_vectors": [
+      "vector_shoulder"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_counter_suplex",
+    "name": "Counter Suplex",
+    "messages": [
+      "You seize %s's momentum and slam them head-first into the ground",
+      "<npcname> uses %s's momentum to slam them head-first into the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_COUNTER_SUPLEX"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "miss_recovery": true,
+    "dodge_counter": true,
+    "weighting": 100,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "math": [
+            "u_effect_intensity('buff_perk_counter_suplex_ready') > 0"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_counter_suplex_cooldown"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Can only be triggered after a successful block or dodge and cannot be used while on cooldown.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.35
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "int",
+        "scale": 0.25
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.25
+      }
+    ],
+    "down_dur": 3,
+    "eocs": [
+      "EOC_PERK_COUNTER_SUPLEX_COOLDOWN"
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_shove",
+    "name": "Shove",
+    "messages": [
+      "You shove %s backward",
+      "<npcname> shoves %s backward"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_SHOVE"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "miss_recovery": true,
+    "weighting": 60,
+    "crit_ok": false,
+    "condition": {
+      "and": [
+        {
+          "u_has_effect": "perk_stance_shove"
+        },
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only while the Shove stance is active. Works on physical targets of similar or smaller size.",
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "eocs": [
+      "EOC_PERK_SHOVE_COLLISION"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_vulgar_opening",
+    "name": "Vulgar Opening",
+    "messages": [
+      "You cleave into %s with a mighty strike",
+      "<npcname> cleaves into %s with a powerful blow"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_JUST_HIT_IT"
+    ],
+    "melee_allowed": true,
+    "condition": {
+      "and": [
+        {
+          "not": {
+            "u_has_effect": "mabuff:buff_perk_tempo"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "mabuff:buff_perk_momentum"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_insight"
+          }
+        }
+      ]
+    },
+    "crit_ok": true,
+    "weapon_categories_allowed": [
+      "GREAT_AXES",
+      "GREAT_SWORDS",
+      "GREAT_HAMMERS",
+      "AXE",
+      "MEDIUM-SWORDS",
+      "LONG_SWORDS",
+      "MACES",
+      "AXES",
+      "FLAILS"
+    ],
+    "weighting": 100,
+    "flat_bonuses": [
+      {
+        "stat": "arpen",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 2.25
+      },
+      {
+        "stat": "arpen",
+        "type": "cut",
+        "scaling-stat": "str",
+        "scale": 2.25
+      },
+      {
+        "stat": "arpen",
+        "type": "stab",
+        "scaling-stat": "str",
+        "scale": 2.25
+      }
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_coiling_strike",
+    "name": "Coiling strike",
+    "weapon_categories_allowed": [
+      "QUARTERSTAVES",
+      "SPEARS",
+      "POLEARMS"
+    ],
+    "required_buffs_any": [
+      "buff_perk_momentum"
+    ],
+    "melee_allowed": true,
+    "reach_tec": true,
+    "required_char_flags_all": [
+      "MELEE_PERK_COILING_STRIKE"
+    ],
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "per",
+        "scale": 0.5
+      },
+      {
+        "stat": "damage",
+        "type": "cut",
+        "scaling-stat": "per",
+        "scale": 0.5
+      },
+      {
+        "stat": "damage",
+        "type": "stab",
+        "scaling-stat": "per",
+        "scale": 0.5
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.5
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.25
+      },
+      {
+        "stat": "damage",
+        "type": "cut",
+        "scale": 0.66
+      },
+      {
+        "stat": "damage",
+        "type": "stab",
+        "scale": 0.66
+      }
+    ],
+    "messages": [
+      "You quickly stab %s with a sideways thrust",
+      "<npcname> stabs %s with a quick thrust"
+    ],
+    "description": "A quick reach attack that scales heavily with perception.",
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_make_way",
+    "name": "Make Way",
+    "required_char_flags_all": [
+      "MELEE_PERK_MAKE_WAY"
+    ],
+    "weapon_categories_allowed": [
+      "QUARTERSTAVES",
+      "SPEARS",
+      "POLEARMS"
+    ],
+    "melee_allowed": true,
+    "weighting": 2,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_monsters_nearby('radius': 1) > 1"
+          ]
+        }
+      ]
+    },
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.5
+      },
+      {
+        "stat": "damage",
+        "type": "cut",
+        "scale": 0.25
+      },
+      {
+        "stat": "damage",
+        "type": "stab",
+        "scale": 0.01
+      }
+    ],
+    "messages": [
+      "You swing through %s and everything nearby with an overhead attack",
+      "<npcname> swings at %s and everything nearby with an overhead attack"
+    ],
+    "eocs": [
+      {
+        "id": "EOC_tec_perk_make_way",
+        "effect": [
+          {
+            "u_cast_spell": {
+              "id": "make_way_push"
+            }
+          }
+        ]
+      }
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_staff_kick",
+    "name": "Fulcrum Kick",
+    "required_char_flags_all": [
+      "MELEE_PERK_STAFF_KICK"
+    ],
+    "weapon_categories_allowed": [
+      "QUARTERSTAVES",
+      "SPEARS",
+      "POLEARMS"
+    ],
+    "weighting": -2,
+    "knockback_dist": 2,
+    "crit_ok": true,
+    "melee_allowed": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "or": [
+            {
+              "npc_bodytype": "human"
+            },
+            {
+              "npc_bodytype": "angel"
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "npc_has_flag": "FLIES"
+              }
+            },
+            {
+              "npc_has_flag": "DISABLE_FLIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.5
+      },
+      {
+        "stat": "damage",
+        "type": "cut",
+        "scale": 0.015
+      },
+      {
+        "stat": "damage",
+        "type": "stab",
+        "scale": 0.01
+      }
+    ],
+    "messages": [
+      "You use your polearm as a springboard to kick %s",
+      "<npcname> kicks %s"
+    ],
+    "condition_desc": "* Only works on a <info>non-downed humanoid</info> target of <info>similar or smaller</info> size incapable of flight.",
+    "attack_vectors": [
+      "vector_foot_heel"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_estocada",
+    "name": "Estocada",
+    "required_char_flags_all": [
+      "MELEE_PERK_ESTOCADA"
+    ],
+    "messages": [
+      "You thrust your weapon into %s",
+      "<npcname> thrusts their weapon into %s"
+    ],
+    "melee_allowed": true,
+    "weighting": 10,
+    "weapon_categories_allowed": [
+      "QUARTERSTAVES",
+      "LONG_SWORDS",
+      "MEDIUM-SWORDS",
+      "LONG_THRUSTING_SWORDS",
+      "FENCING_WEAPONRY"
+    ],
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_effect_intensity('mabuff:buff_perk_momentum') == 1"
+          ]
+        }
+      ]
+    },
+    "condition_desc": "* Requires <info>momentum(1)</info> to trigger.",
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "stab",
+        "scale": 1.1
+      },
+      {
+        "stat": "movecost",
+        "scale": 0.5
+      }
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_duelist_lunge",
+    "name": "Lunge",
+    "weapon_categories_allowed": [
+      "FENCING_WEAPONRY",
+      "LONG_THRUSTING_SWORDS"
+    ],
+    "melee_allowed": true,
+    "crit_ok": true,
+    "reach_tec": true,
+    "weighting": 100,
+    "required_char_flags_all": [
+      "MELEE_PERK_DUELIST_LUNGE"
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.8
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.25
+      },
+      {
+        "stat": "damage",
+        "type": "cut",
+        "scale": 0.66
+      },
+      {
+        "stat": "damage",
+        "type": "stab",
+        "scale": 1.1
+      }
+    ],
+    "messages": [
+      "You step and stab the %s with an elegant motion",
+      "<npcname> steps closer to %s and stabs them with a quick motion"
+    ],
+    "description": "A quick reach attack that scales heavily with perception.",
+    "eocs": [
+      "EOC_PERK_STEP_CLOSER"
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_knife_counter_dodge",
+    "name": "Knife Counter",
+    "required_char_flags_all": [
+      "MELEE_PERK_KNIFE_COUNTER_DODGE"
+    ],
+    "weapon_categories_allowed": [
+      "KNIVES",
+      "SHIVS"
+    ],
+    "melee_allowed": true,
+    "crit_ok": true,
+    "dodge_counter": true,
+    "weighting": 100,
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.1
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.02
+      },
+      {
+        "stat": "damage",
+        "type": "cut",
+        "scale": 0.2
+      },
+      {
+        "stat": "damage",
+        "type": "stab",
+        "scale": 0.2
+      }
+    ],
+    "messages": [
+      "You slash at the %s as you dodge",
+      "<npcname> slashes at %s as they dodge"
+    ],
+    "eocs": [
+      "EOC_PERK_DODGE_RETREAT_MANUAL"
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_knife_finisher",
+    "name": "Slaying Strike",
+    "required_char_flags_all": [
+      "MELEE_PERK_KNIFE_FINISHER"
+    ],
+    "weapon_categories_allowed": [
+      "KNIVES",
+      "SHIVS"
+    ],
+    "melee_allowed": true,
+    "crit_ok": true,
+    "weighting": 1,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_effect_intensity('mabuff:buff_perk_tempo') > 2"
+          ]
+        }
+      ]
+    },
+    "condition_desc": "* Requires <info>tempo(3)</info> to trigger.",
+    "flat_bonuses": [
+      {
+        "stat": "hit",
+        "scale": 5.0
+      }
+    ],
+    "messages": [
+      "You viciously wound %s",
+      "<npcname> viciously wounds %s"
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_duelist_combo",
+    "name": "Compound strike",
+    "required_char_flags_all": [
+      "MELEE_PERK_DUELIST_COMBO"
+    ],
+    "melee_allowed": true,
+    "crit_ok": true,
+    "unarmed_allowed": true,
+    "weighting": 100,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_effect_intensity('mabuff:buff_perk_tempo') == 2"
+          ]
+        },
+        {
+          "math": [
+            "n_effect_intensity('perk_hit_marker') >= 2"
+          ]
+        }
+      ]
+    },
+    "condition_desc": "* Can only trigger on the attack that achieves <info>tempo(3)</info>.  The attacked target must be the same as the previous two attacks.",
+    "mult_bonuses": [
+      {
+        "stat": "hit",
+        "scale": 5.0
+      },
+      {
+        "stat": "movecost",
+        "scale": 0.3
+      },
+      {
+        "stat": "arpen",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 2.25
+      },
+      {
+        "stat": "arpen",
+        "type": "cut",
+        "scaling-stat": "str",
+        "scale": 2.25
+      },
+      {
+        "stat": "arpen",
+        "type": "stab",
+        "scaling-stat": "str",
+        "scale": 2.25
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.55
+      },
+      {
+        "stat": "damage",
+        "type": "cut",
+        "scale": 1.55
+      },
+      {
+        "stat": "damage",
+        "type": "stab",
+        "scale": 1.55
+      }
+    ],
+    "messages": [
+      "You cleanly transition from your last attack into a powerful finishing strike against %s",
+      "<npcname> cleanly transitions their last attack into a powerful finishing strike against %s"
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_momentum_dodge",
+    "name": "Momentum Dodge",
+    "required_char_flags_all": [
+      "MELEE_PERK_MOMENTUM_DODGE"
+    ],
+    "melee_allowed": true,
+    "defensive": true,
+    "unarmed_allowed": true,
+    "miss_recovery": true,
+    "weighting": 40,
+    "condition": {
+      "math": [
+        "u_effect_intensity('mabuff:buff_perk_momentum') > 0"
+      ]
+    },
+    "condition_desc": "* Requires active momentum.",
+    "description": "A dodge that uses your movement inertia. Momentum makes dodging while moving or attacking easier.",
+    "messages": [
+      "You use your inertia to dodge %s",
+      "<npcname> uses momentum to avoid %s"
+    ],
+    "attack_vectors": [
+      "vector_null"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_rear_throw_test",
+    "name": "Rear-Position Throw",
+    "messages": [
+      "You turn %s and throw them down behind you",
+      "<npcname> turns %s and throws them down behind them"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_REAR_THROW_TEST"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 12,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.45
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.0
+      }
+    ],
+    "down_dur": 2,
+    "side_switch": true,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "Prototype directional throw using the native side_switch technique property. It should move the target behind you and knock them down; no EOC or custom movement code is used."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_osoto_gari",
+    "name": "O-Soto-Gari",
+    "messages": [
+      "You reap %s's leg and drive them backward to the ground",
+      "<npcname> reaps %s's leg and drives them to the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_OSOTO_GARI"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 14,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.55
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.0
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A standing outer reap that takes the opponent's base away and leaves you standing."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_osoto_otoshi",
+    "name": "O-Soto-Otoshi",
+    "messages": [
+      "You block %s's leg and drop them backward",
+      "<npcname> blocks %s's leg and drops them backward"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_OSOTO_OTOSHI"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 14,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.6
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.15
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.05
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A simple outer drop that breaks the opponent's balance without following them to the ground."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_kosoto_gari",
+    "name": "Ko-Soto-Gari",
+    "messages": [
+      "You hook %s's leg and topple them",
+      "<npcname> hooks %s's leg and topples them"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_KOSOTO_GARI"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 16,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.45
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.9
+      }
+    ],
+    "down_dur": 1,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A compact outside reap that removes the opponent's support."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_body_lock_slam",
+    "name": "Body Lock Slam",
+    "messages": [
+      "You lock around %s's body, lift them, and slam them to the ground",
+      "<npcname> locks around %s's body, lifts them, and slams them to the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_BODY_LOCK_SLAM"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 8,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.9
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.55
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A powerful body-lock slam. Strong and stamina-intensive, but leaves you standing.",
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_quick_thigh_trip",
+    "name": "Quick Thigh Trip",
+    "messages": [
+      "You quickly jam %s's leg with your thigh and knock them down",
+      "<npcname> quickly jams %s's leg with their thigh and knocks them down"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_QUICK_THIGH_TRIP"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 18,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.25
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.3
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.65
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A very quick improvised trip using the arm and thigh. Low effort and difficult to react to.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 25,
+        "duration": 30,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_skull_crushing_grip",
+    "name": "Skull-crushing Grip",
+    "messages": [
+      "You seize %s's head and force them down",
+      "<npcname> seizes %s's head and forces them down"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_SKULL_CRUSHING_GRIP"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 12,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.55
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.25
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.25
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A forceful head-control takedown that breaks posture and drives the opponent to the ground.",
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_pull_slam",
+    "name": "Pull & Slam",
+    "messages": [
+      "You pull %s toward you and drive them hard into the ground",
+      "<npcname> pulls %s in and drives them hard into the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_PULL_SLAM"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 10,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.65
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.35
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A two-stage takedown: pull the opponent in, then force their upper body down.",
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_two_hand_neck_slam",
+    "name": "Two-Handed Neck Slam",
+    "messages": [
+      "You seize %s by the neck with both hands, lift them, and slam them down",
+      "<npcname> seizes %s by the neck, lifts them, and slams them down"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_TWO_HAND_NECK_SLAM"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 7,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.1
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.65
+      }
+    ],
+    "down_dur": 4,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A brutal two-handed neck lift and slam. Requires considerable strength and effort.",
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_one_hand_neck_slam",
+    "name": "One-Handed Neck Slam",
+    "messages": [
+      "You seize %s by the neck with one hand and slam them down",
+      "<npcname> seizes %s by the neck with one hand and slams them down"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_ONE_HAND_NECK_SLAM"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 6,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.1
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.15
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.45
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A faster but extremely strength-demanding one-handed neck slam.",
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_neck_waist_slam",
+    "name": "Neck & Waist Slam",
+    "messages": [
+      "You lift %s by the neck and waist and slam them to the ground",
+      "<npcname> lifts %s by the neck and waist and slams them to the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_NECK_WAIST_SLAM"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 9,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.8
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.25
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.35
+      }
+    ],
+    "down_dur": 4,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A strong two-point lift that combines neck and waist control. More manageable than a pure neck lift.",
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_kouchi_gake",
+    "name": "Ko-Uchi-Gake",
+    "messages": [
+      "You hook %s's leg from the inside and put them down",
+      "<npcname> hooks %s's leg from the inside and puts them down"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_KOUCHI_GAKE"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 15,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.4
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.25
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.9
+      }
+    ],
+    "down_dur": 1,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A short inside leg hook that takes away the opponent's base."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_de_ashi_harai",
+    "name": "De-Ashi-Harai",
+    "messages": [
+      "You sweep %s's advancing foot and knock them down",
+      "<npcname> sweeps %s's advancing foot and knocks them down"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DE_ASHI_HARAI"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 17,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.2
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.3
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.7
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A fast timing-based foot sweep. It relies more on timing and technique than raw strength.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 25,
+        "duration": 30,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_double_ankle_pull",
+    "name": "Double Ankle Pull",
+    "messages": [
+      "You push %s off balance, seize both ankles, and pull them upward",
+      "<npcname> pushes %s off balance, seizes both ankles, and pulls them upward"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DOUBLE_ANKLE_PULL"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 14,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.3
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.35
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.85
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A quick double-ankle takedown that relies on timing, speed, and coordination."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_body_slam",
+    "name": "Body Slam",
+    "messages": [
+      "You lift %s and slam their body hard into the ground",
+      "<npcname> lifts %s and slams their body hard into the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_BODY_SLAM"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 9,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.75
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.25
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.4
+      }
+    ],
+    "down_dur": 4,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A classic body slam. Strength helps, but leverage and technique also matter.",
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_improvised_takedown",
+    "name": "Improvised Takedown",
+    "messages": [
+      "You throw %s off balance and wrestle them to the ground",
+      "<npcname> throws %s off balance and wrestles them to the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_IMPROVISED_TAKEDOWN"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 15,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.45
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.15
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.0
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A crude, technique-light takedown based on balance, timing, and body control."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_improvised_slam",
+    "name": "Improvised Slam",
+    "messages": [
+      "You grab %s and simply hurl them to the ground",
+      "<npcname> grabs %s and hurls them to the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_IMPROVISED_SLAM"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "miss_recovery": true,
+    "weighting": 10,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.8
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.1
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.35
+      }
+    ],
+    "down_dur": 3,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A rough, unrefined slam with little formal technique. Powerful but inefficient.",
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 25,
+        "duration": 30,
+        "on_damage": true
+      }
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_eoc_tile_test",
+    "name": "Hip Throw",
+    "messages": [
+      "You turn your hips and throw %s to the ground",
+      "<npcname> turns their hips and throws %s to the ground"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_EOC_TILE_TEST"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 7,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.45
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.0
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A balanced hip throw: reliable control and a moderate fall.",
+    "knockback_dist": 1,
+    "knockback_spread": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_eoc_north_test",
+    "name": "Sweeping Reap",
+    "messages": [
+      "You sweep %s off balance and reap their leg",
+      "<npcname> sweeps %s off balance and reaps their leg"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_EOC_NORTH_TEST"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 12,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.4
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.15
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.0
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A quick sweeping reap that takes away the opponent’s support; favors timing over raw force.",
+    "knockback_dist": 1,
+    "knockback_spread": 2
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_eoc_north_west_test",
+    "name": "Shoulder Wheel",
+    "messages": [
+      "You load %s over your shoulder and throw them",
+      "<npcname> loads %s over their shoulder and throws them"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_EOC_NORTH_WEST_TEST"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 5,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.55
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.15
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A heavier shoulder wheel that commits more force to a hard landing.",
+    "knockback_dist": 2,
+    "knockback_spread": 1,
+    "stun_dur": 1
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_directional_eoc_north_east_test",
+    "name": "Sacrifice Roll",
+    "messages": [
+      "You sacrifice your balance to roll %s down with you",
+      "<npcname> sacrifices their balance to roll %s down with them"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_DIRECTIONAL_EOC_NORTH_EAST_TEST"
+    ],
+    "melee_allowed": true,
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 3,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "npc_has_flag": "IMMATERIAL"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_takedowns_off"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Only works on a non-downed physical target of similar or smaller size.  * Not used while Takedowns are switched off.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.6
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.25
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 1.3
+      }
+    ],
+    "down_dur": 2,
+    "attack_vectors": [
+      "vector_grasp"
+    ],
+    "description": "A sacrifice roll: a situational throw that commits the practitioner’s balance to bring the opponent down.",
+    "knockback_dist": 2,
+    "knockback_spread": 2
+  }
+]

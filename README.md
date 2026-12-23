@@ -17,8 +17,11 @@
 | 东方Project职业模组 | [Cataclysm-DDA-Touhou-Mod](mods/Cataclysm-DDA-Touhou-Mod/) | `Touhou` | 游戏本体 |
 | 东方Project职业模组扩展包 | [Cataclysm-DDA-Touhou-Expansion](mods/Cataclysm-DDA-Touhou-Expansion/) | `Touhou_expansion` | 东方Project职业模组 |
 | 奥术：诡秘万古（Standing-Storm 版） | [Arcana-Standing-Storm](mods/Arcana-Standing-Storm/) | `Arcana` | 游戏本体 |
+| 武道绝学·重生 | [Martial-Mastery-Reborn](mods/Martial-Mastery-Reborn/) | `perk_melee_system_northen_raider` | 游戏本体 |
 
 多个版本的奥术可能共用游戏 ID `Arcana`，请只安装其中一个。
+
+「武道绝学·重生」与游戏自带的「武道绝学」（`perk_melee_system`）共用部分招式和菜单，建议只启用其中一个。
 
 ### 上游仓库
 
@@ -27,3 +30,4 @@
 - [RedMisao/Cataclysm-DDA-Touhou-Mod](https://github.com/RedMisao/Cataclysm-DDA-Touhou-Mod)
 - [RedMisao/Cataclysm-DDA-Touhou-Expansion](https://github.com/RedMisao/Cataclysm-DDA-Touhou-Expansion)
 - [Standing-Storm/cdda-arcana-mod](https://github.com/Standing-Storm/cdda-arcana-mod)
+- [healedworrior-glitch/Martial-Mastery-Reborn](https://github.com/healedworrior-glitch/Martial-Mastery-Reborn)

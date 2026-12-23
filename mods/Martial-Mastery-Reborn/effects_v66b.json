@@ -1,0 +1,15 @@
+[
+ {
+  "type": "effect_type",
+  "id": "perk_repos_lock",
+  "name": [
+   "Reposition lock"
+  ],
+  "desc": [
+   "Stops a follow-up attack from chaining into another one."
+  ],
+  "max_duration": "2 seconds",
+  "rating": "neutral",
+  "show_in_info": false
+ }
+]

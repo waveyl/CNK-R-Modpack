@@ -1,0 +1,15 @@
+[
+  {
+    "type": "mutation",
+    "id": "perk_ma_combat_options",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Combat Options"
+    },
+    "description": "Switch strikes and kicks on or off (and, with Basic Strategy, strong, fast and low-stamina blows).",
+    "active": true,
+    "activated_eocs": [
+      "EOC_open_ma_combat_options"
+    ]
+  }
+]

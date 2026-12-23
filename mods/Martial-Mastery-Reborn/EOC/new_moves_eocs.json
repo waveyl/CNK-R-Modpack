@@ -1,0 +1,950 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_FRONT_KICK",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_front_kick",
+        "duration": {
+          "math": [
+            "max(1, 3 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "220 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "_c * (1 - 0.08 * min(u_effect_intensity('perk_dex_bonus'), 3))"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += _c * 0.2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_QUEIXADA",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_queixada",
+        "duration": {
+          "math": [
+            "max(1, 4 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "_c * (1 - 0.08 * min(u_effect_intensity('perk_dex_bonus'), 3))"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += _c * 0.4"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "x_in_y_chance": {
+                    "x": 4,
+                    "y": 100
+                  }
+                },
+                "has_beta"
+              ]
+            },
+            "then": [
+              {
+                "npc_deal_damage": "pure",
+                "amount": {
+                  "math": [
+                    "1 + rand(2)"
+                  ]
+                },
+                "bodypart": "torso"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_ARMADA",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_armada",
+        "duration": {
+          "math": [
+            "max(1, 6 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "400 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "_c * (1 - 0.08 * min(u_effect_intensity('perk_dex_bonus'), 3))"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += _c * 0.4"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "x_in_y_chance": {
+                    "x": 4,
+                    "y": 100
+                  }
+                },
+                "has_beta"
+              ]
+            },
+            "then": [
+              {
+                "npc_deal_damage": "pure",
+                "amount": {
+                  "math": [
+                    "1 + rand(2)"
+                  ]
+                },
+                "bodypart": "torso"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_MEIA_LUA",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_meia_lua",
+        "duration": {
+          "math": [
+            "max(1, 8 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "480 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "_c * (1 - 0.08 * min(u_effect_intensity('perk_dex_bonus'), 3))"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += _c * 0.4"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "x_in_y_chance": {
+                    "x": 4,
+                    "y": 100
+                  }
+                },
+                "has_beta"
+              ]
+            },
+            "then": [
+              {
+                "npc_deal_damage": "pure",
+                "amount": {
+                  "math": [
+                    "1 + rand(2)"
+                  ]
+                },
+                "bodypart": "torso"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_MARTELO",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_martelo",
+        "duration": {
+          "math": [
+            "max(1, 5 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "350 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "_c * (1 - 0.08 * min(u_effect_intensity('perk_dex_bonus'), 3))"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += _c * 0.4"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "x_in_y_chance": {
+                    "x": 4,
+                    "y": 100
+                  }
+                },
+                "has_beta"
+              ]
+            },
+            "then": [
+              {
+                "npc_deal_damage": "pure",
+                "amount": {
+                  "math": [
+                    "1 + rand(2)"
+                  ]
+                },
+                "bodypart": "torso"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_CARTWHEEL",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_cartwheel",
+        "duration": {
+          "math": [
+            "max(1, 10 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "550 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "u_effect_intensity('perk_dex_bonus') > 0"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_c",
+              "=",
+              "_c * (1 - 0.08 * min(u_effect_intensity('perk_dex_bonus'), 3))"
+            ]
+          }
+        ],
+        "else": [
+          {
+            "math": [
+              "_c",
+              "=",
+              "_c * 1.25"
+            ]
+          }
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += _c * 0.4"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "x_in_y_chance": {
+                    "x": 4,
+                    "y": 100
+                  }
+                },
+                "has_beta"
+              ]
+            },
+            "then": [
+              {
+                "npc_deal_damage": "pure",
+                "amount": {
+                  "math": [
+                    "1 + rand(2)"
+                  ]
+                },
+                "bodypart": "torso"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_CROSS",
+    "effect": [
+      {
+        "math": [
+          "_c",
+          "=",
+          "55 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_HAMMERFIST",
+    "effect": [
+      {
+        "math": [
+          "_c",
+          "=",
+          "70 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_TEEP",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_teep",
+        "duration": {
+          "math": [
+            "max(1, 5 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "300 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += _c * 0.2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_RANGE_PUNCH",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_range_punch",
+        "duration": {
+          "math": [
+            "max(1, 3 - u_skill('unarmed') * 0.4)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "_c",
+          "=",
+          "90 * max(0.5, 1 - u_skill('unarmed') * 0.04)"
+        ]
+      },
+      {
+        "math": [
+          "u_val('stamina') -= _c"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_GINGADA",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_message": "You start to sway, finding your rhythm.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_gingada",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_effect": "perk_gingada_cold",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_GRAPPLER",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_message": "You drop your stance, hands ready to clinch.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_grappler",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_SET_DAMBE",
+    "effect": [
+      {
+        "u_lose_effect": "perk_attitude_aggression"
+      },
+      {
+        "u_lose_effect": "perk_guard_high"
+      },
+      {
+        "u_lose_effect": "perk_guard_knee_arms"
+      },
+      {
+        "u_lose_effect": "perk_guard_palm_distance"
+      },
+      {
+        "u_lose_effect": "perk_guard_open_palms"
+      },
+      {
+        "u_lose_effect": "perk_guard_elbow"
+      },
+      {
+        "u_lose_effect": "perk_guard_split"
+      },
+      {
+        "u_lose_effect": "perk_guard_weapon"
+      },
+      {
+        "u_lose_effect": "perk_guard_gingada"
+      },
+      {
+        "u_lose_effect": "perk_guard_grappler"
+      },
+      {
+        "u_lose_effect": "perk_guard_dambe"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "u_message": "You raise one arm as a shield and cock the other like a spear.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_guard_dambe",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_trait": "MELEE_PERK_DAMBE_ACTIVE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GINGADA_ONHIT",
+    "condition": {
+      "u_has_effect": "perk_guard_gingada"
+    },
+    "effect": [
+      {
+        "u_lose_trait": "MELEE_PERK_GINGADA_COLD_ACTIVE"
+      },
+      {
+        "u_lose_effect": "perk_gingada_cold"
+      },
+      {
+        "math": [
+          "_r",
+          "=",
+          "min(u_effect_intensity('perk_gingada_rhythm') + 1, 3)"
+        ]
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_add_effect": "perk_gingada_rhythm",
+        "duration": "2 seconds",
+        "intensity": {
+          "math": [
+            "_r"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GINGADA_GETHIT",
+    "condition": {
+      "and": [
+        {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        {
+          "x_in_y_chance": {
+            "x": 12,
+            "y": 100
+          }
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_effect": "stunned",
+        "duration": "1 seconds"
+      },
+      {
+        "u_lose_effect": "perk_gingada_rhythm"
+      },
+      {
+        "u_message": "The hit breaks your sway.",
+        "type": "bad"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GRAB_EFF_UPDATE",
+    "//": "Sets grab_eff_g (percent) = how effective your grip is. 100 empty-handed, 70 with a one-handed item, 40 with a two-handed one (unless you have the Armed Grappling perks). Grappler guard and Dambe guard add a little.",
+    "effect": [
+      {
+        "math": [
+          "grab_eff_g",
+          "=",
+          "100"
+        ]
+      },
+      {
+        "if": "u_has_weapon",
+        "then": [
+          {
+            "if": {
+              "or": [
+                {
+                  "u_has_wielded_with_flag": "ALWAYS_TWOHAND"
+                },
+                {
+                  "u_has_wielded_with_flag": "FIRE_TWOHAND"
+                }
+              ]
+            },
+            "then": [
+              {
+                "if": {
+                  "not": {
+                    "u_has_trait": "MELEE_PERK_ARMED_GRAPPLING_2H"
+                  }
+                },
+                "then": [
+                  {
+                    "math": [
+                      "grab_eff_g",
+                      "=",
+                      "40"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "not": {
+                    "u_has_trait": "MELEE_PERK_ARMED_GRAPPLING"
+                  }
+                },
+                "then": [
+                  {
+                    "math": [
+                      "grab_eff_g",
+                      "=",
+                      "70"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_grappler"
+        },
+        "then": [
+          {
+            "math": [
+              "grab_eff_g",
+              "=",
+              "min(130, grab_eff_g + 15)"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_effect": "perk_guard_dambe"
+            },
+            {
+              "math": [
+                "u_effect_intensity('perk_ctrl_arms') > 0"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "grab_eff_g",
+              "=",
+              "min(130, grab_eff_g + 10)"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_low"
+        },
+        "then": [
+          {
+            "math": [
+              "grab_eff_g",
+              "=",
+              "min(130, grab_eff_g + 15)"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_low_split"
+        },
+        "then": [
+          {
+            "math": [
+              "grab_eff_g",
+              "=",
+              "min(130, grab_eff_g + 20)"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_power"
+        },
+        "then": [
+          {
+            "math": [
+              "grab_eff_g",
+              "=",
+              "min(130, grab_eff_g + 5)"
+            ]
+          }
+        ]
+      }, {"if": {"u_has_trait": "MELEE_PERK_BETTER_TRY"}, "then": [{"math": ["grab_eff_g", "=", "min(130, grab_eff_g + 6)"]}]}]
+  }
+]

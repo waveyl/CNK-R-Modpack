@@ -1,0 +1,3891 @@
+[
+ {
+  "type": "technique",
+  "id": "tec_perk_blanket_throw",
+  "name": "Blanket Throw",
+  "messages": [
+   "You use Blanket Throw on %s",
+   "<npcname> uses Blanket Throw on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BLANKET",
+   "MELEE_PERK_BLANKET_ACTIVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_blanket"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "perk_blanketed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a blanket in hand.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_BLANKET_HIT"
+  ],
+  "description": "You throw the blanket over the target's head.",
+  "reach_tec": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_blanket_cover",
+  "name": "Blanket Cover",
+  "messages": [
+   "You use Blanket Cover on %s",
+   "<npcname> uses Blanket Cover on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BLANKET",
+   "MELEE_PERK_BLANKET_ACTIVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 25,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_blanket"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "perk_blanketed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs a blanket in hand.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_BLANKET_HIT"
+  ],
+  "description": "You throw the blanket over the target's head."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_hammer_claw",
+  "name": "Claw Strike",
+  "messages": [
+   "You use Claw Strike on %s",
+   "<npcname> uses Claw Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HAMMER",
+   "MELEE_PERK_HAMMER_ACTIVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_hammer_claw"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scaling-stat": "str",
+    "scale": 1.1
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.2
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 85,
+    "duration": 8,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_HAMMER_CLAW"
+  ],
+  "description": "You drive the claw into the enemy and tear it out, causing extra bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_pierce_deep",
+  "name": "Deep Penetration",
+  "messages": [
+   "You use Deep Penetration on %s",
+   "<npcname> uses Deep Penetration on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_PIERCE",
+   "MELEE_PERK_PIERCE_ACTIVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 90"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.7
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 75,
+    "duration": 8,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A deep thrust: high damage and bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_pierce_skull",
+  "name": "Skull Execution",
+  "messages": [
+   "You use Skull Execution on %s",
+   "<npcname> uses Skull Execution on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_PIERCE",
+   "MELEE_PERK_PIERCE_ACTIVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 400,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 120"
+     ]
+    },
+    {
+     "u_has_effect": "perk_holding"
+    }
+   ]
+  },
+  "condition_desc": "* Only while you are holding someone.",
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "stab",
+    "scale": 8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 3.5
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 100,
+    "duration": 10,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_PIERCE_EXEC"
+  ],
+  "description": "Driven straight into the skull while you hold the target: massive damage and bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_rock_spin",
+  "name": "Spin Strike",
+  "messages": [
+   "You use Spin Strike on %s",
+   "<npcname> uses Spin Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_OLD_MAN",
+   "MELEE_PERK_ROCK_ACTIVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 40"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.5
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_ROCK_SPIN"
+  ],
+  "description": "You swing your arm like a rock on a rope: more damage, little stamina."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_horizon",
+  "name": "Horizon Strike",
+  "messages": [
+   "You use Horizon Strike on %s",
+   "<npcname> uses Horizon Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HORIZON"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_horizon"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.3
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HORIZON"
+  ],
+  "description": "Horizontal strike with high damage and bleeding.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_horizon_half",
+  "name": "Horizon Strike (half grip)",
+  "messages": [
+   "You use Horizon Strike (half grip) on %s",
+   "<npcname> uses Horizon Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HORIZON"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 18,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_horizon"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.3
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HORIZON"
+  ],
+  "description": "Horizontal strike with high damage and bleeding. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_horizon_b",
+  "name": "Horizon Strike",
+  "messages": [
+   "You use Horizon Strike on %s",
+   "<npcname> uses Horizon Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HORIZON"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_horizon"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.8
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HORIZON"
+  ],
+  "description": "Horizontal strike with high damage and bleeding.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_horizon_b_half",
+  "name": "Horizon Strike (half grip)",
+  "messages": [
+   "You use Horizon Strike (half grip) on %s",
+   "<npcname> uses Horizon Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HORIZON"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 18,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_horizon"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.8
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HORIZON"
+  ],
+  "description": "Horizontal strike with high damage and bleeding. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_vertical",
+  "name": "Vertical Strike",
+  "messages": [
+   "You use Vertical Strike on %s",
+   "<npcname> uses Vertical Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_VERTICAL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_vertical"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 2 turn cooldown.",
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 14
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 14
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 2.0
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.6
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 55,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_VERTICAL"
+  ],
+  "description": "Vertical strike from above.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_vertical_half",
+  "name": "Vertical Strike (half grip)",
+  "messages": [
+   "You use Vertical Strike (half grip) on %s",
+   "<npcname> uses Vertical Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_VERTICAL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_vertical"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 14
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 14
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 2.0
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.6
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 55,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_VERTICAL"
+  ],
+  "description": "Vertical strike from above. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_vertical_b",
+  "name": "Vertical Strike",
+  "messages": [
+   "You use Vertical Strike on %s",
+   "<npcname> uses Vertical Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_VERTICAL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_vertical"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 2 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 2.0
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_VERTICAL"
+  ],
+  "description": "Vertical strike from above.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_vertical_b_half",
+  "name": "Vertical Strike (half grip)",
+  "messages": [
+   "You use Vertical Strike (half grip) on %s",
+   "<npcname> uses Vertical Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_VERTICAL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_vertical"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 2.0
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_VERTICAL"
+  ],
+  "description": "Vertical strike from above. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_vertical_kill",
+  "name": "Vertical Strike (clean kill)",
+  "messages": [
+   "You use Vertical Strike (clean kill) on %s",
+   "<npcname> uses Vertical Strike (clean kill) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_VERTICAL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 1,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_vertical"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 28
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 28
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 4.5
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 3.5
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.3
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_VERTICAL"
+  ],
+  "description": "A rare perfect blow from above that can end a fight."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_diag_up",
+  "name": "Diag Vert Upper Strike",
+  "messages": [
+   "You use Diag Vert Upper Strike on %s",
+   "<npcname> uses Diag Vert Upper Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_DIAG_UP"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_diag_up"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.2
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_DIAG_UP"
+  ],
+  "description": "Diagonal strike from below.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_diag_up_half",
+  "name": "Diag Vert Upper Strike (half grip)",
+  "messages": [
+   "You use Diag Vert Upper Strike (half grip) on %s",
+   "<npcname> uses Diag Vert Upper Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_DIAG_UP"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 18,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_diag_up"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.2
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_DIAG_UP"
+  ],
+  "description": "Diagonal strike from below. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_diag_up_b",
+  "name": "Diag Vert Upper Strike",
+  "messages": [
+   "You use Diag Vert Upper Strike on %s",
+   "<npcname> uses Diag Vert Upper Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_DIAG_UP"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_diag_up"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.7
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_DIAG_UP"
+  ],
+  "description": "Diagonal strike from below.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_diag_up_b_half",
+  "name": "Diag Vert Upper Strike (half grip)",
+  "messages": [
+   "You use Diag Vert Upper Strike (half grip) on %s",
+   "<npcname> uses Diag Vert Upper Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_DIAG_UP"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 18,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_diag_up"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.2
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.7
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_DIAG_UP"
+  ],
+  "description": "Diagonal strike from below. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_diag_down",
+  "name": "Diag Vert Down Strike",
+  "messages": [
+   "You use Diag Vert Down Strike on %s",
+   "<npcname> uses Diag Vert Down Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_DIAG_DOWN"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 13,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_diag_down"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 22,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_DIAG_DOWN"
+  ],
+  "description": "Diagonal strike from above.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_diag_down_half",
+  "name": "Diag Vert Down Strike (half grip)",
+  "messages": [
+   "You use Diag Vert Down Strike (half grip) on %s",
+   "<npcname> uses Diag Vert Down Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_DIAG_DOWN"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 17,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_diag_down"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.8
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.4
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 22,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_DIAG_DOWN"
+  ],
+  "description": "Diagonal strike from above. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_diag_down_b",
+  "name": "Diag Vert Down Strike",
+  "messages": [
+   "You use Diag Vert Down Strike on %s",
+   "<npcname> uses Diag Vert Down Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_DIAG_DOWN"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 13,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_diag_down"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.8
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.8
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 22,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_DIAG_DOWN"
+  ],
+  "description": "Diagonal strike from above.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_diag_down_b_half",
+  "name": "Diag Vert Down Strike (half grip)",
+  "messages": [
+   "You use Diag Vert Down Strike (half grip) on %s",
+   "<npcname> uses Diag Vert Down Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_DIAG_DOWN"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 17,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_diag_down"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.8
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.8
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 22,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_DIAG_DOWN"
+  ],
+  "description": "Diagonal strike from above. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_hook",
+  "name": "Hook Strike",
+  "messages": [
+   "You use Hook Strike on %s",
+   "<npcname> uses Hook Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HOOK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_hook"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.15
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.15
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 65,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HOOK"
+  ],
+  "description": "Hook the enemy and throw it off balance.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_hook_half",
+  "name": "Hook Strike (half grip)",
+  "messages": [
+   "You use Hook Strike (half grip) on %s",
+   "<npcname> uses Hook Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HOOK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_hook"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.15
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.15
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 65,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HOOK"
+  ],
+  "description": "Hook the enemy and throw it off balance. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_hook_b",
+  "name": "Hook Strike",
+  "messages": [
+   "You use Hook Strike on %s",
+   "<npcname> uses Hook Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HOOK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_hook"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.25
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 70,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HOOK"
+  ],
+  "description": "Hook the enemy and throw it off balance.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_hook_b_half",
+  "name": "Hook Strike (half grip)",
+  "messages": [
+   "You use Hook Strike (half grip) on %s",
+   "<npcname> uses Hook Strike (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HOOK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_hook"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.25
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 70,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HOOK"
+  ],
+  "description": "Hook the enemy and throw it off balance. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_hook_legs",
+  "name": "Hook to the Legs",
+  "messages": [
+   "You use Hook to the Legs on %s",
+   "<npcname> uses Hook to the Legs on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HOOK_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 140"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_hook_legs"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.95
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.95
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 100,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HOOK_LEGS"
+  ],
+  "description": "Hook the legs: the enemy falls.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_hook_legs_half",
+  "name": "Hook to the Legs (half grip)",
+  "messages": [
+   "You use Hook to the Legs (half grip) on %s",
+   "<npcname> uses Hook to the Legs (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HOOK_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 15,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 140"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_hook_legs"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.95
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.95
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 100,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HOOK_LEGS"
+  ],
+  "description": "Hook the legs: the enemy falls. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_hook_legs_b",
+  "name": "Hook to the Legs",
+  "messages": [
+   "You use Hook to the Legs on %s",
+   "<npcname> uses Hook to the Legs on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HOOK_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 11,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 140"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_hook_legs"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.6
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 100,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HOOK_LEGS"
+  ],
+  "description": "Hook the legs: the enemy falls.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_hook_legs_b_half",
+  "name": "Hook to the Legs (half grip)",
+  "messages": [
+   "You use Hook to the Legs (half grip) on %s",
+   "<npcname> uses Hook to the Legs (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_HOOK_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 15,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 140"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_hook_legs"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.6
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 100,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_HOOK_LEGS"
+  ],
+  "description": "Hook the legs: the enemy falls. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_legs",
+  "name": "Strike the Legs",
+  "messages": [
+   "You use Strike the Legs on %s",
+   "<npcname> uses Strike the Legs on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_legs"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.1
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_leg",
+    "chance": 32,
+    "duration": 8,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 14,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_LEGS"
+  ],
+  "description": "Strike at the legs.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_legs_half",
+  "name": "Strike the Legs (half grip)",
+  "messages": [
+   "You use Strike the Legs (half grip) on %s",
+   "<npcname> uses Strike the Legs (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_legs"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.1
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_leg",
+    "chance": 32,
+    "duration": 8,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 55,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 14,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_LEGS"
+  ],
+  "description": "Strike at the legs. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_legs_b",
+  "name": "Strike the Legs",
+  "messages": [
+   "You use Strike the Legs on %s",
+   "<npcname> uses Strike the Legs on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_legs"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.5
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_leg",
+    "chance": 25,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 50,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 14,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_LEGS"
+  ],
+  "description": "Strike at the legs.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_legs_b_half",
+  "name": "Strike the Legs (half grip)",
+  "messages": [
+   "You use Strike the Legs (half grip) on %s",
+   "<npcname> uses Strike the Legs (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_legs"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.5
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_leg",
+    "chance": 25,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 50,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 14,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_LEGS"
+  ],
+  "description": "Strike at the legs. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_legs_cut",
+  "name": "Strike the Legs (severing)",
+  "messages": [
+   "You use Strike the Legs (severing) on %s",
+   "<npcname> uses Strike the Legs (severing) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_LEGS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 2,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 180"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_legs"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.5
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_leg",
+    "chance": 100,
+    "duration": 20,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 100,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 100,
+    "duration": 10,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_LEGS"
+  ],
+  "description": "A leg-severing strike: massive bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_arms",
+  "name": "Strike the Arms",
+  "messages": [
+   "You use Strike the Arms on %s",
+   "<npcname> uses Strike the Arms on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_ARMS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 90"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_arms"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.0
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_arm",
+    "chance": 30,
+    "duration": 8,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_ARMS"
+  ],
+  "description": "Strike at the arms.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_arms_half",
+  "name": "Strike the Arms (half grip)",
+  "messages": [
+   "You use Strike the Arms (half grip) on %s",
+   "<npcname> uses Strike the Arms (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_ARMS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 90"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_arms"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.0
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_arm",
+    "chance": 30,
+    "duration": 8,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 40,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_ARMS"
+  ],
+  "description": "Strike at the arms. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_arms_b",
+  "name": "Strike the Arms",
+  "messages": [
+   "You use Strike the Arms on %s",
+   "<npcname> uses Strike the Arms on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_ARMS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 90"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_arms"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 1 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.5
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_arm",
+    "chance": 22,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_ARMS"
+  ],
+  "description": "Strike at the arms.",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_arms_b_half",
+  "name": "Strike the Arms (half grip)",
+  "messages": [
+   "You use Strike the Arms (half grip) on %s",
+   "<npcname> uses Strike the Arms (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_ARMS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 90"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_arms"
+     }
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    }
+   ]
+  },
+  "condition_desc": "* Half grip stance.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.5
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_arm",
+    "chance": 22,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 35,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_ARMS"
+  ],
+  "description": "Strike at the arms. Closer and sharper in half grip."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_arms_cut",
+  "name": "Strike the Arms (severing)",
+  "messages": [
+   "You use Strike the Arms (severing) on %s",
+   "<npcname> uses Strike the Arms (severing) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_ARMS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 2,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_arms"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.4
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "maimed_arm",
+    "chance": 100,
+    "duration": 20,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 100,
+    "duration": 10,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_ARMS"
+  ],
+  "description": "An arm-severing strike: massive bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_long_thrust",
+  "name": "Long Thrust (hafted)",
+  "messages": [
+   "You use Long Thrust (hafted) on %s",
+   "<npcname> uses Long Thrust (hafted) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_LONG_THRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 30,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 70"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_long_trust"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 25,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 12,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_LONG_TRUST"
+  ],
+  "description": "A long thrust with the polearm.",
+  "knockback_dist": 1,
+  "reach_tec": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_long_thrust_b",
+  "name": "Long Thrust (hafted, blunt)",
+  "messages": [
+   "You use Long Thrust (hafted, blunt) on %s",
+   "<npcname> uses Long Thrust (hafted, blunt) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_LONG_THRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 30,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 70"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_long_trust"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.25
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.8
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 10,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 6,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_LONG_TRUST"
+  ],
+  "description": "A long thrust with a shorter weapon: little damage, as bash.",
+  "reach_tec": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_trust",
+  "name": "Trust (hafted)",
+  "messages": [
+   "You use Trust (hafted) on %s",
+   "<npcname> uses Trust (hafted) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_TRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 18,
+  "weapon_categories_allowed": [
+   "POLEARMS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 40"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.25
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 8,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 3,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A thrust with the polearm."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_trust_b",
+  "name": "Trust (hafted, blunt)",
+  "messages": [
+   "You use Trust (hafted, blunt) on %s",
+   "<npcname> uses Trust (hafted, blunt) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_TRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 18,
+  "weapon_categories_allowed": [
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 40"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_half"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.25
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 8,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 3,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A thrust with a shorter weapon: medium-high bash damage."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_trust_half",
+  "name": "Trust (hafted, half grip)",
+  "messages": [
+   "You use Trust (hafted, half grip) on %s",
+   "<npcname> uses Trust (hafted, half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_TRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 22,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 40"
+     ]
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_trust_half"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 0.8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.25
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.75
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 8,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_TRUST_HALF"
+  ],
+  "description": "A close and accurate thrust (2 turn cooldown at reach).",
+  "reach_ok": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_long_thrust_half",
+  "name": "Long Thrust (half grip)",
+  "messages": [
+   "You use Long Thrust (half grip) on %s",
+   "<npcname> uses Long Thrust (half grip) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_LONG_THRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 32,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 70"
+     ]
+    },
+    {
+     "u_has_effect": "perk_lh_half"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_long_trust"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.9
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 20,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 10,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_LONG_TRUST"
+  ],
+  "description": "Half grip long thrust, 1 to 3 turn cooldown.",
+  "reach_tec": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_moulinet",
+  "name": "Moulinet (hafted)",
+  "messages": [
+   "You use Moulinet (hafted) on %s",
+   "<npcname> uses Moulinet (hafted) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_MOULINET"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 220"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_moulinet"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_moulinet"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.7
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_MOULINET"
+  ],
+  "description": "A big flourish that empowers the next attack."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_moulinet_follow",
+  "name": "Moulinet Follow-up (hafted)",
+  "messages": [
+   "You use Moulinet Follow-up (hafted) on %s",
+   "<npcname> uses Moulinet Follow-up (hafted) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_MOULINET"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 5000,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "u_has_effect": "perk_lh_moulinet"
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 4
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 4
+   },
+   {
+    "stat": "hit",
+    "scale": 1.0
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.5
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.5
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.65
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_MOULINET_END"
+  ],
+  "description": "The empowered blow."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_potent",
+  "name": "Empowerer",
+  "messages": [
+   "You use Empowerer on %s",
+   "<npcname> uses Empowerer on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_POTENT"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_potent"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_lh_potent"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.6
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.6
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_POTENT"
+  ],
+  "description": "A small flourish that slightly empowers the next attack."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_potent_follow",
+  "name": "Empowered Strike",
+  "messages": [
+   "You use Empowered Strike on %s",
+   "<npcname> uses Empowered Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_POTENT"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 4900,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "u_has_effect": "perk_lh_potent"
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 1
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 1
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.15
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.15
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.85
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_POTENT_END"
+  ],
+  "description": "The slightly empowered blow."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_pomel_front",
+  "name": "Front Pommel Blow",
+  "messages": [
+   "You use Front Pommel Blow on %s",
+   "<npcname> uses Front Pommel Blow on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_POMEL_FRONT"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 90,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_pomel"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.6
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 60,
+    "duration": 3,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_POMEL"
+  ],
+  "description": "A punch with the butt of the weapon.",
+  "stun_dur": 3,
+  "grab_break": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_pomel_back",
+  "name": "Return Pommel Blow",
+  "messages": [
+   "You use Return Pommel Blow on %s",
+   "<npcname> uses Return Pommel Blow on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_POMEL_BACK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 95,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 155"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_pomel_back"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.9
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 70,
+    "duration": 4,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_POMEL_BACK"
+  ],
+  "description": "A returning spin-back punch with the butt.",
+  "stun_dur": 3,
+  "grab_break": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_shove",
+  "name": "Armed Shove",
+  "messages": [
+   "You use Armed Shove on %s",
+   "<npcname> uses Armed Shove on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_SHOVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 110,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_shove"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Only while you are grabbed.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.01
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.01
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.01
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 20,
+    "duration": 1,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_SHOVE"
+  ],
+  "description": "You shove with the weapon to break the hold.",
+  "grab_break": true,
+  "knockback_dist": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_lh_shove_free",
+  "name": "Armed Shove (free)",
+  "messages": [
+   "You use Armed Shove (free) on %s",
+   "<npcname> uses Armed Shove (free) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_LH_SHOVE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "POLEARMS",
+   "GREAT_AXES",
+   "GREAT_HAMMERS",
+   "AXES"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_lh_shove"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.01
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.01
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.01
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 15,
+    "duration": 1,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V65_LH_SHOVE"
+  ],
+  "description": "You shove with the weapon.",
+  "knockback_dist": 2
+ }
+]

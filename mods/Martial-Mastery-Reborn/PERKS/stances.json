@@ -1,0 +1,29 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_ATTITUDE_AGGRESSION",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Aggressive Attitude"
+    },
+    "description": "A mindset, not a move: while it is on you press forward and commit to every strike, hitting harder but with less control.  Activate to hold the attitude for a few minutes.",
+    "flags": "MELEE_PERK_ATTITUDE_AGGRESSION",
+    "active": true,
+    "activated_eocs": [
+      "EOC_PERK_TOGGLE_ATTITUDE_AGGRESSION"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GUARD_HIGH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "High Guard"
+    },
+    "description": "A high guard: hands up, elbows in.  You block more attacks and take a little less damage from what gets through, and your strikes feel a bit sharper.\nStays up until you drop it or choose another guard.",
+    "flags": "MELEE_PERK_GUARD_HIGH",
+    "enchantments": [
+      "melee_perk_ench_guard_high"
+    ]
+  }
+]

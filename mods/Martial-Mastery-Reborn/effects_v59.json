@@ -1,0 +1,1193 @@
+[
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_back_bonk",
+  "name": [
+   "Back Bonk Recovery"
+  ],
+  "desc": [
+   "You need a moment before another back bonk."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_leg_stab",
+  "name": [
+   "Leg Stab Recovery"
+  ],
+  "desc": [
+   "You need a moment before another leg stab."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_leg_impale",
+  "name": [
+   "Leg Impale Recovery"
+  ],
+  "desc": [
+   "You need a moment before another leg impale."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_charge",
+  "name": [
+   "Charge Impale Recovery"
+  ],
+  "desc": [
+   "You need a moment before charging again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "15 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_eyes",
+  "name": [
+   "Stab to the Eyes Recovery"
+  ],
+  "desc": [
+   "You need a moment before going for the eyes again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_neck",
+  "name": [
+   "Stab to the Neck Recovery"
+  ],
+  "desc": [
+   "You need a moment before going for the neck again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "9 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_finisher",
+  "name": [
+   "Finisher Recovery"
+  ],
+  "desc": [
+   "You need a moment before another finisher."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "9 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_base_blow",
+  "name": [
+   "Base Blow Recovery"
+  ],
+  "desc": [
+   "You need a moment before another base blow."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "9 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_hand_help",
+  "name": [
+   "Hand to Help Recovery"
+  ],
+  "desc": [
+   "You need a moment before pushing again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_embed",
+  "name": [
+   "Embed Recovery"
+  ],
+  "desc": [
+   "You need a moment before embedding the spear again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "9 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_eye_rake",
+  "name": [
+   "Eye Rake Recovery"
+  ],
+  "desc": [
+   "You need a moment before raking at the eyes again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_stuck",
+  "name": [
+   "Spear embedded"
+  ],
+  "desc": [
+   "Your spear is embedded in a target: keep it at a distance, push it, take it down or let go."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_firm",
+  "name": [
+   "Embed: Firm"
+  ],
+  "desc": [
+   "Embed mode is firm: the spear holds the target in place and keeps it away."
+  ],
+  "rating": "neutral",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_mode_on",
+  "name": [
+   "Embed mode"
+  ],
+  "desc": [
+   "Your spear attacks try to embed in the target."
+  ],
+  "rating": "neutral",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_held",
+  "name": [
+   "Held by the spear"
+  ],
+  "desc": [
+   "The embedded spear holds it in place: it cannot advance."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds",
+  "base_mods": {
+   "speed_mod": [
+    -90
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_deep",
+  "name": [
+   "Spear too deep"
+  ],
+  "desc": [
+   "The spear went in deeper than you meant: pull it out, step back or let go."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_push_cnt",
+  "name": [
+   "Pushing"
+  ],
+  "desc": [
+   "Every push drives the spear a little deeper."
+  ],
+  "rating": "neutral",
+  "show_in_info": true,
+  "max_duration": "6 seconds",
+  "max_intensity": 10
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_rev_far",
+  "name": [
+   "Awkward Reach"
+  ],
+  "desc": [
+   "Reverse grip: the long thrust was awkward, you recover slower."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "2 seconds",
+  "base_mods": {
+   "speed_mod": [
+    -18
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_impaled",
+  "name": [
+   "Impaled"
+  ],
+  "desc": [
+   "A spear is stuck in this creature."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds",
+  "max_intensity": 40
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_i_head",
+  "name": [
+   "Impaled (head)"
+  ],
+  "desc": [
+   "A spear is stuck in its head."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_i_torso",
+  "name": [
+   "Impaled (torso)"
+  ],
+  "desc": [
+   "A spear is stuck in its torso."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_i_legs",
+  "name": [
+   "Impaled (legs)"
+  ],
+  "desc": [
+   "A spear is stuck in its legs."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_i_arms",
+  "name": [
+   "Impaled (arms)"
+  ],
+  "desc": [
+   "A spear is stuck in its arms."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_i_neck",
+  "name": [
+   "Impaled (neck)"
+  ],
+  "desc": [
+   "A spear is stuck in its neck."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds",
+  "flags": [
+   "MUTE"
+  ]
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_i_mouth",
+  "name": [
+   "Impaled (mouth)"
+  ],
+  "desc": [
+   "A spear is stuck in its mouth."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds",
+  "flags": [
+   "MUTE"
+  ]
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_leg_injury",
+  "name": [
+   "Maimed Leg"
+  ],
+  "desc": [
+   "A permanent leg wound: slower and less accurate."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "speed_mod": [
+    -45
+   ],
+   "dex_mod": [
+    -3
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_legs_gone",
+  "name": [
+   "Legs Ruined"
+  ],
+  "desc": [
+   "Both legs ruined: it can only drag itself and barely hits."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "speed_mod": [
+    -90
+   ],
+   "dex_mod": [
+    -6
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_leg_slow",
+  "name": [
+   "Pinned Leg"
+  ],
+  "desc": [
+   "A spear wound in the legs slows it for good."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "speed_mod": [
+    -30
+   ],
+   "dex_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_arm_1",
+  "name": [
+   "Maimed Arm"
+  ],
+  "desc": [
+   "A wounded arm: less accurate and weaker."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "dex_mod": [
+    -3
+   ],
+   "str_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_arm_2",
+  "name": [
+   "Maimed Arms"
+  ],
+  "desc": [
+   "Both arms wounded: hardly any accuracy or strength."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "dex_mod": [
+    -6
+   ],
+   "str_mod": [
+    -4
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_quad_slow",
+  "name": [
+   "Hurt Forelegs"
+  ],
+  "desc": [
+   "A spear wound in the forelegs halves its speed."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "speed_mod": [
+    -50
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_eye_1",
+  "name": [
+   "Eye Pierced"
+  ],
+  "desc": [
+   "One eye was pierced: much less accuracy."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "dex_mod": [
+    -4
+   ],
+   "per_mod": [
+    -4
+   ],
+   "speed_mod": [
+    -5
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sp_down_hold",
+  "name": [
+   "Held Down"
+  ],
+  "desc": [
+   "The spear keeps it on the ground."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_rake_eye_1",
+  "name": [
+   "Eye Raked"
+  ],
+  "desc": [
+   "One eye was ruined for good: worse attacks and depth perception."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ],
+   "per_mod": [
+    -3
+   ],
+   "speed_mod": [
+    -5
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_st_acc_3",
+  "name": [
+   "Off balance"
+  ],
+  "desc": [
+   "Its accuracy is reduced."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -3
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_st_acc_8",
+  "name": [
+   "Off balance"
+  ],
+  "desc": [
+   "Its accuracy is reduced."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -8
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_estocada_curta",
+  "name": [
+   "Quick Double Thrust Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Quick Double Thrust again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_uper_pomel",
+  "name": [
+   "Upper Diagonal Pommel Hit Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Upper Diagonal Pommel Hit again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_overhaul_pomel",
+  "name": [
+   "Overhaul Diagonal Pommel Hit Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Overhaul Diagonal Pommel Hit again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_base_shove",
+  "name": [
+   "Base Push Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Base Push again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_side_swing",
+  "name": [
+   "Side Swing Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Side Swing again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_swing",
+  "name": [
+   "Swing Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Swing again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_strong_side_swing",
+  "name": [
+   "Strong Side Swing Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Strong Side Swing again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_strong_side_pomel",
+  "name": [
+   "Strong Side Pommel Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Strong Side Pommel Strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_strong_down_swing",
+  "name": [
+   "Strong Down Diagonal Swing Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Strong Down Diagonal Swing again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_spin_strike",
+  "name": [
+   "Spin Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Spin Strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_combo_novato",
+  "name": [
+   "Novice Combo Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Novice Combo again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_combo",
+  "name": [
+   "Combo Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Combo again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_combo_tecnico",
+  "name": [
+   "Technical Combo Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Technical Combo again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_combo_i",
+  "name": [
+   "Combo I Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Combo I again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_st_acc_4",
+  "name": [
+   "Off balance"
+  ],
+  "desc": [
+   "Its accuracy is reduced."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -4
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_rush",
+  "name": [
+   "Rush Strikes Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Rush Strikes again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "9 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_swing360",
+  "name": [
+   "360 Swing Recovery"
+  ],
+  "desc": [
+   "You need a moment before using 360 Swing again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "9 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_arc",
+  "name": [
+   "Arc Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Arc Strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_monkey_kick",
+  "name": [
+   "Monkey Kick Recovery"
+  ],
+  "desc": [
+   "You need a moment before kicking again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_monkey_strike",
+  "name": [
+   "Monkey Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Monkey Strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_boost_kick",
+  "name": [
+   "Boost and Kick Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Boost and Kick again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_spin_punch",
+  "name": [
+   "Spin Strike + Punch Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Spin Strike + Punch again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_kick_360",
+  "name": [
+   "Kick + 360 Swing Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Kick + 360 Swing again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_boost_stomp",
+  "name": [
+   "Boost and Stomp Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Boost and Stomp again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_boost_jump",
+  "name": [
+   "Boost Jump and Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Boost Jump and Strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "15 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_atk_embed",
+  "name": [
+   "Embed Attack Recovery"
+  ],
+  "desc": [
+   "You need a moment before attacking again while embedding."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_spin_combo",
+  "name": [
+   "Spin Combos Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Spin Combos again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "9 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_spin_def",
+  "name": [
+   "Spinning Defence"
+  ],
+  "desc": [
+   "You spin your weapon: enemies that come close get hit."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_spin_def360",
+  "name": [
+   "Spinning 360 Defence"
+  ],
+  "desc": [
+   "You spin your weapon around you."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_spin_hit_cd",
+  "name": [
+   "Spin-hit"
+  ],
+  "desc": [
+   "It was just hit by a spinning weapon."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "2 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sp_staffreach",
+  "name": [
+   "Staff Reach Recovery"
+  ],
+  "desc": [
+   "You need a moment before another staff blow at 2 tiles."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_strangle_on",
+  "name": [
+   "Strangling"
+  ],
+  "desc": [
+   "You are strangling the creature you hold."
+  ],
+  "rating": "neutral",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_strangle_pause",
+  "name": [
+   "Striking while strangling"
+  ],
+  "desc": [
+   "The strangulation does not advance while you strike."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_strangled",
+  "name": [
+   "Strangled"
+  ],
+  "desc": [
+   "A brutal squeeze on its windpipe: weaker and clumsier as it advances."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "5 seconds",
+  "max_intensity": 60,
+  "base_mods": {
+   "speed_mod": [
+    -55
+   ],
+   "dex_mod": [
+    -8
+   ],
+   "str_mod": [
+    -4
+   ]
+  },
+  "flags": [
+   "MUTE"
+  ]
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_neck_snap_on",
+  "name": [
+   "Neck Snap ready"
+  ],
+  "desc": [
+   "Neck Snap is switched on."
+  ],
+  "rating": "neutral",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_neck_snap",
+  "name": [
+   "Neck Snap Recovery"
+  ],
+  "desc": [
+   "You need a moment before trying again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_neck_snapped",
+  "name": [
+   "Neck snapped"
+  ],
+  "desc": [
+   "Paralysed: it cannot move or attack."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "speed_mod": [
+    -100
+   ],
+   "dex_mod": [
+    -12
+   ],
+   "str_mod": [
+    -12
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_wrist_ready",
+  "name": [
+   "Wrist Spin ready"
+  ],
+  "desc": [
+   "Your next attack has more damage and critical chance."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_wrist_just",
+  "name": [
+   "Wrist Spin (setting up)"
+  ],
+  "desc": [
+   "The wrist spin was just done."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "2 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_sw_decapitation",
+  "name": [
+   "Decapitation Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Decapitation again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "9 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_sw_neck_cut",
+  "name": [
+   "Neck Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Neck Strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_sw_leg_temp",
+  "name": [
+   "Hurt Leg"
+  ],
+  "desc": [
+   "A temporary leg wound slows it."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "25 seconds",
+  "base_mods": {
+   "speed_mod": [
+    -35
+   ],
+   "dex_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_diag_flow",
+  "name": [
+   "Diagonal Flow"
+  ],
+  "desc": [
+   "Your diagonal attacks are a little better for 4 turns."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "5 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_st_sw_diag_flow",
+  "name": [
+   "Diagonal Flow Recovery"
+  ],
+  "desc": [
+   "You need a moment before using Diagonal Flow again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "15 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "mute",
+  "name": [
+   "Muted"
+  ],
+  "desc": [
+   "You cannot speak or shout."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "1 hours",
+  "flags": [
+   "MUTE"
+  ]
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_silenced",
+  "name": [
+   "Silenced"
+  ],
+  "desc": [
+   "Its throat is hurt: it cannot shout or communicate."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "30 seconds",
+  "flags": [
+   "MUTE"
+  ]
+ }
+]

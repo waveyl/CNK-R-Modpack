@@ -1,0 +1,294 @@
+[
+ {
+  "type": "effect_type",
+  "id": "perk_blanketed",
+  "name": [
+   "Covered"
+  ],
+  "desc": [
+   "A blanket covers it: it cannot see, hears worse, is slower and hits worse."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "8 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -3
+   ],
+   "speed_mod": [
+    -15
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_blanket",
+  "name": [
+   "Blanket Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_hammer_claw",
+  "name": [
+   "Hammer Claw Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_horizon",
+  "name": [
+   "Horizon Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_vertical",
+  "name": [
+   "Vertical Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "5 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_diag_up",
+  "name": [
+   "Diag Vert Upper Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_diag_down",
+  "name": [
+   "Diag Vert Down Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_hook",
+  "name": [
+   "Hook Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_hook_legs",
+  "name": [
+   "Hook to the Legs Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_legs",
+  "name": [
+   "Strike the Legs Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_arms",
+  "name": [
+   "Strike the Arms Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_long_trust",
+  "name": [
+   "Long Thrust Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_trust_half",
+  "name": [
+   "Hafted Thrust Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_lh_moulinet",
+  "name": [
+   "Moulinet"
+  ],
+  "desc": [
+   "Your next attack is faster, harder and more critical."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_lh_potent",
+  "name": [
+   "Empowered"
+  ],
+  "desc": [
+   "Your next attack is a little faster and harder."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_moulinet",
+  "name": [
+   "Moulinet Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "8 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_potent",
+  "name": [
+   "Empowerer Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_pomel",
+  "name": [
+   "Pommel Blow Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_pomel_back",
+  "name": [
+   "Return Pommel Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "5 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_lh_shove",
+  "name": [
+   "Armed Shove Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "4 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_lh_knight",
+  "name": [
+   "Knight Stance"
+  ],
+  "desc": [
+   "Normal stance focused on reach and control."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_lh_half",
+  "name": [
+   "Half Grip Stance"
+  ],
+  "desc": [
+   "Hands close together: strong at close range."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ }
+]

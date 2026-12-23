@@ -1,0 +1,35 @@
+[
+  {
+    "id": "sp_origin_block_hit",
+    "type": "SPELL",
+    "name": {
+      "str": "Origin Block Trigger"
+    },
+    "description": {
+      "str": "Origin block trigger",
+      "//~": "NO_I18N"
+    },
+    "valid_targets": [
+      "self"
+    ],
+    "flags": [
+      "SILENT",
+      "NO_EXPLOSION_SFX"
+    ],
+    "shape": "blast",
+    "min_range": 1,
+    "max_range": 1,
+    "message": "",
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_PERK_ORIGIN_BLOCK_TRIGGER"
+  },
+  {
+    "type": "activity_type",
+    "id": "ACT_MA_STRETCHING",
+    "verb": "stretching",
+    "activity_level": "LIGHT_EXERCISE",
+    "based_on": "time",
+    "completion_eoc": "EOC_MA_STRETCH_END",
+    "can_resume": false
+  }
+]

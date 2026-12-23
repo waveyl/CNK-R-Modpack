@@ -1,0 +1,12 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GUARD_ELBOW_CD",
+    "effect": [
+      {
+        "u_add_effect": "perk_guard_elbow_cd",
+        "duration": "3 seconds"
+      }
+    ]
+  }
+]

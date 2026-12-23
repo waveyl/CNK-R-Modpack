@@ -1,0 +1,1086 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GSTRIKE_GROUND_AND_POUND",
+    "effect": [
+      {
+        "if": {
+          "not": {
+            "or": [
+              {
+                "u_has_effect": "perk_ground_fight"
+              },
+              {
+                "and": [
+                  {
+                    "u_has_effect": "downed"
+                  },
+                  {
+                    "u_has_effect": "perk_holding"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "then": [
+          {
+            "u_message": "You need to be on the ground, holding someone."
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "math": [
+                "u_val('stamina') < 250"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "You are too winded to strike."
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "grab_gs_hit_g = 0"
+                ]
+              },
+              {
+                "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+              },
+              {
+                "math": [
+                  "grab_gs_dmg_g = (3 + u_skill('unarmed') * 0.8 + u_val('strength') * 0.6 * 0.35) * 0.95 * 0.6 * grab_eff_g / 100"
+                ]
+              },
+              {
+                "math": [
+                  "grab_gs_stun_g = 0"
+                ]
+              },
+              {
+                "math": [
+                  "grab_gs_ko_g = 0"
+                ]
+              },
+              {
+                "math": [
+                  "grab_gs_arp_g = 2"
+                ]
+              },
+              {
+                "run_eocs": "EOC_PERK_PROBE_MON"
+              },
+              {
+                "u_run_monster_eocs": [
+                  {
+                    "id": "_gs_mon_ground_and_pound",
+                    "condition": {
+                      "u_has_effect": "perk_grabbed"
+                    },
+                    "effect": [
+                      {
+                        "math": [
+                          "grab_gs_hit_g = 1"
+                        ]
+                      },
+                      {
+                        "u_deal_damage": "bash",
+                        "amount": {
+                          "math": [
+                            "grab_gs_dmg_g"
+                          ]
+                        },
+                        "arpen": 2
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "rand(100) < grab_gs_stun_g"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "u_add_effect": "stunned",
+                            "duration": "2 seconds"
+                          }
+                        ]
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "rand(100) < grab_gs_ko_g"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "u_add_effect": "stunned",
+                            "duration": "20 seconds"
+                          },
+                          {
+                            "u_add_effect": "downed",
+                            "duration": "20 seconds"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "monster_range": 1
+              },
+              {
+                "if": {
+                  "math": [
+                    "probe_mon_g == 0"
+                  ]
+                },
+                "then": [
+                  {
+                    "if": {
+                      "and": [
+                        {
+                          "math": [
+                            "npct_is_npc_g == 1"
+                          ]
+                        },
+                        {
+                          "u_has_effect": "perk_holding"
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "run_eocs": "EOC_NPCT_RUN_GSTRIKE",
+                        "false_eocs": "EOC_NPCT_NOOP",
+                        "beta_talker": {
+                          "global_val": "npct_id"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_gs_hit_g == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_val('stamina') -= 150"
+                    ]
+                  },
+                  {
+                    "u_message": "You pound it from the ground.",
+                    "type": "good"
+                  }
+                ],
+                "else": [
+                  {
+                    "u_message": "You are not holding anyone."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GSTRIKE_BACK_HAND_STRIKES",
+    "effect": [
+      {
+        "if": {
+          "not": {
+            "or": [
+              {
+                "u_has_effect": "perk_ground_fight"
+              },
+              {
+                "and": [
+                  {
+                    "u_has_effect": "downed"
+                  },
+                  {
+                    "u_has_effect": "perk_holding"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "then": [
+          {
+            "u_message": "You need to be on the ground, holding someone."
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "math": [
+                "u_val('stamina') < 190"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "You are too winded to strike."
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "grab_gs_hit_g = 0"
+                ]
+              },
+              {
+                "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+              },
+              {
+                "math": [
+                  "grab_gs_dmg_g = (3 + u_skill('unarmed') * 0.8 + u_val('strength') * 0.7 * 0.35) * 1.0 * 0.6 * grab_eff_g / 100"
+                ]
+              },
+              {
+                "math": [
+                  "grab_gs_stun_g = 0"
+                ]
+              },
+              {
+                "math": [
+                  "grab_gs_ko_g = 0"
+                ]
+              },
+              {
+                "math": [
+                  "grab_gs_arp_g = 2"
+                ]
+              },
+              {
+                "run_eocs": "EOC_PERK_PROBE_MON"
+              },
+              {
+                "u_run_monster_eocs": [
+                  {
+                    "id": "_gs_mon_back_hand_strikes",
+                    "condition": {
+                      "u_has_effect": "perk_grabbed"
+                    },
+                    "effect": [
+                      {
+                        "math": [
+                          "grab_gs_hit_g = 1"
+                        ]
+                      },
+                      {
+                        "u_deal_damage": "bash",
+                        "amount": {
+                          "math": [
+                            "grab_gs_dmg_g"
+                          ]
+                        },
+                        "arpen": 2
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "rand(100) < grab_gs_stun_g"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "u_add_effect": "stunned",
+                            "duration": "2 seconds"
+                          }
+                        ]
+                      },
+                      {
+                        "if": {
+                          "math": [
+                            "rand(100) < grab_gs_ko_g"
+                          ]
+                        },
+                        "then": [
+                          {
+                            "u_add_effect": "stunned",
+                            "duration": "20 seconds"
+                          },
+                          {
+                            "u_add_effect": "downed",
+                            "duration": "20 seconds"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "monster_range": 1
+              },
+              {
+                "if": {
+                  "math": [
+                    "probe_mon_g == 0"
+                  ]
+                },
+                "then": [
+                  {
+                    "if": {
+                      "and": [
+                        {
+                          "math": [
+                            "npct_is_npc_g == 1"
+                          ]
+                        },
+                        {
+                          "u_has_effect": "perk_holding"
+                        }
+                      ]
+                    },
+                    "then": [
+                      {
+                        "run_eocs": "EOC_NPCT_RUN_GSTRIKE",
+                        "false_eocs": "EOC_NPCT_NOOP",
+                        "beta_talker": {
+                          "global_val": "npct_id"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": {
+                  "math": [
+                    "grab_gs_hit_g == 1"
+                  ]
+                },
+                "then": [
+                  {
+                    "math": [
+                      "u_val('stamina') -= 90"
+                    ]
+                  },
+                  {
+                    "u_message": "You backhand it from the ground.",
+                    "type": "good"
+                  }
+                ],
+                "else": [
+                  {
+                    "u_message": "You are not holding anyone."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GSTRIKE_ELBOW_VERTICAL",
+    "effect": [
+      {
+        "if": {
+          "not": {
+            "or": [
+              {
+                "u_has_effect": "perk_ground_fight"
+              },
+              {
+                "and": [
+                  {
+                    "u_has_effect": "downed"
+                  },
+                  {
+                    "u_has_effect": "perk_holding"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "then": [
+          {
+            "u_message": "You need to be on the ground, holding someone."
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "u_has_effect": "perk_cd_elbow_vertical"
+            },
+            "then": [
+              {
+                "u_message": "You are still recovering from the last one."
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "u_val('stamina') < 280"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "You are too winded to strike."
+                  }
+                ],
+                "else": [
+                  {
+                    "math": [
+                      "grab_gs_hit_g = 0"
+                    ]
+                  },
+                  {
+                    "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+                  },
+                  {
+                    "math": [
+                      "grab_gs_dmg_g = (3 + u_skill('unarmed') * 0.8 + u_val('strength') * 1.1 * 0.35) * 1.25 * 0.6 * grab_eff_g / 100"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_stun_g = 10"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_ko_g = 0"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_arp_g = 4"
+                    ]
+                  },
+                  {
+                    "run_eocs": "EOC_PERK_PROBE_MON"
+                  },
+                  {
+                    "u_run_monster_eocs": [
+                      {
+                        "id": "_gs_mon_elbow_vertical",
+                        "condition": {
+                          "u_has_effect": "perk_grabbed"
+                        },
+                        "effect": [
+                          {
+                            "math": [
+                              "grab_gs_hit_g = 1"
+                            ]
+                          },
+                          {
+                            "u_deal_damage": "bash",
+                            "amount": {
+                              "math": [
+                                "grab_gs_dmg_g"
+                              ]
+                            },
+                            "arpen": 4
+                          },
+                          {
+                            "if": {
+                              "math": [
+                                "rand(100) < grab_gs_stun_g"
+                              ]
+                            },
+                            "then": [
+                              {
+                                "u_add_effect": "stunned",
+                                "duration": "2 seconds"
+                              }
+                            ]
+                          },
+                          {
+                            "if": {
+                              "math": [
+                                "rand(100) < grab_gs_ko_g"
+                              ]
+                            },
+                            "then": [
+                              {
+                                "u_add_effect": "stunned",
+                                "duration": "20 seconds"
+                              },
+                              {
+                                "u_add_effect": "downed",
+                                "duration": "20 seconds"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "monster_range": 1
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "probe_mon_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "and": [
+                            {
+                              "math": [
+                                "npct_is_npc_g == 1"
+                              ]
+                            },
+                            {
+                              "u_has_effect": "perk_holding"
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "run_eocs": "EOC_NPCT_RUN_GSTRIKE",
+                            "false_eocs": "EOC_NPCT_NOOP",
+                            "beta_talker": {
+                              "global_val": "npct_id"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "grab_gs_hit_g == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "u_val('stamina') -= 180"
+                        ]
+                      },
+                      {
+                        "u_add_effect": "perk_cd_elbow_vertical",
+                        "duration": {
+                          "math": [
+                            "max(1, 1 - u_skill('unarmed') * 0.4)"
+                          ]
+                        }
+                      },
+                      {
+                        "u_message": "You drop an elbow down onto it.",
+                        "type": "good"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "u_message": "You are not holding anyone."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GSTRIKE_POUND_HOOKS",
+    "effect": [
+      {
+        "if": {
+          "not": {
+            "or": [
+              {
+                "u_has_effect": "perk_ground_fight"
+              },
+              {
+                "and": [
+                  {
+                    "u_has_effect": "downed"
+                  },
+                  {
+                    "u_has_effect": "perk_holding"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "then": [
+          {
+            "u_message": "You need to be on the ground, holding someone."
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "u_has_effect": "perk_cd_pound_hooks"
+            },
+            "then": [
+              {
+                "u_message": "You are still recovering from the last one."
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "u_val('stamina') < 300"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "You are too winded to strike."
+                  }
+                ],
+                "else": [
+                  {
+                    "math": [
+                      "grab_gs_hit_g = 0"
+                    ]
+                  },
+                  {
+                    "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+                  },
+                  {
+                    "math": [
+                      "grab_gs_dmg_g = (3 + u_skill('unarmed') * 0.8 + u_val('strength') * 1.05 * 0.35) * 1.2 * 0.6 * grab_eff_g / 100"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_stun_g = 18"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_ko_g = 0"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_arp_g = 3"
+                    ]
+                  },
+                  {
+                    "run_eocs": "EOC_PERK_PROBE_MON"
+                  },
+                  {
+                    "u_run_monster_eocs": [
+                      {
+                        "id": "_gs_mon_pound_hooks",
+                        "condition": {
+                          "u_has_effect": "perk_grabbed"
+                        },
+                        "effect": [
+                          {
+                            "math": [
+                              "grab_gs_hit_g = 1"
+                            ]
+                          },
+                          {
+                            "u_deal_damage": "bash",
+                            "amount": {
+                              "math": [
+                                "grab_gs_dmg_g"
+                              ]
+                            },
+                            "arpen": 3
+                          },
+                          {
+                            "if": {
+                              "math": [
+                                "rand(100) < grab_gs_stun_g"
+                              ]
+                            },
+                            "then": [
+                              {
+                                "u_add_effect": "stunned",
+                                "duration": "2 seconds"
+                              }
+                            ]
+                          },
+                          {
+                            "if": {
+                              "math": [
+                                "rand(100) < grab_gs_ko_g"
+                              ]
+                            },
+                            "then": [
+                              {
+                                "u_add_effect": "stunned",
+                                "duration": "20 seconds"
+                              },
+                              {
+                                "u_add_effect": "downed",
+                                "duration": "20 seconds"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "monster_range": 1
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "probe_mon_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "and": [
+                            {
+                              "math": [
+                                "npct_is_npc_g == 1"
+                              ]
+                            },
+                            {
+                              "u_has_effect": "perk_holding"
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "run_eocs": "EOC_NPCT_RUN_GSTRIKE",
+                            "false_eocs": "EOC_NPCT_NOOP",
+                            "beta_talker": {
+                              "global_val": "npct_id"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "grab_gs_hit_g == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "u_val('stamina') -= 200"
+                        ]
+                      },
+                      {
+                        "u_add_effect": "perk_cd_pound_hooks",
+                        "duration": {
+                          "math": [
+                            "max(1, 1 - u_skill('unarmed') * 0.4)"
+                          ]
+                        }
+                      },
+                      {
+                        "u_message": "You throw a pounding hook into it.",
+                        "type": "good"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "u_message": "You are not holding anyone."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GSTRIKE_ELBOW_DIAGONAL",
+    "effect": [
+      {
+        "if": {
+          "not": {
+            "or": [
+              {
+                "u_has_effect": "perk_ground_fight"
+              },
+              {
+                "and": [
+                  {
+                    "u_has_effect": "downed"
+                  },
+                  {
+                    "u_has_effect": "perk_holding"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "then": [
+          {
+            "u_message": "You need to be on the ground, holding someone."
+          }
+        ],
+        "else": [
+          {
+            "if": {
+              "u_has_effect": "perk_cd_elbow_diagonal"
+            },
+            "then": [
+              {
+                "u_message": "You are still recovering from the last one."
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "u_val('stamina') < 360"
+                  ]
+                },
+                "then": [
+                  {
+                    "u_message": "You are too winded to strike."
+                  }
+                ],
+                "else": [
+                  {
+                    "math": [
+                      "grab_gs_hit_g = 0"
+                    ]
+                  },
+                  {
+                    "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+                  },
+                  {
+                    "math": [
+                      "grab_gs_dmg_g = (3 + u_skill('unarmed') * 0.8 + u_val('strength') * 1.35 * 0.35) * 1.4 * 0.6 * grab_eff_g / 100"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_stun_g = 70"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_ko_g = 2"
+                    ]
+                  },
+                  {
+                    "math": [
+                      "grab_gs_arp_g = 8"
+                    ]
+                  },
+                  {
+                    "run_eocs": "EOC_PERK_PROBE_MON"
+                  },
+                  {
+                    "u_run_monster_eocs": [
+                      {
+                        "id": "_gs_mon_elbow_diagonal",
+                        "condition": {
+                          "u_has_effect": "perk_grabbed"
+                        },
+                        "effect": [
+                          {
+                            "math": [
+                              "grab_gs_hit_g = 1"
+                            ]
+                          },
+                          {
+                            "u_deal_damage": "bash",
+                            "amount": {
+                              "math": [
+                                "grab_gs_dmg_g"
+                              ]
+                            },
+                            "arpen": 8
+                          },
+                          {
+                            "if": {
+                              "math": [
+                                "rand(100) < grab_gs_stun_g"
+                              ]
+                            },
+                            "then": [
+                              {
+                                "u_add_effect": "stunned",
+                                "duration": "2 seconds"
+                              }
+                            ]
+                          },
+                          {
+                            "if": {
+                              "math": [
+                                "rand(100) < grab_gs_ko_g"
+                              ]
+                            },
+                            "then": [
+                              {
+                                "u_add_effect": "stunned",
+                                "duration": "20 seconds"
+                              },
+                              {
+                                "u_add_effect": "downed",
+                                "duration": "20 seconds"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "monster_range": 1
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "probe_mon_g == 0"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "if": {
+                          "and": [
+                            {
+                              "math": [
+                                "npct_is_npc_g == 1"
+                              ]
+                            },
+                            {
+                              "u_has_effect": "perk_holding"
+                            }
+                          ]
+                        },
+                        "then": [
+                          {
+                            "run_eocs": "EOC_NPCT_RUN_GSTRIKE",
+                            "false_eocs": "EOC_NPCT_NOOP",
+                            "beta_talker": {
+                              "global_val": "npct_id"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "math": [
+                        "grab_gs_hit_g == 1"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "math": [
+                          "u_val('stamina') -= 260"
+                        ]
+                      },
+                      {
+                        "u_add_effect": "perk_cd_elbow_diagonal",
+                        "duration": {
+                          "math": [
+                            "max(1, 1 - u_skill('unarmed') * 0.4)"
+                          ]
+                        }
+                      },
+                      {
+                        "u_message": "You bring a diagonal elbow down into it.",
+                        "type": "good"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "u_message": "You are not holding anyone."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_GSTRIKE",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_gstrike_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_gstrike_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "grab_gs_hit_g = 1"
+        ]
+      },
+      {
+        "u_deal_damage": "bash",
+        "amount": {
+          "math": [
+            "grab_gs_dmg_g"
+          ]
+        },
+        "arpen": 4,
+        "bodypart": "torso"
+      },
+      {
+        "if": {
+          "math": [
+            "rand(100) < grab_gs_stun_g"
+          ]
+        },
+        "then": [
+          {
+            "u_add_effect": "stunned",
+            "duration": "2 seconds"
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "rand(100) < grab_gs_ko_g"
+          ]
+        },
+        "then": [
+          {
+            "u_add_effect": "stunned",
+            "duration": "20 seconds"
+          },
+          {
+            "u_add_effect": "downed",
+            "duration": "20 seconds"
+          }
+        ]
+      }
+    ]
+  }
+]

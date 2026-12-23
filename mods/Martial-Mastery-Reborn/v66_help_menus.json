@@ -1,0 +1,32 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_HELP_TRAINING",
+  "dynamic_line": "Mental Training: every minute you train gives 1 minute of progress, multiplied by a bonus.  30 minutes of progress give 1 perk point, and your progress is kept between sessions.\n\nWhat makes it faster:\n- Intelligence above 8: +4% for each point.  Fast Learner +20%, Smart +10%.\n- Good mood (morale above 50): +25%.\n- Combat experience: Melee and Unarmed skills give up to +10% each (2% per level up to level 4).  Cutting, bashing and piercing skills above 3 give +3% each, and Survival above 2 gives +2%.\n- Your kills: zombies up to +6% (it grows at 1, 3, 6, 20, 50 and 70 kills), animals up to +1.5%, humans up to +0.8%, and +2% once you have 100 kills in total.\n\nWhat makes it slower:\n- Short Memory -20%.  Very bad mood (morale below -50) -10%.  Low focus (below 40) -5%.\n\nTip: train when you are calm and in a good mood, and your kills and skills will keep making each session more valuable.",
+  "responses": [
+   {
+    "text": "Go back.",
+    "topic": "TALK_MA_PERK_MENU_HELP"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_HELP_USE",
+  "dynamic_line": "Using your perks\n\nMost perks are passive: they work by themselves while you move, fight or wait.  Techniques are chosen by the game during your attacks, and weapon techniques only work with the right kind of weapon (check \"Melee Weapons: By Weapon Type\").\n\nSome perks give you a new mutation you can activate from the mutation menu, for example Preparation (Clenched Jaw, Neck Crack, Protective Chin), Sword Stances and Hafted Stances, Shielding, Inverted Grip and the guard and spear embed modes.  These appear after you learn the matching perk.\n\nGrappling: use the grab mutation to hold someone, then open the grapple menu to throw, take down, submit, tie or wrap them in a blanket.  On the ground the submission menu also has Improvise.\n\nUnusual weapons (blankets, hammers, rocks, branches, backpacks, bar items, chairs, piercing tools) work when the item is in your hands, and the bonus ends when you put it away.",
+  "responses": [
+   {
+    "text": "Go back.",
+    "topic": "TALK_MA_PERK_MENU_HELP"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ }
+]

@@ -1,0 +1,160 @@
+[
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_guard_high",
+    "condition": {
+      "u_has_effect": "perk_guard_high"
+    },
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 0.12
+      },
+      {
+        "value": "BONUS_BLOCK",
+        "add": 1
+      }
+    ],
+    "incoming_damage_mod": [
+      {
+        "type": "bash",
+        "multiply": -0.05
+      },
+      {
+        "type": "cut",
+        "multiply": -0.05
+      },
+      {
+        "type": "stab",
+        "multiply": -0.05
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_guard_knee_arms",
+    "condition": {
+      "u_has_effect": "perk_guard_knee_arms"
+    },
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 0.12
+      },
+      {
+        "value": "BONUS_BLOCK",
+        "add": 1
+      }
+    ],
+    "incoming_damage_mod": [
+      {
+        "type": "bash",
+        "multiply": -0.01
+      },
+      {
+        "type": "cut",
+        "multiply": -0.01
+      },
+      {
+        "type": "stab",
+        "multiply": -0.01
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_guard_palm_distance",
+    "condition": {
+      "u_has_effect": "perk_guard_palm_distance"
+    },
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 0.1
+      },
+      {
+        "value": "DODGE_CHANCE",
+        "add": 8
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_guard_open_palms",
+    "condition": {
+      "u_has_effect": "perk_guard_open_palms"
+    },
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 0.18
+      },
+      {
+        "value": "DODGE_CHANCE",
+        "add": 5
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_guard_elbow",
+    "condition": {
+      "u_has_effect": "perk_guard_elbow"
+    },
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 0.1
+      },
+      {
+        "value": "BONUS_BLOCK",
+        "add": 1
+      }
+    ],
+    "incoming_damage_mod": [
+      {
+        "type": "bash",
+        "multiply": -0.03
+      },
+      {
+        "type": "cut",
+        "multiply": -0.03
+      },
+      {
+        "type": "stab",
+        "multiply": -0.03
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "melee_perk_ench_guard_split",
+    "condition": {
+      "u_has_effect": "perk_guard_split"
+    },
+    "values": [
+      {
+        "value": "FORCEFIELD",
+        "add": 0.15
+      },
+      {
+        "value": "DODGE_CHANCE",
+        "add": 3
+      }
+    ],
+    "incoming_damage_mod": [
+      {
+        "type": "bash",
+        "multiply": -0.04
+      },
+      {
+        "type": "cut",
+        "multiply": -0.04
+      },
+      {
+        "type": "stab",
+        "multiply": -0.04
+      }
+    ]
+  }
+]

@@ -1,0 +1,942 @@
+[
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_FRONTAL_JUMP_KICK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Frontal Jumping Kick"
+  },
+  "description": "A jump into a front kick with the same leg: about twice the damage of a front kick thanks to the inertia. Medium chance to stun for 1 to 2 turns, low to medium chance to knock down, and a chance to push the target back 1 to 2 tiles. Depends on dexterity, strength and agility; your size, weight and strength against the target's also count.",
+  "flags": "MELEE_PERK_FRONTAL_JUMP_KICK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_AXE_KICK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Axe Kick"
+  },
+  "description": "The leg goes up straight and comes down with everything, without bending. Low to medium damage (a bit more on a fallen target) and a medium to high chance to stun for 1 to 3 turns, medium chance to knock down. Height matters a lot: short targets are easy, tall ones are out of reach. Risk: if you are hit mid-kick you may fall. Cooldown of 2 turns.",
+  "flags": "MELEE_PERK_AXE_KICK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_TORQUED_AXE_KICK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Torqued Axe Kick"
+  },
+  "description": "An axe kick with a wind-up turn to one side and a snap to the other. A bit more damage and stamina than the axe kick, stun of 2 to 4 turns nearly guaranteed, minimal chance to knock out an NPC. Larger penalties if you are hit mid-kick. Cooldown of 3 turns.",
+  "flags": "MELEE_PERK_TORQUED_AXE_KICK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SPINED_AXE_KICK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Spined Axe Kick"
+  },
+  "description": "An axe kick with a full spin. More damage and stamina than the torqued axe kick, stun and knockdown much more reliable. Cooldown of 2 to 3 turns.",
+  "flags": "MELEE_PERK_SPINED_AXE_KICK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_JUMPED_AXE_KICK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Jumped Axe Kick"
+  },
+  "description": "An axe kick thrown from a jump, landing as the leg falls. More damage than the axe kick, better chances to stun and knock down, and a slightly bigger risk if you are hit mid-air. Cooldown of 2 to 4 turns.",
+  "flags": "MELEE_PERK_JUMPED_AXE_KICK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_JUMP_SPIN_AXE_KICK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Jump Spinning Axe Kick"
+  },
+  "description": "The masterpiece of the axe kicks: spin and jump in one. High damage, near guaranteed knockdown, guaranteed stun of 2 to 6 turns, and a high chance to throw the target to a side tile (extra impact damage if it hits something). A fall costs it 5 to 12 damage and may stun it again. Costs a lot of stamina. Cooldown of 3 to 5 turns.",
+  "flags": "MELEE_PERK_JUMP_SPIN_AXE_KICK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SLEDGE_FIST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Sledgehammer Punch"
+  },
+  "description": "Not a common technique: a closed fist brought down on the top of the head. Pure brute force, helped a little by agility. Medium to high damage; weaker targets suffer more high damage and crits. Chance to stun for 1 to 2 turns. Needs a very strong build.",
+  "flags": "MELEE_PERK_SLEDGE_FIST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_MECH_PUNCH",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Mechanical Punch"
+  },
+  "description": "A rare punch where the forearm whips around like a stone on a rope while the arm lines up so the forearm lands on the head. Medium to high damage; Torque and body intelligence make it deadlier. Needs above-average body intelligence to learn.",
+  "flags": "MELEE_PERK_MECH_PUNCH"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BACK_FIST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Back Fist"
+  },
+  "description": "A Chinese-style back-of-the-hand punch. Not very strong, but it sets up combos (your next blow is more accurate). Costs about as much stamina as a jab.",
+  "flags": "MELEE_PERK_BACK_FIST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SIDE_FIST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Side Fist"
+  },
+  "description": "Struck with the side of a closed fist, like a karate chop. Damage depends on your strength; small chance to stun. Costs a little more stamina than a jab.",
+  "flags": "MELEE_PERK_SIDE_FIST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SIDE_STRONG_FIST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Side Strong Fist"
+  },
+  "description": "A side fist with a turn to one side as you start and to the other as you land, to maximize force. Medium to high damage, medium chance to stun for 1 to 2 turns, low chance to knock down.",
+  "flags": "MELEE_PERK_SIDE_STRONG_FIST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_QUICK_TWIST_SLAP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Quick Twist Slap"
+  },
+  "description": "A very fast slap meant to twist the target's head the way it is looking. May do no damage at all and still apply its effects: medium to high chance to stun for 1 to 3 turns, small chance to make your next blow more accurate. Cheap, and good for combos.",
+  "flags": "MELEE_PERK_QUICK_TWIST_SLAP"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_QUICK_SLAP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Quick Slap"
+  },
+  "description": "A very fast slap to the face that barely costs stamina. Often does no damage at all (1 when it does) but can still stun for one turn.",
+  "flags": "MELEE_PERK_QUICK_SLAP"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_STRONG_SLAP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Strong Slap"
+  },
+  "description": "A hard slap to the face. Medium to high chance to stun for 1 to 3 turns, medium to high chance to knock the target down (1 to 8 fall damage), and a rare chance to knock out a survivor outright.",
+  "flags": "MELEE_PERK_STRONG_SLAP"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_FOOTWORK_3",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Footwork III"
+  },
+  "description": "You are much quicker on your feet: you almost do not need to defend, just step out of the way. Small dodge bonus and a little more critical chance on your blows.",
+  "flags": "MELEE_PERK_FOOTWORK_3"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BASE_SWITCHER",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Base Switcher"
+  },
+  "description": "Changing base while you move sometimes loads your next blow (inertia switch): bonus damage, critical chance and accuracy. Random, with a cooldown of 5 to 6 turns.",
+  "flags": "MELEE_PERK_BASE_SWITCHER"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BASE_SWITCH_ENJOYER",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Base Switch Enjoyer"
+  },
+  "description": "You switch base more often and more consistently: the inertia switch triggers more and the cooldown drops to 3 to 5 turns.",
+  "flags": "MELEE_PERK_BASE_SWITCH_ENJOYER"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_HIP_TWIST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hip Twist"
+  },
+  "description": "You are starting to use the hips to power your blows: +1 damage and +1% critical chance, applied randomly, with a cooldown of 3 to 6 turns.",
+  "flags": "MELEE_PERK_HIP_TWIST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_INERTIA_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hidden state"
+  },
+  "description": "Hidden state used by the mastery system.",
+  "flags": "MELEE_PERK_INERTIA_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_HIP_TWIST_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hidden state"
+  },
+  "description": "Hidden state used by the mastery system.",
+  "flags": "MELEE_PERK_HIP_TWIST_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_IMPROV_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hidden state"
+  },
+  "description": "Hidden state used by the mastery system.",
+  "flags": "MELEE_PERK_IMPROV_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_IMPROVISOR_1",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Improvisor I"
+  },
+  "description": "Items that are not common weapons, or not weapons at all (cups, rocks, branches, pencils, pens, firearms used as clubs, improvised weapons) get +1 to hit when you swing them, softening their usual penalty.",
+  "flags": "MELEE_PERK_IMPROVISOR_1"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_IMPROVISOR_2",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Improvisor II"
+  },
+  "description": "Those unusual items now do 1 more damage when swung.",
+  "flags": "MELEE_PERK_IMPROVISOR_2"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PALM_DEFLECT_1",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Palm Deflection I"
+  },
+  "description": "You do not block with the palm: you guide the enemy's blow away so it does not hit you. A micro bonus to defense and dodge, and a micro chance for the opponent to miss you.",
+  "flags": "MELEE_PERK_PALM_DEFLECT_1",
+  "enchantments": [
+   "melee_perk_ench_palm_deflect_1"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_BASIC",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Grab and Throw"
+  },
+  "description": "From the grapple menu (Throws): grab someone and throw it in a direction you choose, 2 tiles. It falls, takes damage (more if it hits something) and may be stunned. It does not work if you are holding only the legs. Strength, unarmed skill and the target's size decide if it works.",
+  "flags": "MELEE_PERK_THROW_BASIC"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_FACE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Face Shove"
+  },
+  "description": "From the grapple menu (Throws): hold the head and shove the face to send the target stumbling back, usually in one of the three directions behind it. Extra impact damage if it hits something.",
+  "flags": "MELEE_PERK_THROW_FACE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_FACE_PLUS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Face Shove+"
+  },
+  "description": "Face Shove improved: you can now send the target to the sides too, and the shove hurts more.",
+  "flags": "MELEE_PERK_THROW_FACE_PLUS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_CONSTANT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Constant Grip"
+  },
+  "description": "Your hold does not break when you throw or shove: if the target ends up still within reach (for example against a wall), you keep holding it.",
+  "flags": "MELEE_PERK_THROW_CONSTANT"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_SUPLEX",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Suplex"
+  },
+  "description": "From the grapple menu (Throws): with the torso controlled, hoist the target and slam it down behind you. Heavy damage and a likely stun; it hurts a lot more if you are behind it. You must be standing.",
+  "flags": "MELEE_PERK_THROW_SUPLEX"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_TOMOE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Tomoe Nage"
+  },
+  "description": "From the grapple menu (Throws): fall backwards and throw the target over you. Needs control of the arms or the torso. Little damage, cheap, and you both end up on the ground with you still holding it.",
+  "flags": "MELEE_PERK_THROW_TOMOE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_RELEASE_SUPLEX",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Release Suplex"
+  },
+  "description": "A suplex that lets go: the target is thrown 2 or 3 tiles in a direction you choose. Heavy damage, and much more if you were behind it, otherwise the damage is poor. Needs the torso controlled.",
+  "flags": "MELEE_PERK_THROW_RELEASE_SUPLEX"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_SMART_SMASH",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Smart Smash"
+  },
+  "description": "From the grapple menu (Throws): smash a held body part against a wall or tree you choose. Arms lose accuracy, the head takes bleeding and stuns, the torso takes strength-against-strength damage. Repeated smashes build up in stages. You keep your hold.",
+  "flags": "MELEE_PERK_THROW_SMART_SMASH"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROW_BRUTAL_BACK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Brutal Throw Back"
+  },
+  "description": "From the grapple menu (Throws): hold a leg, lift and drive the target headfirst into the ground. Massive damage, depends on strength. Needs the legs controlled.",
+  "flags": "MELEE_PERK_THROW_BRUTAL_BACK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SUB_ARM_BAR",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Arm Bar"
+  },
+  "description": "From the grapple menu (Submissions): on the ground, with an arm controlled, wrench it a little more each time until it breaks. Sets your control to 2 and immobilization to 1. If only you are on the ground you curl up around the arm and defend a bit better.",
+  "flags": "MELEE_PERK_SUB_ARM_BAR"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SUB_FLYING_ARM_BAR",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Flying Arm Bar"
+  },
+  "description": "From the grapple menu (Submissions): throw yourself to the ground with the target and start an arm bar at once, without needing the arm controlled first. You cannot stand while you keep it on.",
+  "flags": "MELEE_PERK_SUB_FLYING_ARM_BAR"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SUB_LEG_LOCK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Leg Lock"
+  },
+  "description": "From the grapple menu (Submissions): with a leg controlled, wrench it a little more each time until it breaks. It bleeds more when it breaks, and you get a larger defensive bonus against bites while it is on.",
+  "flags": "MELEE_PERK_SUB_LEG_LOCK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SUB_FLY_LEG_LOCK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Fly Leg Lock"
+  },
+  "description": "From the grapple menu (Submissions): throw yourself to the ground and start a leg lock at once, without needing the leg controlled first. You cannot stand while you keep it on.",
+  "flags": "MELEE_PERK_SUB_FLY_LEG_LOCK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BRUT_RIP_FLESH",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Rip Flesh Off"
+  },
+  "description": "From the grapple menu (Brutality): grab and tear off flesh: 1 to 4 flesh damage and growing bleeding. Holding the head makes a stun likely; against NPCs there is a medium to high chance of panic. Easier with brute strength, Brutality perks and the Strong Grip exercise.",
+  "flags": "MELEE_PERK_BRUT_RIP_FLESH"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BRUT_BITE_EYES",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Bite Eyes Off"
+  },
+  "description": "From the grapple menu (Brutality): bite the eyes of a held head. One hit takes 30% of its accuracy, a second blinds it for good. Choose which targets (zombies, ferals, NPCs) you will bite from the Bite Settings mutation menu; by default only NPCs.",
+  "flags": "MELEE_PERK_BRUT_BITE_EYES"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BRUT_BITE_FACE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Bite Face Off"
+  },
+  "description": "From the grapple menu (Brutality): bite chunks out of a held face. Moderate bleeding; a bite to the nose can take 65% of its sense of smell. Same target settings as Bite Eyes Off.",
+  "flags": "MELEE_PERK_BRUT_BITE_FACE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BRUT_THUMB_EYES",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Thumb Smash on Eyes"
+  },
+  "description": "From the grapple menu (Brutality): drive a thumb into an eye of a held head. 5 damage, the rest is bleeding, and blindness for good. Needs the head controlled; more control, better odds.",
+  "flags": "MELEE_PERK_BRUT_THUMB_EYES"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BRUT_SMASH_GROUND",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Smash on the Ground"
+  },
+  "description": "From the grapple menu (Brutality): turn Smash on the ground on, then pass turns: each turn you smash the part you are controlling (head, arms or torso) against the ground. Each smash on the same part is a higher stage with more damage and debuffs; stage 4 can break an arm or nearly end the fight. Hard ground (asphalt, concrete, stone) and rocks or debris under the target add damage. Not usable on legs.",
+  "flags": "MELEE_PERK_BRUT_SMASH_GROUND"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_STRONG_GRIP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Strong Grip"
+  },
+  "description": "Grip training. Practice it from the body practice area for a temporary boost to strength that makes your grip firmer (helps Rip Flesh Off). Over time the buff lasts longer and grows.",
+  "flags": "MELEE_PERK_STRONG_GRIP"
+ },
+ {
+  "type": "mutation",
+  "id": "perk_ma_bite_settings",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Bite Settings"
+  },
+  "description": "Choose which targets you will bite with Bite Eyes Off and Bite Face Off: zombies, ferals and NPCs (by default only NPCs).",
+  "active": true,
+  "activated_eocs": [
+   "EOC_V55_OPEN_BITE_MENU"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DIAGONAL_CHOP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Diagonal Chop"
+  },
+  "description": "A karate-style chop to the side of the neck. Not effective in most cases, but when it lands right it causes sharp pain: -25% accuracy on the target for 1 to 3 turns and a microscopic chance to break the neck and paralyze it for good. It can fail completely, half-fail, or land right. Against zombies it only stuns. Cooldown of 2 turns.",
+  "flags": "MELEE_PERK_DIAGONAL_CHOP"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_THROAT_STRIKE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Throat Strike"
+  },
+  "description": "A strike with the inside of the hand to the throat. Very effective on living targets and NPCs: stun of 3 to 12 turns and suffocation of 4 to 12 turns, little damage, microscopic chance of ruining the throat for good. Against zombies only a stun of 1 to 2 turns (they do not breathe). Sometimes a weak strike with much smaller effects. Helped by dexterity and perception.",
+  "flags": "MELEE_PERK_THROAT_STRIKE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_GRIPS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Reverse / Forward Grip"
+  },
+  "description": "Two knife grips, chosen in the Knife Grip mutation menu (or off). Reverse: more piercing blows, more damage and +5% critical chance. Forward: a minimal boost to defense and attack speed and a better chance to bleed, with -6% critical chance and some blows doing 1 less damage but bleeding more. Missing with a grip active costs you a turn of Recalibrating (more vulnerable).",
+  "flags": "MELEE_PERK_KNIFE_GRIPS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_SWITCH_STAB",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Switch and Stab"
+  },
+  "description": "If the knife is point up you switch the grip to strike and go back to the original grip; if it is point down you use the forward grip to strike and return. A quick, slightly stronger stab.",
+  "flags": "MELEE_PERK_KNIFE_SWITCH_STAB"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_DOWNED_STABS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Downed Stabs"
+  },
+  "description": "More accurate stabs against fallen targets, with more damage and bleeding at the cost of a bit more stamina. A small bonus if you are holding a fallen target.",
+  "flags": "MELEE_PERK_KNIFE_DOWNED_STABS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_DOWN_STAB",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Down Stab"
+  },
+  "description": "A stab from above to below. Reverse grip: more damage and more bleeding; forward grip: more damage than reverse and a little more bleeding than normal. Cooldown of 1 turn.",
+  "flags": "MELEE_PERK_KNIFE_DOWN_STAB"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_ENCRAVADA",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Embedded Strike"
+  },
+  "description": "Some strong stabs leave the knife stuck in the target. While it is stuck you can only twist it inside or pull it out (half damage and more bleeding; with the Twist Inside perk you twist once and then pull).",
+  "flags": "MELEE_PERK_KNIFE_ENCRAVADA"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_HOOK_STAB",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hook Stabs"
+  },
+  "description": "Hook-style stabs, but armed: very high damage and a lot of bleeding. Reverse grip: more damage and a bit less bleeding than forward; forward grip: much more bleeding and a bit more damage than vanilla.",
+  "flags": "MELEE_PERK_KNIFE_HOOK_STAB"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_STAB_RUSH_1",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Stab Rush"
+  },
+  "description": "A quick and brutal set of 3 stabs (4 is rare) in a single turn, less precise but with more damage. Each stab rolls its own accuracy.",
+  "flags": "MELEE_PERK_KNIFE_STAB_RUSH_1"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_STAB_RUSH_2",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Stab Rush II"
+  },
+  "description": "Always 4 stabs, and a little more precise.",
+  "flags": "MELEE_PERK_KNIFE_STAB_RUSH_2"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_STAB_RUSH_3",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Stab Rush III"
+  },
+  "description": "4 to 6 stabs per rush, as precise as Stab Rush II.",
+  "flags": "MELEE_PERK_KNIFE_STAB_RUSH_3"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_GRABBED_RUSH",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Grabbed Rush"
+  },
+  "description": "From the grapple menu (Knife): while holding someone with a knife in hand, turn Stab rush on and pass turns: you rush constantly, like Ground and Pound. Not usable while you are on the ground.",
+  "flags": "MELEE_PERK_KNIFE_GRABBED_RUSH"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_MERCYLESS_END",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Mercyless End"
+  },
+  "description": "You can now grab a fallen target and rush it (you must not be down yourself). Against a fallen target the rush does double damage and double bleeding.",
+  "flags": "MELEE_PERK_KNIFE_MERCYLESS_END"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_DESPERATE_STABS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Desperate Stabs"
+  },
+  "description": "While holding someone and being on the ground yourself you can rush too, but very weakly: a bit less accuracy and much less damage and bleeding, since you are not used to stabbing in awkward positions.",
+  "flags": "MELEE_PERK_KNIFE_DESPERATE_STABS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_EXECUTION",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Execution Strike"
+  },
+  "description": "From the grapple menu (Knife): while holding a fallen target, a very strong attack to finish the fight. Because you lack experience it may not kill, but it does a lot of damage. Cooldown of 5 turns.",
+  "flags": "MELEE_PERK_KNIFE_EXECUTION"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_END_STRIKE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "End Strike"
+  },
+  "description": "A stab with all your strength straight into the skull. With or without a hold. Small chance to kill instantly, catastrophic damage and high bleeding. It does not pierce armor. Cooldown of 6 turns.",
+  "flags": "MELEE_PERK_KNIFE_END_STRIKE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_THROAT_CUT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Throat Cut"
+  },
+  "description": "A fast cut to the throat: heavy bleeding and suffocation. Human targets lose 40% accuracy on attacks and 50% on firearms. Cooldown of 1 turn.",
+  "flags": "MELEE_PERK_KNIFE_THROAT_CUT"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_NECK_STAB",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Neck Stab"
+  },
+  "description": "A strong stab to the neck: high damage and bleeding, a medium chance of permanent suffocation (hitting the throat) and a small chance of paralysis (hitting the spine). Cooldown of 3 turns.",
+  "flags": "MELEE_PERK_KNIFE_NECK_STAB"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNIFE_TACTICAL_STAB",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Tactical Stab"
+  },
+  "description": "While you are down (or on the ground fighting, holding or being attacked) stab the target's knee to make it fall. It may only be a weak stab that drops it for a moment, or a clean one that ruins the knee so it can never stand again (it can still crawl). May stun for 1 turn. Cooldown of 1 turn.",
+  "flags": "MELEE_PERK_KNIFE_TACTICAL_STAB"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_GRIP_REV_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hidden state"
+  },
+  "description": "Hidden state used by the mastery system.",
+  "flags": "MELEE_PERK_GRIP_REV_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_GRIP_FWD_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hidden state"
+  },
+  "description": "Hidden state used by the mastery system.",
+  "flags": "MELEE_PERK_GRIP_FWD_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_GARROTE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Garrote"
+  },
+  "description": "From the grapple menu (Cords): choke a held target with a cord, nylon line, barbed wire, steel wire or even clothing. It suffocates and the pressure on the neck hurts: cord 1 constant damage; nylon line 1-2 and bleeding; barbed wire 3-8 and severe bleeding; steel wire 2-5 and light bleeding; clothing often does no damage (1-2 at most) and may tear. Bonus when you are behind the target.",
+  "flags": "MELEE_PERK_GARROTE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_ROPE_TIE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "A Tie"
+  },
+  "description": "From the grapple menu (Cords): tie your cord, wire or clothing around the part you hold. The item leaves your inventory and keeps choking and hurting the monster until it dies (the item comes back where it dies if you kill it). Zombies cannot be choked: cords and clothing blind them instead. The tie can fail.",
+  "flags": "MELEE_PERK_ROPE_TIE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_RESTRAINMENT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Restrainment"
+  },
+  "description": "From the grapple menu (Cords): immobilize a target for good without holding it. A long rope binds it completely; a short rope binds one part you choose: legs (it cannot move), arms (it cannot use them), head (it cannot bite). With legs and arms tied it loses half its accuracy on bites.",
+  "flags": "MELEE_PERK_RESTRAINMENT"
+ },
+ {
+  "type": "mutation",
+  "id": "perk_ma_knife_grip",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Knife Grip"
+  },
+  "description": "Choose your knife grip: reverse, forward or none.",
+  "active": true,
+  "activated_eocs": [
+   "EOC_V57_OPEN_GRIP_MENU"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_BASIC_DODGE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Basic Dodge"
+  },
+  "description": "You do not know much about dodging yet, but you are trying. A micro bonus to dodge.",
+  "flags": "MELEE_PERK_DEF_BASIC_DODGE",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_basic_dodge"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_BACK_DODGE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Torso Back Dodge"
+  },
+  "description": "Dodge by leaning the torso back. A small bonus to dodge.",
+  "flags": "MELEE_PERK_DEF_BACK_DODGE",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_back_dodge"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_SIDE_DODGE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Side Dodge with Torso"
+  },
+  "description": "Dodge by leaning the torso to the sides. A micro bonus to dodge.",
+  "flags": "MELEE_PERK_DEF_SIDE_DODGE",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_side_dodge"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_DUCK_DODGE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Duck Dodge"
+  },
+  "description": "Lean forward to avoid attacks. A micro bonus to dodge.",
+  "flags": "MELEE_PERK_DEF_DUCK_DODGE",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_duck_dodge"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_BACKSIDE_DODGE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Backward+Sides Dodge"
+  },
+  "description": "Back dodge mixed with the sides: much more fluid and dynamic. A small bonus to dodge.",
+  "flags": "MELEE_PERK_DEF_BACKSIDE_DODGE",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_backside_dodge"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_FRONTSIDE_DODGE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Forward+Sides Dodge"
+  },
+  "description": "Forward dodge mixed with the sides. A small bonus to dodge.",
+  "flags": "MELEE_PERK_DEF_FRONTSIDE_DODGE",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_frontside_dodge"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_HEAD_MOVEMENT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Head in Motion"
+  },
+  "description": "A good defense means never leaving the head still and exposed: you are always half ready to move it. A micro bonus to dodge and a micro chance to avoid a hit altogether (it is not head-only).",
+  "flags": "MELEE_PERK_DEF_HEAD_MOVEMENT",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_head_movement"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_FACE_TURN_1",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Face Turn I"
+  },
+  "description": "Turning the face away, very common with slippery boxers. A small chance to avoid a hit completely. Because you are still learning it, after each dodge you cannot attack for 1 turn (you can still dodge and defend).",
+  "flags": "MELEE_PERK_DEF_FACE_TURN_1",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_face_turn_1"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_UNBALANCING_DODGE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Unbalancing Dodge"
+  },
+  "description": "You get out of the way of big hits at the cost of some balance: a small chance to avoid a hit completely, and after a dodge your attacks are a little less accurate for 1 turn.",
+  "flags": "MELEE_PERK_DEF_UNBALANCING_DODGE",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_unbalancing_dodge"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_ABDOMEN",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Abdomen Defense"
+  },
+  "description": "You try to guard the belly. A micro bonus to defense.",
+  "flags": "MELEE_PERK_DEF_ABDOMEN",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_abdomen"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_DEF_TORSO",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Torso Defense"
+  },
+  "description": "You try to protect the ribs. A micro bonus to defense.",
+  "flags": "MELEE_PERK_DEF_TORSO",
+  "enchantments": [
+   "melee_perk_ench_melee_perk_def_torso"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_BASIC",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Counter Attack Basic"
+  },
+  "description": "A basic counter attack: you dodge and come back with a blow. It is what a beginner does, so it is not guaranteed, but it works. Cooldown of 2 turns.",
+  "flags": "MELEE_PERK_CTR_BASIC"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_BREAK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Basic Break Counter"
+  },
+  "description": "A counter where you try to break the opponent's arm while it is extended: one arm pushes the joint and the other holds the forearm. It may only hurt (damage and -15% accuracy on the target) or break the limb (-35% accuracy and 10% weaker with the arms); two good breaks leave both arms broken and unusable. Works after a dodge or a block. Cooldown of 4 turns.",
+  "flags": "MELEE_PERK_CTR_BREAK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_PALM",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Palm Deflection Counter"
+  },
+  "description": "Deflect the opponent's attack with the palm and strike right after, with a blow you know. Basic version. Cooldown of 3 turns.",
+  "flags": "MELEE_PERK_CTR_PALM"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_DODGE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Dodge and Counter"
+  },
+  "description": "You dodge and come back with another attack; a chance of more damage from the body's inertia and the quick reposition. Cooldown of 4 turns.",
+  "flags": "MELEE_PERK_CTR_DODGE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_SIDE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Side Dodge Counter"
+  },
+  "description": "You dodge with the torso to the sides and counter. Slightly raises your dodge chance and the counter. Cooldown of 3 turns.",
+  "flags": "MELEE_PERK_CTR_SIDE",
+  "enchantments": [
+   "melee_perk_ench_ctr_side"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_DUCK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Duck Counter"
+  },
+  "description": "You lean forward to avoid certain blows; uppercuts get a little more damage and a chance of KO and critical with this counter. Cooldown of 3 turns.",
+  "flags": "MELEE_PERK_CTR_DUCK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_BACK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Withdrawing Counter"
+  },
+  "description": "Instead of leaning forward you lean back: easier than the others, since even an inexperienced person can save themselves like this. A slightly better chance to trigger. Cooldown of 2 turns.",
+  "flags": "MELEE_PERK_CTR_BACK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_BACKSIDES",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Back and Sides Counter"
+  },
+  "description": "Back lean mixed with the sides for a more fluid dodge and counter. Minimal chance, since it is basic and new. A small critical bonus for kicks. Cooldown of 3 turns.",
+  "flags": "MELEE_PERK_CTR_BACKSIDES"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CTR_FRONTSIDES",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Front and Sides Counter"
+  },
+  "description": "Forward and side dodge in a fluid way. A small critical bonus for strikes. Cooldown of 3 turns.",
+  "flags": "MELEE_PERK_CTR_FRONTSIDES"
+ }
+]

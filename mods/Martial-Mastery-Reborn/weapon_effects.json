@@ -1,0 +1,212 @@
+[
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_power_strike",
+    "name": [
+      "Power Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using power strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_quick_strike",
+    "name": [
+      "Quick Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using quick strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_pommel_strike",
+    "name": [
+      "Pommel Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using pommel strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_pommel_grab_break",
+    "name": [
+      "Pommel Grab Break Recovery"
+    ],
+    "desc": [
+      "You need a moment before using pommel grab break again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_base_shove",
+    "name": [
+      "Base Shove Recovery"
+    ],
+    "desc": [
+      "You need a moment before using base shove again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_disarming_strike",
+    "name": [
+      "Disarming Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using disarming strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_deep_thrust",
+    "name": [
+      "Deep Thrust Recovery"
+    ],
+    "desc": [
+      "You need a moment before using deep thrust again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_twist_inside",
+    "name": [
+      "Twist Inside Recovery"
+    ],
+    "desc": [
+      "You need a moment before using twist inside again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_defensive_strike",
+    "name": [
+      "Defensive Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using defensive strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_leg_strike",
+    "name": [
+      "Leg Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using leg strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_head_strike",
+    "name": [
+      "Head Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using head strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_weak_point",
+    "name": [
+      "Weak Point Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using weak point strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_w_prepared_strike",
+    "name": [
+      "Prepared Strike Recovery"
+    ],
+    "desc": [
+      "You need a moment before using prepared strike again."
+    ],
+    "max_duration": "8 seconds",
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_w_miss_next",
+    "name": [
+      "Thrown Off"
+    ],
+    "desc": [
+      "Your attack was disrupted.  Your next attack will almost certainly miss."
+    ],
+    "rating": "bad",
+    "max_duration": "2 seconds",
+    "show_in_info": true,
+    "base_mods": {
+      "hit_mod": [
+        -100
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_w_wary_block",
+    "name": [
+      "Reads the Wind-up"
+    ],
+    "desc": [
+      "You can see the strike coming and are slightly better at blocking it."
+    ],
+    "rating": "good",
+    "max_duration": "3 seconds",
+    "show_in_info": true,
+    "enchantments": [
+      {
+        "values": [
+          {
+            "value": "FORCEFIELD",
+            "add": 0.05
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_V64_SW_STANCES",
+  "dynamic_line": "Two-handed sword stances.",
+  "responses": [
+   {
+    "text": "Duelist Stance.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SW_ST_DUELIST"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V64_SET_DUELIST"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Half Sword Stance.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SW_ST_HALF"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V64_SET_HALF"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Over Shoulder Stance.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SW_ST_OVER"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V64_SET_OVER"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "One Handed Stance.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SW_ST_ONE"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V64_SET_ONE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "One Handed Inverted Stance.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SW_ST_ONEINV"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V64_SET_ONEINV"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Drop the stance.",
+    "effect": [
+     {
+      "run_eocs": "EOC_V64_SW_STANCE_NONE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ }
+]

@@ -1,0 +1,244 @@
+[
+  {
+    "type": "technique",
+    "id": "tec_perk_guard_elbow_counter",
+    "name": "Guard Elbow Poke",
+    "messages": [
+      "You answer the block with a sharp elbow to %s",
+      "<npcname> answers the block with a sharp elbow to %s"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "block_counter": true,
+    "weighting": 100,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "or": [
+            {
+              "and": [
+                {
+                  "u_has_effect": "perk_guard_elbow"
+                },
+                {
+                  "x_in_y_chance": {
+                    "x": 15,
+                    "y": 100
+                  }
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "u_has_effect": "perk_guard_knee_arms"
+                },
+                {
+                  "x_in_y_chance": {
+                    "x": 10,
+                    "y": 100
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_elbow_cd"
+          }
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs the Elbow Guard (15%) or Knee and Arms Guard (10%).  * 3 turn cooldown.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.3
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.15
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.8
+      }
+    ],
+    "attack_vectors": [
+      "vector_elbow"
+    ],
+    "description": "A short elbow thrown the instant you block.",
+    "eocs": [
+      "EOC_PERK_GUARD_ELBOW_CD"
+    ]
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_guard_palm_counter_block",
+    "name": "Palm Counter",
+    "messages": [
+      "You answer the block with a palm strike to %s",
+      "<npcname> answers the block with a palm strike to %s"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "block_counter": true,
+    "weighting": 100,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "or": [
+            {
+              "and": [
+                {
+                  "u_has_effect": "perk_guard_palm_distance"
+                },
+                {
+                  "x_in_y_chance": {
+                    "x": 10,
+                    "y": 100
+                  }
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "u_has_effect": "perk_guard_open_palms"
+                },
+                {
+                  "x_in_y_chance": {
+                    "x": 12,
+                    "y": 100
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs the Distance Palm Guard (10%) or Open Palms Guard (12%).",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.25
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.8
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "description": "A quick palm strike thrown right after a block."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_guard_palm_counter_dodge",
+    "name": "Palm Counter (Dodge)",
+    "messages": [
+      "You answer the dodge with a palm strike to %s",
+      "<npcname> answers the dodge with a palm strike to %s"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "dodge_counter": true,
+    "weighting": 100,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "or": [
+            {
+              "and": [
+                {
+                  "u_has_effect": "perk_guard_palm_distance"
+                },
+                {
+                  "x_in_y_chance": {
+                    "x": 10,
+                    "y": 100
+                  }
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "u_has_effect": "perk_guard_open_palms"
+                },
+                {
+                  "x_in_y_chance": {
+                    "x": 12,
+                    "y": 100
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Needs the Distance Palm Guard (10%) or Open Palms Guard (12%).",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.25
+      },
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "dex",
+        "scale": 0.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.8
+      }
+    ],
+    "attack_vectors": [
+      "vector_punch"
+    ],
+    "description": "A quick palm strike thrown right after a dodge."
+  }
+]

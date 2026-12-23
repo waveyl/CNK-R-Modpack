@@ -1,0 +1,932 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_SPEAR_GRIP",
+  "dynamic_line": "Choose your spear base.",
+  "responses": [
+   {
+    "text": "Pike man base.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SPG_REV_ACTIVE"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SPG_PIKE_ACTIVE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Reverse pike base.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SPG_PIKE_ACTIVE"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SPG_REV_ACTIVE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "No special base.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SPG_PIKE_ACTIVE"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SPG_REV_ACTIVE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_SPEAR_EMBED_MODE",
+  "dynamic_line": "Embed mode.  Choose how you embed.",
+  "responses": [
+   {
+    "text": "Embed OFF (normal spear fighting).",
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_SET_OFF"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Embed ON, relaxed: target may come close, less stamina.",
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_SET_RELAXED"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Embed ON, firm: target held in place and away, more stamina.",
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_SET_FIRM"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Push it back with the spear (it may go in deeper).",
+    "condition": {
+     "u_has_effect": "perk_sp_stuck"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_PUSH"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Push it back with your free hand.",
+    "condition": {
+     "and": [
+      {
+       "u_has_effect": "perk_sp_stuck"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SP_HAND_HELP"
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_HAND"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Force it down (target 1 tile away).",
+    "condition": {
+     "and": [
+      {
+       "u_has_effect": "perk_sp_stuck"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SP_EMBED_DROP"
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_DROP"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Embedded finisher (target on the ground).",
+    "condition": {
+     "and": [
+      {
+       "u_has_effect": "perk_sp_stuck"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_SP_FINISHER_EMBED"
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_FINISH"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Pull the spear out.",
+    "condition": {
+     "u_has_effect": "perk_sp_stuck"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_PULL"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Let go of your hold.",
+    "condition": {
+     "u_has_effect": "perk_sp_stuck"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_LET_GO"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_SPEAR_TARGET",
+  "dynamic_line": "Choose where to embed the spear.",
+  "responses": [
+   {
+    "text": "Head.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_TORSO"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_LEGS"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_ARMS"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_NECK"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SP_TARGET_HEAD"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Torso.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_HEAD"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_LEGS"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_ARMS"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_NECK"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SP_TARGET_TORSO"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Legs.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_HEAD"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_TORSO"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_ARMS"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_NECK"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SP_TARGET_LEGS"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Arms.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_HEAD"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_TORSO"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_LEGS"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_NECK"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SP_TARGET_ARMS"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Neck.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_HEAD"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_TORSO"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_LEGS"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SP_TARGET_ARMS"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SP_TARGET_NECK"
+     }
+    ],
+    "topic": "TALK_DONE",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SP_TACTICAL_EMBED"
+    }
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_GRAPPLE_SPEAR",
+  "dynamic_line": "Embedded spear.  What do you do?",
+  "responses": [
+   {
+    "text": "Mode: relaxed (target may come close, cheaper).",
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_SET_RELAXED"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Mode: firm (target held in place and away, costs more).",
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_SET_FIRM"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Push it back with the spear (it may go in deeper).",
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_PUSH"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Push it back with your free hand.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SP_HAND_HELP"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_HAND"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Force it down (target 1 tile away).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SP_EMBED_DROP"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_DROP"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Embedded finisher (target on the ground).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SP_FINISHER_EMBED"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_FINISH"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Pull the spear out.",
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_PULL"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Let go of your hold.",
+    "effect": [
+     {
+      "run_eocs": "EOC_V59_DO_LET_GO"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Back.",
+    "topic": "TALK_MA_GRAPPLE_MENU"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_STAFF_BASE",
+  "dynamic_line": "Choose your staff base.",
+  "responses": [
+   {
+    "text": "Total base.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEH"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEHI"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_LONG"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_MONKEY"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STG_TOTAL"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "One handed base.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STG_TOTAL"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEHI"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_LONG"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_MONKEY"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STG_ONEH"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "One H inverted base.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STG_TOTAL"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEH"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_LONG"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_MONKEY"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STG_ONEHI"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Long base.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STG_TOTAL"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEH"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEHI"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_MONKEY"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STG_LONG"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Monkey base.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STG_TOTAL"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEH"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEHI"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_LONG"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STG_MONKEY"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "No special base.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STG_TOTAL"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEH"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_ONEHI"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_LONG"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STG_MONKEY"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_SPIN_DEF",
+  "dynamic_line": "Spinning defence.",
+  "responses": [
+   {
+    "text": "Spinning Defence ON (one enemy that gets close).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SPIN_DEF"
+    },
+    "effect": [
+     {
+      "u_lose_effect": "perk_spin_def360"
+     },
+     {
+      "u_add_effect": "perk_spin_def",
+      "duration": "PERMANENT"
+     },
+     {
+      "u_message": "You start spinning your weapon.",
+      "type": "good"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Spinning 360 Defence ON (all around you).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SPIN_DEF360"
+    },
+    "effect": [
+     {
+      "u_lose_effect": "perk_spin_def"
+     },
+     {
+      "u_add_effect": "perk_spin_def360",
+      "duration": "PERMANENT"
+     },
+     {
+      "u_message": "You spin your weapon all around you.",
+      "type": "good"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Defence OFF.",
+    "effect": [
+     {
+      "u_lose_effect": "perk_spin_def"
+     },
+     {
+      "u_lose_effect": "perk_spin_def360"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_GRAPPLE_NECK",
+  "dynamic_line": "Strangulation and Neck Snap.",
+  "responses": [
+   {
+    "text": "Start strangulation.",
+    "condition": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_SUB_STRANGLE"
+      },
+      {
+       "not": {
+        "u_has_effect": "perk_strangle_on"
+       }
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V61_STRANGLE_START"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Stop strangulation.",
+    "condition": {
+     "u_has_effect": "perk_strangle_on"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V61_STRANGLE_STOP"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Neck Snap: switch on/off.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_NECK_SNAP"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V61_SNAP_TOGGLE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Neck Snap: do it.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_NECK_SNAP"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V61_SNAP_DO"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Back.",
+    "topic": "TALK_MA_GRAPPLE_MENU"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_SWORD_GUARD",
+  "dynamic_line": "Choose your guard.",
+  "responses": [
+   {
+    "text": "Duelist guard.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SW_GUARD_DUEL"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_OFF"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_HALF"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SWG_DUEL"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Offensive guard.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SW_GUARD_OFF"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_DUEL"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_HALF"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SWG_OFF"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Half sword guard.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SW_GUARD_HALF"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_DUEL"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_OFF"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_SWG_HALF"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "No guard.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_DUEL"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_OFF"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_SWG_HALF"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_STRATEGY",
+  "dynamic_line": "Combat strategy.  Only one at a time.",
+  "responses": [
+   {
+    "text": "Defensive Style ON.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_STRAT_DEF"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_EVA_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_OFF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DIST_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_LES_ON"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STRAT_DEF_ON"
+     },
+     {
+      "u_message": "Defensive Style on.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Evasive Style ON.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_STRAT_EVA"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DEF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_OFF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DIST_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_LES_ON"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STRAT_EVA_ON"
+     },
+     {
+      "u_message": "Evasive Style on.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Offensive Style ON.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_STRAT_OFF"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DEF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_EVA_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DIST_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_LES_ON"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STRAT_OFF_ON"
+     },
+     {
+      "u_message": "Offensive Style on.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Distance Keeper Style ON.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_STRAT_DIST"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DEF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_EVA_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_OFF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_LES_ON"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STRAT_DIST_ON"
+     },
+     {
+      "u_message": "Distance Keeper Style on.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Lesive Style ON.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_STRAT_LES"
+    },
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DEF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_EVA_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_OFF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DIST_ON"
+     },
+     {
+      "u_add_trait": "MELEE_PERK_STRAT_LES_ON"
+     },
+     {
+      "u_message": "Lesive Style on.",
+      "type": "neutral"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "All styles OFF.",
+    "effect": [
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DEF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_EVA_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_OFF_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_DIST_ON"
+     },
+     {
+      "u_lose_trait": "MELEE_PERK_STRAT_LES_ON"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Cancel.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ }
+]

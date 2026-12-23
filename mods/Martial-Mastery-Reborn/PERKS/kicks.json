@@ -1,0 +1,92 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_LEG_KICK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Leg Kick"
+    },
+    "description": "A low kick into the legs.  Not a strong blow, but it eats away at your opponent's balance and can drop them if you are the sturdier of the two.",
+    "flags": "MELEE_PERK_LEG_KICK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_LEG_KICK_STRONG",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Strong Leg Kick"
+    },
+    "description": "A full-power kick into the legs.  It hurts far more than the light version, wrecks the target's footing and can cripple the limb outright.",
+    "flags": "MELEE_PERK_LEG_KICK_STRONG"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_KNEE_STOMP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Knee Smash"
+    },
+    "description": "A stomp straight down into the knee.  Serious damage to the leg and a high chance of ruining it for good.",
+    "flags": "MELEE_PERK_KNEE_STOMP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_FLYING_KNEE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Flying Knee"
+    },
+    "description": "A leaping knee into the skull.  Devastating, and it lands especially well on someone who just tried to grab you.",
+    "flags": "MELEE_PERK_FLYING_KNEE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SHIN_CLASH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Shin Clash"
+    },
+    "description": "Shin against shin.  It can break the other leg outright, but throwing it without real unarmed training will leave you limping too.",
+    "flags": "MELEE_PERK_SHIN_CLASH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_SHIN_HIP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Hip Shin Strike"
+    },
+    "description": "A shin driven into the hip.  Fast, hard to keep standing through, and it leaves you set up for the next strike.",
+    "flags": "MELEE_PERK_SHIN_HIP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HIGH_SHIN",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "High Shin Kick"
+    },
+    "description": "A shin swung into the head and neck.  High damage and it wrecks the target's balance completely.",
+    "flags": "MELEE_PERK_HIGH_SHIN"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_HIGH_KICK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "High Kick"
+    },
+    "description": "A kick to the head or upper body.  Strong, and it usually leaves the target reeling.",
+    "flags": "MELEE_PERK_HIGH_KICK"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_TEST_KICK",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Push Kick"
+    },
+    "description": "A plain push kick. It shoves the target back, usually one tile, at most two. Little chance to stun.",
+    "flags": "MELEE_PERK_TEST_KICK"
+  }
+]

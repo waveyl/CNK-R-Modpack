@@ -1,0 +1,115 @@
+[
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_HEADBUTT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Headbutt"
+  },
+  "description": "A headbutt: it stuns the enemy, but if the enemy is tougher than you, you get stunned and hurt too.  It depends a lot on toughness, and it works better for people who are not very smart.  2 turn cooldown.",
+  "flags": "MELEE_PERK_HEADBUTT"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_HEADBUTT_TACTICAL",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Tactical Headbutt"
+  },
+  "description": "A tactical headbutt: you hold the enemy briefly and quickly and step in with your head tilted forward.  Almost no risk of being stunned, a bit less damage and more bleeding (nose and sensitive parts), faster and a bit cheaper.  3 turn cooldown.",
+  "flags": "MELEE_PERK_HEADBUTT_TACTICAL"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_HEADBUTT_BRUTISH",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Brutish Headbutt"
+  },
+  "description": "A brutal headbutt, used while grabbing: very high damage and a much longer stun, with more damage against fallen enemies and more critical.  If the enemy is tougher than you, you take the damage and stun back.",
+  "flags": "MELEE_PERK_HEADBUTT_BRUTISH"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KO_1",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Knockout Artist"
+  },
+  "description": "Whether by luck, technique or knack, your blows have a little more chance to knock the enemy out.",
+  "flags": "MELEE_PERK_KO_1"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KO_2",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Knockout Artist +"
+  },
+  "description": "By experience or knack your knockout chance is average: neither hard nor easy for you.",
+  "flags": "MELEE_PERK_KO_2"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KO_3",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Master of KO"
+  },
+  "description": "Almost a Mike Tyson: maybe you were a pro, a very experienced ex-convict or just good at it.  You knock enemies out with ease.",
+  "flags": "MELEE_PERK_KO_3"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BODY_BLOW",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Body Blow"
+  },
+  "description": "A hook to the body: small chance to break ribs (with lasting penalties; undead suffer much less) and a minimal chance of a body KO on living creatures (it falls and cannot act for a few seconds up to 2 minutes, but stays conscious).  Same values as the hook, a little faster and a little cheaper.",
+  "flags": "MELEE_PERK_BODY_BLOW"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BODY_JAB",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Body Jab"
+  },
+  "description": "A jab to the torso: same values as a normal jab and a micro chance of a body KO.",
+  "flags": "MELEE_PERK_BODY_JAB"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BODY_LONG_PUNCH",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Body Long Punch"
+  },
+  "description": "A long punch to the torso: same values as the long punch and a minimal chance of a body KO.",
+  "flags": "MELEE_PERK_BODY_LONG_PUNCH"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_KNEE_STRIKES",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Knee Strikes"
+  },
+  "description": "Very powerful knee strikes that stun a little with the brutal impact.  The knee goes where you hold: holding the head the knee hits the head, holding the torso or the arms it hits the torso; you cannot knee while holding only the legs.  Use \"Knee strike\" in the grapple menu for one knee, or switch the mode on and you keep throwing knees while you hold; with Ground and Pound both are used, alternating.  A small damage bonus against fallen enemies and more stamina than Ground and Pound.",
+  "flags": "MELEE_PERK_KNEE_STRIKES"
+ },
+ {
+  "type": "mutation",
+  "id": "perk_ma_bisect",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Perk Test"
+  },
+  "description": "Switch groups of your background perks off and on to find which one crashes the game.",
+  "active": true,
+  "activated_eocs": [
+   "EOC_V66_OPEN_BISECT"
+  ]
+ }
+]

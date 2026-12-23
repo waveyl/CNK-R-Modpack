@@ -1,0 +1,87 @@
+[
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PREP_JAW",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Clenched Jaw"
+  },
+  "description": "You clench your jaw hard so your mouth cannot open during a blow, like the vanilla street fighter's brace.  Face and jaw hits are less severe and you are a bit harder to stun.  Turn it on in the Preparation mutation menu.",
+  "flags": "MELEE_PERK_PREP_JAW"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PREP_JAW_ON",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Clenched Jaw (on)"
+  },
+  "description": "Hidden state of the preparation.",
+  "flags": "MELEE_PERK_PREP_JAW_ON",
+  "player_display": false,
+  "enchantments": [
+   "melee_perk_ench_prep_jaw"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PREP_NECK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Neck Crack"
+  },
+  "description": "You turn your neck quickly to the right and to the left, stretching and cracking it.  It wakes the area up: a micro bonus to dodge, with a minimal extra chance of dodging blows aimed at the head.  Turn it on in the Preparation mutation menu.",
+  "flags": "MELEE_PERK_PREP_NECK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PREP_NECK_ON",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Neck Crack (on)"
+  },
+  "description": "Hidden state of the preparation.",
+  "flags": "MELEE_PERK_PREP_NECK_ON",
+  "player_display": false,
+  "enchantments": [
+   "melee_perk_ench_prep_neck"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PREP_CHIN",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Protective Chin"
+  },
+  "description": "In this posture your chin covers your neck: damage that would reach the neck is taken by the chin instead.  Turn it on in the Preparation mutation menu.",
+  "flags": "MELEE_PERK_PREP_CHIN"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PREP_CHIN_ON",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Protective Chin (on)"
+  },
+  "description": "Hidden state of the preparation.",
+  "flags": "MELEE_PERK_PREP_CHIN_ON",
+  "player_display": false,
+  "enchantments": [
+   "melee_perk_ench_prep_chin"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "perk_ma_prep",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Preparation"
+  },
+  "description": "Turn your fight preparations (Clenched Jaw, Neck Crack, Protective Chin) on or off.",
+  "active": true,
+  "activated_eocs": [
+   "EOC_V63_OPEN_PREP_MENU"
+  ]
+ }
+]

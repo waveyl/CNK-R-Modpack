@@ -1,0 +1,1405 @@
+[
+ {
+  "type": "technique",
+  "id": "tec_perk_headbutt",
+  "name": "Headbutt",
+  "messages": [
+   "You use Headbutt on %s",
+   "<npcname> uses Headbutt on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HEADBUTT"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 180"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_headbutt"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "math": [
+      "u_val('intelligence') > 8"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 2 turn cooldown.  * Recoil if the enemy is tougher than you.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 65,
+    "duration": 3,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V66_HEADBUTT"
+  ],
+  "description": "A headbutt that stuns the enemy."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_headbutt_tac",
+  "name": "Tactical Headbutt",
+  "messages": [
+   "You use Tactical Headbutt on %s",
+   "<npcname> uses Tactical Headbutt on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HEADBUTT_TACTICAL"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 13,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 140"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_headbutt_tac"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "math": [
+      "u_val('intelligence') > 8"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 3 turn cooldown.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.7
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.75
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V66_HEADBUTT_TAC"
+  ],
+  "description": "A quick headbutt to sensitive spots like the nose: less damage, more bleeding, almost no recoil."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_headbutt_brut",
+  "name": "Brutish Headbutt",
+  "messages": [
+   "You use Brutish Headbutt on %s",
+   "<npcname> uses Brutish Headbutt on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HEADBUTT_BRUTISH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 160,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_headbutt_brut"
+     }
+    },
+    {
+     "u_has_effect": "perk_holding"
+    },
+    {
+     "math": [
+      "u_val('intelligence') > 8"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Only while grabbing.  * 3 turn cooldown.  * Recoil if the enemy is tougher than you.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.0
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.8
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V66_HEADBUTT_BRUT"
+  ],
+  "description": "A brutal headbutt while you hold the enemy."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_headbutt_brut_down",
+  "name": "Brutish Headbutt (fallen)",
+  "messages": [
+   "You use Brutish Headbutt (fallen) on %s",
+   "<npcname> uses Brutish Headbutt (fallen) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HEADBUTT_BRUTISH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 170,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_headbutt_brut"
+     }
+    },
+    {
+     "u_has_effect": "perk_holding"
+    },
+    {
+     "math": [
+      "u_val('intelligence') > 8"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    }
+   ]
+  },
+  "condition_desc": "* Only while grabbing a fallen enemy.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.0
+   },
+   {
+    "stat": "hit",
+    "scale": 1.0
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 2.2
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 6,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V66_HEADBUTT_BRUT"
+  ],
+  "description": "A brutal headbutt on a fallen enemy: more damage and critical."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_headbutt_dumb",
+  "name": "Headbutt",
+  "messages": [
+   "You use Headbutt on %s",
+   "<npcname> uses Headbutt on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HEADBUTT"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 28,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 180"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_headbutt"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "math": [
+      "u_val('intelligence') <= 8"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 2 turn cooldown.  * Recoil if the enemy is tougher than you.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.3
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 65,
+    "duration": 3,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V66_HEADBUTT"
+  ],
+  "description": "A headbutt that stuns the enemy. (A thick skull helps.)"
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_headbutt_tac_dumb",
+  "name": "Tactical Headbutt",
+  "messages": [
+   "You use Tactical Headbutt on %s",
+   "<npcname> uses Tactical Headbutt on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HEADBUTT_TACTICAL"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 26,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 140"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_headbutt_tac"
+     }
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "math": [
+      "u_val('intelligence') <= 8"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* 3 turn cooldown.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.3
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9099999999999999
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.75
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 20,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V66_HEADBUTT_TAC"
+  ],
+  "description": "A quick headbutt to sensitive spots like the nose: less damage, more bleeding, almost no recoil."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_headbutt_brut_dumb",
+  "name": "Brutish Headbutt",
+  "messages": [
+   "You use Brutish Headbutt on %s",
+   "<npcname> uses Brutish Headbutt on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HEADBUTT_BRUTISH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 320,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_headbutt_brut"
+     }
+    },
+    {
+     "u_has_effect": "perk_holding"
+    },
+    {
+     "math": [
+      "u_val('intelligence') <= 8"
+     ]
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Only while grabbing.  * 3 turn cooldown.  * Recoil if the enemy is tougher than you.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.0
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 2.3400000000000003
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V66_HEADBUTT_BRUT"
+  ],
+  "description": "A brutal headbutt while you hold the enemy."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_headbutt_brut_down_dumb",
+  "name": "Brutish Headbutt (fallen)",
+  "messages": [
+   "You use Brutish Headbutt (fallen) on %s",
+   "<npcname> uses Brutish Headbutt (fallen) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_HEADBUTT_BRUTISH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 340,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_headbutt_brut"
+     }
+    },
+    {
+     "u_has_effect": "perk_holding"
+    },
+    {
+     "math": [
+      "u_val('intelligence') <= 8"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    }
+   ]
+  },
+  "condition_desc": "* Only while grabbing a fallen enemy.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.0
+   },
+   {
+    "stat": "hit",
+    "scale": 1.0
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 2.8600000000000003
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 100,
+    "duration": 6,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V66_HEADBUTT_BRUT"
+  ],
+  "description": "A brutal headbutt on a fallen enemy: more damage and critical."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_body_blow_living",
+  "name": "Body Blow",
+  "messages": [
+   "You strike the body with Body Blow on %s",
+   "<npcname> strikes the body with Body Blow on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BODY_BLOW"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 30,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_hook"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 350"
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "or": [
+       {
+        "npc_has_species": "ZOMBIE"
+       },
+       {
+        "npc_has_species": "ROBOT"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a low-stamina blow.  Can be switched off in Combat Options.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.93
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_HOOK",
+   "EOC_PERK_DAMBE_PUNCH_HOOK",
+   "EOC_V66_TEC_PERK_BODY_BLOW_REF"
+  ],
+  "description": "A body blow: A powerful punch that comes from the side, thrown with the whole body behind it.",
+  "tech_effects": [
+   {
+    "id": "perk_broken_ribs",
+    "chance": 10,
+    "duration": 1200,
+    "on_damage": true
+   },
+   {
+    "id": "perk_body_ko",
+    "chance": 1,
+    "duration": 15,
+    "on_damage": true
+   },
+   {
+    "id": "perk_body_ko",
+    "chance": 1,
+    "duration": 60,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_body_blow_undead",
+  "name": "Body Blow",
+  "messages": [
+   "You strike the body with Body Blow on %s",
+   "<npcname> strikes the body with Body Blow on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BODY_BLOW"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 30,
+  "crit_ok": true,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_hook"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 350"
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_light"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "npc_has_species": "ZOMBIE"
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 2 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a low-stamina blow.  Can be switched off in Combat Options.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.1
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.93
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_HOOK",
+   "EOC_PERK_DAMBE_PUNCH_HOOK",
+   "EOC_V66_TEC_PERK_BODY_BLOW_REF"
+  ],
+  "description": "A body blow: A powerful punch that comes from the side, thrown with the whole body behind it.",
+  "tech_effects": [
+   {
+    "id": "perk_broken_ribs",
+    "chance": 4,
+    "duration": 1200,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_body_jab_living",
+  "name": "Body Jab",
+  "messages": [
+   "You strike the body with Body Jab on %s",
+   "<npcname> strikes the body with Body Jab on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BODY_JAB"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 3,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 160"
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "or": [
+       {
+        "npc_has_species": "ZOMBIE"
+       },
+       {
+        "npc_has_species": "ROBOT"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.5
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.66
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JAB",
+   "EOC_PERK_DAMBE_PUNCH_HOOK",
+   "EOC_V66_TEC_PERK_BODY_JAB_REF"
+  ],
+  "description": "A body blow: A quick, economical straight punch.  Little damage, but fast and barely tiring.",
+  "tech_effects": [
+   {
+    "id": "perk_broken_ribs",
+    "chance": 3,
+    "duration": 1200,
+    "on_damage": true
+   },
+   {
+    "id": "perk_body_ko",
+    "chance": 1,
+    "duration": 15,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_body_jab_undead",
+  "name": "Body Jab",
+  "messages": [
+   "You strike the body with Body Jab on %s",
+   "<npcname> strikes the body with Body Jab on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BODY_JAB"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 3,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "math": [
+      "u_val('stamina') > 160"
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "npc_has_species": "ZOMBIE"
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+  "mult_bonuses": [
+   {
+    "stat": "movecost",
+    "scale": 0.5
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.66
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.0
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_JAB",
+   "EOC_PERK_DAMBE_PUNCH_HOOK",
+   "EOC_V66_TEC_PERK_BODY_JAB_REF"
+  ],
+  "description": "A body blow: A quick, economical straight punch.  Little damage, but fast and barely tiring.",
+  "tech_effects": [
+   {
+    "id": "perk_broken_ribs",
+    "chance": 1,
+    "duration": 1200,
+    "on_damage": true
+   }
+  ]
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_body_long_punch_living",
+  "name": "Body Long Punch",
+  "messages": [
+   "You strike the body with Body Long Punch on %s",
+   "<npcname> strikes the body with Body Long Punch on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BODY_LONG_PUNCH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 20,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_long_punch"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "not": {
+      "or": [
+       {
+        "npc_has_species": "ZOMBIE"
+       },
+       {
+        "npc_has_species": "ROBOT"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "staggered",
+    "chance": 20,
+    "duration": 45,
+    "on_damage": true
+   },
+   {
+    "id": "perk_broken_ribs",
+    "chance": 6,
+    "duration": 1200,
+    "on_damage": true
+   },
+   {
+    "id": "perk_body_ko",
+    "chance": 1,
+    "duration": 30,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_LONG_PUNCH",
+   "EOC_PERK_DAMBE_PUNCH_HOOK",
+   "EOC_V66_TEC_PERK_BODY_LONG_PUNCH_REF"
+  ],
+  "description": "A body blow: A long, committed straight punch.  Moderately strong, and good at interrupting whatever your opponent was about to do."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_body_long_punch_undead",
+  "name": "Body Long Punch",
+  "messages": [
+   "You strike the body with Body Long Punch on %s",
+   "<npcname> strikes the body with Body Long Punch on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BODY_LONG_PUNCH"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "weighting": 20,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_long_punch"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 300"
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "npc_has_effect": "downed"
+       }
+      },
+      {
+       "and": [
+        {
+         "npc_has_effect": "perk_grabbed"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_CONTROL"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_strikes"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_off_fast"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_dambe_punch_cd"
+     }
+    },
+    {
+     "npc_has_species": "ZOMBIE"
+    }
+   ]
+  },
+  "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target, unless you are holding it down with Controlled Grip.  * Strike; a fast blow.  Can be switched off in Combat Options.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.9
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "staggered",
+    "chance": 20,
+    "duration": 45,
+    "on_damage": true
+   },
+   {
+    "id": "perk_broken_ribs",
+    "chance": 2,
+    "duration": 1200,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_TEC_PERK_LONG_PUNCH",
+   "EOC_PERK_DAMBE_PUNCH_HOOK",
+   "EOC_V66_TEC_PERK_BODY_LONG_PUNCH_REF"
+  ],
+  "description": "A body blow: A long, committed straight punch.  Moderately strong, and good at interrupting whatever your opponent was about to do."
+ }
+]

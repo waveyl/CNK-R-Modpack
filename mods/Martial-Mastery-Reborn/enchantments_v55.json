@@ -1,0 +1,187 @@
+[
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_palm_deflect_1",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_PALM_DEFLECT_1"
+  },
+  "values": [
+   {
+    "value": "BONUS_BLOCK",
+    "add": 1
+   },
+   {
+    "value": "DODGE_CHANCE",
+    "add": 1
+   },
+   {
+    "value": "FORCEFIELD",
+    "add": 0.02
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_basic_dodge",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_BASIC_DODGE"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 0.5
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_back_dodge",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_BACK_DODGE"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 1.0
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_side_dodge",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_SIDE_DODGE"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 0.5
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_duck_dodge",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_DUCK_DODGE"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 0.5
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_backside_dodge",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_BACKSIDE_DODGE"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 1.0
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_frontside_dodge",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_FRONTSIDE_DODGE"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 1.0
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_head_movement",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_HEAD_MOVEMENT"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 0.5
+   },
+   {
+    "value": "FORCEFIELD",
+    "add": 0.01
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_face_turn_1",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_FACE_TURN_1"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 0.5
+   },
+   {
+    "value": "FORCEFIELD",
+    "add": 0.03
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_unbalancing_dodge",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_UNBALANCING_DODGE"
+  },
+  "values": [
+   {
+    "value": "FORCEFIELD",
+    "add": 0.04
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_abdomen",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_ABDOMEN"
+  },
+  "values": [
+   {
+    "value": "BONUS_BLOCK",
+    "add": 0.5
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_melee_perk_def_torso",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_DEF_TORSO"
+  },
+  "values": [
+   {
+    "value": "BONUS_BLOCK",
+    "add": 0.5
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_ctr_side",
+  "condition": {
+   "u_has_trait": "MELEE_PERK_CTR_SIDE"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 0.5
+   }
+  ]
+ }
+]

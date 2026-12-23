@@ -1,0 +1,1475 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_BASE",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You settle into Base Stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_base",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_JUMPING",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You settle into Jumping Stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_jumping",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_SIDED",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You settle into Sided Stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_sided",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_FLEXED",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You settle into Flexed Stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_flexed",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_GINGA",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You settle into Ginga Stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_ginga",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_LOW",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You settle into Low Stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_low",
+        "duration": "PERMANENT"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_LOW_SPLIT",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You settle into Low Split Stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_low_split",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_POWER",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You settle into Power Stance.",
+        "type": "good"
+      },
+      {
+        "u_add_effect": "perk_stance_power",
+        "duration": "PERMANENT"
+      },
+      {
+        "u_add_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCE_SET_NONE",
+    "effect": [
+      {
+        "u_lose_effect": "perk_stance_base"
+      },
+      {
+        "u_lose_effect": "perk_stance_jumping"
+      },
+      {
+        "u_lose_effect": "perk_stance_sided"
+      },
+      {
+        "u_lose_effect": "perk_stance_flexed"
+      },
+      {
+        "u_lose_effect": "perk_stance_ginga"
+      },
+      {
+        "u_lose_effect": "perk_stance_low"
+      },
+      {
+        "u_lose_effect": "perk_stance_low_split"
+      },
+      {
+        "u_lose_effect": "perk_stance_power"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_BASE_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_GINGA_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+      },
+      {
+        "u_lose_trait": "MELEE_PERK_STANCE_POWER_ACTIVE"
+      },
+      {
+        "u_message": "You drop your stance.",
+        "type": "neutral"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_open_ma_stances_menu",
+    "effect": [
+      {
+        "open_dialogue": {
+          "topic": "TALK_MA_STANCES_MENU"
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_STANCES_GRANT_SELECTOR",
+    "condition": {
+      "and": [
+        {
+          "or": [
+            {
+              "u_has_trait": "MELEE_PERK_STANCE_BASE"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_STANCE_JUMPING"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_STANCE_SIDED"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_STANCE_FLEXED"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_STANCE_GINGA"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_STANCE_LOW"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_STANCE_LOW_SPLIT"
+            },
+            {
+              "u_has_trait": "MELEE_PERK_STANCE_POWER"
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_has_trait": "perk_ma_stances_menu"
+          }
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_add_trait": "perk_ma_stances_menu"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_GRAPPLER_KICK_HOOK",
+    "effect": [
+      {
+        "if": {
+          "u_has_effect": "perk_guard_grappler"
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_grappler_kick_cd",
+            "duration": {
+              "math": [
+                "1 + rand(2)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_low"
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_grappler_kick_cd",
+            "duration": {
+              "math": [
+                "1 + rand(2)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_low_split"
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_grappler_kick_cd",
+            "duration": {
+              "math": [
+                "2 + rand(3)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_power"
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_grappler_kick_cd",
+            "duration": {
+              "math": [
+                "2 + rand(2)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_effect": "perk_stance_flexed"
+            },
+            {
+              "x_in_y_chance": {
+                "x": 5,
+                "y": 100
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_grappler_kick_cd",
+            "duration": "1 seconds"
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_sided"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += 60"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_ginga"
+        },
+        "then": [
+          {
+            "math": [
+              "u_val('stamina') += 30"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "x_in_y_chance": {
+                    "x": 4,
+                    "y": 100
+                  }
+                },
+                "has_beta"
+              ]
+            },
+            "then": [
+              {
+                "npc_deal_damage": "pure",
+                "amount": {
+                  "math": [
+                    "1 + rand(2)"
+                  ]
+                },
+                "bodypart": "torso"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_effect": "perk_stance_power"
+            },
+            {
+              "x_in_y_chance": {
+                "x": 6,
+                "y": 100
+              }
+            },
+            "has_beta"
+          ]
+        },
+        "then": [
+          {
+            "npc_deal_damage": "bash",
+            "amount": 1,
+            "bodypart": "torso"
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_trait": "MELEE_PERK_LETHAL"
+            },
+            {
+              "x_in_y_chance": {
+                "x": 18,
+                "y": 100
+              }
+            },
+            "has_beta"
+          ]
+        },
+        "then": [
+          {
+            "npc_deal_damage": "pure",
+            "amount": {
+              "math": [
+                "1 + rand(1)"
+              ]
+            },
+            "bodypart": "torso"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_DAMBE_PUNCH_HOOK",
+    "effect": [
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_effect": "perk_guard_dambe"
+            },
+            {
+              "x_in_y_chance": {
+                "x": 8,
+                "y": 100
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_dambe_punch_cd",
+            "duration": "1 seconds"
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_effect": "perk_stance_flexed"
+            },
+            {
+              "x_in_y_chance": {
+                "x": 5,
+                "y": 100
+              }
+            }
+          ]
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_dambe_punch_cd",
+            "duration": "1 seconds"
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_stance_low_split"
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_dambe_punch_cd",
+            "duration": {
+              "math": [
+                "2 + rand(3)"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "if": {
+          "u_has_effect": "perk_guard_gingada"
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "x_in_y_chance": {
+                    "x": 4,
+                    "y": 100
+                  }
+                },
+                "has_beta"
+              ]
+            },
+            "then": [
+              {
+                "npc_deal_damage": "pure",
+                "amount": {
+                  "math": [
+                    "1 + rand(2)"
+                  ]
+                },
+                "bodypart": "torso"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_effect": "perk_stance_power"
+            },
+            {
+              "x_in_y_chance": {
+                "x": 6,
+                "y": 100
+              }
+            },
+            "has_beta"
+          ]
+        },
+        "then": [
+          {
+            "npc_deal_damage": "bash",
+            "amount": 1,
+            "bodypart": "torso"
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            {
+              "u_has_trait": "MELEE_PERK_LETHAL"
+            },
+            {
+              "x_in_y_chance": {
+                "x": 18,
+                "y": 100
+              }
+            },
+            "has_beta"
+          ]
+        },
+        "then": [
+          {
+            "npc_deal_damage": "pure",
+            "amount": {
+              "math": [
+                "1 + rand(1)"
+              ]
+            },
+            "bodypart": "torso"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_ORIGIN_BLOCK_ROLL_SIMPLE",
+    "condition": {
+      "and": [
+        {
+          "u_has_trait": "MELEE_PERK_BLOCK_ORIGIN"
+        },
+        {
+          "not": {
+            "u_has_trait": "MELEE_PERK_BLOCK_ORIGIN_REG"
+          }
+        },
+        {
+          "math": [
+            "u_origin_block_ready == 0"
+          ]
+        },
+        {
+          "x_in_y_chance": {
+            "x": 3,
+            "y": 100
+          }
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_origin_block_ready = 1"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_ORIGIN_BLOCK_ROLL_REG",
+    "condition": {
+      "and": [
+        {
+          "u_has_trait": "MELEE_PERK_BLOCK_ORIGIN_REG"
+        },
+        {
+          "math": [
+            "u_origin_block_ready == 0"
+          ]
+        },
+        {
+          "x_in_y_chance": {
+            "x": 7,
+            "y": 100
+          }
+        }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_origin_block_ready = 1"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_ORIGIN_BLOCK_TRIGGER",
+    "effect": [
+      {
+        "math": [
+          "u_origin_block_ready = 0"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_EYE_SCRATCH",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_eye_scratch",
+        "duration": {
+          "math": [
+            "max(1, 6 - u_skill('unarmed') * 0.3)"
+          ]
+        }
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 80"
+        ]
+      },
+      {
+        "math": [
+          "_both",
+          "=",
+          "3 + u_val('dexterity') * 0.3 + u_skill('unarmed') * 0.3"
+        ]
+      },
+      {
+        "math": [
+          "_one",
+          "=",
+          "_both + 22 + u_val('dexterity') * 0.5"
+        ]
+      },
+      {
+        "math": [
+          "_r",
+          "=",
+          "rand(99)"
+        ]
+      },
+      {
+        "if": {
+          "x_in_y_chance": {
+            "x": 8,
+            "y": 100
+          }
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_scratch_pain",
+            "duration": "6 seconds"
+          },
+          {
+            "u_message": "You jam your fingers on the attempt.",
+            "type": "bad"
+          }
+        ]
+      },
+      {
+        "if": "has_beta",
+        "then": [
+          {
+            "if": {
+              "math": [
+                "_r < _both"
+              ]
+            },
+            "then": [
+              {
+                "npc_add_effect": "blind",
+                "duration": "PERMANENT"
+              },
+              {
+                "u_message": "You blind both of their eyes!",
+                "type": "good"
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "_r < _one"
+                  ]
+                },
+                "then": [
+                  {
+                    "if": {
+                      "npc_has_effect": "perk_one_eye_blind"
+                    },
+                    "then": [
+                      {
+                        "npc_add_effect": "blind",
+                        "duration": "PERMANENT"
+                      },
+                      {
+                        "u_message": "You take their other eye: they are blind for good!",
+                        "type": "good"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "npc_add_effect": "blind",
+                        "duration": "1 seconds"
+                      },
+                      {
+                        "npc_add_effect": "perk_one_eye_blind",
+                        "duration": "PERMANENT"
+                      },
+                      {
+                        "u_message": "You blind one of their eyes!",
+                        "type": "good"
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "u_message": "Your claws only scrape skin.",
+                    "type": "neutral"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_GROIN_RIP",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_groin_rip",
+        "duration": "20 seconds"
+      },
+      {
+        "u_lose_effect": "perk_desp_streak"
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 100"
+        ]
+      },
+      {
+        "math": [
+          "_p",
+          "=",
+          "40 + u_skill('unarmed') * 3 + u_val('dexterity') * 1.5 - n_val('size') * 3"
+        ]
+      },
+      {
+        "if": {
+          "not": "npc_is_npc"
+        },
+        "then": [
+          {
+            "math": [
+              "_p",
+              "=",
+              "_p * 0.25"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "and": [
+            "has_beta",
+            {
+              "math": [
+                "rand(99) < _p"
+              ]
+            }
+          ]
+        },
+        "then": [
+          {
+            "npc_deal_damage": "pure",
+            "amount": {
+              "math": [
+                "rand(6) + 10"
+              ]
+            },
+            "bodypart": "torso"
+          },
+          {
+            "npc_add_effect": "perk_agony",
+            "duration": "10 seconds"
+          },
+          {
+            "if": {
+              "x_in_y_chance": {
+                "x": 50,
+                "y": 100
+              }
+            },
+            "then": [
+              {
+                "npc_add_effect": "stunned",
+                "duration": "1 seconds"
+              }
+            ]
+          },
+          {
+            "if": "npc_is_npc",
+            "then": [
+              {
+                "npc_add_effect": "bleed",
+                "duration": "20 seconds",
+                "intensity": 3,
+                "target_part": "torso"
+              }
+            ]
+          },
+          {
+            "u_message": "You tear at their groin: they scream and fall apart!",
+            "type": "good"
+          }
+        ],
+        "else": [
+          {
+            "u_message": "Your desperate grab misses its mark.",
+            "type": "bad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_TEC_PERK_TRACHEA_RIP",
+    "effect": [
+      {
+        "u_add_effect": "perk_cd_trachea_rip",
+        "duration": "20 seconds"
+      },
+      {
+        "math": [
+          "u_val('stamina') -= 500"
+        ]
+      },
+      {
+        "math": [
+          "_s",
+          "=",
+          "u_val('strength')"
+        ]
+      },
+      {
+        "math": [
+          "_f",
+          "=",
+          "max(10, 55 - _s * 2.5)"
+        ]
+      },
+      {
+        "math": [
+          "_r",
+          "=",
+          "rand(99)"
+        ]
+      },
+      {
+        "if": "has_beta",
+        "then": [
+          {
+            "if": {
+              "math": [
+                "_r < _f / 3"
+              ]
+            },
+            "then": [
+              {
+                "u_message": "Your grip slips: nothing happens.",
+                "type": "bad"
+              }
+            ],
+            "else": [
+              {
+                "if": {
+                  "math": [
+                    "_r < _f * 2 / 3"
+                  ]
+                },
+                "then": [
+                  {
+                    "npc_deal_damage": "bash",
+                    "amount": 1,
+                    "bodypart": "torso"
+                  },
+                  {
+                    "u_message": "You only bruise their throat.",
+                    "type": "neutral"
+                  }
+                ],
+                "else": [
+                  {
+                    "if": {
+                      "math": [
+                        "_r < _f"
+                      ]
+                    },
+                    "then": [
+                      {
+                        "npc_deal_damage": "bash",
+                        "amount": 1,
+                        "bodypart": "torso"
+                      },
+                      {
+                        "if": "npc_is_npc",
+                        "then": [
+                          {
+                            "npc_add_effect": "bleed",
+                            "duration": "5 seconds",
+                            "intensity": 1,
+                            "target_part": "torso"
+                          }
+                        ]
+                      },
+                      {
+                        "u_message": "You scratch their throat and draw blood.",
+                        "type": "neutral"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "npc_deal_damage": "pure",
+                        "amount": {
+                          "math": [
+                            "rand(8) + 14"
+                          ]
+                        },
+                        "bodypart": "torso"
+                      },
+                      {
+                        "npc_add_effect": "perk_asphyxia_t",
+                        "duration": "20 seconds"
+                      }, {"npc_add_effect": "mute", "duration": "10 seconds"},
+                      {
+                        "npc_add_effect": "stunned",
+                        "duration": "3 seconds"
+                      },
+                      {
+                        "npc_add_effect": "bleed",
+                        "duration": "30 seconds",
+                        "intensity": 3,
+                        "target_part": "torso"
+                      },
+                      {
+                        "u_message": "You tear out their trachea!",
+                        "type": "good"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_DESP_GETHIT",
+    "condition": {
+      "u_has_trait": "MELEE_PERK_GROIN_RIP"
+    },
+    "effect": [
+      {
+        "math": [
+          "_r",
+          "=",
+          "min(u_effect_intensity('perk_desp_streak') + 1, 10)"
+        ]
+      },
+      {
+        "u_lose_effect": "perk_desp_streak"
+      },
+      {
+        "u_add_effect": "perk_desp_streak",
+        "duration": "8 seconds",
+        "intensity": {
+          "math": [
+            "_r"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_DESP_RESET",
+    "effect": [
+      {
+        "u_lose_effect": "perk_desp_streak"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MA_START_STRETCH_10M",
+    "effect": [
+      {
+        "u_assign_activity": "ACT_MA_STRETCHING",
+        "duration": "10 minutes"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MA_START_STRETCH_20M",
+    "effect": [
+      {
+        "u_assign_activity": "ACT_MA_STRETCHING",
+        "duration": "20 minutes"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_MA_STRETCH_END",
+    "effect": [
+      {
+        "math": [
+          "u_stretch_sessions += 1"
+        ]
+      },
+      {
+        "math": [
+          "_lvl",
+          "=",
+          "0"
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "u_stretch_sessions >= 5"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_lvl",
+              "=",
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "if": {
+          "math": [
+            "u_stretch_sessions >= 15"
+          ]
+        },
+        "then": [
+          {
+            "math": [
+              "_lvl",
+              "=",
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "u_lose_effect": "perk_stretched"
+      },
+      {
+        "u_add_effect": "perk_stretched",
+        "duration": {
+          "math": [
+            "(20 + 10 * _lvl) * 60"
+          ]
+        },
+        "intensity": {
+          "math": [
+            "_lvl + 1"
+          ]
+        }
+      },
+      {
+        "u_message": "You finish stretching, loose and limber.",
+        "type": "good"
+      }
+    ]
+  }
+]

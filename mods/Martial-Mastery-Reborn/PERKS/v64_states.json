@@ -1,0 +1,35 @@
+[
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CLINCH_BETTER_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_CLINCH_BETTER_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_CLINCH_BETTER_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BPC_HEAD_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_BPC_HEAD_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_BPC_HEAD_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BPC_ARMS_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_BPC_ARMS_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_BPC_ARMS_ACTIVE",
+  "player_display": false
+ }
+]

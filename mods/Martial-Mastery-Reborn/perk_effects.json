@@ -1,0 +1,51 @@
+[
+  {
+    "type": "effect_type",
+    "id": "perk_dex_bonus",
+    "name": [ "", "Momentum Dex (1)", "Momentum Dex (1)", "Momentum Dex (2)", "Momentum Dex (2)", "Momentum Dex (3)" ],
+    "max_intensity": 6,
+    "max_duration": "2 seconds",
+    "int_add_val": 1,
+    "int_decay_tick": 150,
+    "base_mods": { "dex_mod": [ 0.5 ] },
+    "scaling_mods": { "dex_mod": [ 0.5 ] }
+  },
+  {
+    "type": "effect_type",
+    "id": "buff_perk_counter_suplex_ready",
+    "name": [ "Counter Suplex Ready" ],
+    "desc": [ "You can launch a powerful counter takedown against a nearby attacker." ],
+    "max_duration": "2 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_counter_suplex_cooldown",
+    "name": [ "Counter Suplex Cooldown" ],
+    "desc": [ "You must recover before using Counter Suplex again." ],
+    "max_duration": "20 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_insight",
+    "name": [ "Insight" ],
+    "desc": [ "Each stack increases the damage of your weapon's main damage type by 1." ],
+    "max_intensity": 200000,
+    "int_add_val": 1
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_blind_check",
+    "max_intensity": 15,
+    "int_add_val": 1
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_hit_marker",
+    "max_duration": "2 seconds",
+    "name": [ "Hit (1)", "Hit (2)", "Hit (3)", "Hit (4)", "Hit (5)", "Hit (6)", "Hit (7)", "Hit (8)", "Hit (9)", "Hit (10)" ],
+    "desc": [ "Each stack increases the damage of your weapon's main damage type by 1." ],
+    "max_intensity": 15,
+    "int_add_val": 1,
+    "show_in_info": true
+  }
+]

@@ -1,0 +1,125 @@
+[
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_sw_duelist",
+  "condition": {
+   "u_has_effect": "perk_sw_duelist"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 1
+   },
+   {
+    "value": "BONUS_BLOCK",
+    "add": 1
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_sw_half",
+  "condition": {
+   "u_has_effect": "perk_sw_half"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 1
+   },
+   {
+    "value": "BONUS_BLOCK",
+    "add": 2
+   },
+   {
+    "value": "FORCEFIELD",
+    "add": 0.1
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_sw_over",
+  "condition": {
+   "u_has_effect": "perk_sw_over"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 3
+   }
+  ],
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": 0.15
+   },
+   {
+    "type": "cut",
+    "multiply": 0.15
+   },
+   {
+    "type": "stab",
+    "multiply": 0.15
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_sw_one",
+  "condition": {
+   "u_has_effect": "perk_sw_one"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 3
+   }
+  ],
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": 0.06
+   },
+   {
+    "type": "cut",
+    "multiply": 0.06
+   },
+   {
+    "type": "stab",
+    "multiply": 0.06
+   }
+  ]
+ },
+ {
+  "type": "enchantment",
+  "id": "melee_perk_ench_sw_oneinv",
+  "condition": {
+   "u_has_effect": "perk_sw_oneinv"
+  },
+  "values": [
+   {
+    "value": "DODGE_CHANCE",
+    "add": 3
+   },
+   {
+    "value": "BONUS_BLOCK",
+    "add": 1
+   }
+  ],
+  "incoming_damage_mod": [
+   {
+    "type": "bash",
+    "multiply": 0.04
+   },
+   {
+    "type": "cut",
+    "multiply": 0.04
+   },
+   {
+    "type": "stab",
+    "multiply": 0.04
+   }
+  ]
+ }
+]

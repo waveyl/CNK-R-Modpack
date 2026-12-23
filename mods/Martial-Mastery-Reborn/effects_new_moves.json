@@ -1,0 +1,215 @@
+[
+  {
+    "type": "effect_type",
+    "id": "perk_foe_unsteady",
+    "name": [
+      "Unsteady"
+    ],
+    "desc": [
+      "A hit to the body left you off balance: you swing less accurately for a moment."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "3 seconds",
+    "base_mods": {
+      "dex_mod": [
+        -2
+      ],
+      "speed_mod": [
+        -3
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_gingada",
+    "name": [
+      "Gingada"
+    ],
+    "desc": [
+      "Constant lateral swaying. Easier to dodge, kicks flow, but you need rhythm: the first strike is less accurate and hits can stagger you."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_grappler",
+    "name": [
+      "Grappler Guard"
+    ],
+    "desc": [
+      "Low stance, hands ready to clinch. Better blocking and grappling, but kicks come slowly."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_guard_dambe",
+    "name": [
+      "Spear and Shield"
+    ],
+    "desc": [
+      "One arm is the shield, the other the spear. Excellent with the hands, no kicks."
+    ],
+    "rating": "good",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_gingada_cold",
+    "name": [
+      "Gingada: Cold Start"
+    ],
+    "desc": [
+      "No rhythm yet: your first strike is a little less accurate. Ends with your first hit."
+    ],
+    "rating": "bad",
+    "show_in_info": true
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_gingada_rhythm",
+    "name": [
+      "Gingada Rhythm"
+    ],
+    "desc": [
+      "Landing blows keeps the sway going. More dodge and speed while it lasts; it fades if you stop hitting."
+    ],
+    "rating": "good",
+    "show_in_info": true,
+    "max_duration": "2 seconds",
+    "max_intensity": 3
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_grappler_kick_cd",
+    "name": [
+      "Awkward Stance"
+    ],
+    "desc": [
+      "Kicks are hard to throw from a grappler's stance."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "6 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_dambe_punch_cd",
+    "name": [
+      "Spear Reset"
+    ],
+    "desc": [
+      "You need a beat to bring the spear hand back."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "6 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_front_kick",
+    "name": [
+      "Front Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing front kick again."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "8 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_queixada",
+    "name": [
+      "Queixada Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing queixada again."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "10 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_cartwheel",
+    "name": [
+      "Cartwheel Kick Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing cartwheel kick again."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "20 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_armada",
+    "name": [
+      "Armada Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing armada again."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "14 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_meia_lua",
+    "name": [
+      "Meia-Lua de Compasso Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing meia-lua de compasso again."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "18 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_martelo",
+    "name": [
+      "Martelo Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing martelo again."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "12 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_teep",
+    "name": [
+      "Teep Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing teep again."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "12 seconds"
+  },
+  {
+    "type": "effect_type",
+    "id": "perk_cd_range_punch",
+    "name": [
+      "Range Punch Recovery"
+    ],
+    "desc": [
+      "You need a moment before throwing range punch again."
+    ],
+    "rating": "bad",
+    "show_in_info": true,
+    "max_duration": "8 seconds"
+  }
+]

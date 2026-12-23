@@ -1,0 +1,1214 @@
+[
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_BLANKET_HIT",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_blanket",
+    "duration": "3 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 20"
+    ]
+   },
+   {
+    "npc_add_effect": "perk_blanketed",
+    "duration": {
+     "math": [
+      "max(2, min(6, 4 + (100 - n_speed()) / 15))"
+     ]
+    }
+   },
+   {
+    "npc_add_effect": "blind",
+    "duration": {
+     "math": [
+      "max(2, min(6, 4 + (100 - n_speed()) / 15))"
+     ]
+    }
+   },
+   {
+    "npc_add_effect": "deaf",
+    "duration": {
+     "math": [
+      "max(2, min(6, 4 + (100 - n_speed()) / 15))"
+     ]
+    }
+   },
+   {
+    "if": {
+     "x_in_y_chance": {
+      "x": 25,
+      "y": 100
+     }
+    },
+    "then": [
+     {
+      "npc_add_effect": "downed",
+      "duration": "2 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_BLANKET_WRAP",
+  "effect": [
+   {
+    "if": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_BLANKET_ACTIVE"
+     }
+    },
+    "then": [
+     {
+      "u_message": "You need to hold a blanket and have the Blankets perk.",
+      "type": "bad"
+     }
+    ],
+    "else": [
+     {
+      "u_run_monster_eocs": [
+       {
+        "id": "_v65_wrap_mon",
+        "condition": {
+         "u_has_effect": "perk_grabbed"
+        },
+        "effect": [
+         {
+          "math": [
+           "_d",
+           "=",
+           "max(2, min(6, 4 + (100 - u_speed()) / 15))"
+          ]
+         },
+         {
+          "u_add_effect": "perk_blanketed",
+          "duration": {
+           "math": [
+            "_d"
+           ]
+          }
+         },
+         {
+          "u_add_effect": "blind",
+          "duration": {
+           "math": [
+            "_d"
+           ]
+          }
+         },
+         {
+          "u_add_effect": "deaf",
+          "duration": {
+           "math": [
+            "_d"
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "monster_range": 1
+     },
+     {
+      "u_message": "You wrap the blanket around the target.",
+      "type": "good"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_HAMMER_CLAW",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_hammer_claw",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 30"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_PIERCE_EXEC",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 40"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_INV_TOGGLE",
+  "effect": [
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_PIERCE_INV_ACTIVE"
+    },
+    "then": [
+     {
+      "u_lose_trait": "MELEE_PERK_PIERCE_INV_ACTIVE"
+     },
+     {
+      "u_message": "You return to the normal grip.",
+      "type": "neutral"
+     }
+    ],
+    "else": [
+     {
+      "u_add_trait": "MELEE_PERK_PIERCE_INV_ACTIVE"
+     },
+     {
+      "u_message": "You grip it inverted: more damage, a little less accuracy.",
+      "type": "neutral"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_GRANT_INV",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_PIERCE"
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "perk_ma_inverted_grip"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_ma_inverted_grip"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_ma_inverted_grip"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_ma_inverted_grip"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_ROCK_SPIN",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') -= 8"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_TICK",
+  "condition": {
+   "math": [
+    "u_mmr_v65_refreshing == 0"
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "u_mmr_v65_refreshing = 1"
+    ]
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_BLANKET_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_HAMMER_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_PIERCE_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_ROCK_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_WOOD_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_PACK_ACTIVE"
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_BLANKET"
+    },
+    "then": [
+     {
+      "if": "u_has_weapon",
+      "then": [
+       {
+        "u_run_inv_eocs": "all",
+        "search_data": [
+         {
+          "wielded_only": true,
+          "id": [
+           "blanket",
+           "blanket_fur",
+           "down_blanket",
+           "electric_blanket",
+           "quilt",
+           "fur_blanket",
+           "wool_blanket"
+          ]
+         }
+        ],
+        "true_eocs": [
+         {
+          "id": "_v65_found_blanket",
+          "effect": [
+           {
+            "u_add_trait": "MELEE_PERK_BLANKET_ACTIVE"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_HAMMER"
+    },
+    "then": [
+     {
+      "if": "u_has_weapon",
+      "then": [
+       {
+        "u_run_inv_eocs": "all",
+        "search_data": [
+         {
+          "wielded_only": true,
+          "id": [
+           "hammer",
+           "hammer_sledge",
+           "hammer_claw",
+           "claw_hammer",
+           "hammer_war",
+           "warhammer",
+           "hammer_sledge_short"
+          ]
+         }
+        ],
+        "true_eocs": [
+         {
+          "id": "_v65_found_hammer",
+          "effect": [
+           {
+            "u_add_trait": "MELEE_PERK_HAMMER_ACTIVE"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_PIERCE"
+    },
+    "then": [
+     {
+      "if": "u_has_weapon",
+      "then": [
+       {
+        "u_run_inv_eocs": "all",
+        "search_data": [
+         {
+          "wielded_only": true,
+          "id": [
+           "screwdriver",
+           "screwdriver_set",
+           "letter_opener",
+           "ice_pick",
+           "awl",
+           "chisel",
+           "knitting_needle",
+           "ice_axe",
+           "fork",
+           "icepick"
+          ]
+         }
+        ],
+        "true_eocs": [
+         {
+          "id": "_v65_found_pierce",
+          "effect": [
+           {
+            "u_add_trait": "MELEE_PERK_PIERCE_ACTIVE"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_OLD_MAN"
+    },
+    "then": [
+     {
+      "if": "u_has_weapon",
+      "then": [
+       {
+        "u_run_inv_eocs": "all",
+        "search_data": [
+         {
+          "wielded_only": true,
+          "id": [
+           "rock",
+           "rock_large",
+           "brickbat",
+           "cobblestone"
+          ]
+         }
+        ],
+        "true_eocs": [
+         {
+          "id": "_v65_found_rock",
+          "effect": [
+           {
+            "u_add_trait": "MELEE_PERK_ROCK_ACTIVE"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_CAVEMAN"
+    },
+    "then": [
+     {
+      "if": "u_has_weapon",
+      "then": [
+       {
+        "u_run_inv_eocs": "all",
+        "search_data": [
+         {
+          "wielded_only": true,
+          "id": [
+           "stick",
+           "stick_long",
+           "branch",
+           "2x4",
+           "stick_heavy",
+           "branch_dry"
+          ]
+         }
+        ],
+        "true_eocs": [
+         {
+          "id": "_v65_found_wood",
+          "effect": [
+           {
+            "u_add_trait": "MELEE_PERK_WOOD_ACTIVE"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_BACKPACK"
+    },
+    "then": [
+     {
+      "if": "u_has_weapon",
+      "then": [
+       {
+        "u_run_inv_eocs": "all",
+        "search_data": [
+         {
+          "wielded_only": true,
+          "id": [
+           "backpack",
+           "backpack_large",
+           "backpack_leather",
+           "backpack_hiking",
+           "rucksack",
+           "knapsack",
+           "tacpack",
+           "duffelbag",
+           "survivor_pack"
+          ]
+         }
+        ],
+        "true_eocs": [
+         {
+          "id": "_v65_found_pack",
+          "effect": [
+           {
+            "u_add_trait": "MELEE_PERK_PACK_ACTIVE"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_PACK_ACTIVE"
+    },
+    "then": [
+     {
+      "math": [
+       "pack_g = 1"
+      ]
+     }
+    ],
+    "else": [
+     {
+      "math": [
+       "pack_g = 0"
+      ]
+     }
+    ]
+   },
+   {
+    "math": [
+     "blanket_near_g = 0"
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_BLANKET"
+    },
+    "then": [
+     {
+      "u_run_monster_eocs": [
+       {
+        "id": "_v65_blanket_mon",
+        "condition": {
+         "u_has_effect": "perk_blanketed"
+        },
+        "effect": [
+         {
+          "math": [
+           "blanket_near_g = 1"
+          ]
+         },
+         {
+          "if": {
+           "u_has_effect": "perk_grabbed"
+          },
+          "then": [
+           {
+            "u_add_effect": "perk_blanketed",
+            "duration": "3 seconds"
+           },
+           {
+            "u_add_effect": "blind",
+            "duration": "3 seconds"
+           }
+          ]
+         },
+         {
+          "if": {
+           "x_in_y_chance": {
+            "x": 8,
+            "y": 100
+           }
+          },
+          "then": [
+           {
+            "u_add_effect": "downed",
+            "duration": "2 seconds"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "monster_range": 1
+     }
+    ]
+   },
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_BLANKET"
+      },
+      {
+       "math": [
+        "blanket_near_g == 1"
+       ]
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_trait": "MELEE_PERK_BLANKET_FOE_NEAR"
+     }
+    ],
+    "else": [
+     {
+      "u_lose_trait": "MELEE_PERK_BLANKET_FOE_NEAR"
+     }
+    ]
+   },
+   {
+    "u_lose_var": "mmr_v65_refreshing"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_HORIZON",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_lh_knight"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_horizon",
+      "duration": {
+       "math": [
+        "1 + 1 + rand(2)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_horizon",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 32"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_VERTICAL",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_lh_knight"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_vertical",
+      "duration": {
+       "math": [
+        "2 + 1 + rand(2)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_vertical",
+      "duration": "2 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 62"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_DIAG_UP",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_lh_knight"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_diag_up",
+      "duration": {
+       "math": [
+        "1 + 1 + rand(2)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_diag_up",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 50"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_DIAG_DOWN",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_lh_knight"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_diag_down",
+      "duration": {
+       "math": [
+        "1 + 1 + rand(2)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_diag_down",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 50"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_HOOK",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_lh_knight"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_hook",
+      "duration": {
+       "math": [
+        "1 + 1 + rand(2)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_hook",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 37"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_HOOK_LEGS",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_lh_knight"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_hook_legs",
+      "duration": {
+       "math": [
+        "1 + 1 + rand(2)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_hook_legs",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 35"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_LEGS",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_lh_knight"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_legs",
+      "duration": {
+       "math": [
+        "1 + 1 + rand(2)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_legs",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 32"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_ARMS",
+  "effect": [
+   {
+    "if": {
+     "and": [
+      {
+       "u_has_effect": "perk_lh_knight"
+      },
+      {
+       "x_in_y_chance": {
+        "x": 40,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_arms",
+      "duration": {
+       "math": [
+        "1 + 1 + rand(2)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_arms",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 22"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_LONG_TRUST",
+  "effect": [
+   {
+    "if": {
+     "u_has_effect": "perk_lh_half"
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_cd_lh_long_trust",
+      "duration": {
+       "math": [
+        "1 + rand(3)"
+       ]
+      }
+     }
+    ],
+    "else": [
+     {
+      "u_add_effect": "perk_cd_lh_long_trust",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 15"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_TRUST_HALF",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_lh_trust_half",
+    "duration": {
+     "math": [
+      "2 + rand(2)"
+     ]
+    }
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 8"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_MOULINET",
+  "effect": [
+   {
+    "u_add_effect": "perk_lh_moulinet",
+    "duration": "6 seconds"
+   },
+   {
+    "u_add_effect": "perk_cd_lh_moulinet",
+    "duration": "5 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 120"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_MOULINET_END",
+  "effect": [
+   {
+    "u_lose_effect": "perk_lh_moulinet"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_POTENT",
+  "effect": [
+   {
+    "u_add_effect": "perk_lh_potent",
+    "duration": "6 seconds"
+   },
+   {
+    "u_add_effect": "perk_cd_lh_potent",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 30"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_POTENT_END",
+  "effect": [
+   {
+    "u_lose_effect": "perk_lh_potent"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_POMEL",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_lh_pomel",
+    "duration": "1 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 35"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_POMEL_BACK",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_lh_pomel_back",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 38"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_SHOVE",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_lh_shove",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 25"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_SET_KNIGHT",
+  "effect": [
+   {
+    "u_lose_effect": "perk_lh_half"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_LH_HALF_ACTIVE"
+   },
+   {
+    "u_add_effect": "perk_lh_knight",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_LH_KNIGHT_ACTIVE"
+   },
+   {
+    "u_message": "You take the Knight Stance.",
+    "type": "good"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_SET_HALF",
+  "effect": [
+   {
+    "u_lose_effect": "perk_lh_knight"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_LH_KNIGHT_ACTIVE"
+   },
+   {
+    "u_add_effect": "perk_lh_half",
+    "duration": "PERMANENT"
+   },
+   {
+    "u_add_trait": "MELEE_PERK_LH_HALF_ACTIVE"
+   },
+   {
+    "u_message": "You take the Half Grip Stance.",
+    "type": "good"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_LH_STANCE_NONE",
+  "effect": [
+   {
+    "u_lose_effect": "perk_lh_knight"
+   },
+   {
+    "u_lose_effect": "perk_lh_half"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_LH_KNIGHT_ACTIVE"
+   },
+   {
+    "u_lose_trait": "MELEE_PERK_LH_HALF_ACTIVE"
+   },
+   {
+    "u_message": "You drop your stance.",
+    "type": "neutral"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_OPEN_LH_STANCES",
+  "effect": [
+   {
+    "open_dialogue": {
+     "topic": "TALK_V65_LH_STANCES"
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V65_GRANT_LH",
+  "recurrence": "2 seconds",
+  "effect": [
+   {
+    "if": {
+     "or": [
+      {
+       "u_has_trait": "MELEE_PERK_LH_KNIGHT"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_LH_HALFGRIP"
+      }
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "not": {
+        "u_has_trait": "perk_lh_stances"
+       }
+      },
+      "then": [
+       {
+        "u_add_trait": "perk_lh_stances"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_trait": "perk_lh_stances"
+      },
+      "then": [
+       {
+        "u_lose_trait": "perk_lh_stances"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

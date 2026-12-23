@@ -1,0 +1,161 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PERK_WEAPON_HINDER_TICK",
+    "recurrence": "1 seconds",
+    "condition": {
+      "u_has_effect": "perk_holding"
+    },
+    "effect": [
+      {
+        "run_eocs": "EOC_PERK_PROBE_MON"
+      },
+      {
+        "if": {
+          "math": [
+            "probe_mon_g == 0"
+          ]
+        },
+        "then": [
+          {
+            "if": {
+              "and": [
+                {
+                  "math": [
+                    "npct_is_npc_g == 1"
+                  ]
+                },
+                {
+                  "u_has_effect": "perk_holding"
+                }
+              ]
+            },
+            "then": [
+              {
+                "run_eocs": "EOC_NPCT_RUN_8",
+                "false_eocs": "EOC_NPCT_NOOP",
+                "beta_talker": {
+                  "global_val": "npct_id"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_weapon_hinder_npc",
+    "condition": {
+      "and": [
+        "u_is_npc",
+        {
+          "u_has_effect": "perk_grabbed"
+        }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "u_has_wielded_with_flag": "ALWAYS_TWOHAND"
+        },
+        "then": [
+          {
+            "if": {
+              "u_has_wielded_with_skill": "stabbing"
+            },
+            "then": [
+              {
+                "math": [
+                  "_w",
+                  "=",
+                  "2"
+                ]
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "_w",
+                  "=",
+                  "3"
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "if": "u_has_weapon",
+            "then": [
+              {
+                "if": {
+                  "u_has_wielded_with_skill": "stabbing"
+                },
+                "then": [
+                  {
+                    "math": [
+                      "_w",
+                      "=",
+                      "1"
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "math": [
+                      "_w",
+                      "=",
+                      "2"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "math": [
+                  "_w",
+                  "=",
+                  "0"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "u_lose_effect": "perk_weapon_hindered"
+      },
+      {
+        "if": {
+          "math": [
+            "_w > 0"
+          ]
+        },
+        "then": [
+          {
+            "u_add_effect": "perk_weapon_hindered",
+            "duration": "3 seconds",
+            "intensity": {
+              "math": [
+                "_w"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_NPCT_RUN_8",
+    "effect": [
+      {
+        "run_eocs": "EOC_NPCT_weapon_hinder_npc",
+        "alpha_talker": "npc"
+      }
+    ]
+  }
+]

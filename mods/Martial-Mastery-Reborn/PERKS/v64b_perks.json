@@ -1,0 +1,101 @@
+[
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CLOTHES_ADV",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Clothes Advantage"
+  },
+  "description": "If the target wears clothes (NPCs and basic zombies, not swimmers or special infected) you get a minimal advantage on any grab technique or takedown, and a micro bonus on submissions.",
+  "flags": "MELEE_PERK_CLOTHES_ADV"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_GRAPPLE_SHIELDING",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Shielding"
+  },
+  "description": "Like Orbit Hold, but it locks the target and keeps it from attacking you: it is much harder for it to hit you, but you cannot attack either until you leave Shielding.  Starting it with little control over the target can fail or hurt you; being behind it helps a lot.  Turn it on or off in the Shielding mutation.",
+  "flags": "MELEE_PERK_GRAPPLE_SHIELDING",
+  "enchantments": [
+   "melee_perk_ench_shielding"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SHIELD_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_SHIELD_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_SHIELD_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "perk_ma_shielding",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Shielding"
+  },
+  "description": "Start or leave Shielding on the target you are holding.",
+  "active": true,
+  "activated_eocs": [
+   "EOC_V64_SHIELD_TOGGLE"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SUB_IMPROV",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Improvisation Move"
+  },
+  "description": "Not a set technique: you twist, squeeze or pull whatever you are holding.  It can be good or not so good, it never breaks anything but applies temporary negative effects based on the part you hold and makes the next real submission easier.",
+  "flags": "MELEE_PERK_SUB_IMPROV"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_WWE_FAN",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "WWE Fan"
+  },
+  "description": "Folding chairs give +1 damage and a little more critical chance.",
+  "flags": "MELEE_PERK_WWE_FAN"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BAR_FIGHTER",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Bar Fighter"
+  },
+  "description": "Attacking with bottles, chairs of every kind, pool balls and anything you find in a bar gives a small bonus to accuracy and critical chance.",
+  "flags": "MELEE_PERK_BAR_FIGHTER"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_WWE_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_WWE_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_WWE_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BAR_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_BAR_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_BAR_ACTIVE",
+  "player_display": false
+ }
+]

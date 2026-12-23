@@ -1,0 +1,1661 @@
+[
+ {
+  "type": "effect_type",
+  "id": "perk_cd_fjk",
+  "name": [
+   "Frontal Jumping Kick Recovery"
+  ],
+  "desc": [
+   "You need a moment before using frontal jumping kick again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_axe",
+  "name": [
+   "Axe Kick Recovery"
+  ],
+  "desc": [
+   "You need a moment before using axe kick again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_taxe",
+  "name": [
+   "Torqued Axe Kick Recovery"
+  ],
+  "desc": [
+   "You need a moment before using torqued axe kick again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_saxe",
+  "name": [
+   "Spined Axe Kick Recovery"
+  ],
+  "desc": [
+   "You need a moment before using spined axe kick again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_jaxe",
+  "name": [
+   "Jumped Axe Kick Recovery"
+  ],
+  "desc": [
+   "You need a moment before using jumped axe kick again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_jsaxe",
+  "name": [
+   "Jump Spinning Axe Kick Recovery"
+  ],
+  "desc": [
+   "You need a moment before using jump spinning axe kick again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sledge",
+  "name": [
+   "Sledgehammer Punch Recovery"
+  ],
+  "desc": [
+   "You need a moment before using sledgehammer punch again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_mech",
+  "name": [
+   "Mechanical Punch Recovery"
+  ],
+  "desc": [
+   "You need a moment before using mechanical punch again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_backfist",
+  "name": [
+   "Back Fist Recovery"
+  ],
+  "desc": [
+   "You need a moment before using back fist again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sidefist",
+  "name": [
+   "Side Fist Recovery"
+  ],
+  "desc": [
+   "You need a moment before using side fist again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sidestrong",
+  "name": [
+   "Side Strong Fist Recovery"
+  ],
+  "desc": [
+   "You need a moment before using side strong fist again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_twistslap",
+  "name": [
+   "Quick Twist Slap Recovery"
+  ],
+  "desc": [
+   "You need a moment before using quick twist slap again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_qslap",
+  "name": [
+   "Quick Slap Recovery"
+  ],
+  "desc": [
+   "You need a moment before using quick slap again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_sslap",
+  "name": [
+   "Strong Slap Recovery"
+  ],
+  "desc": [
+   "You need a moment before using strong slap again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_inertia",
+  "name": [
+   "Inertia Switch Recovery"
+  ],
+  "desc": [
+   "You need a moment before using inertia switch again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_hiptwist",
+  "name": [
+   "Hip Twist Recovery"
+  ],
+  "desc": [
+   "You need a moment before using hip twist again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_axe_exposed",
+  "name": [
+   "Exposed mid-kick"
+  ],
+  "desc": [
+   "You are in the middle of an axe kick: a hit now can knock you off balance."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "2 seconds",
+  "max_intensity": 4
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_combo_ready",
+  "name": [
+   "Combo ready"
+  ],
+  "desc": [
+   "Your next blow is a little more accurate."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "3 seconds",
+  "base_mods": {
+   "dex_mod": [
+    2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_slap_dazed",
+  "name": [
+   "Dazed"
+  ],
+  "desc": [
+   "A slap spun your head: you aim worse for a moment."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "4 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -3
+   ],
+   "per_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_inertia_ready",
+  "name": [
+   "Inertia Switch"
+  ],
+  "desc": [
+   "The base change has loaded your next blow."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_hip_ready",
+  "name": [
+   "Hip Twist"
+  ],
+  "desc": [
+   "Your hips are lined up for the next blow."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "2 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_smash_arms",
+  "name": [
+   "Battered arms"
+  ],
+  "desc": [
+   "Its arms have been battered: it attacks less accurately."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "10 minutes",
+  "max_intensity": 4,
+  "base_mods": {
+   "dex_mod": [
+    -1
+   ]
+  },
+  "scaling_mods": {
+   "dex_mod": [
+    -1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_smash_head",
+  "name": [
+   "Battered head"
+  ],
+  "desc": [
+   "Its head has been battered: bad aim and perception."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "10 minutes",
+  "max_intensity": 4,
+  "base_mods": {
+   "per_mod": [
+    -1
+   ]
+  },
+  "scaling_mods": {
+   "per_mod": [
+    -1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_smash_torso",
+  "name": [
+   "Battered torso"
+  ],
+  "desc": [
+   "Its torso has been battered: it is slower."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "10 minutes",
+  "max_intensity": 4,
+  "base_mods": {
+   "speed_mod": [
+    -3
+   ]
+  },
+  "scaling_mods": {
+   "speed_mod": [
+    -3
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_armbar_prog",
+  "name": [
+   "Arm in a lock"
+  ],
+  "desc": [
+   "An arm is being wrenched; it will give with enough pressure."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds",
+  "max_intensity": 6
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_leglock_prog",
+  "name": [
+   "Leg in a lock"
+  ],
+  "desc": [
+   "A leg is being wrenched; it will give with enough pressure."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds",
+  "max_intensity": 6
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_armbar_def",
+  "name": [
+   "Wrapped around the arm"
+  ],
+  "desc": [
+   "You are on the ground wrapped around its arm: a little harder to hit."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "3 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_v55_panic",
+  "name": [
+   "Panicked"
+  ],
+  "desc": [
+   "Shaken and panicked: it fights badly."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "8 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ],
+   "speed_mod": [
+    -10
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_v55_ripped",
+  "name": [
+   "Torn flesh"
+  ],
+  "desc": [
+   "Flesh has been torn off it."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "5 minutes",
+  "max_intensity": 6
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_v55_eye_bitten",
+  "name": [
+   "Bitten eye"
+  ],
+  "desc": [
+   "An eye was bitten: bad aim."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "10 minutes",
+  "base_mods": {
+   "dex_mod": [
+    -4
+   ],
+   "per_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_v55_nose",
+  "name": [
+   "Bitten nose"
+  ],
+  "desc": [
+   "Its nose is torn up: it perceives much less."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "10 minutes",
+  "base_mods": {
+   "per_mod": [
+    -3
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_v55_nose_gone",
+  "name": [
+   "Torn nose"
+  ],
+  "desc": [
+   "It is hard to breathe through the ruined nose."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "10 minutes",
+  "base_mods": {
+   "speed_mod": [
+    -10
+   ],
+   "dex_mod": [
+    -1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bite_ok_z",
+  "name": [
+   "Bite zombies"
+  ],
+  "desc": [
+   "Bite attacks are allowed on zombies."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bite_ok_f",
+  "name": [
+   "Bite ferals"
+  ],
+  "desc": [
+   "Bite attacks are allowed on feral humans."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_bite_no_n",
+  "name": [
+   "No bite on NPCs"
+  ],
+  "desc": [
+   "Bite attacks are not used on NPCs."
+  ],
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_smash_mode",
+  "name": [
+   "Smashing"
+  ],
+  "desc": [
+   "Pass a turn to smash the part you control against the ground."
+  ],
+  "rating": "neutral",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_strong_grip",
+  "name": [
+   "Strong Grip"
+  ],
+  "desc": [
+   "Grip training: a firmer grip while it lasts."
+  ],
+  "rating": "good",
+  "show_in_info": true,
+  "max_duration": "2 hours",
+  "max_intensity": 3,
+  "base_mods": {
+   "str_mod": [
+    1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_throw_basic",
+  "name": [
+   "Grab and Throw Recovery"
+  ],
+  "desc": [
+   "You need a moment before using grab and throw again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_throw_face",
+  "name": [
+   "Face Shove Recovery"
+  ],
+  "desc": [
+   "You need a moment before using face shove again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_throw_face_plus",
+  "name": [
+   "Face Shove+ Recovery"
+  ],
+  "desc": [
+   "You need a moment before using face shove+ again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_throw_suplex",
+  "name": [
+   "Suplex Recovery"
+  ],
+  "desc": [
+   "You need a moment before using suplex again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_throw_tomoe",
+  "name": [
+   "Tomoe Nage Recovery"
+  ],
+  "desc": [
+   "You need a moment before using tomoe nage again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_throw_release_suplex_2",
+  "name": [
+   "Release Suplex (2) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using release suplex (2) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_throw_release_suplex_3",
+  "name": [
+   "Release Suplex (3) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using release suplex (3) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_throw_brutal_back",
+  "name": [
+   "Brutal Throw Back Recovery"
+  ],
+  "desc": [
+   "You need a moment before using brutal throw back again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_smart_smash_arms",
+  "name": [
+   "Smart Smash (arm) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using smart smash (arm) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_smart_smash_head",
+  "name": [
+   "Smart Smash (head) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using smart smash (head) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_smart_smash_torso",
+  "name": [
+   "Smart Smash (torso) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using smart smash (torso) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_arm_bar",
+  "name": [
+   "Arm Bar Recovery"
+  ],
+  "desc": [
+   "You need a moment before using arm bar again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_leg_lock",
+  "name": [
+   "Leg Lock Recovery"
+  ],
+  "desc": [
+   "You need a moment before using leg lock again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_flying_arm_bar",
+  "name": [
+   "Flying Arm Bar Recovery"
+  ],
+  "desc": [
+   "You need a moment before using flying arm bar again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_fly_leg_lock",
+  "name": [
+   "Fly Leg Lock Recovery"
+  ],
+  "desc": [
+   "You need a moment before using fly leg lock again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_rip_flesh",
+  "name": [
+   "Rip Flesh Off Recovery"
+  ],
+  "desc": [
+   "You need a moment before using rip flesh off again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_bite_eyes",
+  "name": [
+   "Bite Eyes Off Recovery"
+  ],
+  "desc": [
+   "You need a moment before using bite eyes off again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_bite_face",
+  "name": [
+   "Bite Face Off Recovery"
+  ],
+  "desc": [
+   "You need a moment before using bite face off again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_thumb_eyes",
+  "name": [
+   "Thumb Smash on Eyes Recovery"
+  ],
+  "desc": [
+   "You need a moment before using thumb smash on eyes again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_ground_smash_arms",
+  "name": [
+   "Ground Smash (arm) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using ground smash (arm) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_ground_smash_head",
+  "name": [
+   "Ground Smash (head) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using ground smash (head) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_ground_smash_torso",
+  "name": [
+   "Ground Smash (torso) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using ground smash (torso) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_dchop",
+  "name": [
+   "Diagonal Chop Recovery"
+  ],
+  "desc": [
+   "You need a moment before using diagonal chop again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_throat",
+  "name": [
+   "Throat Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using throat strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_downed",
+  "name": [
+   "Downed Stab Recovery"
+  ],
+  "desc": [
+   "You need a moment before using downed stab again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_down",
+  "name": [
+   "Down Stab Recovery"
+  ],
+  "desc": [
+   "You need a moment before using down stab again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_hook",
+  "name": [
+   "Hook Stab Recovery"
+  ],
+  "desc": [
+   "You need a moment before using hook stab again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_switch",
+  "name": [
+   "Switch and Stab Recovery"
+  ],
+  "desc": [
+   "You need a moment before using switch and stab again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_rush",
+  "name": [
+   "Stab Rush Recovery"
+  ],
+  "desc": [
+   "You need a moment before using stab rush again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_end",
+  "name": [
+   "End Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using end strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_cut",
+  "name": [
+   "Throat Cut Recovery"
+  ],
+  "desc": [
+   "You need a moment before using throat cut again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_neck",
+  "name": [
+   "Neck Stab Recovery"
+  ],
+  "desc": [
+   "You need a moment before using neck stab again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_tact",
+  "name": [
+   "Tactical Stab Recovery"
+  ],
+  "desc": [
+   "You need a moment before using tactical stab again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_k_embed",
+  "name": [
+   "Embedded Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using embedded strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_chop_dazed",
+  "name": [
+   "Chop pain"
+  ],
+  "desc": [
+   "A sharp pain in the neck: it aims worse."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -3
+   ],
+   "per_mod": [
+    -1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_neck_broken",
+  "flags": [ "MUTE" ],
+  "name": [
+   "Broken neck"
+  ],
+  "desc": [
+   "Its neck is broken: it is paralyzed for good."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "speed_mod": [
+    -95
+   ],
+   "dex_mod": [
+    -10
+   ],
+   "str_mod": [
+    -6
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_throat_ruined",
+  "flags": [ "MUTE" ],
+  "name": [
+   "Ruined throat"
+  ],
+  "desc": [
+   "A crushed throat: it can hardly breathe."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "speed_mod": [
+    -25
+   ],
+   "dex_mod": [
+    -2
+   ],
+   "str_mod": [
+    -2
+   ],
+   "per_mod": [
+    -1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_throat_cut",
+  "flags": [ "MUTE" ],
+  "name": [
+   "Cut throat"
+  ],
+  "desc": [
+   "A cut throat: it fights badly and shoots worse."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -5
+   ],
+   "per_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_knife_stuck",
+  "name": [
+   "Knife stuck"
+  ],
+  "desc": [
+   "Your knife is stuck in the target: twist it or pull it out."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "20 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_knife_recal",
+  "name": [
+   "Recalibrating"
+  ],
+  "desc": [
+   "You missed and are repositioning the knife: more vulnerable."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "2 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_tied",
+  "name": [
+   "Tied"
+  ],
+  "desc": [
+   "A cord or wire is tied around it and keeps hurting it until it dies."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_intensity": 40
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_restr_legs",
+  "name": [
+   "Legs tied"
+  ],
+  "desc": [
+   "Its legs are tied: it can barely move."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_intensity": 2,
+  "base_mods": {
+   "speed_mod": [
+    -90
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_restr_arms",
+  "name": [
+   "Arms tied"
+  ],
+  "desc": [
+   "Its arms are tied: it can barely attack with them."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_intensity": 2,
+  "base_mods": {
+   "dex_mod": [
+    -6
+   ],
+   "str_mod": [
+    -3
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_restr_head",
+  "flags": [ "MUTE" ],
+  "name": [
+   "Mouth tied"
+  ],
+  "desc": [
+   "Its mouth is tied: it cannot bite."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_intensity": 2,
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ],
+   "per_mod": [
+    -1
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_restr_full",
+  "name": [
+   "Fully restrained"
+  ],
+  "desc": [
+   "Legs and arms tied: it has half the accuracy with bites and head attacks."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "dex_mod": [
+    -6
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_rush_mode",
+  "name": [
+   "Rushing"
+  ],
+  "desc": [
+   "Pass a turn to rush the held target with the knife."
+  ],
+  "rating": "neutral",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_garrote_cord",
+  "name": [
+   "Garrote (cord) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using garrote (cord) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_tie_cord",
+  "name": [
+   "A Tie (cord) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using a tie (cord) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_garrote_nylon",
+  "name": [
+   "Garrote (nylon line) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using garrote (nylon line) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_tie_nylon",
+  "name": [
+   "A Tie (nylon line) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using a tie (nylon line) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_garrote_barbed",
+  "name": [
+   "Garrote (barbed wire) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using garrote (barbed wire) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_tie_barbed",
+  "name": [
+   "A Tie (barbed wire) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using a tie (barbed wire) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_garrote_wire",
+  "name": [
+   "Garrote (steel wire) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using garrote (steel wire) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_tie_wire",
+  "name": [
+   "A Tie (steel wire) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using a tie (steel wire) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_garrote_cloth",
+  "name": [
+   "Garrote (cloth) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using garrote (cloth) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_tie_cloth",
+  "name": [
+   "A Tie (cloth) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using a tie (cloth) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_restrain_long",
+  "name": [
+   "Restrain completely (long rope) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using restrain completely (long rope) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_restrain_legs",
+  "name": [
+   "Restrain the legs (short rope) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using restrain the legs (short rope) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_restrain_arms",
+  "name": [
+   "Restrain the arms (short rope) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using restrain the arms (short rope) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_restrain_head",
+  "name": [
+   "Restrain the mouth (short rope) Recovery"
+  ],
+  "desc": [
+   "You need a moment before using restrain the mouth (short rope) again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_k_rush",
+  "name": [
+   "Grabbed Rush Recovery"
+  ],
+  "desc": [
+   "You need a moment before using grabbed rush again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_v55_k_execution",
+  "name": [
+   "Execution Strike Recovery"
+  ],
+  "desc": [
+   "You need a moment before using execution strike again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_basic",
+  "name": [
+   "Counter Attack Recovery"
+  ],
+  "desc": [
+   "You need a moment before using counter attack again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_break",
+  "name": [
+   "Break Counter Recovery"
+  ],
+  "desc": [
+   "You need a moment before using break counter again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_palm",
+  "name": [
+   "Palm Counter Recovery"
+  ],
+  "desc": [
+   "You need a moment before using palm counter again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_dodge",
+  "name": [
+   "Dodge and Counter Recovery"
+  ],
+  "desc": [
+   "You need a moment before using dodge and counter again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_side",
+  "name": [
+   "Side Dodge Counter Recovery"
+  ],
+  "desc": [
+   "You need a moment before using side dodge counter again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_duck",
+  "name": [
+   "Duck Counter Recovery"
+  ],
+  "desc": [
+   "You need a moment before using duck counter again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_back",
+  "name": [
+   "Withdrawing Counter Recovery"
+  ],
+  "desc": [
+   "You need a moment before using withdrawing counter again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_backsides",
+  "name": [
+   "Back and Sides Counter Recovery"
+  ],
+  "desc": [
+   "You need a moment before using back and sides counter again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_ctr_frontsides",
+  "name": [
+   "Front and Sides Counter Recovery"
+  ],
+  "desc": [
+   "You need a moment before using front and sides counter again."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_arm_hurt",
+  "name": [
+   "Hurt arm"
+  ],
+  "desc": [
+   "Its arm is hurt: about 15% less accurate."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "8 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_arm_crippled",
+  "name": [
+   "Crippled arms"
+  ],
+  "desc": [
+   "Broken arm: about 35% less accurate and 10% weaker with the arms; with both arms broken it cannot use them."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "1 hour",
+  "max_intensity": 2,
+  "base_mods": {
+   "dex_mod": [
+    -4
+   ],
+   "str_mod": [
+    -1
+   ]
+  },
+  "scaling_mods": {
+   "dex_mod": [
+    -6
+   ],
+   "str_mod": [
+    -3
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_garrote_on",
+  "name": [
+   "Garrote"
+  ],
+  "desc": [
+   "You are strangling someone with a cord."
+  ],
+  "max_intensity": 14,
+  "max_duration": "10 seconds",
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_knot",
+  "flags": [ "MUTE" ],
+  "name": [
+   "Knot"
+  ],
+  "desc": [
+   "A knotted cord that keeps choking it; the stronger the knot, the harder it is to undo."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_intensity": 10
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_knot_fight",
+  "name": [
+   "Fighting"
+  ],
+  "desc": [
+   "Busy fighting, it can hardly work the knot loose."
+  ],
+  "rating": "neutral",
+  "show_in_info": false,
+  "max_intensity": 10,
+  "max_duration": "12 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_knot_ko",
+  "name": [
+   "Knotted unconscious"
+  ],
+  "desc": [
+   "It was already out cold when it was tied, and the knot keeps it that way."
+  ],
+  "rating": "bad",
+  "show_in_info": false
+ }
+]

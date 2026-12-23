@@ -1,0 +1,343 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_BASE_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stance State base"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_STANCE_BASE_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_JUMPING_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stance State jumping"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_STANCE_JUMPING_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_FLEXED_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stance State flexed"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_STANCE_FLEXED_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_GINGA_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stance State ginga"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_STANCE_GINGA_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stance State low_split"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_POWER_ACTIVE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stance State power"
+    },
+    "description": "Hidden. Internal state.",
+    "flags": "MELEE_PERK_STANCE_POWER_ACTIVE",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_BASE",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Base Stance"
+    },
+    "description": "One foot forward, one back, a base for striking. A microscopic bonus to hit with punches and kicks.\nStays up until you pick another stance or choose No Stance. A stance works together with a guard.",
+    "flags": "MELEE_PERK_STANCE_BASE"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_JUMPING",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Jumping Stance"
+    },
+    "description": "Constant small hops to stay warm and make blows a little more inertial. A microscopic bonus to critical chance.\nStays up until you pick another stance or choose No Stance. A stance works together with a guard.",
+    "flags": "MELEE_PERK_STANCE_JUMPING"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_SIDED",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Sided Stance"
+    },
+    "description": "Like the base stance, but the lead foot turns to the side. Ideal for kicks: they cost a little less stamina.\nStays up until you pick another stance or choose No Stance. A stance works together with a guard.",
+    "flags": "MELEE_PERK_STANCE_SIDED"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_FLEXED",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Flexed Stance"
+    },
+    "description": "Like the base stance, but with straighter, flexed legs for a stronger base. A micro bonus to defense and to hit with strikes (less for strikes than for defense). It is a little rigid: strikes and kicks rarely get an extra cooldown.\nStays up until you pick another stance or choose No Stance. A stance works together with a guard.",
+    "flags": "MELEE_PERK_STANCE_FLEXED",
+    "enchantments": [
+      "melee_perk_ench_stance_flexed"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_GINGA",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Ginga Stance"
+    },
+    "description": "Capoeira stance: feet side by side and slightly apart, knees soft, torso a touch forward, so the pendulum movement comes easily. A micro bonus to hit and to critical chance, kicks cost a little less stamina, but a micro penalty to defense.\nStays up until you pick another stance or choose No Stance. A stance works together with a guard.",
+    "flags": "MELEE_PERK_STANCE_GINGA",
+    "enchantments": [
+      "melee_perk_ench_stance_ginga"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_LOW",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Low Stance"
+    },
+    "description": "A grappler's stance, like the base stance but lower and more flexed. Better grappling actions and takedowns, a small bonus to control. Kicks become much harder: 1 to 3 turns of cooldown.\nStays up until you pick another stance or choose No Stance. A stance works together with a guard.",
+    "flags": "MELEE_PERK_STANCE_LOW"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_LOW_SPLIT",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Low Split Stance"
+    },
+    "description": "A BJJ posture, lower than the low stance, feet spread to the sides. Strong bonus to submissions, control and immobilizing. Striking and kicking become very hard: a large accuracy penalty and 2 to 5 turns of cooldown.\nStays up until you pick another stance or choose No Stance. A stance works together with a guard.",
+    "flags": "MELEE_PERK_STANCE_LOW_SPLIT"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STANCE_POWER",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Power Stance"
+    },
+    "description": "Feet apart to the sides, legs barely bent: it looks like the person is not fighting, but they are. Favors clinching and powerful arm blows: slightly higher critical chance, a rare chance for a strike to deal 1 extra damage, a little better clinch defense. Kicks decay: 2 to 4 turns of cooldown.\nStays up until you pick another stance or choose No Stance. A stance works together with a guard.",
+    "flags": "MELEE_PERK_STANCE_POWER",
+    "enchantments": [
+      "melee_perk_ench_stance_power"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "perk_ma_stances_menu",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stances"
+    },
+    "description": "Choose which stance you keep up. It stays up until you pick another one or choose No Stance.",
+    "active": true,
+    "activated_eocs": [
+      "EOC_open_ma_stances_menu"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BLOCK_FOREARM",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Simple Forearm Block"
+    },
+    "description": "A simple block with the forearms. A small defense bonus, because you lack experience.",
+    "flags": "MELEE_PERK_BLOCK_FOREARM",
+    "enchantments": [
+      "melee_perk_ench_block_forearm"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BLOCK_PALM_BEG",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Beginner Palm Block"
+    },
+    "description": "A beginner's palm block. A minimal bonus to blocking and defense.",
+    "flags": "MELEE_PERK_BLOCK_PALM_BEG",
+    "enchantments": [
+      "melee_perk_ench_block_palm_beg"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BLOCK_FOREARM_NOV",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Novice Forearm Block"
+    },
+    "description": "Better than the simple forearm block. Replaces it with a better executed one.",
+    "flags": "MELEE_PERK_BLOCK_FOREARM_NOV",
+    "enchantments": [
+      "melee_perk_ench_block_forearm_nov"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BLOCK_PALM_NOV",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Novice Palm Block"
+    },
+    "description": "Replaces the beginner palm block with a slightly improved one.",
+    "flags": "MELEE_PERK_BLOCK_PALM_NOV",
+    "enchantments": [
+      "melee_perk_ench_block_palm_nov"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BLOCK_ORIGIN",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Simple Origin Block"
+    },
+    "description": "A block that is not about the attack itself but its origin: instead of stopping the impact of a punch or a stick you stop the arm that throws it, closing the distance and blocking its source. It can negate even the strongest attacks completely, but you are only starting to learn it, so the chance is minimal.",
+    "flags": "MELEE_PERK_BLOCK_ORIGIN",
+    "enchantments": [
+      "melee_perk_ench_origin_block"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BLOCK_ORIGIN_REG",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Regular Origin Block"
+    },
+    "description": "An improved origin block. A higher chance of the perfect block against armed and unarmed targets, and still able to stop attacks far stronger than you could normally take. Replaces the simple origin block.",
+    "flags": "MELEE_PERK_BLOCK_ORIGIN_REG",
+    "enchantments": [
+      "melee_perk_ench_origin_block"
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BRUTAL_CORE_1",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Brutal Core I"
+    },
+    "description": "The beginning of brutality: you are learning what it means.",
+    "flags": "MELEE_PERK_BRUTAL_CORE_1"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BRUTAL_CORE_2",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Brutal Core II"
+    },
+    "description": "You are learning more and getting better at it. You begin to see it is not so much about brute strength.",
+    "flags": "MELEE_PERK_BRUTAL_CORE_2"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BRUTAL_CORE_3",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Brutal Core +"
+    },
+    "description": "Extreme brutality. It is no longer brute strength, it is lethality.",
+    "flags": "MELEE_PERK_BRUTAL_CORE_3"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_LETHAL",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Lethal"
+    },
+    "description": "You are becoming deadlier without relying on any particular strength or technique. A low to medium chance for your strikes and kicks to deal 1 to 2 extra damage, and +1% critical chance.",
+    "flags": "MELEE_PERK_LETHAL"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_DESPERATION_1",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Desperation I"
+    },
+    "description": "You start to learn that when you have no other option, no advantage and no time to think, you just act: you try something that works, no matter how.",
+    "flags": "MELEE_PERK_DESPERATION_1"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_EYE_SCRATCH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Eye Scratch"
+    },
+    "description": "A desperate attempt to claw the enemy's eyes. A rare chance to blind both eyes at once, a more common chance to blind one eye, and a chance to do nothing. Your agility makes it more likely to work. A small chance to hurt yourself.",
+    "flags": "MELEE_PERK_EYE_SCRATCH"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GROIN_RIP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Groin Rip"
+    },
+    "description": "Pure survival. After being hit more than 4 times in a row without blocking or dodging, your next attack can become a groin rip against animals and conscious humans: severe bleeding, agony, a medium chance to stun, and a high chance they flee. Rarely works on zombies.",
+    "flags": "MELEE_PERK_GROIN_RIP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_TRACHEA_RIP",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Trachea Rip"
+    },
+    "description": "Brute force: try to tear the enemy's trachea out of a creature you are holding. It can fail three ways. Success on zombies causes massive bleeding; on survivors and animals it causes asphyxia and massive bleeding.",
+    "flags": "MELEE_PERK_TRACHEA_RIP"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_STRETCHING",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Stretching"
+    },
+    "description": "Basic stretching exercises. Practice them from the body practice area for a temporary boost to agility and dodge. Over time the buff lasts longer and the exercise becomes more advanced, with more positive effects.",
+    "flags": "MELEE_PERK_STRETCHING",
+    "enchantments": [
+      "melee_perk_ench_stretch_1",
+      "melee_perk_ench_stretch_2",
+      "melee_perk_ench_stretch_3"
+    ]
+  }
+]

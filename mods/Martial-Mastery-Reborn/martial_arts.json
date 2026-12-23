@@ -1,0 +1,2555 @@
+[
+ {
+  "type": "martial_art",
+  "id": "style_none",
+  "//": "It all depends on this override, fighting with other styles will make perks useless.",
+  "name": {
+   "str": "Fighting Style"
+  },
+  "description": "Fight in accordance with your training or lack thereof.",
+  "initiate": [
+   "You focus on your training.",
+   "%s remembers their training."
+  ],
+  "arm_block": 1,
+  "leg_block": 99,
+  "allow_all_weapons": true,
+  "onmove_buffs": [
+   {
+    "id": "buff_perk_momentum",
+    "name": "Momentum",
+    "description": "Strike with the momentum of your previous movement.",
+    "max_stacks": 6,
+    "buff_duration": 2,
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_MOMENTUM"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scaling-stat": "dex",
+      "scale": 0.2
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scaling-stat": "dex",
+      "scale": 0.2
+     }
+    ]
+   }
+  ],
+  "onattack_buffs": [
+   {
+    "id": "buff_perk_tempo",
+    "name": "Tempo",
+    "description": "The rhythm of combat is in your favor.",
+    "max_stacks": 3,
+    "buff_duration": 2,
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_TEMPO"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scaling-stat": "str",
+      "scale": 0.2
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scaling-stat": "str",
+      "scale": 0.2
+     }
+    ]
+   }
+  ],
+  "onblock_buffs": [
+   {
+    "id": "MELEE_PERK_RIPOSTE",
+    "name": "Parry",
+    "description": "Successful blocking has left you in a favorable position.",
+    "melee_allowed": true,
+    "buff_duration": 2,
+    "required_char_flags": [
+     "MELEE_PERK_RIPOSTE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 1.0
+     }
+    ]
+   }
+  ],
+  "onblock_eocs": [
+   "EOC_PERK_STRIKE_READY_BLOCK",
+   {
+    "id": "EOC_PERK_COUNTER_SUPLEX_READY_ONBLOCK",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_COUNTER_SUPLEX"
+    },
+    "effect": [
+     {
+      "u_add_effect": "buff_perk_counter_suplex_ready",
+      "duration": "2 seconds"
+     }
+    ]
+   },
+   {
+    "id": "EOC_PERK_SPLIT_GUARD_NOKICK",
+    "condition": {
+     "u_has_effect": "perk_guard_split"
+    },
+    "effect": [
+     {
+      "u_add_effect": "perk_splitguard_nokick",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   "EOC_PERK_DESP_RESET"
+  ],
+  "static_eocs": [
+   "EOC_PERK_STRIKE_READY_GRABBED",
+   {
+    "id": "EOC_PERK_CHECK_BLIND",
+    "condition": {
+     "and": [
+      {
+       "u_has_flag": "MELEE_PERK_BLIND_CALCULUS"
+      },
+      {
+       "not": "u_can_see"
+      }
+     ]
+    },
+    "effect": {
+     "u_add_effect": "perk_blind_check",
+     "duration": "4 days"
+    },
+    "false_effect": {
+     "u_lose_effect": "perk_blind_check"
+    }
+   },
+   "EOC_PERK_SPIN_ROLL",
+   "EOC_PERK_CLINCH_UPDATE",
+   "EOC_PERK_ORIGIN_BLOCK_ROLL_SIMPLE",
+   "EOC_PERK_ORIGIN_BLOCK_ROLL_REG",
+   "EOC_V55_ROLL",
+   "EOC_V64_CLINCH_UPDATE",
+   "EOC_V64_TICK",
+   "EOC_V65_TICK"
+  ],
+  "onhit_eocs": [
+   "EOC_PERK_SPEND_INSIGHT",
+   "EOC_PERK_PRESSURE_STRIKES_SCHEDULE",
+   "EOC_PERK_STRIKE_READY_HIT",
+   "EOC_PERK_CONTROL_BONUS_DAMAGE",
+   "EOC_PERK_GINGADA_ONHIT",
+   "EOC_V55_ON_HIT",
+   "EOC_V57_FWD_HIT",
+   "EOC_V59_SPEAR_HIT",
+   "EOC_V60_STAFF_HIT",
+   "EOC_V61_SW_HIT",
+   "EOC_V61_STRANGLE_HIT",
+   "EOC_V62_STRAT_HIT"
+  ],
+  "ongethit_eocs": [
+   "EOC_PERK_STRIKE_READY_GETHIT",
+   "EOC_PERK_COUNTER_SUPLEX_READY_GETHIT",
+   "EOC_PERK_GINGADA_GETHIT",
+   "EOC_PERK_DESP_GETHIT",
+   "EOC_V55_AXE_GETHIT"
+  ],
+  "onkill_eocs": [
+   "EOC_PERK_TWILIGHT_FORM",
+   "EOC_PERK_tempo_zoning"
+  ],
+  "onmove_eocs": [
+   "EOC_PERK_MOMENTUM_2",
+   "EOC_PERK_duelist_insert_reach",
+   "EOC_PERK_GRAPPLE_ON_MOVE",
+   "EOC_PERK_MOVING_MARK",
+   "EOC_V55_INERTIA_ON_MOVE"
+  ],
+  "ondodge_eocs": [
+   "EOC_PERK_STRIKE_READY_DODGE",
+   {
+    "id": "EOC_PERK_COUNTER_SUPLEX_READY_DODGE",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_COUNTER_SUPLEX"
+    },
+    "effect": [
+     {
+      "u_add_effect": "buff_perk_counter_suplex_ready",
+      "duration": "2 seconds"
+     }
+    ]
+   },
+   {
+    "id": "EOC_PERK_DODGE_RETREAT",
+    "condition": {
+     "and": [
+      {
+       "u_has_flag": "MELEE_PERK_MOVING_DODGE"
+      },
+      {
+       "not": {
+        "u_has_flag": "MELEE_PERK_KNIFE_COUNTER_DODGE"
+       }
+      }
+     ]
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_PERK_TRY_RETREAT",
+      "condition": {
+       "math": [
+        "u_monsters_nearby('radius': 1) > 0"
+       ]
+      },
+      "iterations": 10
+     }
+    ]
+   },
+   {
+    "id": "EOC_PERK_SPLIT_GUARD_NOKICK_DODGE",
+    "condition": {
+     "u_has_effect": "perk_guard_split"
+    },
+    "effect": [
+     {
+      "u_add_effect": "perk_splitguard_nokick",
+      "duration": "1 seconds"
+     }
+    ]
+   },
+   "EOC_PERK_DESP_RESET"
+  ],
+  "onpause_eocs": [
+   {
+    "id": "EOC_PERK_CAREFREE_STANCE",
+    "condition": {
+     "u_has_flag": "MELEE_PERK_CAREFREE_STANCE"
+    },
+    "effect": {
+     "run_eocs": "EOC_CLEAR_BUFFS"
+    }
+   },
+   "EOC_CLEAR_MOMENTUM_DUELIST",
+   "EOC_PERK_GRAPPLE_ON_PAUSE",
+   "EOC_PERK_GSTRIKE_ON_PAUSE",
+   "EOC_V56_SMASH_ON_PAUSE",
+   "EOC_V57_RUSH_ON_PAUSE"
+  ],
+  "techniques": [
+   "tec_perk_stagger_strike",
+   "tec_perk_feint",
+   "tec_perk_fore",
+   "tec_perk_fore_stunned",
+   "tec_perk_execution_sword",
+   "tec_perk_execution_axe",
+   "tec_perk_execution_hammer",
+   "tec_perk_shoulder_tackle",
+   "tec_perk_shoulder_bash",
+   "tec_perk_vulgar_opening",
+   "tec_perk_coiling_strike",
+   "tec_perk_knife_counter_dodge",
+   "tec_perk_knife_finisher",
+   "tec_perk_make_way",
+   "tec_perk_estocada",
+   "tec_perk_w_power_strike",
+   "tec_perk_w_quick_strike",
+   "tec_perk_w_pommel_strike",
+   "tec_perk_w_pommel_grab_break",
+   "tec_perk_w_base_shove",
+   "tec_perk_w_disarming_strike",
+   "tec_perk_w_deep_thrust",
+   "tec_perk_w_twist_inside",
+   "tec_perk_w_defensive_strike",
+   "tec_perk_w_leg_strike",
+   "tec_perk_w_head_strike",
+   "tec_perk_w_weak_point",
+   "tec_perk_w_prepared_strike",
+   "tec_perk_duelist_lunge",
+   "tec_perk_duelist_combo",
+   "tec_perk_momentum_dodge",
+   "tec_perk_counter_suplex",
+   "tec_perk_shove",
+   "tec_perk_counter_suplex_block",
+   "tec_perk_counter_suplex_hit",
+   "tec_perk_staff_kick",
+   "tec_perk_jab",
+   "tec_perk_double_jab",
+   "tec_perk_long_punch",
+   "tec_perk_hook",
+   "tec_perk_hook_combo",
+   "tec_perk_uppercut",
+   "tec_perk_uppercut_def",
+   "tec_perk_uppercut_off",
+   "tec_perk_elbow_offensive",
+   "tec_perk_elbow_defensive",
+   "tec_perk_aero_punch",
+   "tec_perk_aero_punch_living",
+   "tec_perk_russian_hook",
+   "tec_perk_russian_hook_combo",
+   "tec_perk_leg_kick",
+   "tec_perk_leg_kick_strong",
+   "tec_perk_flying_knee",
+   "tec_perk_shin_clash",
+   "tec_perk_shin_hip",
+   "tec_perk_high_shin",
+   "tec_perk_high_shin_living",
+   "tec_perk_high_kick",
+   "tec_perk_high_kick_living",
+   "tec_perk_test_kick",
+   "tec_perk_osoto_gari",
+   "tec_perk_osoto_otoshi",
+   "tec_perk_kosoto_gari",
+   "tec_perk_body_lock_slam",
+   "tec_perk_quick_thigh_trip",
+   "tec_perk_skull_crushing_grip",
+   "tec_perk_pull_slam",
+   "tec_perk_two_hand_neck_slam",
+   "tec_perk_one_hand_neck_slam",
+   "tec_perk_neck_waist_slam",
+   "tec_perk_kouchi_gake",
+   "tec_perk_de_ashi_harai",
+   "tec_perk_double_ankle_pull",
+   "tec_perk_body_slam",
+   "tec_perk_improvised_takedown",
+   "tec_perk_improvised_slam",
+   "tec_perk_directional_rear_throw_test",
+   "tec_perk_directional_eoc_tile_test",
+   "tec_perk_directional_eoc_north_test",
+   "tec_perk_directional_eoc_north_west_test",
+   "tec_perk_directional_eoc_north_east_test",
+   "tec_perk_directional_o_goshi",
+   "tec_perk_directional_seoi_nage",
+   "tec_perk_directional_de_ashi_harai",
+   "tec_perk_directional_osoto_gari",
+   "tec_perk_directional_kibisu_gaeshi",
+   "tec_perk_body_lock_outside_trip",
+   "tec_perk_german_suplex",
+   "tec_perk_improvised_suplex",
+   "tec_perk_guard_elbow_counter",
+   "tec_perk_guard_palm_counter_block",
+   "tec_perk_guard_palm_counter_dodge",
+   "tec_perk_oportunist_punch",
+   "tec_perk_hooks_to_ground",
+   "tec_perk_jump_punch",
+   "tec_perk_spinning_elbow",
+   "tec_perk_spinning_backfist",
+   "tec_perk_spinning_hook",
+   "tec_perk_godem",
+   "tec_perk_palm_strike",
+   "tec_perk_palm_strike_pierce",
+   "tec_perk_side_palm_strike",
+   "tec_perk_side_palm_strike_pierce",
+   "tec_perk_hook_palm",
+   "tec_perk_hook_palm_pierce",
+   "tec_perk_diagonal_slap",
+   "tec_perk_diagonal_slap_pierce",
+   "tec_perk_roundhouse_low",
+   "tec_perk_roundhouse_med",
+   "tec_perk_roundhouse_high",
+   "tec_perk_spinning_back_kick",
+   "tec_perk_spinning_back_kick_gap",
+   "tec_perk_spinning_rh_low",
+   "tec_perk_spinning_rh_med",
+   "tec_perk_spinning_rh_med_gap",
+   "tec_perk_spinning_rh_high",
+   "tec_perk_spinning_rh_high_gap",
+   "tec_perk_spinning_crescent",
+   "tec_perk_jumping_high_kick",
+   "tec_perk_jumping_spin_back_kick",
+   "tec_perk_jumping_spin_back_kick_gap",
+   "tec_perk_jumping_roundhouse",
+   "tec_perk_jumping_roundhouse_pierce",
+   "tec_perk_jumping_spin_rh",
+   "tec_perk_jumping_spin_rh_gap",
+   "tec_perk_stomp",
+   "tec_perk_brutal_stomp",
+   "tec_perk_football_kick",
+   "tec_perk_ground_and_pound",
+   "tec_perk_back_hand_strikes",
+   "tec_perk_elbow_vertical",
+   "tec_perk_pound_hooks",
+   "tec_perk_elbow_diagonal",
+   "tec_perk_elbow_diagonal_pierce",
+   "tec_perk_break_grab_basic",
+   "tec_perk_kick_get_away",
+   "tec_perk_hand_work",
+   "tec_perk_quick_hands",
+   "tec_perk_basic_feint",
+   "tec_perk_weapon_guard_riposte",
+   "tec_perk_front_kick",
+   "tec_perk_queixada",
+   "tec_perk_armada",
+   "tec_perk_meia_lua",
+   "tec_perk_martelo",
+   "tec_perk_cartwheel",
+   "tec_perk_cross",
+   "tec_perk_hammerfist",
+   "tec_perk_teep",
+   "tec_perk_range_punch",
+   "tec_perk_eye_scratch",
+   "tec_perk_groin_rip",
+   "tec_perk_trachea_rip",
+   "tec_perk_frontal_jump_kick",
+   "tec_perk_axe_kick",
+   "tec_perk_axe_kick_down",
+   "tec_perk_taxe_kick",
+   "tec_perk_taxe_kick_down",
+   "tec_perk_saxe_kick",
+   "tec_perk_saxe_kick_down",
+   "tec_perk_jaxe_kick",
+   "tec_perk_jaxe_kick_down",
+   "tec_perk_jsaxe_kick",
+   "tec_perk_jsaxe_kick_down",
+   "tec_perk_sledge_fist",
+   "tec_perk_mech_punch",
+   "tec_perk_back_fist",
+   "tec_perk_side_fist",
+   "tec_perk_side_strong_fist",
+   "tec_perk_quick_twist_slap",
+   "tec_perk_quick_slap",
+   "tec_perk_strong_slap",
+   "tec_perk_diagonal_chop",
+   "tec_perk_throat_strike",
+   "tec_perk_k_switch_stab",
+   "tec_perk_k_downed_stab",
+   "tec_perk_k_down_stab",
+   "tec_perk_k_hook_stab",
+   "tec_perk_k_stab_rush_1",
+   "tec_perk_k_stab_rush_2",
+   "tec_perk_k_stab_rush_3",
+   "tec_perk_k_end_strike",
+   "tec_perk_k_throat_cut",
+   "tec_perk_k_neck_stab",
+   "tec_perk_k_tactical_stab",
+   "tec_perk_k_embed",
+   "tec_perk_k_pull",
+   "tec_perk_ctr_basic",
+   "tec_perk_ctr_break",
+   "tec_perk_ctr_palm",
+   "tec_perk_ctr_dodge",
+   "tec_perk_ctr_side",
+   "tec_perk_ctr_duck",
+   "tec_perk_ctr_back",
+   "tec_perk_ctr_backsides",
+   "tec_perk_ctr_frontsides",
+   "tec_perk_eye_rake",
+   "tec_perk_sp_back_bonk",
+   "tec_perk_sp_back_bonk_opt",
+   "tec_perk_sp_side_thrust",
+   "tec_perk_sp_fast_strike",
+   "tec_perk_sp_embed",
+   "tec_perk_sp_embed_reach",
+   "tec_perk_sp_leg_stab",
+   "tec_perk_sp_leg_impale",
+   "tec_perk_sp_charge",
+   "tec_perk_sp_hand_help",
+   "tec_perk_sp_stab_eyes",
+   "tec_perk_sp_stab_neck",
+   "tec_perk_sp_finisher",
+   "tec_perk_sp_base_blow",
+   "tec_perk_st_long_thrust",
+   "tec_perk_st_estocada",
+   "tec_perk_st_estocada_curta",
+   "tec_perk_st_estocada_perna",
+   "tec_perk_st_estocada_swing",
+   "tec_perk_st_estocada_cara",
+   "tec_perk_st_diag_down",
+   "tec_perk_st_uper_pomel",
+   "tec_perk_st_overhaul_pomel",
+   "tec_perk_st_side_pomel",
+   "tec_perk_st_base_shove",
+   "tec_perk_st_side_swing",
+   "tec_perk_st_swing",
+   "tec_perk_st_change_side",
+   "tec_perk_st_strong_side_swing",
+   "tec_perk_st_strong_side_pomel",
+   "tec_perk_st_strong_down_swing",
+   "tec_perk_st_spin_strike",
+   "tec_perk_st_combo_novato",
+   "tec_perk_st_combo",
+   "tec_perk_st_combo_tecnico",
+   "tec_perk_st_combo_i",
+   "tec_perk_st_rush",
+   "tec_perk_st_swing360",
+   "tec_perk_st_arc",
+   "tec_perk_st_monkey_kick",
+   "tec_perk_st_monkey_strike",
+   "tec_perk_st_boost_kick",
+   "tec_perk_st_spin_punch",
+   "tec_perk_st_kick_360",
+   "tec_perk_st_boost_stomp",
+   "tec_perk_st_boost_jump",
+   "tec_perk_st_spin_multi",
+   "tec_perk_st_spin_combo",
+   "tec_perk_st_diag_down_sp",
+   "tec_perk_st_uper_pomel_sp",
+   "tec_perk_st_overhaul_pomel_sp",
+   "tec_perk_st_side_pomel_sp",
+   "tec_perk_st_side_swing_sp",
+   "tec_perk_st_swing_sp",
+   "tec_perk_st_change_side_sp",
+   "tec_perk_st_strong_side_swing_sp",
+   "tec_perk_st_strong_side_pomel_sp",
+   "tec_perk_st_strong_down_swing_sp",
+   "tec_perk_st_spin_strike_sp",
+   "tec_perk_st_swing360_sp",
+   "tec_perk_st_arc_sp",
+   "tec_perk_st_sw_thrust",
+   "tec_perk_st_sw_side_swings",
+   "tec_perk_st_sw_diag_down",
+   "tec_perk_st_sw_overhaul",
+   "tec_perk_st_sw_fast_strikes",
+   "tec_perk_st_sw_wrist_spin",
+   "tec_perk_st_sw_fast_pommel",
+   "tec_perk_st_sw_decapitation",
+   "tec_perk_st_sw_neck_cut",
+   "tec_perk_st_sw_leg_attack",
+   "tec_perk_st_sw_fast_leg",
+   "tec_perk_st_sw_diag_flow",
+   "tec_perk_st_sw_diag_upper",
+   "tec_perk_st_sw_block_sharp",
+   "tec_perk_st_sw_block_hard",
+   "tec_perk_st_sw_block_sharp_smart",
+   "tec_perk_st_sw_block_side",
+   "tec_perk_fail_feint",
+   "tec_perk_feint_imp",
+   "tec_perk_feint_plus_miss",
+   "tec_perk_feint_plus",
+   "tec_perk_arm_feint_basic",
+   "tec_perk_arm_feint",
+   "tec_perk_arm_fail_feint",
+   "tec_perk_sw_diag_down",
+   "tec_perk_sw_diag_up",
+   "tec_perk_sw_diag_flow",
+   "tec_perk_sw_diag_flow_plus",
+   "tec_perk_sw_horizon",
+   "tec_perk_sw_horizon_neck",
+   "tec_perk_sw_moulinet",
+   "tec_perk_sw_moulinet_follow",
+   "tec_perk_sw_cut_neck",
+   "tec_perk_sw_cut_neck_decap",
+   "tec_perk_sw_pomel",
+   "tec_perk_sw_pomel_miss",
+   "tec_perk_sw_pomel_brutal",
+   "tec_perk_sw_exec_strike",
+   "tec_perk_sw_long_thrust",
+   "tec_perk_sw_trust",
+   "tec_perk_sw_leg",
+   "tec_perk_sw_leg_heavy",
+   "tec_perk_sw_overhead",
+   "tec_perk_sw_get_off",
+   "tec_perk_sw_slice_freedom",
+   "tec_perk_sw_side_getaway",
+   "tec_perk_sw_free_punch",
+   "tec_perk_sw_saw",
+   "tec_perk_sw_half_thrust",
+   "tec_perk_sw_over_down",
+   "tec_perk_sw_over_up",
+   "tec_perk_sw_one_reach",
+   "tec_perk_sw_inv_double",
+   "tec_perk_sw_inv_pomel",
+   "tec_perk_break_grab_better",
+   "tec_perk_blanket_throw",
+   "tec_perk_blanket_cover",
+   "tec_perk_hammer_claw",
+   "tec_perk_pierce_deep",
+   "tec_perk_pierce_skull",
+   "tec_perk_rock_spin",
+   "tec_perk_lh_horizon",
+   "tec_perk_lh_horizon_half",
+   "tec_perk_lh_horizon_b",
+   "tec_perk_lh_horizon_b_half",
+   "tec_perk_lh_vertical",
+   "tec_perk_lh_vertical_half",
+   "tec_perk_lh_vertical_b",
+   "tec_perk_lh_vertical_b_half",
+   "tec_perk_lh_vertical_kill",
+   "tec_perk_lh_diag_up",
+   "tec_perk_lh_diag_up_half",
+   "tec_perk_lh_diag_up_b",
+   "tec_perk_lh_diag_up_b_half",
+   "tec_perk_lh_diag_down",
+   "tec_perk_lh_diag_down_half",
+   "tec_perk_lh_diag_down_b",
+   "tec_perk_lh_diag_down_b_half",
+   "tec_perk_lh_hook",
+   "tec_perk_lh_hook_half",
+   "tec_perk_lh_hook_b",
+   "tec_perk_lh_hook_b_half",
+   "tec_perk_lh_hook_legs",
+   "tec_perk_lh_hook_legs_half",
+   "tec_perk_lh_hook_legs_b",
+   "tec_perk_lh_hook_legs_b_half",
+   "tec_perk_lh_legs",
+   "tec_perk_lh_legs_half",
+   "tec_perk_lh_legs_b",
+   "tec_perk_lh_legs_b_half",
+   "tec_perk_lh_legs_cut",
+   "tec_perk_lh_arms",
+   "tec_perk_lh_arms_half",
+   "tec_perk_lh_arms_b",
+   "tec_perk_lh_arms_b_half",
+   "tec_perk_lh_arms_cut",
+   "tec_perk_lh_long_thrust",
+   "tec_perk_lh_long_thrust_b",
+   "tec_perk_lh_trust",
+   "tec_perk_lh_trust_b",
+   "tec_perk_lh_trust_half",
+   "tec_perk_lh_long_thrust_half",
+   "tec_perk_lh_moulinet",
+   "tec_perk_lh_moulinet_follow",
+   "tec_perk_lh_potent",
+   "tec_perk_lh_potent_follow",
+   "tec_perk_lh_pomel_front",
+   "tec_perk_lh_pomel_back",
+   "tec_perk_lh_shove",
+   "tec_perk_lh_shove_free",
+   "tec_perk_headbutt",
+   "tec_perk_headbutt_tac",
+   "tec_perk_headbutt_brut",
+   "tec_perk_headbutt_brut_down",
+   "tec_perk_headbutt_dumb",
+   "tec_perk_headbutt_tac_dumb",
+   "tec_perk_headbutt_brut_dumb",
+   "tec_perk_headbutt_brut_down_dumb",
+   "tec_perk_body_blow_living",
+   "tec_perk_body_blow_undead",
+   "tec_perk_body_jab_living",
+   "tec_perk_body_jab_undead",
+   "tec_perk_body_long_punch_living",
+   "tec_perk_body_long_punch_undead"
+  ],
+  "onpause_buffs": [
+   {
+    "id": "buff_perk_st_prepare",
+    "name": "Prepared",
+    "description": "Your next hit is a little better.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "QUARTERSTAVES"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_ST_PREPARING"
+    ],
+    "buff_duration": 4,
+    "max_stacks": 1,
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.15
+     },
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "crit_chance",
+      "scale": 3.0
+     }
+    ]
+   }
+  ],
+  "static_buffs": [
+   {
+    "id": "buff_perk_sp_rev_hit",
+    "name": "Reverse Pike",
+    "description": "Close range: more accuracy and critical.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "SPEARS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_SP_REVERSE_BASE",
+     "MELEE_PERK_SPG_REV_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.6
+     },
+     {
+      "stat": "crit_chance",
+      "scale": 4.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_sp_fast",
+    "name": "Fast Strikes",
+    "description": "Spear attacks are a little faster.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "SPEARS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_SP_FAST_STRIKES"
+    ],
+    "mult_bonuses": [
+     {
+      "stat": "movecost",
+      "scale": 0.93
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_sp_base_def",
+    "name": "Base Defense",
+    "description": "The spear is your guard while you hold.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "SPEARS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_SP_BASE_DEFENSE",
+     "MELEE_PERK_SP_BASE_DEF_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.5
+     },
+     {
+      "stat": "hit",
+      "scale": 0.3
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stg_total",
+    "name": "Total Base",
+    "description": "More accurate and a bit safer.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "QUARTERSTAVES"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_STG_TOTAL"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.5
+     },
+     {
+      "stat": "dodge",
+      "scale": 0.2
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stg_oneh",
+    "name": "One Handed",
+    "description": "Better crit and dodge, weaker guard.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "QUARTERSTAVES"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_STG_ONEH"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 5.0
+     },
+     {
+      "stat": "dodge",
+      "scale": 0.35
+     },
+     {
+      "stat": "hit",
+      "scale": 0.1
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stg_onehi",
+    "name": "One H Inverted",
+    "description": "Pommel accuracy, crit, a little dodge.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "QUARTERSTAVES"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_STG_ONEHI"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 8.0
+     },
+     {
+      "stat": "dodge",
+      "scale": 0.15
+     },
+     {
+      "stat": "hit",
+      "scale": 0.25
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stg_long",
+    "name": "Long Base",
+    "description": "Spear-like hold: a little less damage and crit.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "QUARTERSTAVES"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_STG_LONG"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": -3.0
+     }
+    ],
+    "mult_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 0.92
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stg_monkey",
+    "name": "Monkey Base",
+    "description": "Better dodge, less guard.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "QUARTERSTAVES"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_STG_MONKEY"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.4
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_swg_duel",
+    "name": "Duelist Guard",
+    "description": "Versatile guard: more accurate, a bit safer.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "MEDIUM-SWORDS",
+     "LONG_SWORDS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_SWG_DUEL"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.4
+     },
+     {
+      "stat": "dodge",
+      "scale": 0.4
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_swg_off",
+    "name": "Offensive Guard",
+    "description": "Agile and aggressive: +10% critical, +1-2 damage, better dodge.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "MEDIUM-SWORDS",
+     "LONG_SWORDS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_SWG_OFF"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 10.0
+     },
+     {
+      "stat": "dodge",
+      "scale": 0.45
+     },
+     {
+      "stat": "hit",
+      "scale": 0.2
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 1.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_swg_half",
+    "name": "Half Sword Guard",
+    "description": "Close-quarters guard: sturdy, with only thrusts and pommel strikes.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "MEDIUM-SWORDS",
+     "LONG_SWORDS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_SWG_HALF"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.3
+     },
+     {
+      "stat": "dodge",
+      "scale": 0.1
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_strat_def",
+    "name": "Defensive Style",
+    "description": "Less consistent attacks.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STRAT_DEF_ON"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_strat_eva",
+    "name": "Evasive Style",
+    "description": "Less consistent attacks.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STRAT_EVA_ON"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_strat_off",
+    "name": "Offensive Style",
+    "description": "Consistent, fast, sharper attacks.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STRAT_OFF_ON"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.5
+     },
+     {
+      "stat": "crit_chance",
+      "scale": 5.0
+     }
+    ],
+    "mult_bonuses": [
+     {
+      "stat": "movecost",
+      "scale": 0.8
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_strat_dist",
+    "name": "Distance Keeper Style",
+    "description": "Slightly less consistent attacks.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STRAT_DIST_ON"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -0.25
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_strat_les",
+    "name": "Lesive Style",
+    "description": "Very slightly less consistent attacks.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STRAT_LES_ON"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -0.1
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_torque_1_dmg",
+    "name": "Torque I",
+    "description": "+1 damage and +1% critical chance with melee attacks.",
+    "unarmed_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_TORQUE_1"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 1.0
+     }
+    ],
+    "melee_allowed": true
+   },
+   {
+    "id": "buff_perk_torque_1_crit",
+    "name": "Torque I",
+    "description": "+1 damage and +1% critical chance with melee attacks.",
+    "unarmed_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_TORQUE_1"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 1.0
+     }
+    ],
+    "melee_allowed": true
+   },
+   {
+    "id": "buff_perk_torque_2_dmg",
+    "name": "Torque II",
+    "description": "+1 additional damage with melee attacks.",
+    "unarmed_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_TORQUE_2"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 1.0
+     }
+    ],
+    "melee_allowed": true
+   },
+   {
+    "id": "buff_perk_torque_3_crit",
+    "name": "Torque III",
+    "description": "+5% additional critical chance with melee attacks.",
+    "unarmed_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_TORQUE_3"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 5.0
+     }
+    ],
+    "melee_allowed": true
+   },
+   {
+    "id": "buff_perk_stance_changer_hit",
+    "name": "Stance Changer",
+    "description": "Your attacks are slightly more accurate.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_STANCE_CHANGER"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.25
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_dynamic_strikes_hit",
+    "name": "Dynamic Strikes",
+    "description": "A small bonus to accuracy.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_DYNAMIC_STRIKES"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.3
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_homing_strikes_hit",
+    "name": "Homing Strikes",
+    "description": "A small bonus to accuracy.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_HOMING_STRIKES"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_dynamic_posture_dodge",
+    "name": "Dynamic Posture",
+    "description": "A very small bonus to dodge.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_DYNAMIC_POSTURE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.25
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_duck_reflex_dodge",
+    "name": "Duck Reflex",
+    "description": "A very small bonus to dodge.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_DUCK_REFLEX"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.15
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_footwork_1_hit",
+    "name": "Footwork I",
+    "description": "A tiny bonus to accuracy and dodge.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_FOOTWORK_1"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.15
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_footwork_1_dodge",
+    "name": "Footwork I",
+    "description": "A tiny bonus to accuracy and dodge.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_FOOTWORK_1"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.15
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_footwork_2_hit",
+    "name": "Footwork II",
+    "description": "A small bonus to accuracy and dodge.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_FOOTWORK_2"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.2
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_footwork_2_dodge",
+    "name": "Footwork II",
+    "description": "A small bonus to accuracy and dodge.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_FOOTWORK_2"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.2
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_base_switch_hit",
+    "name": "Base Switch",
+    "description": "A tiny bonus to accuracy and +1% critical chance.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_BASE_SWITCH"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.1
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_base_switch_crit",
+    "name": "Base Switch",
+    "description": "A tiny bonus to accuracy and +1% critical chance.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_BASE_SWITCH"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_ctrl_hit_1",
+    "name": "Controlled Target 1",
+    "description": "Your attacks are more accurate against a creature you control.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_CTRL_HIT_1"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.3
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_ctrl_hit_2",
+    "name": "Controlled Target 2",
+    "description": "Your attacks are more accurate against a creature you control.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_CTRL_HIT_2"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.6
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_ctrl_hit_3",
+    "name": "Controlled Target 3",
+    "description": "Your attacks are more accurate against a creature you control.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_CTRL_HIT_3"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.9
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_ctrl_hit_4",
+    "name": "Controlled Target 4",
+    "description": "Your attacks are more accurate against a creature you control.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_CTRL_HIT_4"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 1.2
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_ctrl_hit_5",
+    "name": "Controlled Target 5",
+    "description": "Your attacks are more accurate against a creature you control.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags": [
+     "MELEE_PERK_CTRL_HIT_5"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 1.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_spin_2_dmg",
+    "name": "Spin Technique 2",
+    "description": "+1 damage while spinning.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_SPIN_2",
+     "MELEE_PERK_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_spin_2_crit",
+    "name": "Spin Technique 2",
+    "description": "+1% critical chance while spinning.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_SPIN_2",
+     "MELEE_PERK_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_spin_2_hit",
+    "name": "Spin Technique 2",
+    "description": "Slightly more accurate while spinning.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_SPIN_2",
+     "MELEE_PERK_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_spin_3_crit",
+    "name": "Spin Technique 3",
+    "description": "+1% additional critical chance while spinning.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_SPIN_3",
+     "MELEE_PERK_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_random_spin_dmg",
+    "name": "Random Spin",
+    "description": "+2 damage during a random spin.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_RANDOM_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 2.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 2.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 2.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_random_spin_crit",
+    "name": "Random Spin",
+    "description": "+3% critical chance during a random spin.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_RANDOM_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 3.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_spin_enjoyer_dmg",
+    "name": "Spin Enjoyer",
+    "description": "+1 damage while spinning.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_SPIN_ENJOYER",
+     "MELEE_PERK_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_spin_enjoyer_crit",
+    "name": "Spin Enjoyer",
+    "description": "+3% critical chance while spinning.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_SPIN_ENJOYER",
+     "MELEE_PERK_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 3.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_spin_enjoyer_hit",
+    "name": "Spin Enjoyer",
+    "description": "Spinning blows are much more accurate.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_SPIN_ENJOYER",
+     "MELEE_PERK_SPIN_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 2.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_clinch_hit",
+    "name": "Basic Clinch",
+    "description": "A small accuracy bonus while you hold someone standing.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_CLINCH_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_clinch_dodge",
+    "name": "Basic Clinch",
+    "description": "A small defense bonus while you hold someone standing.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_CLINCH_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_forced_clinch_hit",
+    "name": "Forced Defensive Clinch",
+    "description": "A tiny accuracy bonus in a forced clinch.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_FORCED_CLINCH_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.25
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_forced_clinch_dodge",
+    "name": "Forced Defensive Clinch",
+    "description": "Enemies miss you slightly more in a forced clinch.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_FORCED_CLINCH_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_gingada_cold_hit",
+    "name": "Gingada: Cold Start",
+    "description": "You have not found the rhythm: your first strike is a little less accurate.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_GINGADA_COLD_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -0.35
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_dambe_hit",
+    "name": "Spear and Shield",
+    "description": "Your striking hand is focused like a spear: a bonus to accuracy.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_DAMBE_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.3
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stance_base",
+    "name": "Base Stance",
+    "description": "A microscopic bonus to hit.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STANCE_BASE_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.1
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stance_jumping",
+    "name": "Jumping Stance",
+    "description": "A microscopic bonus to critical chance.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STANCE_JUMPING_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stance_flexed",
+    "name": "Flexed Stance",
+    "description": "A micro bonus to hit.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STANCE_FLEXED_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.08
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stance_ginga",
+    "name": "Ginga Stance",
+    "description": "A micro bonus to hit and critical chance.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STANCE_GINGA_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.1
+     },
+     {
+      "stat": "crit_chance",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stance_low_split",
+    "name": "Low Split Stance",
+    "description": "A large accuracy penalty on strikes and kicks.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STANCE_LOWSPLIT_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -0.6
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_stance_power",
+    "name": "Power Stance",
+    "description": "Slightly higher critical chance.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_STANCE_POWER_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_melee_perk_brutal_core_1",
+    "name": "Brutal Core I",
+    "description": "The beginning of brutality: you are learning what it means.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BRUTAL_CORE_1"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 0.5
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 0.5
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_melee_perk_brutal_core_2",
+    "name": "Brutal Core II",
+    "description": "You are learning more and getting better at it. You begin to see it is not so much about brute strength.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BRUTAL_CORE_2"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 0.5
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 0.5
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 0.5
+     },
+     {
+      "stat": "crit_chance",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_melee_perk_brutal_core_3",
+    "name": "Brutal Core +",
+    "description": "Extreme brutality. It is no longer brute strength, it is lethality.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BRUTAL_CORE_3"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 0.5
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 0.5
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 0.5
+     },
+     {
+      "stat": "crit_chance",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_lethal",
+    "name": "Lethal",
+    "description": "+1% critical chance.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_LETHAL"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_footwork_3_dodge",
+    "name": "Footwork III",
+    "description": "A small bonus to dodge.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_FOOTWORK_3"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.4
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_footwork_3_crit",
+    "name": "Footwork III",
+    "description": "+1% critical chance.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_FOOTWORK_3"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_inertia_dmg",
+    "name": "Inertia Switch",
+    "description": "+2 damage on the loaded blow.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BASE_SWITCHER",
+     "MELEE_PERK_INERTIA_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 2.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 2.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 2.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_inertia_crit",
+    "name": "Inertia Switch",
+    "description": "+3% critical chance on the loaded blow.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BASE_SWITCHER",
+     "MELEE_PERK_INERTIA_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 3.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_inertia_hit",
+    "name": "Inertia Switch",
+    "description": "A bit more accurate on the loaded blow.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BASE_SWITCHER",
+     "MELEE_PERK_INERTIA_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_hip_twist_dmg",
+    "name": "Hip Twist",
+    "description": "+1 damage.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_HIP_TWIST",
+     "MELEE_PERK_HIP_TWIST_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_hip_twist_crit",
+    "name": "Hip Twist",
+    "description": "+1% critical chance.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_HIP_TWIST",
+     "MELEE_PERK_HIP_TWIST_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_improvisor_1",
+    "name": "Improvisor I",
+    "description": "+1 to hit with unusual items.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_IMPROVISOR_1",
+     "MELEE_PERK_IMPROV_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_improvisor_2",
+    "name": "Improvisor II",
+    "description": "+1 damage with unusual items.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_IMPROVISOR_2",
+     "MELEE_PERK_IMPROV_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_grip_rev_dmg",
+    "name": "Reverse Grip",
+    "description": "More piercing: +2 stab damage.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "KNIVES",
+     "SHIVS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_KNIFE_GRIPS",
+     "MELEE_PERK_GRIP_REV_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 2.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_grip_rev_crit",
+    "name": "Reverse Grip",
+    "description": "+5% critical chance.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "KNIVES",
+     "SHIVS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_KNIFE_GRIPS",
+     "MELEE_PERK_GRIP_REV_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "crit_chance",
+      "scale": 5.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_grip_fwd",
+    "name": "Forward Grip",
+    "description": "Minimal defense and speed boost; -6% crit; some blows do 1 less damage.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "KNIVES",
+     "SHIVS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_KNIFE_GRIPS",
+     "MELEE_PERK_GRIP_FWD_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.3
+     },
+     {
+      "stat": "crit_chance",
+      "scale": -6.0
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": -1.0
+     }
+    ],
+    "mult_bonuses": [
+     {
+      "stat": "movecost",
+      "scale": 0.95
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_clinch_better_hit",
+    "name": "Better Clinch",
+    "description": "A good accuracy bonus while you hold someone standing.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_CLINCH_BETTER_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_clinch_better_dodge",
+    "name": "Better Clinch",
+    "description": "A defense bonus while you hold someone standing.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_CLINCH_BETTER_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_bpc_head_hit",
+    "name": "Head Hold",
+    "description": "Holding the head standing: more accuracy.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BPC_HEAD_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 1.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_bpc_head_dodge",
+    "name": "Head Hold",
+    "description": "Holding the head: a little harder for the target to hit you.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BPC_HEAD_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_bpc_arms_hit",
+    "name": "Arm Hold",
+    "description": "Holding the arms: more accuracy.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BPC_ARMS_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 1.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_bpc_arms_dodge",
+    "name": "Arm Hold",
+    "description": "Holding the arms: harder to be hit with the arms.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BPC_ARMS_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_shield_lock",
+    "name": "Shielding",
+    "description": "You cannot attack while Shielding.",
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_SHIELD_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -100
+     }
+    ],
+    "mult_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 0.01
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 0.01
+     },
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 0.01
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_wwe_fan",
+    "name": "WWE Fan",
+    "description": "Folding chair: +1 damage and a little more accuracy.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_WWE_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "hit",
+      "scale": 0.3
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_bar_fighter",
+    "name": "Bar Fighter",
+    "description": "Bar item: a small accuracy bonus.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_BAR_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.8
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_hammer",
+    "name": "Hammers",
+    "description": "Hammer in hand: +1 damage and a little more accuracy.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_HAMMER_ACTIVE",
+     "MELEE_PERK_HAMMER"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "hit",
+      "scale": 0.4
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_pierce",
+    "name": "Piercing",
+    "description": "Piercing tool: +2 damage and more accuracy.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_PIERCE_ACTIVE",
+     "MELEE_PERK_PIERCE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 2.0
+     },
+     {
+      "stat": "hit",
+      "scale": 0.6
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_pierce_inv",
+    "name": "Inverted Grip",
+    "description": "Inverted grip: more damage, a bit less accuracy.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_PIERCE_ACTIVE",
+     "MELEE_PERK_PIERCE",
+     "MELEE_PERK_PIERCE_INV_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "stab",
+      "scale": 2.0
+     },
+     {
+      "stat": "hit",
+      "scale": -0.7
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_old_man",
+    "name": "Old Man",
+    "description": "Rock in hand.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_ROCK_ACTIVE",
+     "MELEE_PERK_OLD_MAN"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "hit",
+      "scale": 0.7
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_caveman",
+    "name": "Caveman",
+    "description": "Wood in hand.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_WOOD_ACTIVE",
+     "MELEE_PERK_CAVEMAN"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "hit",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_pack",
+    "name": "Backpack",
+    "description": "Attacking with a backpack is awkward.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_PACK_ACTIVE",
+     "MELEE_PERK_BACKPACK"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -0.8
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_lh_knight",
+    "name": "Knight Stance",
+    "description": "A little more accuracy at reach.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_LH_KNIGHT_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_lh_half",
+    "name": "Half Grip Stance",
+    "description": "More accuracy and damage at close range, a little more critical.",
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_LH_HALF_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": 0.9
+     },
+     {
+      "stat": "damage",
+      "type": "bash",
+      "scale": 1.0
+     },
+     {
+      "stat": "damage",
+      "type": "cut",
+      "scale": 1.0
+     }
+    ]
+   }
+  ],
+  "onmiss_buffs": [
+   {
+    "id": "buff_perk_grip_rev_recal",
+    "name": "Recalibrating",
+    "description": "You missed: repositioning the knife, more vulnerable and slower to attack again.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "KNIVES",
+     "SHIVS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_KNIFE_GRIPS",
+     "MELEE_PERK_GRIP_REV_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": -1.0
+     }
+    ],
+    "mult_bonuses": [
+     {
+      "stat": "movecost",
+      "scale": 1.4
+     }
+    ],
+    "buff_duration": 2,
+    "max_stacks": 1
+   },
+   {
+    "id": "buff_perk_grip_fwd_recal",
+    "name": "Recalibrating",
+    "description": "You missed: repositioning the knife, more vulnerable and slower to attack again.",
+    "unarmed_allowed": false,
+    "melee_allowed": true,
+    "weapon_categories_allowed": [
+     "KNIVES",
+     "SHIVS"
+    ],
+    "required_char_flags_all": [
+     "MELEE_PERK_KNIFE_GRIPS",
+     "MELEE_PERK_GRIP_FWD_ACTIVE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "dodge",
+      "scale": -1.0
+     }
+    ],
+    "mult_bonuses": [
+     {
+      "stat": "movecost",
+      "scale": 1.4
+     }
+    ],
+    "buff_duration": 2,
+    "max_stacks": 1
+   }
+  ],
+  "ondodge_buffs": [
+   {
+    "id": "buff_perk_face_turn_rec",
+    "name": "Face Turn Recovery",
+    "description": "You cannot attack for a turn after the face-turn dodge.",
+    "buff_duration": 1,
+    "max_stacks": 1,
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_DEF_FACE_TURN_1"
+    ],
+    "mult_bonuses": [
+     {
+      "stat": "movecost",
+      "scale": 3.0
+     }
+    ]
+   },
+   {
+    "id": "buff_perk_unbalanced_rec",
+    "name": "Off Balance",
+    "description": "A dodge left you a little off balance: your attacks are less accurate for a turn.  Your dodging is not affected.",
+    "buff_duration": 1,
+    "max_stacks": 1,
+    "unarmed_allowed": true,
+    "melee_allowed": true,
+    "required_char_flags_all": [
+     "MELEE_PERK_DEF_UNBALANCING_DODGE"
+    ],
+    "flat_bonuses": [
+     {
+      "stat": "hit",
+      "scale": -1.0
+     }
+    ]
+   }
+  ]
+ }
+]

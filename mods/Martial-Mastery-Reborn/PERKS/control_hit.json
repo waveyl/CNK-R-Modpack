@@ -1,0 +1,67 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CTRL_HIT_1",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Controlled Target 1"
+    },
+    "description": "Hidden.  Your attacks are more accurate against a creature you control.",
+    "flags": "MELEE_PERK_CTRL_HIT_1",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CTRL_HIT_2",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Controlled Target 2"
+    },
+    "description": "Hidden.  Your attacks are more accurate against a creature you control.",
+    "flags": "MELEE_PERK_CTRL_HIT_2",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CTRL_HIT_3",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Controlled Target 3"
+    },
+    "description": "Hidden.  Your attacks are more accurate against a creature you control.",
+    "flags": "MELEE_PERK_CTRL_HIT_3",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CTRL_HIT_4",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Controlled Target 4"
+    },
+    "description": "Hidden.  Your attacks are more accurate against a creature you control.",
+    "flags": "MELEE_PERK_CTRL_HIT_4",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_CTRL_HIT_5",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Controlled Target 5"
+    },
+    "description": "Hidden.  Your attacks are more accurate against a creature you control.",
+    "flags": "MELEE_PERK_CTRL_HIT_5",
+    "player_display": false
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_GROUND_DISARMOR",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Disarmor"
+    },
+    "description": "Ground control.  While you hold an enemy and are on top of it, try to wrench off its head protection.  The chance grows with your control of its head (and of its arms).  On success its head stays exposed for a while and your hits on it hurt more.  Costs a lot of stamina even when it fails.  Used from the Ground control option of the grapple menu.",
+    "flags": "MELEE_PERK_GROUND_DISARMOR"
+  }
+]

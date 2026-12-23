@@ -1,0 +1,15 @@
+[
+  {
+    "type": "mutation",
+    "id": "perk_ma_takedown_toggle",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Takedowns"
+    },
+    "description": "Switch your takedowns on or off.  While they are off, your throws, slams and trips are not used, and your strikes and kicks are not affected.",
+    "active": true,
+    "activated_eocs": [
+      "EOC_PERK_TOGGLE_TAKEDOWNS"
+    ]
+  }
+]

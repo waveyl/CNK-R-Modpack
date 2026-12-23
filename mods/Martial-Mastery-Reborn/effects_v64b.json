@@ -1,0 +1,76 @@
+[
+ {
+  "type": "effect_type",
+  "id": "perk_clothed",
+  "name": [
+   "Clothed"
+  ],
+  "desc": [
+   "Wearing clothes makes it easier to grab."
+  ],
+  "max_duration": "3 seconds",
+  "rating": "neutral",
+  "show_in_info": false
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_shielding",
+  "name": [
+   "Shielding"
+  ],
+  "desc": [
+   "You keep the target locked in front of you: hard to hit you, but you cannot attack."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_shielded_foe",
+  "name": [
+   "Shielded"
+  ],
+  "desc": [
+   "It is locked and cannot hit you well."
+  ],
+  "max_duration": "3 seconds",
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "dex_mod": [
+    -4
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_improv_ready",
+  "name": [
+   "Improvised hold"
+  ],
+  "desc": [
+   "Your improvised hold makes the next submission easier."
+  ],
+  "max_duration": "10 seconds",
+  "rating": "good",
+  "show_in_info": true
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_improv_arm",
+  "name": [
+   "Improvised arm twist"
+  ],
+  "desc": [
+   "Its arm is hurt: its accuracy is worse."
+  ],
+  "max_duration": "8 seconds",
+  "rating": "bad",
+  "show_in_info": true,
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ]
+  }
+ }
+]

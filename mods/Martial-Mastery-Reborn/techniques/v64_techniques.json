@@ -1,0 +1,2453 @@
+[
+ {
+  "type": "technique",
+  "id": "tec_perk_fail_feint",
+  "name": "Failure Feint",
+  "messages": [
+   "You use Failure Feint on %s",
+   "<npcname> uses Failure Feint on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_FAIL_FEINT"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 60,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "u_has_flag": "MELEE_PERK_FAIL_FEINT"
+    }
+   ]
+  },
+  "condition_desc": "* Only after a miss.  * Costs a little stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "perk_feinted",
+    "chance": 50,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V64_FAIL_FEINT"
+  ],
+  "description": "Your missed blow becomes a feint that lowers the opponent's defense a little.",
+  "miss_recovery": true,
+  "defensive": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_feint_imp",
+  "name": "Feint",
+  "messages": [
+   "You use Feint on %s",
+   "<npcname> uses Feint on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_FEINT_IMP"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 45,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_feint_imp"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* About 2 turn recovery.  * Does not work on a downed target.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.08
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.45
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "perk_feinted",
+    "chance": 75,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V64_FEINT_IMP"
+  ],
+  "description": "A quick, convincing feint: lowers the opponent's defense and opens a gap for your next blow."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_feint_plus_miss",
+  "name": "Feint + (from a miss)",
+  "messages": [
+   "You use Feint + (from a miss) on %s",
+   "<npcname> uses Feint + (from a miss) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_FEINT_PLUS"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 80,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 30"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only after a miss.  * Almost no stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.08
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.3
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "perk_feinted",
+    "chance": 80,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V64_FEINT_PLUS_MISS"
+  ],
+  "description": "The miss flows into a very fast feint for almost no stamina.",
+  "miss_recovery": true,
+  "defensive": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_feint_plus",
+  "name": "Feint +",
+  "messages": [
+   "You use Feint + on %s",
+   "<npcname> uses Feint + on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_FEINT_PLUS"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 55,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 50"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_feint_plus"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* About 1 turn recovery.  * Does not work on a downed target.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.1
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.32
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "perk_feinted",
+    "chance": 85,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V64_FEINT_PLUS"
+  ],
+  "description": "A very fast, dynamic feint when you have the initiative."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_arm_feint_basic",
+  "name": "Basic Armed Feint",
+  "messages": [
+   "You use Basic Armed Feint on %s",
+   "<npcname> uses Basic Armed Feint on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ARM_FEINT_BASIC"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 25,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_arm_feint"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_flag": "MELEE_PERK_ARM_FEINT"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* About 3 turn recovery.  * Does not work on a downed target.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "perk_feinted",
+    "chance": 55,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_ARM_FEINT_BASIC"
+  ],
+  "description": "A simple pretend attack with your weapon."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_arm_feint",
+  "name": "Armed Feint",
+  "messages": [
+   "You use Armed Feint on %s",
+   "<npcname> uses Armed Feint on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ARM_FEINT"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 35,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 70"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_arm_feint"
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "downed"
+     }
+    },
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* About 2 turn recovery.  * Does not work on a downed target.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.07
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.07
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.07
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.5
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "perk_feinted",
+    "chance": 70,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_ARM_FEINT"
+  ],
+  "description": "A faster, cheaper feint with your weapon."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_arm_fail_feint",
+  "name": "Armed Failure Feint",
+  "messages": [
+   "You use Armed Failure Feint on %s",
+   "<npcname> uses Armed Failure Feint on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_ARM_FAIL_FEINT"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 60,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only after a miss.  * Costs a little stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "perk_feinted",
+    "chance": 50,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_ARM_FAIL_FEINT"
+  ],
+  "description": "Your missed weapon blow becomes a feint.",
+  "miss_recovery": true,
+  "defensive": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_diag_down",
+  "name": "Diagonal Up To Down",
+  "messages": [
+   "You use Diagonal Up To Down on %s",
+   "<npcname> uses Diagonal Up To Down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_DIAG_DOWN"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 55,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A diagonal downward cut: fairly high damage with bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_diag_up",
+  "name": "Diagonal Down To Up",
+  "messages": [
+   "You use Diagonal Down To Up on %s",
+   "<npcname> uses Diagonal Down To Up on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_DIAG_UP"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Needs stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 55,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A diagonal upward cut: a bit less damage, same bleeding, faster."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_diag_flow",
+  "name": "Diagonal Flow",
+  "messages": [
+   "You use Diagonal Flow on %s",
+   "<npcname> uses Diagonal Flow on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_DIAG_FLOW"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_flag": "MELEE_PERK_SW_DIAG_FLOW_PLUS"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.85
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_DIAG_FLOW"
+  ],
+  "description": "Two diagonal cuts in one flow, for half the stamina.",
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_diag_flow_plus",
+  "name": "Diagonal Flow +",
+  "messages": [
+   "You use Diagonal Flow + on %s",
+   "<npcname> uses Diagonal Flow + on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_DIAG_FLOW_PLUS"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.85
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_DIAG_FLOW"
+  ],
+  "description": "Two diagonal cuts in one flow, for half the stamina, more often.",
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_horizon",
+  "name": "Horizon Cut",
+  "messages": [
+   "You use Horizon Cut on %s",
+   "<npcname> uses Horizon Cut on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_HORIZON"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.05
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 65,
+    "duration": 5,
+    "on_damage": true
+   },
+   {
+    "id": "perk_sw_arm_hit",
+    "chance": 20,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A horizontal cut with extra bleeding and a small chance to hit the arms."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_horizon_neck",
+  "name": "Horizon Cut (neck)",
+  "messages": [
+   "You use Horizon Cut (neck) on %s",
+   "<npcname> uses Horizon Cut (neck) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_HORIZON"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 3,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 10
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.35
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 95,
+    "duration": 8,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "The horizontal cut catches the neck: ignores much armor, a little more damage and massive bleeding."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_moulinet",
+  "name": "Moulinet",
+  "messages": [
+   "You use Moulinet on %s",
+   "<npcname> uses Moulinet on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_MOULINET"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 10,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_moulinet"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.9
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_MOULINET"
+  ],
+  "description": "A circular flourish that empowers your next blow."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_moulinet_follow",
+  "name": "Moulinet Follow-up",
+  "messages": [
+   "You use Moulinet Follow-up on %s",
+   "<npcname> uses Moulinet Follow-up on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_MOULINET"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 5000,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    },
+    {
+     "u_has_effect": "perk_sw_moulinet"
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 3
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.7
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_MOULINET_END"
+  ],
+  "description": "The follow-up after a Moulinet: faster, ignores armor and hits harder."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_cut_neck",
+  "name": "Cut to the Neck",
+  "messages": [
+   "You use Cut to the Neck on %s",
+   "<npcname> uses Cut to the Neck on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_CUT_NECK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 9,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 10
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.1
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.75
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 100,
+    "duration": 10,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A fast cut straight to the neck: the bleeding is the star."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_cut_neck_decap",
+  "name": "Cut to the Neck (clean)",
+  "messages": [
+   "You use Cut to the Neck (clean) on %s",
+   "<npcname> uses Cut to the Neck (clean) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_CUT_NECK"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 1,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 30
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 4.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.75
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 100,
+    "duration": 10,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A rare perfect cut to the neck that can end a fight in one blow."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_pomel",
+  "name": "Pommel Direct Hit",
+  "messages": [
+   "You use Pommel Direct Hit on %s",
+   "<npcname> uses Pommel Direct Hit on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_POMEL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 16,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.6
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 4
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A quick pommel strike to the face.",
+  "stun_dur": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_pomel_miss",
+  "name": "Pommel Direct Hit (after a miss)",
+  "messages": [
+   "You use Pommel Direct Hit (after a miss) on %s",
+   "<npcname> uses Pommel Direct Hit (after a miss) on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_POMEL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 60,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.6
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 4
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.6
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "After a miss you reverse the sword and hit with the pommel.",
+  "stun_dur": 2,
+  "miss_recovery": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_pomel_brutal",
+  "name": "Brutal Pommel Strike",
+  "messages": [
+   "You use Brutal Pommel Strike on %s",
+   "<npcname> uses Brutal Pommel Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_POMEL_BRUTAL"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 200"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 1.0
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 1.5
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.3
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A brutal, slow pommel strike with massive damage.",
+  "stun_dur": 2,
+  "down_dur": 1
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_exec_strike",
+  "name": "Execution Strike",
+  "messages": [
+   "You use Execution Strike on %s",
+   "<npcname> uses Execution Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_EXEC_STRIKE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 120,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 250"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    },
+    {
+     "npc_has_effect": "downed"
+    }
+   ]
+  },
+  "condition_desc": "* Only on a downed target.  * Medium-high stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 2.2
+   },
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 2.2
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.3
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 100,
+    "duration": 10,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 90,
+    "duration": 3,
+    "on_damage": false
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A downward thrust into a downed target."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_long_thrust",
+  "name": "Long Thrust",
+  "messages": [
+   "You use Long Thrust on %s",
+   "<npcname> uses Long Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_LONG_TRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 30,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_long_thrust"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Range 2.  * 3 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.9
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_LONG_THRUST"
+  ],
+  "description": "A long thrust with spear reach.",
+  "reach_tec": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_trust",
+  "name": "Thrust",
+  "messages": [
+   "You use Thrust on %s",
+   "<npcname> uses Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_TRUST"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 14,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.6
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 45,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A fast thrust."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_leg",
+  "name": "Strike to the Legs",
+  "messages": [
+   "You use Strike to the Legs on %s",
+   "<npcname> uses Strike to the Legs on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_LEG"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 12,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_leg"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 50,
+    "duration": 2,
+    "on_damage": true
+   },
+   {
+    "id": "maimed_leg",
+    "chance": 35,
+    "duration": 6,
+    "on_damage": true
+   },
+   {
+    "id": "stunned",
+    "chance": 10,
+    "duration": 1,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_SW_LEG"
+  ],
+  "description": "A cut at the legs."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_leg_heavy",
+  "name": "Heavy Strike to the Legs",
+  "messages": [
+   "You use Heavy Strike to the Legs on %s",
+   "<npcname> uses Heavy Strike to the Legs on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_LEG_HEAVY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 8,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 180"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_leg_heavy"
+     }
+    }
+   ]
+  },
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.5
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.2
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "downed",
+    "chance": 70,
+    "duration": 3,
+    "on_damage": true
+   },
+   {
+    "id": "maimed_leg",
+    "chance": 70,
+    "duration": 10,
+    "on_damage": true
+   },
+   {
+    "id": "bleed",
+    "chance": 70,
+    "duration": 8,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_SW_LEG_HEAVY"
+  ],
+  "description": "A heavy cut at the legs."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_overhead",
+  "name": "Overhead",
+  "messages": [
+   "You use Overhead on %s",
+   "<npcname> uses Overhead on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_OVERHEAD"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 6,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 350"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_sw_half"
+     }
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_overhead"
+     }
+    }
+   ]
+  },
+  "flat_bonuses": [
+   {
+    "stat": "arpen",
+    "type": "cut",
+    "scale": 12
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 12
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 2.4
+   },
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 2.0
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.4
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 45,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_SW_OVERHEAD"
+  ],
+  "description": "A brutal blow to the skull."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_get_off",
+  "name": "Get Off",
+  "messages": [
+   "You use Get Off on %s",
+   "<npcname> uses Get Off on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_GET_OFF"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 150,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 120"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_getoff"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Only while you are grabbed.  * Medium stamina.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.3
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_GET_OFF"
+  ],
+  "description": "Shoving with the sword to get free.",
+  "grab_break": true,
+  "knockback_dist": 1
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_slice_freedom",
+  "name": "Slice of Freedom",
+  "messages": [
+   "You use Slice of Freedom on %s",
+   "<npcname> uses Slice of Freedom on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_SLICE_FREEDOM"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 160,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_slice"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Only while you are grabbed.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.9
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_SLICE"
+  ],
+  "description": "You push and cut at the same time.",
+  "grab_break": true,
+  "knockback_dist": 1
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_side_getaway",
+  "name": "Side Getaway Thrust",
+  "messages": [
+   "You use Side Getaway Thrust on %s",
+   "<npcname> uses Side Getaway Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_SIDE_GETAWAY"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 150,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 130"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    },
+    {
+     "or": [
+      {
+       "u_has_effect": "grabbed"
+      },
+      {
+       "u_has_effect": "perk_holding"
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_side"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Only while grabbed or grabbing.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.0
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 80,
+    "duration": 7,
+    "on_damage": true
+   },
+   {
+    "id": "downed",
+    "chance": 30,
+    "duration": 2,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_SIDE_GETAWAY"
+  ],
+  "description": "A side thrust that frees you from the target.",
+  "grab_break": true,
+  "knockback_dist": 1,
+  "knockback_spread": 1
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_free_punch",
+  "name": "Free Punch",
+  "messages": [
+   "You use Free Punch on %s",
+   "<npcname> uses Free Punch on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_FREE_PUNCH"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 140,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "math": [
+      "0 == 0"
+     ]
+    },
+    {
+     "or": [
+      {
+       "u_has_effect": "grabbed"
+      },
+      {
+       "u_has_effect": "perk_holding"
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_punch"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Only while grabbed or grabbing.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.5
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "stunned",
+    "chance": 10,
+    "duration": 1,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_FREE_PUNCH"
+  ],
+  "description": "A punch with the free hand.",
+  "grab_break": true,
+  "knockback_dist": 1
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_saw",
+  "name": "Saw Cut",
+  "messages": [
+   "You use Saw Cut on %s",
+   "<npcname> uses Saw Cut on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_SAW"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 300,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 150"
+     ]
+    },
+    {
+     "u_has_effect": "perk_sw_half"
+    },
+    {
+     "or": [
+      {
+       "u_has_effect": "grabbed"
+      },
+      {
+       "u_has_effect": "perk_holding"
+      }
+     ]
+    }
+   ]
+  },
+  "condition_desc": "* Only in Half Sword Stance while grabbing or grabbed.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.55
+   },
+   {
+    "stat": "movecost",
+    "scale": 1.1
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 100,
+    "duration": 10,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "Saw the target with the blade.",
+  "repeat_min": 2,
+  "repeat_max": 4
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_half_thrust",
+  "name": "Half Sword Thrust",
+  "messages": [
+   "You use Half Sword Thrust on %s",
+   "<npcname> uses Half Sword Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_ST_HALF"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 20,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "u_has_effect": "perk_sw_half"
+    }
+   ]
+  },
+  "condition_desc": "* Only in Half Sword Stance.",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 1.0
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 1.2
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.5
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 50,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A more accurate, faster and stronger thrust."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_over_down",
+  "name": "Shouldered Diagonal Down",
+  "messages": [
+   "You use Shouldered Diagonal Down on %s",
+   "<npcname> uses Shouldered Diagonal Down on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_ST_OVER"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 30,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "u_has_effect": "perk_sw_over"
+    },
+    {
+     "u_has_flag": "MELEE_PERK_SW_DIAG_DOWN"
+    }
+   ]
+  },
+  "condition_desc": "* Only in Over Shoulder Stance.",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 0.8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.3
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.65
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "Faster, more accurate diagonal cut."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_over_up",
+  "name": "Shouldered Diagonal Up",
+  "messages": [
+   "You use Shouldered Diagonal Up on %s",
+   "<npcname> uses Shouldered Diagonal Up on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_ST_OVER"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 30,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "u_has_effect": "perk_sw_over"
+    },
+    {
+     "u_has_flag": "MELEE_PERK_SW_DIAG_UP"
+    }
+   ]
+  },
+  "condition_desc": "* Only in Over Shoulder Stance.",
+  "flat_bonuses": [
+   {
+    "stat": "hit",
+    "scale": 0.8
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 1.1
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.55
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 60,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "Faster, more accurate diagonal cut."
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_one_reach",
+  "name": "One Handed Reach Thrust",
+  "messages": [
+   "You use One Handed Reach Thrust on %s",
+   "<npcname> uses One Handed Reach Thrust on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_ST_ONE"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 40,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 80"
+     ]
+    },
+    {
+     "or": [
+      {
+       "u_has_effect": "perk_sw_one"
+      },
+      {
+       "u_has_effect": "perk_sw_oneinv"
+      }
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_oh_reach"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* Range 2.  * Random cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.9
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.8
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_ONE_REACH"
+  ],
+  "description": "A one-handed lunge with spear reach.",
+  "reach_tec": true
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_inv_double",
+  "name": "Inverted Double Cut",
+  "messages": [
+   "You use Inverted Double Cut on %s",
+   "<npcname> uses Inverted Double Cut on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_ST_ONEINV"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 25,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 100"
+     ]
+    },
+    {
+     "u_has_effect": "perk_sw_oneinv"
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_sw_inv_double"
+     }
+    }
+   ]
+  },
+  "condition_desc": "* 3 turn cooldown.",
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.8
+   }
+  ],
+  "tech_effects": [
+   {
+    "id": "bleed",
+    "chance": 40,
+    "duration": 5,
+    "on_damage": true
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "eocs": [
+   "EOC_V64_INV_DOUBLE"
+  ],
+  "description": "Two blade attacks in one go.",
+  "repeat_min": 2,
+  "repeat_max": 2
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_sw_inv_pomel",
+  "name": "Inverted Pommel Strike",
+  "messages": [
+   "You use Inverted Pommel Strike on %s",
+   "<npcname> uses Inverted Pommel Strike on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_SW_ST_ONEINV"
+  ],
+  "melee_allowed": true,
+  "crit_ok": true,
+  "weighting": 35,
+  "weapon_categories_allowed": [
+   "GREAT_SWORDS"
+  ],
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('stamina') > 60"
+     ]
+    },
+    {
+     "u_has_effect": "perk_sw_oneinv"
+    }
+   ]
+  },
+  "condition_desc": "* Only in One Handed Inverted Stance.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.9
+   },
+   {
+    "stat": "arpen",
+    "type": "bash",
+    "scale": 4
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "cut",
+    "scale": 0.05
+   },
+   {
+    "stat": "damage",
+    "type": "stab",
+    "scale": 0.05
+   },
+   {
+    "stat": "movecost",
+    "scale": 0.55
+   }
+  ],
+  "attack_vectors": [
+   "vector_null"
+  ],
+  "description": "A faster, stronger pommel strike.",
+  "stun_dur": 1
+ },
+ {
+  "type": "technique",
+  "id": "tec_perk_break_grab_better",
+  "name": "Better Grab Break",
+  "messages": [
+   "You use Better Grab Break on %s",
+   "<npcname> uses Better Grab Break on %s"
+  ],
+  "required_char_flags_all": [
+   "MELEE_PERK_BREAK_GRAB_BETTER"
+  ],
+  "unarmed_allowed": true,
+  "strictly_unarmed": true,
+  "crit_ok": true,
+  "weighting": 90,
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "u_val('size') + 1 >= n_val('size')"
+     ]
+    },
+    {
+     "not": {
+      "u_has_effect": "perk_cd_break_grab_better"
+     }
+    },
+    {
+     "math": [
+      "u_val('stamina') > 90"
+     ]
+    },
+    {
+     "u_has_effect": "grabbed"
+    }
+   ]
+  },
+  "condition_desc": "* Only while you are being held.  * About 2 turn recovery.",
+  "flat_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scaling-stat": "str",
+    "scale": 0.25
+   }
+  ],
+  "mult_bonuses": [
+   {
+    "stat": "damage",
+    "type": "bash",
+    "scale": 0.5
+   }
+  ],
+  "attack_vectors": [
+   "vector_punch"
+  ],
+  "eocs": [
+   "EOC_V64_BETTER_BREAK"
+  ],
+  "description": "A stronger, faster way to tear loose.",
+  "grab_break": true
+ }
+]

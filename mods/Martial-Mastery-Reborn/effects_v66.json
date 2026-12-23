@@ -1,0 +1,134 @@
+[
+ {
+  "type": "effect_type",
+  "id": "perk_hb_recoil",
+  "name": [
+   "Headbutt recoil"
+  ],
+  "desc": [
+   "You hit something harder than your own head."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "3 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -3
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_headbutt",
+  "name": [
+   "Headbutt Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "5 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_headbutt_tac",
+  "name": [
+   "Tactical Headbutt Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_cd_headbutt_brut",
+  "name": [
+   "Brutish Headbutt Recovery"
+  ],
+  "desc": [
+   "You need a moment before using this again."
+  ],
+  "rating": "bad",
+  "show_in_info": false,
+  "max_duration": "6 seconds"
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_ko",
+  "name": [
+   "Knocked out"
+  ],
+  "desc": [
+   "It has been knocked out cold."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "60 seconds",
+  "base_mods": {
+   "speed_mod": [
+    -99
+   ],
+   "dex_mod": [
+    -20
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_broken_ribs",
+  "name": [
+   "Broken ribs"
+  ],
+  "desc": [
+   "Cracked ribs hurt every breath: it is slower and less accurate."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "1200 seconds",
+  "base_mods": {
+   "dex_mod": [
+    -2
+   ],
+   "speed_mod": [
+    -12
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_body_ko",
+  "name": [
+   "Body KO"
+  ],
+  "desc": [
+   "It is paralyzed from the body blow, awake but unable to act."
+  ],
+  "rating": "bad",
+  "show_in_info": true,
+  "max_duration": "120 seconds",
+  "base_mods": {
+   "speed_mod": [
+    -99
+   ],
+   "dex_mod": [
+    -20
+   ]
+  }
+ },
+ {
+  "type": "effect_type",
+  "id": "perk_knee_mode",
+  "name": [
+   "Knee strikes"
+  ],
+  "desc": [
+   "You keep throwing knees while you hold the enemy."
+  ],
+  "rating": "good",
+  "show_in_info": true
+ }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "EOC_start_ma_mental_training",
+    "type": "effect_on_condition",
+    "effect": [
+      {
+        "open_dialogue": {
+          "topic": "TALK_MA_TRAINING_DURATION"
+        }
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_MA_TRAINING_DURATION",
+    "dynamic_line": "How long do you want to train?\nTraining Progress: <u_val:ma_training_progress> / 30 minutes toward next perk point.\nCurrent perk points: <u_val:num_ma_perks>.",
+    "responses": [
+      {
+        "text": "Train for 5 minutes.",
+        "effect": [
+          {
+            "math": [
+              "u_ma_training_duration = 5"
+            ]
+          },
+          {
+            "run_eocs": "EOC_MA_START_TRAINING_5M"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Train for 10 minutes.",
+        "effect": [
+          {
+            "math": [
+              "u_ma_training_duration = 10"
+            ]
+          },
+          {
+            "run_eocs": "EOC_MA_START_TRAINING_10M"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Train for 15 minutes.",
+        "effect": [
+          {
+            "math": [
+              "u_ma_training_duration = 15"
+            ]
+          },
+          {
+            "run_eocs": "EOC_MA_START_TRAINING_15M"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Train for 30 minutes.",
+        "effect": [
+          {
+            "math": [
+              "u_ma_training_duration = 30"
+            ]
+          },
+          {
+            "run_eocs": "EOC_MA_START_TRAINING_30M"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Train for 60 minutes.",
+        "effect": [
+          {
+            "math": [
+              "u_ma_training_duration = 60"
+            ]
+          },
+          {
+            "run_eocs": "EOC_MA_START_TRAINING_60M"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Stretching exercises (10 minutes).",
+        "condition": {
+          "u_has_trait": "MELEE_PERK_STRETCHING"
+        },
+        "effect": [
+          {
+            "run_eocs": "EOC_MA_START_STRETCH_10M"
+          }
+        ],
+        "topic": "TALK_DONE"
+      },
+      {
+        "text": "Cancel.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  }
+]

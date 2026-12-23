@@ -1,0 +1,1907 @@
+[
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_CROUCH_TAKEDOWN",
+  "effect": [
+   {
+    "run_eocs": "EOC_PERK_PROBE_MON"
+   },
+   {
+    "math": [
+     "grab_cdmg_g",
+     "=",
+     "3 + u_skill('unarmed') + u_val('strength') / 3"
+    ]
+   },
+   {
+    "math": [
+     "grab_td_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_crouch_td_mon",
+      "condition": {
+       "u_has_effect": "perk_grabbed"
+      },
+      "effect": [
+       {
+        "math": [
+         "grab_td_g",
+         "=",
+         "1"
+        ]
+       },
+       {
+        "u_add_effect": "downed",
+        "duration": "3 seconds"
+       },
+       {
+        "u_deal_damage": "bash",
+        "amount": {
+         "math": [
+          "grab_cdmg_g"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "monster_range": 1
+   },
+   {
+    "if": {
+     "math": [
+      "probe_mon_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "npct_is_npc_g == 1"
+         ]
+        },
+        {
+         "u_has_effect": "perk_holding"
+        }
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_NPCT_RUN_1",
+        "false_eocs": "EOC_NPCT_NOOP",
+        "beta_talker": {
+         "global_val": "npct_id"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "grab_td_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_crouch_hold",
+      "duration": "12 seconds"
+     },
+     {
+      "u_message": "You drop low and force it down.  From above, immobilizing it is easier now.",
+      "type": "good"
+     }
+    ],
+    "else": [
+     {
+      "u_message": "You are not holding anyone."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_DRAG_DOWN",
+  "effect": [
+   {
+    "run_eocs": "EOC_PERK_PROBE_MON"
+   },
+   {
+    "math": [
+     "grab_td_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "grab_any_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "grab_psize_g",
+     "=",
+     "u_val('size')"
+    ]
+   },
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_drag_any_mon",
+      "condition": {
+       "u_has_effect": "perk_grabbed"
+      },
+      "effect": [
+       {
+        "math": [
+         "grab_any_g",
+         "=",
+         "1"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "_drag_ok_mon",
+      "condition": {
+       "and": [
+        {
+         "u_has_effect": "perk_grabbed"
+        },
+        {
+         "math": [
+          "u_val('size') <= grab_psize_g + 1"
+         ]
+        }
+       ]
+      },
+      "effect": [
+       {
+        "math": [
+         "grab_td_g",
+         "=",
+         "1"
+        ]
+       },
+       {
+        "u_add_effect": "downed",
+        "duration": "5 seconds"
+       }
+      ]
+     }
+    ],
+    "monster_range": 1
+   },
+   {
+    "if": {
+     "math": [
+      "probe_mon_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "npct_is_npc_g == 1"
+         ]
+        },
+        {
+         "u_has_effect": "perk_holding"
+        }
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_NPCT_RUN_2",
+        "false_eocs": "EOC_NPCT_NOOP",
+        "beta_talker": {
+         "global_val": "npct_id"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "grab_td_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "downed",
+      "duration": "3 seconds"
+     },
+     {
+      "u_add_effect": "perk_ground_fight",
+      "duration": "12 seconds"
+     },
+     {
+      "u_message": "You haul it down with you and both of you hit the ground.  The fight goes to the floor.",
+      "type": "good"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "math": [
+        "grab_any_g == 1"
+       ]
+      },
+      "then": [
+       {
+        "u_message": "It is too big to drag down."
+       }
+      ],
+      "else": [
+       {
+        "u_message": "You are not holding anyone."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_PILEDRIVER",
+  "effect": [
+   {
+    "run_eocs": "EOC_PERK_PROBE_MON"
+   },
+   {
+    "if": {
+     "not": {
+      "u_has_effect": "perk_ground_fight"
+     }
+    },
+    "then": [
+     {
+      "u_message": "You need to be fighting on the ground for that."
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "u_has_effect": "perk_cd_piledriver"
+      },
+      "then": [
+       {
+        "u_message": "You are still recovering from the last one."
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "u_val('stamina') < 1200"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "You are too winded to slam it down."
+         }
+        ],
+        "else": [
+         {
+          "math": [
+           "grab_td_g",
+           "=",
+           "0"
+          ]
+         },
+         {
+          "math": [
+           "grab_pile_g",
+           "=",
+           "20 + u_skill('unarmed') * 5 + u_val('strength') * 2"
+          ]
+         },
+         {
+          "u_run_monster_eocs": [
+           {
+            "id": "_pile_mon",
+            "condition": {
+             "u_has_effect": "perk_grabbed"
+            },
+            "effect": [
+             {
+              "math": [
+               "grab_td_g",
+               "=",
+               "1"
+              ]
+             },
+             {
+              "u_deal_damage": "bash",
+              "amount": {
+               "math": [
+                "grab_pile_g"
+               ]
+              },
+              "arpen": 10
+             }
+            ]
+           }
+          ],
+          "monster_range": 1
+         },
+         {
+          "if": {
+           "math": [
+            "probe_mon_g == 0"
+           ]
+          },
+          "then": [
+           {
+            "if": {
+             "and": [
+              {
+               "math": [
+                "npct_is_npc_g == 1"
+               ]
+              },
+              {
+               "u_has_effect": "perk_holding"
+              }
+             ]
+            },
+            "then": [
+             {
+              "run_eocs": "EOC_NPCT_RUN_3",
+              "false_eocs": "EOC_NPCT_NOOP",
+              "beta_talker": {
+               "global_val": "npct_id"
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "if": {
+           "math": [
+            "grab_td_g == 1"
+           ]
+          },
+          "then": [
+           {
+            "math": [
+             "u_val('stamina') -= 1200"
+            ]
+           },
+           {
+            "u_add_effect": "perk_cd_piledriver",
+            "duration": "6 seconds"
+           },
+           {
+            "u_message": "You drive it into the ground with a crushing blow.",
+            "type": "good"
+           }
+          ],
+          "else": [
+           {
+            "u_message": "You are not holding anyone."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_BREAK_ARM",
+  "effect": [
+   {
+    "run_eocs": "EOC_PERK_PROBE_MON"
+   },
+   {
+    "math": [
+     "grab_sub_n_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "grab_sub_any_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "grab_sub_try_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "grab_sub_fail_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_EOC_PERK_BREAK_ARM_any_mon",
+      "condition": {
+       "u_has_effect": "perk_grabbed"
+      },
+      "effect": [
+       {
+        "math": [
+         "grab_sub_any_g",
+         "=",
+         "1"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "_EOC_PERK_BREAK_ARM_do_mon",
+      "condition": {
+       "and": [
+        {
+         "u_has_effect": "perk_grabbed"
+        },
+        {
+         "math": [
+          "u_effect_intensity('perk_arm_broken') < 2"
+         ]
+        },
+        {
+         "math": [
+          "grab_sub_try_g == 0"
+         ]
+        }
+       ]
+      },
+      "effect": [
+       {
+        "math": [
+         "grab_sub_try_g",
+         "=",
+         "1"
+        ]
+       },
+       {
+        "math": [
+         "_p",
+         "=",
+         "30 + 15 * u_effect_intensity('perk_ctrl_arms') + 3 * clothes_adv_g * u_effect_intensity('perk_clothed') + 6 * improv_g + 5 * pack_g"
+        ]
+       },
+       {
+        "if": {
+         "x_in_y_chance": {
+          "x": {
+           "math": [
+            "_p"
+           ]
+          },
+          "y": 100
+         }
+        },
+        "then": [
+         {
+          "math": [
+           "_n",
+           "=",
+           "u_effect_intensity('perk_arm_broken')"
+          ]
+         },
+         {
+          "math": [
+           "_n1",
+           "=",
+           "_n + 1"
+          ]
+         },
+         {
+          "if": "u_is_character",
+          "then": [
+           {
+            "if": {
+             "math": [
+              "_n == 0"
+             ]
+            },
+            "then": [
+             {
+              "u_deal_damage": "biological",
+              "amount": 80,
+              "bodypart": "arm_l"
+             }
+            ],
+            "else": [
+             {
+              "u_deal_damage": "biological",
+              "amount": 80,
+              "bodypart": "arm_r"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "u_lose_effect": "perk_arm_broken"
+         },
+         {
+          "u_add_effect": "perk_arm_broken",
+          "duration": "1 hour",
+          "intensity": {
+           "math": [
+            "_n1"
+           ]
+          }
+         },
+         {
+          "math": [
+           "grab_sub_n_g",
+           "=",
+           "_n1"
+          ]
+         }
+        ],
+        "else": [
+         {
+          "math": [
+           "_c",
+           "=",
+           "max(u_effect_intensity('perk_ctrl_arms') - 1, 0)"
+          ]
+         },
+         {
+          "u_lose_effect": "perk_ctrl_arms"
+         },
+         {
+          "if": {
+           "math": [
+            "_c > 0"
+           ]
+          },
+          "then": [
+           {
+            "u_add_effect": "perk_ctrl_arms",
+            "duration": "12 seconds",
+            "intensity": {
+             "math": [
+              "_c"
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "math": [
+           "grab_sub_fail_g",
+           "=",
+           "1"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "monster_range": 1
+   },
+   {
+    "if": {
+     "math": [
+      "probe_mon_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "npct_is_npc_g == 1"
+         ]
+        },
+        {
+         "u_has_effect": "perk_holding"
+        }
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_NPCT_RUN_4",
+        "false_eocs": "EOC_NPCT_NOOP",
+        "beta_talker": {
+         "global_val": "npct_id"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "grab_sub_n_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "You wrench an arm until it breaks.  One arm broken.",
+      "type": "bad"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "math": [
+        "grab_sub_n_g == 2"
+       ]
+      },
+      "then": [
+       {
+        "u_message": "You wrench the other arm until it breaks.  Both arms broken.",
+        "type": "bad"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "grab_sub_fail_g == 1"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "It twists out of your lock before anything gives, and you lose some of your grip.",
+          "type": "neutral"
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "math": [
+            "grab_sub_any_g == 1"
+           ]
+          },
+          "then": [
+           {
+            "u_message": "Both of its arms are already broken."
+           }
+          ],
+          "else": [
+           {
+            "u_message": "You are not holding anyone."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_BREAK_LEG",
+  "effect": [
+   {
+    "run_eocs": "EOC_PERK_PROBE_MON"
+   },
+   {
+    "math": [
+     "grab_sub_n_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "grab_sub_any_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "grab_sub_try_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "grab_sub_fail_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_EOC_PERK_BREAK_LEG_any_mon",
+      "condition": {
+       "u_has_effect": "perk_grabbed"
+      },
+      "effect": [
+       {
+        "math": [
+         "grab_sub_any_g",
+         "=",
+         "1"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "_EOC_PERK_BREAK_LEG_do_mon",
+      "condition": {
+       "and": [
+        {
+         "u_has_effect": "perk_grabbed"
+        },
+        {
+         "math": [
+          "u_effect_intensity('perk_leg_broken') < 2"
+         ]
+        },
+        {
+         "math": [
+          "grab_sub_try_g == 0"
+         ]
+        }
+       ]
+      },
+      "effect": [
+       {
+        "math": [
+         "grab_sub_try_g",
+         "=",
+         "1"
+        ]
+       },
+       {
+        "math": [
+         "_p",
+         "=",
+         "30 + 15 * u_effect_intensity('perk_ctrl_legs') + 3 * clothes_adv_g * u_effect_intensity('perk_clothed') + 6 * improv_g + 5 * pack_g"
+        ]
+       },
+       {
+        "if": {
+         "x_in_y_chance": {
+          "x": {
+           "math": [
+            "_p"
+           ]
+          },
+          "y": 100
+         }
+        },
+        "then": [
+         {
+          "math": [
+           "_n",
+           "=",
+           "u_effect_intensity('perk_leg_broken')"
+          ]
+         },
+         {
+          "math": [
+           "_n1",
+           "=",
+           "_n + 1"
+          ]
+         },
+         {
+          "if": "u_is_character",
+          "then": [
+           {
+            "if": {
+             "math": [
+              "_n == 0"
+             ]
+            },
+            "then": [
+             {
+              "u_deal_damage": "biological",
+              "amount": 80,
+              "bodypart": "leg_l"
+             }
+            ],
+            "else": [
+             {
+              "u_deal_damage": "biological",
+              "amount": 80,
+              "bodypart": "leg_r"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "u_lose_effect": "perk_leg_broken"
+         },
+         {
+          "u_add_effect": "perk_leg_broken",
+          "duration": "1 hour",
+          "intensity": {
+           "math": [
+            "_n1"
+           ]
+          }
+         },
+         {
+          "math": [
+           "grab_sub_n_g",
+           "=",
+           "_n1"
+          ]
+         }
+        ],
+        "else": [
+         {
+          "math": [
+           "_c",
+           "=",
+           "max(u_effect_intensity('perk_ctrl_legs') - 1, 0)"
+          ]
+         },
+         {
+          "u_lose_effect": "perk_ctrl_legs"
+         },
+         {
+          "if": {
+           "math": [
+            "_c > 0"
+           ]
+          },
+          "then": [
+           {
+            "u_add_effect": "perk_ctrl_legs",
+            "duration": "12 seconds",
+            "intensity": {
+             "math": [
+              "_c"
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "math": [
+           "grab_sub_fail_g",
+           "=",
+           "1"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "monster_range": 1
+   },
+   {
+    "if": {
+     "math": [
+      "probe_mon_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "npct_is_npc_g == 1"
+         ]
+        },
+        {
+         "u_has_effect": "perk_holding"
+        }
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_NPCT_RUN_5",
+        "false_eocs": "EOC_NPCT_NOOP",
+        "beta_talker": {
+         "global_val": "npct_id"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "grab_sub_n_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "You twist a leg until it breaks.  One leg broken.",
+      "type": "bad"
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "math": [
+        "grab_sub_n_g == 2"
+       ]
+      },
+      "then": [
+       {
+        "u_message": "You twist the other leg until it breaks.  Both legs broken.",
+        "type": "bad"
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "grab_sub_fail_g == 1"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "It twists out of your lock before anything gives, and you lose some of your grip.",
+          "type": "neutral"
+         }
+        ],
+        "else": [
+         {
+          "if": {
+           "math": [
+            "grab_sub_any_g == 1"
+           ]
+          },
+          "then": [
+           {
+            "u_message": "Both of its legs are already broken."
+           }
+          ],
+          "else": [
+           {
+            "u_message": "You are not holding anyone."
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_LOCK_DOWN",
+  "effect": [
+   {
+    "run_eocs": "EOC_PERK_PROBE_MON"
+   },
+   {
+    "math": [
+     "grab_sub_n_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_lock_mon",
+      "condition": {
+       "u_has_effect": "perk_grabbed"
+      },
+      "effect": [
+       {
+        "math": [
+         "grab_sub_n_g",
+         "=",
+         "1"
+        ]
+       },
+       {
+        "math": [
+         "_lk",
+         "=",
+         "max(u_effect_intensity('perk_immob'), min(5, 1 + max(max(u_effect_intensity('perk_ctrl_head'), u_effect_intensity('perk_ctrl_arms')), max(u_effect_intensity('perk_ctrl_legs'), u_effect_intensity('perk_ctrl_torso')))))"
+        ]
+       },
+       {
+        "u_lose_effect": "perk_immob"
+       },
+       {
+        "u_add_effect": "perk_immob",
+        "duration": "12 seconds",
+        "intensity": {
+         "math": [
+          "_lk"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "monster_range": 1
+   },
+   {
+    "if": {
+     "math": [
+      "probe_mon_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "npct_is_npc_g == 1"
+         ]
+        },
+        {
+         "u_has_effect": "perk_holding"
+        }
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_NPCT_RUN_6",
+        "false_eocs": "EOC_NPCT_NOOP",
+        "beta_talker": {
+         "global_val": "npct_id"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "grab_sub_n_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "u_message": "You lock its limbs down hard.  It can barely move, now is the time for someone to strike.",
+      "type": "good"
+     }
+    ],
+    "else": [
+     {
+      "u_message": "You are not holding anyone."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_PERK_CHOKE",
+  "effect": [
+   {
+    "run_eocs": "EOC_PERK_PROBE_MON"
+   },
+   {
+    "math": [
+     "choke_kind_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "math": [
+     "choke_prev_g",
+     "=",
+     "1"
+    ]
+   },
+   {
+    "math": [
+     "choke_found_g",
+     "=",
+     "0"
+    ]
+   },
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_choke_start_mon",
+      "condition": {
+       "u_has_effect": "perk_grabbed"
+      },
+      "effect": [
+       {
+        "math": [
+         "choke_found_g",
+         "=",
+         "1"
+        ]
+       },
+       {
+        "if": "u_is_character",
+        "then": [
+         {
+          "math": [
+           "choke_kind_g",
+           "=",
+           "1"
+          ]
+         },
+         {
+          "u_lose_effect": "perk_choked"
+         },
+         {
+          "u_add_effect": "perk_choked",
+          "duration": "6 seconds",
+          "intensity": 1
+         }
+        ],
+        "else": [
+         {
+          "math": [
+           "choke_kind_g",
+           "=",
+           "2"
+          ]
+         },
+         {
+          "u_add_effect": "perk_choked_mon",
+          "duration": "6 seconds"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "monster_range": 1
+   },
+   {
+    "if": {
+     "math": [
+      "probe_mon_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "npct_is_npc_g == 1"
+         ]
+        },
+        {
+         "u_has_effect": "perk_holding"
+        }
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_NPCT_RUN_7",
+        "false_eocs": "EOC_NPCT_NOOP",
+        "beta_talker": {
+         "global_val": "npct_id"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "choke_found_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "perk_choking",
+      "duration": "6 seconds"
+     },
+     {
+      "u_message": "You lock your arm around its neck.",
+      "type": "bad"
+     },
+     {
+      "if": {
+       "math": [
+        "choke_kind_g == 2"
+       ]
+      },
+      "then": [
+       {
+        "u_message": "It is not a person: the choke only slows it, it will not pass out."
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "u_message": "You are not holding anyone."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_crouch_td_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "u_has_effect": "perk_grabbed"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "grab_td_g",
+     "=",
+     "1"
+    ]
+   },
+   {
+    "u_add_effect": "downed",
+    "duration": "3 seconds"
+   },
+   {
+    "u_deal_damage": "bash",
+    "amount": {
+     "math": [
+      "grab_cdmg_g"
+     ]
+    },
+    "bodypart": "torso"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_drag_any_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "u_has_effect": "perk_grabbed"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "grab_any_g",
+     "=",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_drag_ok_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "and": [
+      {
+       "u_has_effect": "perk_grabbed"
+      },
+      {
+       "math": [
+        "u_val('size') <= grab_psize_g + 1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "grab_td_g",
+     "=",
+     "1"
+    ]
+   },
+   {
+    "u_add_effect": "downed",
+    "duration": "5 seconds"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_pile_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "u_has_effect": "perk_grabbed"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "grab_td_g",
+     "=",
+     "1"
+    ]
+   },
+   {
+    "u_deal_damage": "bash",
+    "amount": {
+     "math": [
+      "grab_pile_g"
+     ]
+    },
+    "arpen": 10,
+    "bodypart": "torso"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_EOC_PERK_BREAK_ARM_any_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "u_has_effect": "perk_grabbed"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "grab_sub_any_g",
+     "=",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_EOC_PERK_BREAK_ARM_do_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "and": [
+      {
+       "u_has_effect": "perk_grabbed"
+      },
+      {
+       "math": [
+        "u_effect_intensity('perk_arm_broken') < 2"
+       ]
+      },
+      {
+       "math": [
+        "grab_sub_try_g == 0"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "effect": [
+   {
+    "u_add_effect": "perk_clothed",
+    "duration": "3 seconds"
+   },
+   {
+    "math": [
+     "grab_sub_try_g",
+     "=",
+     "1"
+    ]
+   },
+   {
+    "math": [
+     "_p",
+     "=",
+     "30 + 15 * u_effect_intensity('perk_ctrl_arms') + 3 * clothes_adv_g * u_effect_intensity('perk_clothed') + 6 * improv_g + 5 * pack_g"
+    ]
+   },
+   {
+    "if": {
+     "x_in_y_chance": {
+      "x": {
+       "math": [
+        "_p"
+       ]
+      },
+      "y": 100
+     }
+    },
+    "then": [
+     {
+      "math": [
+       "_n",
+       "=",
+       "u_effect_intensity('perk_arm_broken')"
+      ]
+     },
+     {
+      "math": [
+       "_n1",
+       "=",
+       "_n + 1"
+      ]
+     },
+     {
+      "if": "u_is_character",
+      "then": [
+       {
+        "if": {
+         "math": [
+          "_n == 0"
+         ]
+        },
+        "then": [
+         {
+          "u_deal_damage": "biological",
+          "amount": 80,
+          "bodypart": "arm_l"
+         }
+        ],
+        "else": [
+         {
+          "u_deal_damage": "biological",
+          "amount": 80,
+          "bodypart": "arm_r"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "u_lose_effect": "perk_arm_broken"
+     },
+     {
+      "u_add_effect": "perk_arm_broken",
+      "duration": "1 hour",
+      "intensity": {
+       "math": [
+        "_n1"
+       ]
+      }
+     },
+     {
+      "math": [
+       "grab_sub_n_g",
+       "=",
+       "_n1"
+      ]
+     }
+    ],
+    "else": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "max(u_effect_intensity('perk_ctrl_arms') - 1, 0)"
+      ]
+     },
+     {
+      "u_lose_effect": "perk_ctrl_arms"
+     },
+     {
+      "if": {
+       "math": [
+        "_c > 0"
+       ]
+      },
+      "then": [
+       {
+        "u_add_effect": "perk_ctrl_arms",
+        "duration": "12 seconds",
+        "intensity": {
+         "math": [
+          "_c"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "math": [
+       "grab_sub_fail_g",
+       "=",
+       "1"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_EOC_PERK_BREAK_LEG_any_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "u_has_effect": "perk_grabbed"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "grab_sub_any_g",
+     "=",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_EOC_PERK_BREAK_LEG_do_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "and": [
+      {
+       "u_has_effect": "perk_grabbed"
+      },
+      {
+       "math": [
+        "u_effect_intensity('perk_leg_broken') < 2"
+       ]
+      },
+      {
+       "math": [
+        "grab_sub_try_g == 0"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "effect": [
+   {
+    "u_add_effect": "perk_clothed",
+    "duration": "3 seconds"
+   },
+   {
+    "math": [
+     "grab_sub_try_g",
+     "=",
+     "1"
+    ]
+   },
+   {
+    "math": [
+     "_p",
+     "=",
+     "30 + 15 * u_effect_intensity('perk_ctrl_legs') + 3 * clothes_adv_g * u_effect_intensity('perk_clothed') + 6 * improv_g + 5 * pack_g"
+    ]
+   },
+   {
+    "if": {
+     "x_in_y_chance": {
+      "x": {
+       "math": [
+        "_p"
+       ]
+      },
+      "y": 100
+     }
+    },
+    "then": [
+     {
+      "math": [
+       "_n",
+       "=",
+       "u_effect_intensity('perk_leg_broken')"
+      ]
+     },
+     {
+      "math": [
+       "_n1",
+       "=",
+       "_n + 1"
+      ]
+     },
+     {
+      "if": "u_is_character",
+      "then": [
+       {
+        "if": {
+         "math": [
+          "_n == 0"
+         ]
+        },
+        "then": [
+         {
+          "u_deal_damage": "biological",
+          "amount": 80,
+          "bodypart": "leg_l"
+         }
+        ],
+        "else": [
+         {
+          "u_deal_damage": "biological",
+          "amount": 80,
+          "bodypart": "leg_r"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "u_lose_effect": "perk_leg_broken"
+     },
+     {
+      "u_add_effect": "perk_leg_broken",
+      "duration": "1 hour",
+      "intensity": {
+       "math": [
+        "_n1"
+       ]
+      }
+     },
+     {
+      "math": [
+       "grab_sub_n_g",
+       "=",
+       "_n1"
+      ]
+     }
+    ],
+    "else": [
+     {
+      "math": [
+       "_c",
+       "=",
+       "max(u_effect_intensity('perk_ctrl_legs') - 1, 0)"
+      ]
+     },
+     {
+      "u_lose_effect": "perk_ctrl_legs"
+     },
+     {
+      "if": {
+       "math": [
+        "_c > 0"
+       ]
+      },
+      "then": [
+       {
+        "u_add_effect": "perk_ctrl_legs",
+        "duration": "12 seconds",
+        "intensity": {
+         "math": [
+          "_c"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "math": [
+       "grab_sub_fail_g",
+       "=",
+       "1"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_lock_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "u_has_effect": "perk_grabbed"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "grab_sub_n_g",
+     "=",
+     "1"
+    ]
+   },
+   {
+    "math": [
+     "_lk",
+     "=",
+     "max(u_effect_intensity('perk_immob'), min(5, 1 + max(max(u_effect_intensity('perk_ctrl_head'), u_effect_intensity('perk_ctrl_arms')), max(u_effect_intensity('perk_ctrl_legs'), u_effect_intensity('perk_ctrl_torso')))))"
+    ]
+   },
+   {
+    "u_lose_effect": "perk_immob"
+   },
+   {
+    "u_add_effect": "perk_immob",
+    "duration": "12 seconds",
+    "intensity": {
+     "math": [
+      "_lk"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_choke_start_npc",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "u_has_effect": "perk_grabbed"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "choke_found_g",
+     "=",
+     "1"
+    ]
+   },
+   {
+    "if": "u_is_character",
+    "then": [
+     {
+      "math": [
+       "choke_kind_g",
+       "=",
+       "1"
+      ]
+     },
+     {
+      "u_lose_effect": "perk_choked"
+     },
+     {
+      "u_add_effect": "perk_choked",
+      "duration": "6 seconds",
+      "intensity": 1
+     }
+    ],
+    "else": [
+     {
+      "math": [
+       "choke_kind_g",
+       "=",
+       "2"
+      ]
+     },
+     {
+      "u_add_effect": "perk_choked_mon",
+      "duration": "6 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_RUN_1",
+  "effect": [
+   {
+    "run_eocs": "EOC_NPCT_crouch_td_npc",
+    "alpha_talker": "npc"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_RUN_2",
+  "effect": [
+   {
+    "run_eocs": [
+     "EOC_NPCT_drag_any_npc",
+     "EOC_NPCT_drag_ok_npc"
+    ],
+    "alpha_talker": "npc"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_RUN_3",
+  "effect": [
+   {
+    "run_eocs": "EOC_NPCT_pile_npc",
+    "alpha_talker": "npc"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_RUN_4",
+  "effect": [
+   {
+    "run_eocs": [
+     "EOC_NPCT_EOC_PERK_BREAK_ARM_any_npc",
+     "EOC_NPCT_EOC_PERK_BREAK_ARM_do_npc"
+    ],
+    "alpha_talker": "npc"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_RUN_5",
+  "effect": [
+   {
+    "run_eocs": [
+     "EOC_NPCT_EOC_PERK_BREAK_LEG_any_npc",
+     "EOC_NPCT_EOC_PERK_BREAK_LEG_do_npc"
+    ],
+    "alpha_talker": "npc"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_RUN_6",
+  "effect": [
+   {
+    "run_eocs": "EOC_NPCT_lock_npc",
+    "alpha_talker": "npc"
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_NPCT_RUN_7",
+  "effect": [
+   {
+    "run_eocs": "EOC_NPCT_choke_start_npc",
+    "alpha_talker": "npc"
+   }
+  ]
+ }
+]

@@ -1,0 +1,381 @@
+[
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BLANKET_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_BLANKET_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_BLANKET_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_HAMMER_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_HAMMER_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_HAMMER_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PIERCE_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_PIERCE_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_PIERCE_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_ROCK_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_ROCK_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_ROCK_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_WOOD_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_WOOD_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_WOOD_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PACK_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_PACK_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_PACK_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BLANKET_FOE_NEAR",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_BLANKET_FOE_NEAR"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_BLANKET_FOE_NEAR",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PIERCE_INV_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_PIERCE_INV_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_PIERCE_INV_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BLANKET",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Blankets"
+  },
+  "description": "With a blanket in hand you get a defense bonus (a little less dodge) and can throw it over the target or wrap it in one (Cords menu while grabbing): the target is blind, hears at half, is slower, may trip and hits weaker for 2 to 6 turns (slow targets stay covered longer); keep holding it to extend the effect.",
+  "flags": "MELEE_PERK_BLANKET",
+  "enchantments": [
+   "melee_perk_ench_blanket",
+   "melee_perk_ench_blanket_near"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_HAMMER",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hammers"
+  },
+  "description": "Hammers hit for +1 damage and 5% more critical chance, and you can drive the claw into the enemy (high piercing damage, extra bleeding when you pull it out).",
+  "flags": "MELEE_PERK_HAMMER"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_PIERCE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "General Piercing"
+  },
+  "description": "Any piercing object or tool (screwdrivers, letter openers...) gets +10% critical and +2 damage and unlocks Deep Penetration, Skull Execution (while grabbing) and the Inverted Grip (toggle in the Inverted Grip mutation).",
+  "flags": "MELEE_PERK_PIERCE"
+ },
+ {
+  "type": "mutation",
+  "id": "perk_ma_inverted_grip",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Inverted Grip"
+  },
+  "description": "Turn the inverted grip of your piercing tool on or off.",
+  "active": true,
+  "activated_eocs": [
+   "EOC_V65_INV_TOGGLE"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_OLD_MAN",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Old Man"
+  },
+  "description": "Fighting with rocks gives a small accuracy bonus, +1 damage and 5% critical, and unlocks the Spin Strike, a swing like a rock on a rope that hits harder than the normal attack and costs little stamina.",
+  "flags": "MELEE_PERK_OLD_MAN"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CAVEMAN",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Caveman"
+  },
+  "description": "Fighting with branches and pieces of wood gives a micro accuracy bonus, +1 damage and 5% critical.",
+  "flags": "MELEE_PERK_CAVEMAN"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BACKPACK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Backpacks"
+  },
+  "description": "A backpack in hand raises your defense a lot (attacking is a bit harder) and helps you pin a target on the ground in the grab menu: you dominate it faster.",
+  "flags": "MELEE_PERK_BACKPACK",
+  "enchantments": [
+   "melee_perk_ench_pack"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_HORIZON",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Horizon Strike"
+  },
+  "description": "A horizontal strike: high to medium-high damage, medium-high bleeding, a bit more stamina than a normal attack, 1 turn cooldown.",
+  "flags": "MELEE_PERK_LH_HORIZON"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_VERTICAL",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Vertical Strike"
+  },
+  "description": "A vertical strike from above: high to extremely high damage, ignores 60% armor (against armor the damage turns to bash), high stamina, a chance to kill in one blow, 2 turn cooldown.",
+  "flags": "MELEE_PERK_LH_VERTICAL"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_DIAG_UP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Diag Vert Upper Strike"
+  },
+  "description": "A diagonal strike from below: high to medium damage, high stamina, small chance of 1 turn stun, 1 turn cooldown.",
+  "flags": "MELEE_PERK_LH_DIAG_UP"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_DIAG_DOWN",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Diag Vert Down Strike"
+  },
+  "description": "A diagonal strike from above: high to massive damage, high stamina, small chance of 1 turn stun, small to medium chance to knock the enemy down, 1 turn cooldown.",
+  "flags": "MELEE_PERK_LH_DIAG_DOWN"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_HOOK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hook Strike"
+  },
+  "description": "With hooked weapons (halberds and the like) you hook the enemy for more damage on top of the cutting damage; ordinary axes only strike with the flat of the head for little damage.  The enemy is stunned 2 to 3 turns and has a medium to high chance to fall.",
+  "flags": "MELEE_PERK_LH_HOOK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_HOOK_LEGS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hook to the Legs"
+  },
+  "description": "Like Hook Strike but a bit less damage with the same bleeding: guaranteed fall and 1 to 3 turns of stun, 1 turn cooldown.",
+  "flags": "MELEE_PERK_LH_HOOK_LEGS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_LEGS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Strike the Legs"
+  },
+  "description": "A strike at the legs: a medium to lowish chance of lasting injury, medium to high chance to fall, low chance of stun, 1 turn cooldown, reasonable stamina; it can take the leg off.",
+  "flags": "MELEE_PERK_LH_LEGS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_ARMS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Strike the Arms"
+  },
+  "description": "A strike at the arms: a medium to lowish chance of lasting injury, medium to low chance of stun for 1 to 3 turns, about vanilla stamina, can take the arm off, 1 turn cooldown.",
+  "flags": "MELEE_PERK_LH_ARMS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_LONG_THRUST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Long Thrust (hafted)"
+  },
+  "description": "A long thrust: normal damage with halberds and big weapons, a medium to low chance to knock down or push 1 to 2 tiles, low chance of 1 to 2 turns of stun, a bit less stamina, 1 turn cooldown.  Ordinary axes do much less damage, as bash.",
+  "flags": "MELEE_PERK_LH_LONG_THRUST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_TRUST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Trust (hafted)"
+  },
+  "description": "A normal thrust: high damage with war hammers and war axes, medium-high bash damage with ordinary axes, a bit less stamina than vanilla, no cooldown, small chance of 1 turn stun, tiny chance to knock down.",
+  "flags": "MELEE_PERK_LH_TRUST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_MOULINET",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Moulinet (hafted)"
+  },
+  "description": "Empowers your next attack (faster, more damage and critical) but costs a lot more stamina.  5 turn cooldown.",
+  "flags": "MELEE_PERK_LH_MOULINET"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_POTENT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Empowerer"
+  },
+  "description": "Like Moulinet but it costs much less stamina and the buffs are much smaller.",
+  "flags": "MELEE_PERK_LH_POTENT"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_POMEL_FRONT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Front Pommel Blow"
+  },
+  "description": "A punch-like blow with the butt: medium-low damage, high stun chance (1 to 5 turns), more stamina than a normal attack, breaks grabs, 1 turn cooldown.",
+  "flags": "MELEE_PERK_LH_POMEL_FRONT"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_POMEL_BACK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Return Pommel Blow"
+  },
+  "description": "Like the front pommel blow but a return spin-back punch: more damage, high stun chance (1 to 6 turns), almost no extra stamina, breaks grabs, 2 turn cooldown.",
+  "flags": "MELEE_PERK_LH_POMEL_BACK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_SHOVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Armed Shove"
+  },
+  "description": "A shove with your weapon: no damage but it can knock down (microscopic fall damage), low chance to knock down, medium chance to push 1 to 2 tiles.  A tool to break grabs.",
+  "flags": "MELEE_PERK_LH_SHOVE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_KNIGHT_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_LH_KNIGHT_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_LH_KNIGHT_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_HALF_ACTIVE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "MELEE_PERK_LH_HALF_ACTIVE"
+  },
+  "description": "Hidden state.",
+  "flags": "MELEE_PERK_LH_HALF_ACTIVE",
+  "player_display": false
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_KNIGHT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Knight Stance"
+  },
+  "description": "Stance with focus on reach and control.  Strikes at 2 tiles are a little more accurate; any strike but pommels can be used at 2 tiles.  Horizon, vertical and diagonal strikes have a medium chance of 1 to 2 turns more cooldown; hooks and thrusts do not.  Medium defense bonus.",
+  "flags": "MELEE_PERK_LH_KNIGHT",
+  "enchantments": [
+   "melee_perk_ench_lh_knight"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_LH_HALFGRIP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Half Grip Stance"
+  },
+  "description": "Hands close together: reach strikes become rare (only thrust and long thrust at 2 tiles, with 1 to 3 turn cooldown; thrust 2 to 3).  More accuracy and damage at close range, much more defense, a little more dodge, a little more critical.",
+  "flags": "MELEE_PERK_LH_HALFGRIP",
+  "enchantments": [
+   "melee_perk_ench_lh_half"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "perk_lh_stances",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Hafted Stances"
+  },
+  "description": "Choose or drop your long hafted weapon stance.",
+  "active": true,
+  "activated_eocs": [
+   "EOC_V65_OPEN_LH_STANCES"
+  ]
+ }
+]

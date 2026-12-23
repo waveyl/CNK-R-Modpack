@@ -1,0 +1,144 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_GRAPPLE_SUBMISSIONS",
+  "dynamic_line": "Which submission do you apply?",
+  "responses": [
+   {
+    "text": "Break an arm (needs two to disable both).",
+    "effect": [
+     {
+      "run_eocs": "EOC_PERK_BREAK_ARM"
+     }
+    ],
+    "topic": "TALK_DONE",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SUB_ARM_BREAK"
+    }
+   },
+   {
+    "text": "Break a leg (needs two to cripple both).",
+    "effect": [
+     {
+      "run_eocs": "EOC_PERK_BREAK_LEG"
+     }
+    ],
+    "topic": "TALK_DONE",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SUB_LEG_BREAK"
+    }
+   },
+   {
+    "text": "Choke hold (keep waiting to keep it on).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SUB_CHOKE"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_PERK_CHOKE"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Lock it down (immobilize without hurting, for an ally to strike).",
+    "effect": [
+     {
+      "run_eocs": "EOC_PERK_LOCK_DOWN"
+     }
+    ],
+    "topic": "TALK_DONE",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_GRAPPLE_IMMOBILIZE"
+    }
+   },
+   {
+    "text": "Arm bar: wrench the arm more each time (you must be on the ground).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SUB_ARM_BAR"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_ARM_BAR"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Leg lock: wrench the leg more each time.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SUB_LEG_LOCK"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_LEG_LOCK"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Flying Arm Bar: drop to the ground with it and start the lock.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SUB_FLYING_ARM_BAR"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_FLYING_ARM_BAR"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Fly Leg Lock: drop to the ground with it and start the lock.",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SUB_FLY_LEG_LOCK"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V55_FLY_LEG_LOCK"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Improvise: twist or squeeze whatever you hold (no break, weakens it and eases the next submission).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_SUB_IMPROV"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_V64_IMPROV"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Back.",
+    "topic": "TALK_MA_GRAPPLE_MENU"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_GRAPPLE_GROUND_CONTROL",
+  "dynamic_line": "Ground control.  What do you try?",
+  "responses": [
+   {
+    "text": "Disarmor: pull away its head protection (chance depends on head control).",
+    "condition": {
+     "u_has_trait": "MELEE_PERK_GROUND_DISARMOR"
+    },
+    "effect": [
+     {
+      "run_eocs": "EOC_PERK_DISARMOR"
+     }
+    ],
+    "topic": "TALK_DONE"
+   },
+   {
+    "text": "Back.",
+    "topic": "TALK_MA_GRAPPLE_MENU"
+   }
+  ]
+ }
+]

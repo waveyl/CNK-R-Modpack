@@ -1,0 +1,954 @@
+[
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_HEADBUTT",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_headbutt",
+    "duration": "2 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 40"
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "n_val('size') > u_val('size')"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "math": [
+        "u_val('intelligence') <= 8"
+       ]
+      },
+      "then": [
+       {
+        "if": {
+         "x_in_y_chance": {
+          "x": 50,
+          "y": 100
+         }
+        },
+        "then": [
+         {
+          "u_add_effect": "stunned",
+          "duration": "2 seconds"
+         },
+         {
+          "u_deal_damage": "bash",
+          "amount": 3,
+          "bodypart": "head"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "u_add_effect": "stunned",
+        "duration": "2 seconds"
+       },
+       {
+        "u_deal_damage": "bash",
+        "amount": 3,
+        "bodypart": "head"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "n_val('size') == u_val('size')"
+         ]
+        },
+        {
+         "x_in_y_chance": {
+          "x": 25,
+          "y": 100
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "u_add_effect": "perk_hb_recoil",
+        "duration": "3 seconds"
+       },
+       {
+        "u_add_effect": "stunned",
+        "duration": "1 seconds"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_HEADBUTT_TAC",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_headbutt_tac",
+    "duration": "3 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 28"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_HEADBUTT_BRUT",
+  "effect": [
+   {
+    "u_add_effect": "perk_cd_headbutt_brut",
+    "duration": "3 seconds"
+   },
+   {
+    "math": [
+     "u_val('stamina') -= 70"
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "n_val('size') > u_val('size')"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "math": [
+        "u_val('intelligence') <= 8"
+       ]
+      },
+      "then": [
+       {
+        "if": {
+         "x_in_y_chance": {
+          "x": 50,
+          "y": 100
+         }
+        },
+        "then": [
+         {
+          "u_add_effect": "stunned",
+          "duration": "4 seconds"
+         },
+         {
+          "u_deal_damage": "bash",
+          "amount": 7,
+          "bodypart": "head"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "u_add_effect": "stunned",
+        "duration": "4 seconds"
+       },
+       {
+        "u_deal_damage": "bash",
+        "amount": 7,
+        "bodypart": "head"
+       }
+      ]
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "n_val('size') == u_val('size')"
+         ]
+        },
+        {
+         "x_in_y_chance": {
+          "x": 60,
+          "y": 100
+         }
+        }
+       ]
+      },
+      "then": [
+       {
+        "u_add_effect": "perk_hb_recoil",
+        "duration": "3 seconds"
+       },
+       {
+        "u_add_effect": "stunned",
+        "duration": "1 seconds"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_KO_MON",
+  "eoc_type": "EVENT",
+  "required_event": "character_melee_attacks_monster",
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "_hits == true"
+     ]
+    },
+    {
+     "or": [
+      {
+       "u_has_trait": "MELEE_PERK_KO_1"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_KO_2"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_KO_3"
+      }
+     ]
+    },
+    {
+     "not": {
+      "or": [
+       {
+        "npc_has_species": "ZOMBIE"
+       },
+       {
+        "npc_has_species": "ROBOT"
+       }
+      ]
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "perk_ko"
+     }
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "_ko",
+     "=",
+     "2"
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_KO_2"
+    },
+    "then": [
+     {
+      "math": [
+       "_ko",
+       "=",
+       "5"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_KO_3"
+    },
+    "then": [
+     {
+      "math": [
+       "_ko",
+       "=",
+       "10"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "rand(100) < _ko"
+     ]
+    },
+    "then": [
+     {
+      "npc_add_effect": "perk_ko",
+      "duration": {
+       "math": [
+        "10 + rand(30)"
+       ]
+      }
+     },
+     {
+      "npc_add_effect": "downed",
+      "duration": {
+       "math": [
+        "10 + rand(30)"
+       ]
+      }
+     },
+     {
+      "npc_add_effect": "stunned",
+      "duration": "6 seconds"
+     },
+     {
+      "u_message": "Your blow knocks it out cold!",
+      "type": "good"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_KO_NPC",
+  "eoc_type": "EVENT",
+  "required_event": "character_melee_attacks_character",
+  "condition": {
+   "and": [
+    {
+     "math": [
+      "_hits == true"
+     ]
+    },
+    {
+     "or": [
+      {
+       "u_has_trait": "MELEE_PERK_KO_1"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_KO_2"
+      },
+      {
+       "u_has_trait": "MELEE_PERK_KO_3"
+      }
+     ]
+    },
+    {
+     "not": {
+      "or": [
+       {
+        "npc_has_species": "ZOMBIE"
+       },
+       {
+        "npc_has_species": "ROBOT"
+       }
+      ]
+     }
+    },
+    {
+     "not": {
+      "npc_has_effect": "perk_ko"
+     }
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "_ko",
+     "=",
+     "2"
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_KO_2"
+    },
+    "then": [
+     {
+      "math": [
+       "_ko",
+       "=",
+       "5"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_KO_3"
+    },
+    "then": [
+     {
+      "math": [
+       "_ko",
+       "=",
+       "10"
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "rand(100) < _ko"
+     ]
+    },
+    "then": [
+     {
+      "npc_add_effect": "perk_ko",
+      "duration": {
+       "math": [
+        "10 + rand(30)"
+       ]
+      }
+     },
+     {
+      "npc_add_effect": "downed",
+      "duration": {
+       "math": [
+        "10 + rand(30)"
+       ]
+      }
+     },
+     {
+      "npc_add_effect": "stunned",
+      "duration": "6 seconds"
+     },
+     {
+      "u_message": "Your blow knocks it out cold!",
+      "type": "good"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_TEC_PERK_BODY_BLOW_REF",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') += 15"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_TEC_PERK_BODY_JAB_REF",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') += 0"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_TEC_PERK_BODY_LONG_PUNCH_REF",
+  "effect": [
+   {
+    "math": [
+     "u_val('stamina') += 0"
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_KNEE_TOGGLE",
+  "effect": [
+   {
+    "if": {
+     "u_has_trait": "MELEE_PERK_KNEE_STRIKES"
+    },
+    "then": [
+     {
+      "if": {
+       "u_has_effect": "perk_knee_mode"
+      },
+      "then": [
+       {
+        "u_lose_effect": "perk_knee_mode"
+       },
+       {
+        "u_message": "You stop kneeing.",
+        "type": "neutral"
+       }
+      ],
+      "else": [
+       {
+        "u_add_effect": "perk_knee_mode",
+        "duration": "PERMANENT"
+       },
+       {
+        "u_message": "You start throwing knees whenever you hold someone.",
+        "type": "good"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_KNEE_DO",
+  "effect": [
+   {
+    "math": [
+     "knee_part_g = 2"
+    ]
+   },
+   {
+    "if": {
+     "u_has_effect": "perk_hold_head"
+    },
+    "then": [
+     {
+      "math": [
+       "knee_part_g = 1"
+      ]
+     }
+    ]
+   },
+   {
+    "math": [
+     "knee_stun_g = 16"
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "knee_part_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "math": [
+       "knee_stun_g = 30"
+      ]
+     }
+    ]
+   },
+   {
+    "math": [
+     "knee_hit_g = 0"
+    ]
+   },
+   {
+    "run_eocs": "EOC_PERK_GRAB_EFF_UPDATE"
+   },
+   {
+    "math": [
+     "knee_dmg_g = (3 + u_skill('unarmed') * 0.8 + u_val('strength') * 0.6 * 0.35) * 0.95 * grab_eff_g / 100"
+    ]
+   },
+   {
+    "run_eocs": "EOC_PERK_PROBE_MON"
+   },
+   {
+    "u_run_monster_eocs": [
+     {
+      "id": "_v66_knee_mon",
+      "condition": {
+       "u_has_effect": "perk_grabbed"
+      },
+      "effect": [
+       {
+        "math": [
+         "knee_hit_g = 1"
+        ]
+       },
+       {
+        "if": {
+         "math": [
+          "knee_part_g == 1"
+         ]
+        },
+        "then": [
+         {
+          "if": {
+           "u_has_effect": "downed"
+          },
+          "then": [
+           {
+            "u_deal_damage": "bash",
+            "amount": {
+             "math": [
+              "knee_dmg_g * 1.1"
+             ]
+            },
+            "bodypart": "head",
+            "arpen": 2
+           }
+          ],
+          "else": [
+           {
+            "u_deal_damage": "bash",
+            "amount": {
+             "math": [
+              "knee_dmg_g"
+             ]
+            },
+            "bodypart": "head",
+            "arpen": 2
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "if": {
+         "math": [
+          "knee_part_g == 2"
+         ]
+        },
+        "then": [
+         {
+          "if": {
+           "u_has_effect": "downed"
+          },
+          "then": [
+           {
+            "u_deal_damage": "bash",
+            "amount": {
+             "math": [
+              "knee_dmg_g * 1.1"
+             ]
+            },
+            "bodypart": "torso",
+            "arpen": 2
+           }
+          ],
+          "else": [
+           {
+            "u_deal_damage": "bash",
+            "amount": {
+             "math": [
+              "knee_dmg_g"
+             ]
+            },
+            "bodypart": "torso",
+            "arpen": 2
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "if": {
+         "math": [
+          "rand(100) < knee_stun_g"
+         ]
+        },
+        "then": [
+         {
+          "u_add_effect": "stunned",
+          "duration": "2 seconds"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "monster_range": 1
+   },
+   {
+    "if": {
+     "math": [
+      "probe_mon_g == 0"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "and": [
+        {
+         "math": [
+          "npct_is_npc_g == 1"
+         ]
+        },
+        {
+         "u_has_effect": "perk_holding"
+        }
+       ]
+      },
+      "then": [
+       {
+        "run_eocs": "EOC_V66_NPCT_KNEE",
+        "false_eocs": "EOC_NPCT_NOOP",
+        "beta_talker": {
+         "global_val": "npct_id"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "knee_hit_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "math": [
+       "u_val('stamina') -= 170"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_NPCT_KNEE",
+  "condition": {
+   "and": [
+    "u_is_npc",
+    {
+     "u_has_effect": "perk_grabbed"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "math": [
+     "knee_hit_g = 1"
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "knee_part_g == 1"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "u_has_effect": "downed"
+      },
+      "then": [
+       {
+        "u_deal_damage": "bash",
+        "amount": {
+         "math": [
+          "knee_dmg_g * 1.1"
+         ]
+        },
+        "bodypart": "head",
+        "arpen": 2
+       }
+      ],
+      "else": [
+       {
+        "u_deal_damage": "bash",
+        "amount": {
+         "math": [
+          "knee_dmg_g"
+         ]
+        },
+        "bodypart": "head",
+        "arpen": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "knee_part_g == 2"
+     ]
+    },
+    "then": [
+     {
+      "if": {
+       "u_has_effect": "downed"
+      },
+      "then": [
+       {
+        "u_deal_damage": "bash",
+        "amount": {
+         "math": [
+          "knee_dmg_g * 1.1"
+         ]
+        },
+        "bodypart": "torso",
+        "arpen": 2
+       }
+      ],
+      "else": [
+       {
+        "u_deal_damage": "bash",
+        "amount": {
+         "math": [
+          "knee_dmg_g"
+         ]
+        },
+        "bodypart": "torso",
+        "arpen": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "if": {
+     "math": [
+      "rand(100) < knee_stun_g"
+     ]
+    },
+    "then": [
+     {
+      "u_add_effect": "stunned",
+      "duration": "2 seconds"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_KNEE_STRIKE",
+  "effect": [
+   {
+    "if": {
+     "not": {
+      "u_has_effect": "perk_holding"
+     }
+    },
+    "then": [
+     {
+      "u_message": "You are not holding anyone."
+     }
+    ],
+    "else": [
+     {
+      "if": {
+       "not": {
+        "or": [
+         {
+          "u_has_effect": "perk_hold_head"
+         },
+         {
+          "u_has_effect": "perk_hold_torso"
+         },
+         {
+          "u_has_effect": "perk_hold_arms"
+         }
+        ]
+       }
+      },
+      "then": [
+       {
+        "u_message": "You cannot knee while holding only the legs."
+       }
+      ],
+      "else": [
+       {
+        "if": {
+         "math": [
+          "u_val('stamina') < 280"
+         ]
+        },
+        "then": [
+         {
+          "u_message": "You are too winded to knee."
+         }
+        ],
+        "else": [
+         {
+          "run_eocs": "EOC_V66_KNEE_DO"
+         },
+         {
+          "if": {
+           "math": [
+            "knee_hit_g == 1"
+           ]
+          },
+          "then": [
+           {
+            "if": {
+             "math": [
+              "knee_part_g == 1"
+             ]
+            },
+            "then": [
+             {
+              "u_message": "You drive your knee into its head.",
+              "type": "good"
+             }
+            ],
+            "else": [
+             {
+              "u_message": "You drive your knee into its torso.",
+              "type": "good"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "effect_on_condition",
+  "id": "EOC_V66_KNEE_AUTO",
+  "recurrence": "2 seconds",
+  "condition": {
+   "and": [
+    {
+     "and": [
+      {
+       "u_has_trait": "MELEE_PERK_KNEE_STRIKES"
+      },
+      {
+       "u_has_effect": "perk_holding"
+      },
+      {
+       "or": [
+        {
+         "u_has_effect": "perk_hold_head"
+        },
+        {
+         "u_has_effect": "perk_hold_torso"
+        },
+        {
+         "u_has_effect": "perk_hold_arms"
+        }
+       ]
+      },
+      {
+       "math": [
+        "u_val('stamina') >= 280"
+       ]
+      }
+     ]
+    },
+    {
+     "u_has_effect": "perk_knee_mode"
+    }
+   ]
+  },
+  "effect": [
+   {
+    "run_eocs": "EOC_V66_KNEE_DO"
+   }
+  ]
+ }
+]

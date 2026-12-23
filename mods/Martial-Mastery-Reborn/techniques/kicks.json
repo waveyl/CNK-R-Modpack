@@ -1,0 +1,1062 @@
+[
+  {
+    "type": "technique",
+    "id": "tec_perk_leg_kick",
+    "name": "Leg Kick",
+    "messages": [
+      "You kick %s in the leg",
+      "<npcname> kicks %s in the leg"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_LEG_KICK"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_leg_kick"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 400"
+          ]
+        },
+        {
+          "math": [
+            "u_val('strength') >= n_val('size') * 2 - 2"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 5 turns, less with unarmed skill).  * Needs stamina to throw.  * Needs enough strength for the target's build.  * Does not work on a downed target.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a low-stamina blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.5
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 0.8
+      }
+    ],
+    "down_dur": 1,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 30,
+        "duration": 30,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_shin"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_LEG_KICK",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A low kick into the legs.  Not a strong blow, but it eats away at your opponent's balance and can drop them if you are the sturdier of the two."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_leg_kick_strong",
+    "name": "Strong Leg Kick",
+    "messages": [
+      "You smash your shin into %s's leg",
+      "<npcname> smashes their shin into %s's leg"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_LEG_KICK_STRONG"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 15,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_leg_kick_strong"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 550"
+          ]
+        },
+        {
+          "math": [
+            "u_val('strength') >= n_val('size') * 2 - 2"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Needs enough strength for the target's build.  * Does not work on a downed target.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.1
+      }
+    ],
+    "down_dur": 2,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 60,
+        "duration": 40,
+        "on_damage": true
+      },
+      {
+        "id": "maimed_leg",
+        "chance": 15,
+        "duration": 4000,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_shin"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_LEG_KICK_STRONG",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A full-power kick into the legs.  It hurts far more than the light version, wrecks the target's footing and can cripple the limb outright."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_knee_stomp",
+    "name": "Knee Smash",
+    "messages": [
+      "You stomp down on %s's knee",
+      "<npcname> stomps down on %s's knee"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_KNEE_STOMP"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 30,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_knee_stomp"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 450"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 4 turns, less with unarmed skill).  * Needs stamina to throw.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.9
+      }
+    ],
+    "down_dur": 2,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 50,
+        "duration": 40,
+        "on_damage": true
+      },
+      {
+        "id": "maimed_leg",
+        "chance": 35,
+        "duration": 4000,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_heel"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_KNEE_STOMP",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A stomp straight down into the knee.  Serious damage to the leg and a high chance of ruining it for good."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_flying_knee",
+    "name": "Flying Knee",
+    "messages": [
+      "You leap and drive your knee into %s's head",
+      "<npcname> leaps and drives their knee into %s's head"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_FLYING_KNEE"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 25,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_flying_knee"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 800"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 12 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.2
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.2
+      }
+    ],
+    "stun_dur": 2,
+    "down_dur": 1,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 60,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_knee"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_FLYING_KNEE",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A leaping knee into the skull.  Devastating, and it lands especially well on someone who just tried to grab you."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_shin_clash",
+    "name": "Shin Clash",
+    "messages": [
+      "You crash your shin into %s's shin",
+      "<npcname> crashes their shin into %s's shin"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_SHIN_CLASH"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 15,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_shin_clash"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 400"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a low-stamina blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.8
+      }
+    ],
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 30,
+        "duration": 30,
+        "on_damage": true
+      },
+      {
+        "id": "maimed_leg",
+        "chance": 20,
+        "duration": 4000,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_shin"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_SHIN_CLASH",
+      "EOC_PERK_SHIN_CLASH_SELF",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "Shin against shin.  It can break the other leg outright, but throwing it without real unarmed training will leave you limping too."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_shin_hip",
+    "name": "Hip Shin Strike",
+    "messages": [
+      "You drive your shin into %s's hip",
+      "<npcname> drives their shin into %s's hip"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_SHIN_HIP"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 25,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_shin_hip"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 400"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_fast"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 3 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a fast blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.7
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "movecost",
+        "scale": 0.7
+      }
+    ],
+    "down_dur": 1,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 55,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_shin"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_SHIN_HIP",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A shin driven into the hip.  Fast, hard to keep standing through, and it leaves you set up for the next strike."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_high_shin",
+    "name": "High Shin Kick",
+    "messages": [
+      "You swing your shin into %s's head",
+      "<npcname> swings their shin into %s's head"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_HIGH_SHIN"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_high_shin"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 600"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Does not work on a downed target.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.2
+      }
+    ],
+    "stun_dur": 2,
+    "down_dur": 1,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 60,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_shin"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_HIGH_SHIN",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A shin swung into the head and neck.  High damage and it wrecks the target's balance completely."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_high_kick",
+    "name": "High Kick",
+    "messages": [
+      "You land a high kick on %s",
+      "<npcname> lands a high kick on %s"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_HIGH_KICK"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_high_kick"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 550"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 5 turns, less with unarmed skill).  * Needs stamina to throw.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.9
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.15
+      }
+    ],
+    "stun_dur": 1,
+    "tech_effects": [
+      {
+        "id": "staggered",
+        "chance": 50,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_heel"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_HIGH_KICK",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A kick to the head or upper body.  Strong, and it usually leaves the target reeling."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_high_shin_living",
+    "name": "High Shin Kick (living target)",
+    "messages": [
+      "Your shin cracks against %s's skull",
+      "<npcname>'s shin cracks against %s's skull"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_HIGH_SHIN"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 30,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_high_shin"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 600"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_species": "ZOMBIE"
+          }
+        },
+        {
+          "not": {
+            "npc_has_effect": "downed"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 6 turns, less with unarmed skill).  * Needs stamina to throw.  * Only against living creatures.  * Does not work on a downed target.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 1.0
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.2
+      }
+    ],
+    "stun_dur": 3,
+    "down_dur": 1,
+    "tech_effects": [
+      {
+        "id": "dazed",
+        "chance": 40,
+        "duration": 60,
+        "on_damage": true
+      },
+      {
+        "id": "staggered",
+        "chance": 60,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_shin"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_HIGH_SHIN_LIVING",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A shin swung into the head and neck.  High damage and it wrecks the target's balance completely."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_high_kick_living",
+    "name": "High Kick (living target)",
+    "messages": [
+      "Your foot slams into %s's head",
+      "<npcname>'s foot slams into %s's head"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_HIGH_KICK"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 30,
+    "crit_ok": true,
+    "condition": {
+      "and": [
+        {
+          "math": [
+            "u_val('size') + 1 >= n_val('size')"
+          ]
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_cd_high_kick"
+          }
+        },
+        {
+          "math": [
+            "u_val('stamina') > 550"
+          ]
+        },
+        {
+          "not": {
+            "npc_has_species": "ZOMBIE"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_splitguard_nokick"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_strong"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Cannot be used again until you recover (about 5 turns, less with unarmed skill).  * Needs stamina to throw.  * Only against living creatures.  * Not usable for a moment after blocking or dodging with the Split Guard.  * Kick; a strong blow.  Can be switched off in Combat Options.",
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.9
+      }
+    ],
+    "mult_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scale": 1.15
+      }
+    ],
+    "stun_dur": 2,
+    "tech_effects": [
+      {
+        "id": "dazed",
+        "chance": 30,
+        "duration": 45,
+        "on_damage": true
+      },
+      {
+        "id": "staggered",
+        "chance": 50,
+        "duration": 40,
+        "on_damage": true
+      }
+    ],
+    "attack_vectors": [
+      "vector_foot_heel"
+    ],
+    "eocs": [
+      "EOC_TEC_PERK_HIGH_KICK_LIVING",
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ],
+    "description": "A kick to the head or upper body.  Strong, and it usually leaves the target reeling."
+  },
+  {
+    "type": "technique",
+    "id": "tec_perk_test_kick",
+    "name": "Push Kick",
+    "messages": [
+      "You push-kick %s away",
+      "<npcname> push-kicks %s away"
+    ],
+    "required_char_flags_all": [
+      "MELEE_PERK_TEST_KICK"
+    ],
+    "unarmed_allowed": true,
+    "strictly_unarmed": true,
+    "weighting": 20,
+    "flat_bonuses": [
+      {
+        "stat": "damage",
+        "type": "bash",
+        "scaling-stat": "str",
+        "scale": 0.5
+      }
+    ],
+    "knockback_dist": 1,
+    "attack_vectors": [
+      "vector_foot_sole"
+    ],
+    "description": "A plain push kick that shoves the target back, usually one tile, at most two. Weak, with a very small chance to stun.",
+    "condition": {
+      "and": [
+        {
+          "not": {
+            "u_has_effect": "perk_off_kicks"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_off_light"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_guard_dambe"
+          }
+        },
+        {
+          "not": {
+            "u_has_effect": "perk_grappler_kick_cd"
+          }
+        }
+      ]
+    },
+    "condition_desc": "* Kick; a low-stamina blow. Pushes back 1 tile, at most 2. Not usable with Spear and Shield. Can be switched off in Combat Options.",
+    "knockback_spread": 1,
+    "tech_effects": [
+      {
+        "id": "stunned",
+        "chance": 3,
+        "duration": 1,
+        "on_damage": true
+      }
+    ],
+    "eocs": [
+      "EOC_PERK_GRAPPLER_KICK_HOOK"
+    ]
+  }
+]

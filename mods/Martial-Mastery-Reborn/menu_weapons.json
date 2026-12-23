@@ -1,0 +1,8169 @@
+[
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_GENERAL",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_POWER_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_POWER_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_POWER_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_POWER_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_POWER_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_QUICK_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_QUICK_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_QUICK_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_QUICK_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_QUICK_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_POMMEL_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_POMMEL_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_POMMEL_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_POMMEL_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_POMMEL_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_POMMEL_GRAB_BREAK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_POMMEL_GRAB_BREAK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_POMMEL_GRAB_BREAK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_POMMEL_GRAB_BREAK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_POMMEL_GRAB_BREAK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a wielded melee weapon",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_DISARMING_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_DISARMING_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_DISARMING_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_DISARMING_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_DISARMING_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_DEFENSIVE_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_DEFENSIVE_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_DEFENSIVE_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_DEFENSIVE_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_DEFENSIVE_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_LEG_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_LEG_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_LEG_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_LEG_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_LEG_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_HEAD_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_HEAD_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_HEAD_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_HEAD_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_HEAD_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_WEAK_POINT"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_WEAK_POINT>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_WEAK_POINT>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_WEAK_POINT>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_WEAK_POINT",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_PREPARED_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_PREPARED_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_PREPARED_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_PREPARED_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_PREPARED_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_IMPROV_BLOCK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_IMPROV_BLOCK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_IMPROV_BLOCK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_IMPROV_BLOCK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_IMPROV_BLOCK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_MAIN"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_SPECIFIC",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "text": "Two-handed Swords.",
+    "topic": "TALK_MA_PERK_MENU_W_2H"
+   },
+   {
+    "text": "One-handed Swords.",
+    "topic": "TALK_MA_PERK_MENU_W_1H"
+   },
+   {
+    "text": "Knives.",
+    "topic": "TALK_MA_PERK_MENU_W_KNIVES"
+   },
+   {
+    "text": "Spears.",
+    "topic": "TALK_MA_PERK_MENU_W_SPEARS"
+   },
+   {
+    "text": "Staves.",
+    "topic": "TALK_MA_PERK_MENU_W_STAVES"
+   },
+   {
+    "text": "Long-hafted Weapons (axes, polearms).",
+    "topic": "TALK_MA_PERK_MENU_W_HAFTED"
+   },
+   {
+    "text": "Unusual Weapons.",
+    "topic": "TALK_MA_PERK_MENU_W_UNUSUAL"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_MAIN"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_2H",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_DIAG_DOWN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_DIAG_DOWN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_DIAG_DOWN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_DIAG_DOWN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_DIAG_DOWN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_DIAG_UP"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_DIAG_UP>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_DIAG_UP>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_DIAG_UP>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_DIAG_UP",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_DIAG_FLOW"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_DIAG_FLOW>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_DIAG_FLOW>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_DIAG_FLOW>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_DIAG_FLOW",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires both diagonal cuts",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SW_DIAG_DOWN"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SW_DIAG_UP"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_DIAG_FLOW_PLUS"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_DIAG_FLOW_PLUS>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_DIAG_FLOW_PLUS>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_DIAG_FLOW_PLUS>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_DIAG_FLOW_PLUS",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Diagonal Flow",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SW_DIAG_FLOW"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_HORIZON"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_HORIZON>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_HORIZON>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_HORIZON>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_HORIZON",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_MOULINET"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_MOULINET>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_MOULINET>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_MOULINET>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_MOULINET",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_CUT_NECK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_CUT_NECK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_CUT_NECK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_CUT_NECK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_CUT_NECK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_POMEL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_POMEL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_POMEL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_POMEL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_POMEL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_POMEL_BRUTAL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_POMEL_BRUTAL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_POMEL_BRUTAL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_POMEL_BRUTAL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_POMEL_BRUTAL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Pommel Direct Hit",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SW_POMEL"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_EXEC_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_EXEC_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_EXEC_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_EXEC_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_EXEC_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_LONG_TRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_LONG_TRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_LONG_TRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_LONG_TRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_LONG_TRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_TRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_TRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_TRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_TRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_TRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_LEG"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_LEG>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_LEG>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_LEG>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_LEG",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_LEG_HEAVY"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_LEG_HEAVY>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_LEG_HEAVY>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_LEG_HEAVY>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_LEG_HEAVY",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Strike to the Legs",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SW_LEG"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_OVERHEAD"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_OVERHEAD>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_OVERHEAD>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_OVERHEAD>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_OVERHEAD",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_GET_OFF"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_GET_OFF>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_GET_OFF>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_GET_OFF>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_GET_OFF",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_SLICE_FREEDOM"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_SLICE_FREEDOM>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_SLICE_FREEDOM>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_SLICE_FREEDOM>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_SLICE_FREEDOM",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Get Off",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SW_GET_OFF"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_SIDE_GETAWAY"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_SIDE_GETAWAY>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_SIDE_GETAWAY>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_SIDE_GETAWAY>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_SIDE_GETAWAY",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_FREE_PUNCH"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_FREE_PUNCH>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_FREE_PUNCH>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_FREE_PUNCH>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_FREE_PUNCH",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_ST_DUELIST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_ST_DUELIST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_ST_DUELIST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_ST_DUELIST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_ST_DUELIST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_ST_HALF"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_ST_HALF>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_ST_HALF>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_ST_HALF>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_ST_HALF",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_ST_OVER"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_ST_OVER>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_ST_OVER>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_ST_OVER>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_ST_OVER",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_ST_ONE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_ST_ONE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_ST_ONE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_ST_ONE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_ST_ONE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_ST_ONEINV"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_ST_ONEINV>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_ST_ONEINV>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_ST_ONEINV>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_ST_ONEINV",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires One Handed Stance",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SW_ST_ONE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_SAW"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_SAW>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_SAW>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_SAW>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_SAW",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Half Sword Stance",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SW_ST_HALF"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_W_SPECIFIC"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_1H",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_GUARD_DUEL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_GUARD_DUEL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_GUARD_DUEL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_GUARD_DUEL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_GUARD_DUEL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_GUARD_OFF"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_GUARD_OFF>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_GUARD_OFF>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_GUARD_OFF>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_GUARD_OFF",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SW_GUARD_HALF"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SW_GUARD_HALF>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SW_GUARD_HALF>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SW_GUARD_HALF>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SW_GUARD_HALF",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_THRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_THRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_THRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_THRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_THRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_SIDE_SWINGS"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_SIDE_SWINGS>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_SIDE_SWINGS>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_SIDE_SWINGS>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_SIDE_SWINGS",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_DIAG_DOWN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_DIAG_DOWN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_DIAG_DOWN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_DIAG_DOWN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_DIAG_DOWN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_OVERHAUL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_OVERHAUL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_OVERHAUL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_OVERHAUL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_OVERHAUL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_FAST_STRIKES"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_FAST_STRIKES>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_FAST_STRIKES>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_FAST_STRIKES>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_FAST_STRIKES",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_WRIST_SPIN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_WRIST_SPIN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_WRIST_SPIN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_WRIST_SPIN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_WRIST_SPIN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_FAST_POMMEL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_FAST_POMMEL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_FAST_POMMEL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_FAST_POMMEL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_FAST_POMMEL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_DECAPITATION"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_DECAPITATION>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_DECAPITATION>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_DECAPITATION>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_DECAPITATION",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_NECK_CUT"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_NECK_CUT>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_NECK_CUT>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_NECK_CUT>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_NECK_CUT",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_LEG_ATTACK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_LEG_ATTACK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_LEG_ATTACK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_LEG_ATTACK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_LEG_ATTACK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_FAST_LEG"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_FAST_LEG>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_FAST_LEG>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_FAST_LEG>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_FAST_LEG",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_DIAG_FLOW"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_DIAG_FLOW>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_DIAG_FLOW>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_DIAG_FLOW>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_DIAG_FLOW",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_DIAG_UPPER"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_DIAG_UPPER>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_DIAG_UPPER>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_DIAG_UPPER>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_DIAG_UPPER",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_BLOCK_SHARP"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_BLOCK_SHARP>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_BLOCK_SHARP>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_BLOCK_SHARP>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_BLOCK_SHARP",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_BLOCK_HARD"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_BLOCK_HARD>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_BLOCK_HARD>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_BLOCK_HARD>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_BLOCK_HARD",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_BLOCK_SHARP_SMART"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_BLOCK_SHARP_SMART>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_BLOCK_SHARP_SMART>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_BLOCK_SHARP_SMART>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_BLOCK_SHARP_SMART",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Sharp Block",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_SW_BLOCK_SHARP"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SW_BLOCK_SIDE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SW_BLOCK_SIDE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SW_BLOCK_SIDE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SW_BLOCK_SIDE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SW_BLOCK_SIDE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a one handed sword",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_W_SPECIFIC"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_KNIVES",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_DEEP_THRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_DEEP_THRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_DEEP_THRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_DEEP_THRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_DEEP_THRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a knife or piercing weapon",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_TWIST_INSIDE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_TWIST_INSIDE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_TWIST_INSIDE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_TWIST_INSIDE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_TWIST_INSIDE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a knife or piercing weapon",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_GRIPS"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_GRIPS>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_GRIPS>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_GRIPS>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_GRIPS",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_SWITCH_STAB"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_SWITCH_STAB>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_SWITCH_STAB>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_SWITCH_STAB>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_SWITCH_STAB",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Reverse / Forward Grip",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_GRIPS"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_DOWNED_STABS"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_DOWNED_STABS>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_DOWNED_STABS>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_DOWNED_STABS>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_DOWNED_STABS",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_DOWN_STAB"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_DOWN_STAB>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_DOWN_STAB>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_DOWN_STAB>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_DOWN_STAB",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Downed Stabs",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_DOWNED_STABS"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_ENCRAVADA"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_ENCRAVADA>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_ENCRAVADA>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_ENCRAVADA>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_ENCRAVADA",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_HOOK_STAB"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_HOOK_STAB>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_HOOK_STAB>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_HOOK_STAB>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_HOOK_STAB",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Down Stab",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_DOWN_STAB"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_STAB_RUSH_1"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_STAB_RUSH_1>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_STAB_RUSH_1>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_STAB_RUSH_1>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_STAB_RUSH_1",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_STAB_RUSH_2"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_STAB_RUSH_2>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_STAB_RUSH_2>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_STAB_RUSH_2>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_STAB_RUSH_2",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Stab Rush",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_STAB_RUSH_1"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_STAB_RUSH_3"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_STAB_RUSH_3>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_STAB_RUSH_3>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_STAB_RUSH_3>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_STAB_RUSH_3",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Stab Rush II",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_STAB_RUSH_2"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_GRABBED_RUSH"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_GRABBED_RUSH>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_GRABBED_RUSH>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_GRABBED_RUSH>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_GRABBED_RUSH",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Stab Rush and Basic Grab",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_KNIFE_STAB_RUSH_1"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_GRAPPLE_BASIC"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_MERCYLESS_END"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_MERCYLESS_END>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_MERCYLESS_END>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_MERCYLESS_END>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_MERCYLESS_END",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Grabbed Rush",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_GRABBED_RUSH"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_DESPERATE_STABS"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_DESPERATE_STABS>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_DESPERATE_STABS>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_DESPERATE_STABS>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_DESPERATE_STABS",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Grabbed Rush",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_GRABBED_RUSH"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_EXECUTION"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_EXECUTION>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_EXECUTION>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_EXECUTION>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_EXECUTION",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Mercyless End",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_MERCYLESS_END"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_END_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_END_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_END_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_END_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_END_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Down Stab",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_DOWN_STAB"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_THROAT_CUT"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_THROAT_CUT>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_THROAT_CUT>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_THROAT_CUT>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_THROAT_CUT",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_NECK_STAB"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_NECK_STAB>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_NECK_STAB>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_NECK_STAB>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_NECK_STAB",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Throat Cut",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_THROAT_CUT"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_KNIFE_TACTICAL_STAB"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_KNIFE_TACTICAL_STAB>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_KNIFE_TACTICAL_STAB>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_KNIFE_TACTICAL_STAB>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_KNIFE_TACTICAL_STAB",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Downed Stabs",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_KNIFE_DOWNED_STABS"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_W_SPECIFIC"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_SPEARS",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_BASE_SHOVE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_BASE_SHOVE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_BASE_SHOVE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_BASE_SHOVE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_BASE_SHOVE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff, spear or polearm",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_DEEP_THRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_DEEP_THRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_DEEP_THRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_DEEP_THRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_DEEP_THRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a knife or piercing weapon",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_PIKE_BASE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_PIKE_BASE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_PIKE_BASE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_PIKE_BASE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a spear",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_REVERSE_BASE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_REVERSE_BASE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_REVERSE_BASE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_REVERSE_BASE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a spear",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_EMBED"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_EMBED>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_EMBED>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_EMBED>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_EMBED",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a spear",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_FAST_STRIKES"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_FAST_STRIKES>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_FAST_STRIKES>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_FAST_STRIKES>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_FAST_STRIKES",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Pike Man Base or Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_FAST_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_FAST_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_FAST_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_FAST_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_FAST_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Fast Strikes",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_FAST_STRIKES"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_BACK_BONK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_BACK_BONK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_BACK_BONK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_BACK_BONK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_BACK_BONK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Pike Man Base or Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_SIDE_THRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_SIDE_THRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_SIDE_THRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_SIDE_THRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_SIDE_THRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Pike Man Base and Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_LEG_STAB"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_LEG_STAB>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_LEG_STAB>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_LEG_STAB>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_LEG_STAB",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Pike Man Base or Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_LEG_IMPALE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_LEG_IMPALE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_LEG_IMPALE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_LEG_IMPALE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_LEG_IMPALE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Leg Stab",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_LEG_STAB"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_CHARGE_IMPALE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_CHARGE_IMPALE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_CHARGE_IMPALE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_CHARGE_IMPALE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_CHARGE_IMPALE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Pike Man Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_HAND_HELP"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_HAND_HELP>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_HAND_HELP>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_HAND_HELP>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_HAND_HELP",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Embed",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_EMBED"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_EMBED_DROP"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_EMBED_DROP>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_EMBED_DROP>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_EMBED_DROP>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_EMBED_DROP",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Embed",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_EMBED"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_STAB_EYES"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_STAB_EYES>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_STAB_EYES>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_STAB_EYES>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_STAB_EYES",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_STAB_NECK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_STAB_NECK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_STAB_NECK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_STAB_NECK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_STAB_NECK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_FINISHER"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_FINISHER>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_FINISHER>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_FINISHER>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_FINISHER",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Pike Man Base or Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_FINISHER_EMBED"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_FINISHER_EMBED>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_FINISHER_EMBED>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_FINISHER_EMBED>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_FINISHER_EMBED",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Finisher and Embed",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "and": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_FINISHER"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_EMBED"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_BASE_BLOW"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_BASE_BLOW>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_BASE_BLOW>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_BASE_BLOW>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_BASE_BLOW",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Pike Man Base or Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_BASE_DEFENSE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_BASE_DEFENSE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_BASE_DEFENSE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_BASE_DEFENSE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_BASE_DEFENSE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Pike Man Base or Reverse Pike Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_SP_PIKE_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_SP_REVERSE_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_SMART_EMBED>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_SMART_EMBED>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_SMART_EMBED>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_SMART_EMBED",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Embed",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_EMBED"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_TACTICAL_EMBED"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_TACTICAL_EMBED>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_TACTICAL_EMBED>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_TACTICAL_EMBED>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_TACTICAL_EMBED",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Smart Embed",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_SMART_EMBED"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_ATK_EMBED>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_ATK_EMBED>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_ATK_EMBED>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_ATK_EMBED",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Embed",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_EMBED"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_ATK_EMBED_2"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_ATK_EMBED_2>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_ATK_EMBED_2>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_ATK_EMBED_2>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_ATK_EMBED_2",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Attack while Embedding",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SP_ATK_EMBED"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SPIN_MULTI"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SPIN_MULTI>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SPIN_MULTI>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SPIN_MULTI>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SPIN_MULTI",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a spear or staff",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SPIN_COMBO"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SPIN_COMBO>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SPIN_COMBO>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SPIN_COMBO>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SPIN_COMBO",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Spin Multi Hits",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_SPIN_MULTI"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SPIN_DEF"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SPIN_DEF>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SPIN_DEF>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SPIN_DEF>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SPIN_DEF",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Spin Multi Hits",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_SPIN_MULTI"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SPIN_DEF360"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SPIN_DEF360>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SPIN_DEF360>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SPIN_DEF360>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SPIN_DEF360",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Spinning Defence",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SPIN_DEF"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SP_STAFF_TECH"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SP_STAFF_TECH>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SP_STAFF_TECH>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SP_STAFF_TECH>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SP_STAFF_TECH",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a spear",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_W_SPECIFIC"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_STAVES",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_BASE_SHOVE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_BASE_SHOVE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_BASE_SHOVE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_BASE_SHOVE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_BASE_SHOVE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff, spear or polearm",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_TOTAL_BASE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_TOTAL_BASE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_TOTAL_BASE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_TOTAL_BASE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_ONEH_BASE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_ONEH_BASE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_ONEH_BASE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_ONEH_BASE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_ONEHI_BASE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_ONEHI_BASE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_ONEHI_BASE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_ONEHI_BASE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_LONG_BASE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_LONG_BASE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_LONG_BASE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_LONG_BASE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_MONKEY_BASE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_MONKEY_BASE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_MONKEY_BASE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_MONKEY_BASE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_LONG_THRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_LONG_THRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_LONG_THRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_LONG_THRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_LONG_THRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Long Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_ESTOCADA"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_ESTOCADA>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_ESTOCADA>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_ESTOCADA>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_ESTOCADA",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_ESTOCADA_CURTA"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_ESTOCADA_CURTA>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_ESTOCADA_CURTA>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_ESTOCADA_CURTA>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_ESTOCADA_CURTA",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_ESTOCADA_PERNA"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_ESTOCADA_PERNA>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_ESTOCADA_PERNA>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_ESTOCADA_PERNA>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_ESTOCADA_PERNA",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_ESTOCADA_SWING"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_ESTOCADA_SWING>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_ESTOCADA_SWING>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_ESTOCADA_SWING>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_ESTOCADA_SWING",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_ESTOCADA_CARA"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_ESTOCADA_CARA>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_ESTOCADA_CARA>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_ESTOCADA_CARA>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_ESTOCADA_CARA",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_DIAG_DOWN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_DIAG_DOWN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_DIAG_DOWN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_DIAG_DOWN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_DIAG_DOWN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_UPER_POMEL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_UPER_POMEL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_UPER_POMEL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_UPER_POMEL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_UPER_POMEL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_OVERHAUL_POMEL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_OVERHAUL_POMEL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_OVERHAUL_POMEL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_OVERHAUL_POMEL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_OVERHAUL_POMEL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SIDE_POMEL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SIDE_POMEL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SIDE_POMEL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SIDE_POMEL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SIDE_POMEL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_BASE_SHOVE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_BASE_SHOVE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_BASE_SHOVE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_BASE_SHOVE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_BASE_SHOVE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SIDE_SWING"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SIDE_SWING>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SIDE_SWING>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SIDE_SWING>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SIDE_SWING",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SWING"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SWING>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SWING>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SWING>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SWING",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_CHANGE_SIDE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_CHANGE_SIDE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_CHANGE_SIDE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_CHANGE_SIDE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_CHANGE_SIDE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_STRONG_SIDE_SWING"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_STRONG_SIDE_SWING>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_STRONG_SIDE_SWING>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_STRONG_SIDE_SWING>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_STRONG_SIDE_SWING",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_STRONG_SIDE_POMEL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_STRONG_SIDE_POMEL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_STRONG_SIDE_POMEL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_STRONG_SIDE_POMEL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_STRONG_SIDE_POMEL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_STRONG_DOWN_SWING"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_STRONG_DOWN_SWING>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_STRONG_DOWN_SWING>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_STRONG_DOWN_SWING>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_STRONG_DOWN_SWING",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SPIN_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SPIN_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SPIN_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SPIN_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SPIN_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_COMBO_NOVATO"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_COMBO_NOVATO>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_COMBO_NOVATO>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_COMBO_NOVATO>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_COMBO_NOVATO",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_COMBO"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_COMBO>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_COMBO>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_COMBO>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_COMBO",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Novice Combo",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_COMBO_NOVATO"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_COMBO_TECNICO"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_COMBO_TECNICO>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_COMBO_TECNICO>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_COMBO_TECNICO>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_COMBO_TECNICO",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Combo",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_COMBO"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_COMBO_I"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_COMBO_I>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_COMBO_I>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_COMBO_I>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_COMBO_I",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Technical Combo",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_COMBO_TECNICO"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_RUSH"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_RUSH>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_RUSH>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_RUSH>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_RUSH",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SWING360"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SWING360>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SWING360>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SWING360>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SWING360",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_ARC"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_ARC>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_ARC>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_ARC>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_ARC",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_MONKEY_KICK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_MONKEY_KICK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_MONKEY_KICK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_MONKEY_KICK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_MONKEY_KICK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Monkey Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_MONKEY_STRIKE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_MONKEY_STRIKE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_MONKEY_STRIKE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_MONKEY_STRIKE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_MONKEY_STRIKE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Monkey Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_BOOST_KICK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_BOOST_KICK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_BOOST_KICK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_BOOST_KICK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_BOOST_KICK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Monkey Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SPIN_PUNCH"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SPIN_PUNCH>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SPIN_PUNCH>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SPIN_PUNCH>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SPIN_PUNCH",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Monkey Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_KICK_360"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_KICK_360>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_KICK_360>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_KICK_360>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_KICK_360",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Monkey Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_BOOST_STOMP"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_BOOST_STOMP>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_BOOST_STOMP>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_BOOST_STOMP>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_BOOST_STOMP",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Monkey Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_BOOST_JUMP"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_BOOST_JUMP>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_BOOST_JUMP>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_BOOST_JUMP>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_BOOST_JUMP",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Monkey Base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_PREPARING"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_PREPARING>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_PREPARING>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_PREPARING>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_PREPARING",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff base",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "or": [
+        {
+         "u_has_trait": "MELEE_PERK_ST_TOTAL_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEH_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_ONEHI_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_LONG_BASE"
+        },
+        {
+         "u_has_trait": "MELEE_PERK_ST_MONKEY_BASE"
+        }
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SPIN_MULTI"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SPIN_MULTI>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SPIN_MULTI>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SPIN_MULTI>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SPIN_MULTI",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a spear or staff",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ST_SPIN_COMBO"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ST_SPIN_COMBO>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ST_SPIN_COMBO>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ST_SPIN_COMBO>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ST_SPIN_COMBO",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Spin Multi Hits",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_SPIN_MULTI"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SPIN_DEF"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SPIN_DEF>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SPIN_DEF>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SPIN_DEF>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SPIN_DEF",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Spin Multi Hits",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ST_SPIN_MULTI"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_SPIN_DEF360"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_SPIN_DEF360>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_SPIN_DEF360>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_SPIN_DEF360>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_SPIN_DEF360",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs Spinning Defence",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SPIN_DEF"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_W_SPECIFIC"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_HAFTED",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_W_BASE_SHOVE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_W_BASE_SHOVE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_W_BASE_SHOVE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_W_BASE_SHOVE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_W_BASE_SHOVE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Needs a staff, spear or polearm",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_HORIZON"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_HORIZON>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_HORIZON>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_HORIZON>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_HORIZON",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_VERTICAL"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_VERTICAL>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_VERTICAL>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_VERTICAL>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_VERTICAL",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_DIAG_UP"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_DIAG_UP>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_DIAG_UP>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_DIAG_UP>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_DIAG_UP",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_DIAG_DOWN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_DIAG_DOWN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_DIAG_DOWN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_DIAG_DOWN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_DIAG_DOWN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_HOOK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_HOOK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_HOOK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_HOOK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_HOOK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_HOOK_LEGS"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_HOOK_LEGS>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_HOOK_LEGS>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_HOOK_LEGS>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_HOOK_LEGS",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_LEGS"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_LEGS>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_LEGS>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_LEGS>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_LEGS",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_ARMS"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_ARMS>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_ARMS>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_ARMS>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_ARMS",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_LONG_THRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_LONG_THRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_LONG_THRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_LONG_THRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_LONG_THRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_TRUST"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_TRUST>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_TRUST>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_TRUST>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_TRUST",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_MOULINET"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_MOULINET>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_MOULINET>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_MOULINET>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_MOULINET",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_POTENT"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_POTENT>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_POTENT>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_POTENT>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_POTENT",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_POMEL_FRONT"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_POMEL_FRONT>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_POMEL_FRONT>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_POMEL_FRONT>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_POMEL_FRONT",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_POMEL_BACK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_POMEL_BACK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_POMEL_BACK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_POMEL_BACK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_POMEL_BACK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_SHOVE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_SHOVE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_SHOVE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_SHOVE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_SHOVE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_KNIGHT"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_KNIGHT>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_KNIGHT>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_KNIGHT>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_KNIGHT",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_LH_HALFGRIP"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_LH_HALFGRIP>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_LH_HALFGRIP>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_LH_HALFGRIP>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_LH_HALFGRIP",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_W_SPECIFIC"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ },
+ {
+  "type": "talk_topic",
+  "id": "TALK_MA_PERK_MENU_W_UNUSUAL",
+  "dynamic_line": "Level <u_val:ma_current_level>.\n<u_val:num_ma_perks> perk points to spend.\nCurrent EXP: <u_val:ma_available_exp>.\nEXP to next level: <u_val:ma_exp_to_perk>.",
+  "responses": [
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_GARROTE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_GARROTE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_GARROTE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_GARROTE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_GARROTE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Choke Hold",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_SUB_CHOKE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_ROPE_TIE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_ROPE_TIE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_ROPE_TIE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_ROPE_TIE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_ROPE_TIE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires Garrote",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_GARROTE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_RESTRAINMENT"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_RESTRAINMENT>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_RESTRAINMENT>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_RESTRAINMENT>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_RESTRAINMENT",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "Requires A Tie",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "u_has_trait": "MELEE_PERK_ROPE_TIE"
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_WWE_FAN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_WWE_FAN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_WWE_FAN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_WWE_FAN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_WWE_FAN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_BAR_FIGHTER"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_BAR_FIGHTER>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_BAR_FIGHTER>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_BAR_FIGHTER>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_BAR_FIGHTER",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_BLANKET"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_BLANKET>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_BLANKET>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_BLANKET>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_BLANKET",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_HAMMER"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_HAMMER>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_HAMMER>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_HAMMER>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_HAMMER",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_PIERCE"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_PIERCE>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_PIERCE>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_PIERCE>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_PIERCE",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_OLD_MAN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_OLD_MAN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_OLD_MAN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_OLD_MAN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_OLD_MAN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_CAVEMAN"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_CAVEMAN>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_CAVEMAN>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_CAVEMAN>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_CAVEMAN",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "condition": {
+     "not": {
+      "u_has_trait": "MELEE_PERK_BACKPACK"
+     }
+    },
+    "text": "Learn [<trait_name:MELEE_PERK_BACKPACK>]",
+    "effect": [
+     {
+      "set_string_var": "<trait_name:MELEE_PERK_BACKPACK>",
+      "target_var": {
+       "context_val": "trait_name"
+      }
+     },
+     {
+      "set_string_var": "<trait_description:MELEE_PERK_BACKPACK>",
+      "target_var": {
+       "context_val": "trait_description"
+      }
+     },
+     {
+      "set_string_var": "MELEE_PERK_BACKPACK",
+      "target_var": {
+       "context_val": "trait_id"
+      }
+     },
+     {
+      "set_string_var": "No Requirements",
+      "target_var": {
+       "context_val": "trait_requirement_description"
+      },
+      "i18n": true
+     },
+     {
+      "set_condition": "perk_condition",
+      "condition": {
+       "math": [
+        "0 == 0"
+       ]
+      }
+     }
+    ],
+    "topic": "TALK_MA_PERK_MENU_SELECT"
+   },
+   {
+    "text": "Go back",
+    "topic": "TALK_MA_PERK_MENU_W_SPECIFIC"
+   },
+   {
+    "text": "Quit.",
+    "topic": "TALK_DONE"
+   }
+  ]
+ }
+]

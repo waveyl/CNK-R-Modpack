@@ -1,0 +1,3097 @@
+﻿
+> EFFECT_ON_CONDITION.md:12:  - [Variable Object](#variable-object)
+  EFFECT_ON_CONDITION.md:13:  - [Examples:](#examples)
+  EFFECT_ON_CONDITION.md:14:- [Condition:](#condition)
+  EFFECT_ON_CONDITION.md:15:  - [Boolean logic](#boolean-logic)
+  EFFECT_ON_CONDITION.md:16:  - [Possible conditions](#possible-conditions)
+  EFFECT_ON_CONDITION.md:17:- [Reusable EOCs:](#reusable-eocs)
+  EFFECT_ON_CONDITION.md:18:- [EVENT EOCs:](#event-eocs)
+  EFFECT_ON_CONDITION.md:19:  - [Event Context Vars:](#event-context-vars)
+  EFFECT_ON_CONDITION.md:20:  - [Event EOC Types:](#event-eoc-types)
+  EFFECT_ON_CONDITION.md:21:  - [Context Variables For Other 
+EOCs](#context-variables-for-other-eocs)
+  EFFECT_ON_CONDITION.md:22:- [Effects](#effects)
+> EFFECT_ON_CONDITION.md:33:|`recurrence`          | int or variable object or 
+array | The effect_on_condition is automatically invoked (activated) with this 
+many seconds in-between. If it is an object it must have strings `name`, 
+`type`, and `context`. `default` can be either an int or a string describing a 
+time span. `global` is an optional bool (default false), if it is true the 
+variable used will always be from the player character rather than the target 
+of the dialog.  If it is an array it must have two values which are either 
+ints or variable_objects.
+  EFFECT_ON_CONDITION.md:34:|`condition`           | condition  | The 
+condition(s) under which this effect_on_condition, upon activation, will cause 
+its effect.  See the "Dialogue conditions" section of [NPCs](NPCs.md) for the 
+full syntax.
+  EFFECT_ON_CONDITION.md:35:| `deactivate_condition`| condition  | *optional* 
+When an effect_on_condition is automatically activated (invoked) and fails its 
+condition(s), `deactivate_condition` will be tested if it exists and there is 
+no `false_effect` entry.  If it returns true, this effect_on_condition will no 
+longer be invoked automatically every `recurrence` seconds.  Whenever the 
+player/npc gains/loses a trait or bionic all deactivated effect_on_conditions 
+will have `deactivate_condition` run; on a return of false, the 
+effect_on_condition will start being run again.  This is to allow adding 
+effect_on_conditions for specific traits or bionics that don't waste time 
+running when you don't have the target bionic/trait.  See the "Dialogue 
+conditions" section of [NPCs](NPCs.md) for the full syntax.
+  EFFECT_ON_CONDITION.md:36:| `required_event`      | cata_event | The event 
+that when it triggers, this EOC does as well. Only relevant for an EVENT type 
+EOC.
+  EFFECT_ON_CONDITION.md:37:| `effect`              | effect     | The 
+effect(s) caused if `condition` returns true upon activation.  See the 
+"Dialogue Effects" section of [NPCs](NPCs.md) for the full syntax.
+  EFFECT_ON_CONDITION.md:38:| `false_effect`        | effect     | The 
+effect(s) caused if `condition` returns false upon activation.  See the 
+"Dialogue Effects" section of [NPCs](NPCs.md) for the full syntax.
+  EFFECT_ON_CONDITION.md:39:| `global`              | bool       | If this is 
+true, this recurring eoc will be run on the player and every npc from a global 
+queue.  Deactivate conditions will work based on the avatar. If it is false 
+the avatar and every character will have their own copy and their own 
+deactivated list. Defaults to false.
+  EFFECT_ON_CONDITION.md:40:| `run_for_npcs`        | bool       | Can only be 
+true if global is true. If false the EOC will only be run against the avatar. 
+If true the eoc will be run against the avatar and all npcs.  Defaults to 
+false.
+  EFFECT_ON_CONDITION.md:41:| `EOC_TYPE`            | string     | Can be one 
+of `ACTIVATION`, `RECURRING`, `AVATAR_DEATH`, `NPC_DEATH`, `PREVENT_DEATH`, 
+`EVENT` (see details below). It defaults to `ACTIVATION` unless `recurrence` 
+is provided in which case it defaults to `RECURRING`.
+  EFFECT_ON_CONDITION.md:42:
+  EFFECT_ON_CONDITION.md:43: ### EOC types
+> EFFECT_ON_CONDITION.md:112:| value between two | not a separate format, it 
+means the field can accept two values simultaneously, and pick a random 
+between this two; only values, that uses int can utilize it (int, duration or 
+variable object usually) | `[ 1, 10 ]`,</br>`[ "30 seconds", "50 seconds" 
+]`,</br>`[ -1, 1 ]`,</br>`[ { "global_val": "small_variable" }, { 
+"global_val": "big_variable" } ]`,</br>`[ { "global_val": "small_variable" }, 
+100 ]` |
+  EFFECT_ON_CONDITION.md:113:| array | not a separate format, it means the 
+field can accept multiple values, and the game either will pick one random 
+between them, or apply all of them simultaneously | `[ "Somewhere", "Nowhere", 
+"Everywhere", "Yesterday", "Tomorrow" ]`  |
+> EFFECT_ON_CONDITION.md:114:| variable object | any [variable 
+object](#variable-object); can be int, time or string, stored in said 
+variable, or math syntax | `{ "global_val": "some_value" }`,</br>`{ "u_val": 
+"some_personal_value" }`,</br>`{ "math": [ "some_value * 5 + 1" ] }` |
+> EFFECT_ON_CONDITION.md:115:| location variable | not a separate format, just 
+any [variable object](#variable-object) that store location coordinates, 
+usually obtained by using `u_location_variable` / `npc_location_variable`  | 
+`{ "global_val": "some_location" }`,</br>`{ "u_val": "some_location_i_know" }` 
+|
+  EFFECT_ON_CONDITION.md:116:
+  EFFECT_ON_CONDITION.md:117:There is some amount of another types, that are 
+not explained here, like "search_data" or "fake_spell", but since this one are 
+rarely reused, they are described in the effects that utilize them
+  EFFECT_ON_CONDITION.md:118:
+> EFFECT_ON_CONDITION.md:119:## Variable Object
+  EFFECT_ON_CONDITION.md:120:
+> EFFECT_ON_CONDITION.md:121:Variable object is a value, that changes due some 
+conditions. Variable can be int, time, string, `math` expression or location 
+variable. Types of variables are:
+  EFFECT_ON_CONDITION.md:122:
+  EFFECT_ON_CONDITION.md:123:- `u_val` - variable, that is stored in this 
+character, and, if player dies, the variable is lost also (or if you swap the 
+avatar, for example; the secret one NPC told to character A would be lost for 
+character B);
+  EFFECT_ON_CONDITION.md:124:- `npc_val` - variable, that is stored in beta 
+talker
+  EFFECT_ON_CONDITION.md:125:- `global_val` - variable, that is store in the 
+world, and won't be lost until you delete said world
+  EFFECT_ON_CONDITION.md:126:- `context_val` - variable, that was delivered 
+from some another entity; For example, EVENT type EoCs can deliver specific 
+variables contributor can use to perform specific checks:
+  EFFECT_ON_CONDITION.md:127:`character_casts_spell` event, that is called 
+every time, you guess it, character cast spell, it also store information 
+about spell name, difficulty and damage, so contributor can create a specific 
+negative effect for every spell casted, depending on this values; Generalized 
+EoCs can also create and use context variables; math equivalent is variable 
+name with `_`
+> EFFECT_ON_CONDITION.md:128:- `var_val` - var_val is a unique variable object 
+in the fact that it attempts to resolve the variable stored inside a context 
+variable. The values for var_val use the same syntax for scope that math 
+[variables](NPCs.md#variables) do.
+  EFFECT_ON_CONDITION.md:129:
+  EFFECT_ON_CONDITION.md:130:| Prefix of the value in var_val| Resolved as     
+ |
+  EFFECT_ON_CONDITION.md:131:|------------------|------------------|
+  EFFECT_ON_CONDITION.md:132:| No Prefix or `g_`| global_val       |
+  EFFECT_ON_CONDITION.md:133:| `_`              | context_val      |
+  EFFECT_ON_CONDITION.md:134:| `u_`             | u_val            |
+  EFFECT_ON_CONDITION.md:135:| `n_`             | npc_val          |
+  EFFECT_ON_CONDITION.md:136:| `v_`             | var_val          |
+  EFFECT_ON_CONDITION.md:137:
+  EFFECT_ON_CONDITION.md:138:In practice, `{ "var_val": "name" }` can be 
+understood as `{ "global_val/context_val/u_val/npc_val": { "context_val": 
+"name" } }`.
+> EFFECT_ON_CONDITION.md:352:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:353:- return true if alpha talker stands on specific 
+overmap tile;
+  EFFECT_ON_CONDITION.md:354:- `FACTION_CAMP_ANY` can be used, that return 
+true if alpha or beta talker stand on faction camp tile;
+  EFFECT_ON_CONDITION.md:355:- `FACTION_CAMP_START` can be used, that return 
+true if alpha or beta talker stand on tile, that can be turned into faction 
+camp
+  EFFECT_ON_CONDITION.md:356:
+  EFFECT_ON_CONDITION.md:357:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:358:
+  EFFECT_ON_CONDITION.md:359:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:360:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:361:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:362:
+> EFFECT_ON_CONDITION.md:380:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:381:- check does alpha or beta talker have specific 
+trait/mutation;
+  EFFECT_ON_CONDITION.md:382:- `_has_trait` checks only 1 trait, when 
+`_has_any_trait` check a range, and return true if at least one trait is 
+presented;
+  EFFECT_ON_CONDITION.md:383:
+  EFFECT_ON_CONDITION.md:384:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:385:
+  EFFECT_ON_CONDITION.md:386:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:387:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:388:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:389:
+  EFFECT_ON_CONDITION.md:390:#### Examples
+> EFFECT_ON_CONDITION.md:406:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:407:- return true if the alpha or beta talker has a 
+trait/mutation that has any visibility (defined in mutation `visibility` 
+field); probably was designed if alpha or beta talker was able to hide it's 
+mutations, but it's hard to say
+  EFFECT_ON_CONDITION.md:408:
+  EFFECT_ON_CONDITION.md:409:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:410:
+  EFFECT_ON_CONDITION.md:411:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:412:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:413:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:414:
+  EFFECT_ON_CONDITION.md:415:#### Examples
+  EFFECT_ON_CONDITION.md:416:Checks do alpha talker has `FEATHERS` mutation
+> EFFECT_ON_CONDITION.md:422:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:423:- return true if the checked trait is purifiable 
+for the alpha or beta talker
+  EFFECT_ON_CONDITION.md:424:- non-purifiability is either set globally in the 
+trait definition or per-character via `u/npc_set_trait_purifiability`
+  EFFECT_ON_CONDITION.md:425:
+  EFFECT_ON_CONDITION.md:426:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:427:
+  EFFECT_ON_CONDITION.md:428:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:429:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:430:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:431:
+  EFFECT_ON_CONDITION.md:432:#### Examples
+> EFFECT_ON_CONDITION.md:440:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:441:- return true if alpha or beta talker has some 
+martial art
+  EFFECT_ON_CONDITION.md:442:
+  EFFECT_ON_CONDITION.md:443:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:444:
+  EFFECT_ON_CONDITION.md:445:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:446:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:447:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:448:
+  EFFECT_ON_CONDITION.md:449:#### Examples
+  EFFECT_ON_CONDITION.md:450:```jsonc
+> EFFECT_ON_CONDITION.md:455:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:456:- return true if alpha or beta talker using the 
+martial art
+  EFFECT_ON_CONDITION.md:457:
+  EFFECT_ON_CONDITION.md:458:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:459:
+  EFFECT_ON_CONDITION.md:460:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:461:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:462:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:463:
+  EFFECT_ON_CONDITION.md:464:#### Examples
+  EFFECT_ON_CONDITION.md:465:```jsonc
+> EFFECT_ON_CONDITION.md:470:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:471:- return true if alpha or beta talker has 
+specific flag; special flag `MUTATION_THRESHOLD` can be used to check do alpha 
+talker has any mutant threshold; for monsters both json flags (applied by 
+effects) and monster flags can be checked
+  EFFECT_ON_CONDITION.md:472:
+  EFFECT_ON_CONDITION.md:473:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:474:
+  EFFECT_ON_CONDITION.md:475:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:476:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:477:| ✔️ | ✔️ | ✔️ | ❌ | ✔️ | ❌ |
+  EFFECT_ON_CONDITION.md:478:
+  EFFECT_ON_CONDITION.md:479:Note: For terrain and furniture, 
+[map_terrain_with_flag, 
+map_furniture_with_flag](#map_terrain_with_flagmap_furniture_with_flag) can 
+also be used.
+  EFFECT_ON_CONDITION.md:480:
+> EFFECT_ON_CONDITION.md:488:- type: string or [variable 
+object](##variable-object)
+  EFFECT_ON_CONDITION.md:489:- return true if alpha or beta talker is a 
+vehicle with a part with a specific flag
+  EFFECT_ON_CONDITION.md:490:- if `enabled` is present and true the part needs 
+to be enabled
+  EFFECT_ON_CONDITION.md:491:
+  EFFECT_ON_CONDITION.md:492:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:493:
+  EFFECT_ON_CONDITION.md:494:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:495:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:496:| ❌ | ❌ | ❌ | ❌ | ❌ | ✔️ |
+  EFFECT_ON_CONDITION.md:497:
+  EFFECT_ON_CONDITION.md:498:#### Examples
+> EFFECT_ON_CONDITION.md:511:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:512:- true if alpha or beta talker has the defined 
+species
+  EFFECT_ON_CONDITION.md:513:
+  EFFECT_ON_CONDITION.md:514:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:515:
+  EFFECT_ON_CONDITION.md:516:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:517:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:518:| ❌ | ❌ | ✔️ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:519:
+  EFFECT_ON_CONDITION.md:520:#### Examples
+  EFFECT_ON_CONDITION.md:521:alpha talker is `SLIME`
+> EFFECT_ON_CONDITION.md:527:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:528:- true if alpha / beta talker monster has the 
+defined bodytype
+  EFFECT_ON_CONDITION.md:529:- for player / NPC return true if bodytype is 
+`human`
+  EFFECT_ON_CONDITION.md:530:
+  EFFECT_ON_CONDITION.md:531:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:532:
+  EFFECT_ON_CONDITION.md:533:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:534:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:535:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:536:
+  EFFECT_ON_CONDITION.md:537:#### Examples
+> EFFECT_ON_CONDITION.md:544:- type: array of strings and/or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:545:- return true if each provided variable exist
+  EFFECT_ON_CONDITION.md:546:- return false and create debug error message if 
+check fails
+  EFFECT_ON_CONDITION.md:547:
+  EFFECT_ON_CONDITION.md:548:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:549:
+  EFFECT_ON_CONDITION.md:550:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:551:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:552:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:553:
+  EFFECT_ON_CONDITION.md:554:#### Examples
+> EFFECT_ON_CONDITION.md:561:- type: array of strings or [variable 
+objects](#variable-object)
+  EFFECT_ON_CONDITION.md:562:- Compare all strings, and return true if at 
+least two of them match
+  EFFECT_ON_CONDITION.md:563:
+  EFFECT_ON_CONDITION.md:564:#### Examples
+  EFFECT_ON_CONDITION.md:565:checks if `victim_type` is 
+`mon_zombie_phase_shrike`
+  EFFECT_ON_CONDITION.md:566:```jsonc
+  EFFECT_ON_CONDITION.md:567:{ "compare_string": [ "mon_zombie_phase_shrike", 
+{ "context_val": "victim_type" } ] }
+  EFFECT_ON_CONDITION.md:568:```
+  EFFECT_ON_CONDITION.md:569:
+  EFFECT_ON_CONDITION.md:570:checks is `victim_type` has `zombie` faction
+  EFFECT_ON_CONDITION.md:571:```jsonc
+> EFFECT_ON_CONDITION.md:600:- type: array of strings or [variable 
+objects](#variable-object)
+  EFFECT_ON_CONDITION.md:601:- Compare all strings, and return true if all of 
+them match
+  EFFECT_ON_CONDITION.md:602:- For two strings the check is same as 
+compare_string
+  EFFECT_ON_CONDITION.md:603:
+  EFFECT_ON_CONDITION.md:604:#### Examples
+  EFFECT_ON_CONDITION.md:605:
+  EFFECT_ON_CONDITION.md:606:Check if two variables are `yes`
+  EFFECT_ON_CONDITION.md:607:```jsonc
+  EFFECT_ON_CONDITION.md:608:"compare_string": [ "yes", { "context_val": 
+"some_context_should_be_yes" }, { "context_val": 
+"some_another_context_also_should_be_yes" } ]
+  EFFECT_ON_CONDITION.md:609:```
+  EFFECT_ON_CONDITION.md:610:
+> EFFECT_ON_CONDITION.md:612:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:613:- Return true if alpha / beta talker has the 
+given profession id or its "hobby" subtype
+  EFFECT_ON_CONDITION.md:614:
+  EFFECT_ON_CONDITION.md:615:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:616:
+  EFFECT_ON_CONDITION.md:617:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:618:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:619:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:620:
+  EFFECT_ON_CONDITION.md:621:#### Examples
+  EFFECT_ON_CONDITION.md:622:True if the talker has the Heist Driver profession
+> EFFECT_ON_CONDITION.md:640:- type: int or [variable object](#variable-object)
+  EFFECT_ON_CONDITION.md:641:- Return true if alpha or beta talker stat is at 
+least the value or higher
+  EFFECT_ON_CONDITION.md:642:
+  EFFECT_ON_CONDITION.md:643:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:644:
+  EFFECT_ON_CONDITION.md:645:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:646:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:647:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:648:
+  EFFECT_ON_CONDITION.md:649:#### Examples
+  EFFECT_ON_CONDITION.md:650:True, if alpha talker has str 7 or more
+> EFFECT_ON_CONDITION.md:656:- type: int or [variable object](#variable-object)
+  EFFECT_ON_CONDITION.md:657:- return true if alpha or beta talker's body part 
+has temperature higher than value; additional parameter `bodypart` specifies 
+the body part
+  EFFECT_ON_CONDITION.md:658:- temperature is written in arbitrary units, 
+described in `weather.h`: `Body temperature is measured on a scale of 0u to 
+10000u, where 10u = 0.02C and 5000u is 37C`
+  EFFECT_ON_CONDITION.md:659:
+  EFFECT_ON_CONDITION.md:660:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:661:
+  EFFECT_ON_CONDITION.md:662:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:663:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:664:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:665:
+  EFFECT_ON_CONDITION.md:666:#### Examples
+> EFFECT_ON_CONDITION.md:673:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:674:- return true if item or items are presented in 
+your or NPC inventory;
+  EFFECT_ON_CONDITION.md:675:- `_has_items` require `count` or `charges` to 
+define how much copies of items (for `count`) or charges inside item (for 
+`charges`) alpha or beta talker has
+  EFFECT_ON_CONDITION.md:676:
+  EFFECT_ON_CONDITION.md:677:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:678:
+  EFFECT_ON_CONDITION.md:679:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:680:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:681:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:682:
+  EFFECT_ON_CONDITION.md:683:#### Examples
+> EFFECT_ON_CONDITION.md:695:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:696:- return true if alpha or beta talker have items 
+of specific category;
+  EFFECT_ON_CONDITION.md:697:- `count` can be used to check amount of items 
+bigger than 1
+  EFFECT_ON_CONDITION.md:698:
+  EFFECT_ON_CONDITION.md:699:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:700:
+  EFFECT_ON_CONDITION.md:701:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:702:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:703:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:704:
+  EFFECT_ON_CONDITION.md:705:#### Examples
+> EFFECT_ON_CONDITION.md:718:- type: [variable object](#variable-object)
+  EFFECT_ON_CONDITION.md:719:- return true if alpha or beta talker has 
+software specified as `item` in one of the devices in their inventory
+  EFFECT_ON_CONDITION.md:720:- `item` - the software we are looking for
+  EFFECT_ON_CONDITION.md:721:- `charges` - optionally, the device in which the 
+software is found has to have at least this number of charges or be plugged 
+into a power grid (if omitted or 0, devices with no charges are matched too)
+  EFFECT_ON_CONDITION.md:722:- `device` - optionally, match only the software 
+in this device
+  EFFECT_ON_CONDITION.md:723:
+  EFFECT_ON_CONDITION.md:724:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:725:
+  EFFECT_ON_CONDITION.md:726:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:727:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:728:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+> EFFECT_ON_CONDITION.md:753:- type: array of pairs, pair is string or 
+[variable object](#variable-object) and int or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:754:- return true if alpha or beta talker has enough 
+items from the list
+  EFFECT_ON_CONDITION.md:755:- `item` is an item that should be checked;
+  EFFECT_ON_CONDITION.md:756:- `amount` is amount of items that should be found
+  EFFECT_ON_CONDITION.md:757:- may be used in pair with `_consume_item_sum`
+  EFFECT_ON_CONDITION.md:758:
+  EFFECT_ON_CONDITION.md:759:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:760:
+  EFFECT_ON_CONDITION.md:761:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:762:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:763:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+> EFFECT_ON_CONDITION.md:818:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:819:- return true if alpha or beta talker has 
+specific bionic; `ANY` can be used to return true if any bionic is presented
+  EFFECT_ON_CONDITION.md:820:
+  EFFECT_ON_CONDITION.md:821:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:822:
+  EFFECT_ON_CONDITION.md:823:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:824:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:825:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:826:
+  EFFECT_ON_CONDITION.md:827:#### Examples
+  EFFECT_ON_CONDITION.md:828:check do you have `bio_synlungs`
+> EFFECT_ON_CONDITION.md:839:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:840:- return true if alpha or beta talker has 
+specific effect applied. `_has_effect` checks only one effect, when 
+`_has_any_effect` check a range, and return true if at least one effect is 
+applied;
+  EFFECT_ON_CONDITION.md:841:- `intensity` can be used to check an effect of 
+specific intensity;
+  EFFECT_ON_CONDITION.md:842:- `bodypart` can be used to check effect applied 
+on specific body part
+  EFFECT_ON_CONDITION.md:843:- martial arts `static_buffs` can be checked in 
+form `mabuff:buff_id`
+  EFFECT_ON_CONDITION.md:844:
+  EFFECT_ON_CONDITION.md:845:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:846:
+  EFFECT_ON_CONDITION.md:847:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:848:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:849:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+> EFFECT_ON_CONDITION.md:873:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:874:- return true if alpha or beta talker has 
+mastered a proficiency (to 100%).
+  EFFECT_ON_CONDITION.md:875:
+  EFFECT_ON_CONDITION.md:876:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:877:
+  EFFECT_ON_CONDITION.md:878:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:879:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:880:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:881:
+  EFFECT_ON_CONDITION.md:882:#### Examples
+  EFFECT_ON_CONDITION.md:883:check do you have `Principles of Chemistry`
+> EFFECT_ON_CONDITION.md:1000:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1001:- return true if character know specific recipe;
+  EFFECT_ON_CONDITION.md:1002:- only memorized recipes count, not recipes 
+written in the book
+  EFFECT_ON_CONDITION.md:1003:
+  EFFECT_ON_CONDITION.md:1004:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1005:
+  EFFECT_ON_CONDITION.md:1006:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1007:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1008:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1009:
+  EFFECT_ON_CONDITION.md:1010:#### Examples
+> EFFECT_ON_CONDITION.md:1017:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1018:- return true if alpha or beta talker has any 
+item with specific flag
+  EFFECT_ON_CONDITION.md:1019:
+  EFFECT_ON_CONDITION.md:1020:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1021:
+  EFFECT_ON_CONDITION.md:1022:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1023:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1024:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1025:
+  EFFECT_ON_CONDITION.md:1026:#### Examples
+  EFFECT_ON_CONDITION.md:1027:
+> EFFECT_ON_CONDITION.md:1035:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1036:- return true if alpha or beta talker wear some 
+item with specific flag
+  EFFECT_ON_CONDITION.md:1037:
+  EFFECT_ON_CONDITION.md:1038:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1039:
+  EFFECT_ON_CONDITION.md:1040:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1041:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1042:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1043:
+  EFFECT_ON_CONDITION.md:1044:#### Examples
+  EFFECT_ON_CONDITION.md:1045:check do you wear something with `RAD_DETECT` 
+flag
+> EFFECT_ON_CONDITION.md:1051:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1052:- return true if alpha or beta talker wield 
+something with specific flag
+  EFFECT_ON_CONDITION.md:1053:
+  EFFECT_ON_CONDITION.md:1054:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1055:
+  EFFECT_ON_CONDITION.md:1056:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1057:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1058:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1059:
+  EFFECT_ON_CONDITION.md:1060:#### Examples
+  EFFECT_ON_CONDITION.md:1061:check do you wield something with `WHIP` flag
+> EFFECT_ON_CONDITION.md:1067:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1068:- return true if alpha or beta talker wield 
+something with specific weapon category
+  EFFECT_ON_CONDITION.md:1069:
+  EFFECT_ON_CONDITION.md:1070:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1071:
+  EFFECT_ON_CONDITION.md:1072:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1073:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1074:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1075:
+  EFFECT_ON_CONDITION.md:1076:#### Examples
+  EFFECT_ON_CONDITION.md:1077:check do you wield something with `LONG_SWORDS` 
+weapon category
+> EFFECT_ON_CONDITION.md:1083:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1084:- return true if alpha or beta talker wield a 
+gun or melee weapon with this skill
+  EFFECT_ON_CONDITION.md:1085:- gun skills are delivered from `skill` field
+  EFFECT_ON_CONDITION.md:1086:- melee weapon skill is delivered from the 
+highest damage type item has
+  EFFECT_ON_CONDITION.md:1087:
+  EFFECT_ON_CONDITION.md:1088:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1089:
+  EFFECT_ON_CONDITION.md:1090:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1091:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1092:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1093:
+> EFFECT_ON_CONDITION.md:1101:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1102:- return true if alpha or beta talker wield an 
+item that can have this ammo type
+  EFFECT_ON_CONDITION.md:1103:- works with items that allow multiple ammo types
+  EFFECT_ON_CONDITION.md:1104:
+  EFFECT_ON_CONDITION.md:1105:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1106:
+  EFFECT_ON_CONDITION.md:1107:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1108:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1109:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1110:
+  EFFECT_ON_CONDITION.md:1111:#### Examples
+> EFFECT_ON_CONDITION.md:1207:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1208:- return true if alpha or beta talker stand on 
+specific terrain or furniture
+  EFFECT_ON_CONDITION.md:1209:
+  EFFECT_ON_CONDITION.md:1210:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1211:
+  EFFECT_ON_CONDITION.md:1212:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1213:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1214:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:1215:
+  EFFECT_ON_CONDITION.md:1216:#### Examples
+  EFFECT_ON_CONDITION.md:1217:check do you stand on grass
+> EFFECT_ON_CONDITION.md:1223:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1224:- return true if alpha or beta talker stand on 
+terrain or furniture with specific flag
+  EFFECT_ON_CONDITION.md:1225:
+  EFFECT_ON_CONDITION.md:1226:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1227:
+  EFFECT_ON_CONDITION.md:1228:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1229:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1230:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:1231:
+  EFFECT_ON_CONDITION.md:1232:#### Examples
+  EFFECT_ON_CONDITION.md:1233:check do you stand on terrain with `SHRUB` flag
+> EFFECT_ON_CONDITION.md:1239:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1240:- return true if alpha or beta talker stand on 
+specific field
+  EFFECT_ON_CONDITION.md:1241:
+  EFFECT_ON_CONDITION.md:1242:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1243:
+  EFFECT_ON_CONDITION.md:1244:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1245:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1246:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:1247:
+  EFFECT_ON_CONDITION.md:1248:#### Examples
+  EFFECT_ON_CONDITION.md:1249:check do you stand in a cloud of smoke
+> EFFECT_ON_CONDITION.md:1255:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1256:- For avatar (player), create a popup with 
+message, that could be answered as "yes" and "no". if "yes" is picked, true is 
+returned, otherwise false;
+  EFFECT_ON_CONDITION.md:1257:- `default` field should be used to specify 
+default output for NPC, that player do not control;
+  EFFECT_ON_CONDITION.md:1258:- popup is created only if the rest of 
+conditions are true
+  EFFECT_ON_CONDITION.md:1259:
+  EFFECT_ON_CONDITION.md:1260:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1261:
+  EFFECT_ON_CONDITION.md:1262:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1263:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1264:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1265:
+> EFFECT_ON_CONDITION.md:1273:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1274:- return true if the terrain or furniture has 
+specific flag
+  EFFECT_ON_CONDITION.md:1275:- `loc` will specify location of terrain or 
+furniture (**mandatory**)
+  EFFECT_ON_CONDITION.md:1276:
+  EFFECT_ON_CONDITION.md:1277:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1278:
+  EFFECT_ON_CONDITION.md:1279:No talker is needed.
+  EFFECT_ON_CONDITION.md:1280:
+  EFFECT_ON_CONDITION.md:1281:#### Examples
+  EFFECT_ON_CONDITION.md:1282:Check the north terrain or furniture has 
+`TRANSPARENT` flag.
+  EFFECT_ON_CONDITION.md:1283:```jsonc
+> EFFECT_ON_CONDITION.md:1304:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1305:- return true if the terrain, furniture or field 
+has specific id
+  EFFECT_ON_CONDITION.md:1306:- `loc` will specify location of terrain or 
+furniture (**mandatory**)
+  EFFECT_ON_CONDITION.md:1307:
+  EFFECT_ON_CONDITION.md:1308:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1309:
+  EFFECT_ON_CONDITION.md:1310:No talker is needed.
+  EFFECT_ON_CONDITION.md:1311:
+  EFFECT_ON_CONDITION.md:1312:#### Examples
+  EFFECT_ON_CONDITION.md:1313:Runs a query, allowing you to pick specific tile 
+around. When picked, stores coordinates of this tile in `check_terrain` 
+variable, and then check is it a `t_grass`. If yes, `effect` is run, otherwise 
+`false_effect` is run
+  EFFECT_ON_CONDITION.md:1314:```jsonc
+> EFFECT_ON_CONDITION.md:1333:- type: location string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1334:- return true if the location is in the bounds 
+of a city at or above z-1
+  EFFECT_ON_CONDITION.md:1335:
+  EFFECT_ON_CONDITION.md:1336:### `map_is_outside`
+> EFFECT_ON_CONDITION.md:1337:- type: location string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1338:- return true if the location is outside. 
+Currently always returns false if the location is outside the reality bubble.
+  EFFECT_ON_CONDITION.md:1339:
+  EFFECT_ON_CONDITION.md:1340:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1341:
+  EFFECT_ON_CONDITION.md:1342:No talker is needed.
+  EFFECT_ON_CONDITION.md:1343:
+  EFFECT_ON_CONDITION.md:1344:#### Examples
+  EFFECT_ON_CONDITION.md:1345:Check the location is in a city.
+  EFFECT_ON_CONDITION.md:1346:```jsonc
+  EFFECT_ON_CONDITION.md:1347:{ "u_location_variable": { "context_val": "loc" 
+} },
+> EFFECT_ON_CONDITION.md:1374:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1375:- return true if the string matches the id of 
+the currently occupied dimension.
+  EFFECT_ON_CONDITION.md:1376:
+  EFFECT_ON_CONDITION.md:1377:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1378:
+  EFFECT_ON_CONDITION.md:1379:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1380:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1381:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:1382:
+  EFFECT_ON_CONDITION.md:1383:#### Examples
+  EFFECT_ON_CONDITION.md:1384:Will give a message if you're in the main 
+dimension.
+> EFFECT_ON_CONDITION.md:1396:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1397:- deletes the dimension folder with the given 
+string ID.
+  EFFECT_ON_CONDITION.md:1398:
+  EFFECT_ON_CONDITION.md:1399:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1400:
+  EFFECT_ON_CONDITION.md:1401:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1402:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1403:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:1404:
+  EFFECT_ON_CONDITION.md:1405:#### Examples
+  EFFECT_ON_CONDITION.md:1406:Deletes (if present) the dimension with ID of 
+'test'.
+> EFFECT_ON_CONDITION.md:1441:- type: location string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1442:- return true if alpha or beta talker can see 
+the location
+  EFFECT_ON_CONDITION.md:1443:
+  EFFECT_ON_CONDITION.md:1444:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1445:
+  EFFECT_ON_CONDITION.md:1446:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1447:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1448:| ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1449:
+  EFFECT_ON_CONDITION.md:1450:#### Examples
+  EFFECT_ON_CONDITION.md:1451:
+> EFFECT_ON_CONDITION.md:1526:| "line_of_sight" | **mandatory** | int,  or 
+[variable object](#variable-object) | Distance that would be checked |
+> EFFECT_ON_CONDITION.md:1527:| "loc_1" | **mandatory** | [variable 
+object](#variable-object) | One of two points of the line |
+> EFFECT_ON_CONDITION.md:1528:| "loc_2" | **mandatory** | [variable 
+object](#variable-object) | Second of two points of the line |
+  EFFECT_ON_CONDITION.md:1529:| "with_fields" | optional | bool | If false, 
+ignores opaque fields. Default true |
+  EFFECT_ON_CONDITION.md:1530:
+  EFFECT_ON_CONDITION.md:1531:#### Examples
+  EFFECT_ON_CONDITION.md:1532:
+  EFFECT_ON_CONDITION.md:1533:```jsonc
+  EFFECT_ON_CONDITION.md:1534:{
+  EFFECT_ON_CONDITION.md:1535:  "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:1536:  "id": "EOC_line_check",
+  EFFECT_ON_CONDITION.md:1537:  "effect": [
+  EFFECT_ON_CONDITION.md:1538:      { "set_string_var": { "mutator": 
+"u_loc_relative", "target": "(0,0,0)" }, "target_var": { "context_val": 
+"loc_1" } },
+> EFFECT_ON_CONDITION.md:1735:- type: string or [variable 
+object](#variable-object)
+  EFFECT_ON_CONDITION.md:1736:- return true if the provided eoc's condition 
+returns true
+  EFFECT_ON_CONDITION.md:1737:
+  EFFECT_ON_CONDITION.md:1738:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:1739:
+  EFFECT_ON_CONDITION.md:1740:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1741:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1742:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:1743:
+  EFFECT_ON_CONDITION.md:1744:#### Examples
+  EFFECT_ON_CONDITION.md:1745:Check whether the eoc `test_condition` would use 
+its true or false effect
+> EFFECT_ON_CONDITION.md:1899:| "sound_effect" | **mandatory** | string or 
+[variable object](#variable-object) | sound effect, that would be used, 
+respond to `variant` field in `"type": "sound_effect"` |
+> EFFECT_ON_CONDITION.md:1900:| "id" | optional | string or [variable 
+object](#variable-object) | `id`, that would be used to play, respond to `id` 
+field in `"type": "sound_effect"`  |
+  EFFECT_ON_CONDITION.md:1901:| "outdoor_event" | optional | boolean | default 
+false; if true, and player is underground, the player is less likely to hear 
+the sound |
+> EFFECT_ON_CONDITION.md:1902:| "volume" | optional | int or [variable 
+object](#variable-object)  | default 80; volume at which the sound would be 
+played; affected by hearing modifier |
+  EFFECT_ON_CONDITION.md:1903:
+  EFFECT_ON_CONDITION.md:1904:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:1905:
+  EFFECT_ON_CONDITION.md:1906:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1907:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1908:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:1909:
+  EFFECT_ON_CONDITION.md:1910:##### Examples
+  EFFECT_ON_CONDITION.md:1911:
+  EFFECT_ON_CONDITION.md:1912:Plays sound `bionics`, variant `pixelated` with 
+volume 50
+> EFFECT_ON_CONDITION.md:1923:| "topic" | optional | string or [variable 
+object](#variable-object) | if used, instead of the dialogue with the 
+participant, this topic would be used with an empty talker |
+> EFFECT_ON_CONDITION.md:1924:| "true_eocs", "false_eocs" | optional | string, 
+[variable object](#variable-object), inline EoC, or range of all of them | if 
+was successful, all EoCs from `true_eocs` are run, otherwise all EoCs from 
+`false_eocs` are run |
+  EFFECT_ON_CONDITION.md:1925:
+  EFFECT_ON_CONDITION.md:1926:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:1927:
+  EFFECT_ON_CONDITION.md:1928:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1929:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1930:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:1931:
+  EFFECT_ON_CONDITION.md:1932:##### Examples
+  EFFECT_ON_CONDITION.md:1933:Opens dialogue with topic `TALK_PERK_MENU_MAIN`
+  EFFECT_ON_CONDITION.md:1934:```jsonc
+> EFFECT_ON_CONDITION.md:1954:| "true_eocs", "false_eocs" | optional | string, 
+[variable object](#variable-object), inline EoC, or range of all of them | if 
+`take_control` was successful, all `true_eocs` are run, otherwise all 
+`false_eocs` run |
+  EFFECT_ON_CONDITION.md:1955:
+  EFFECT_ON_CONDITION.md:1956:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:1957:
+  EFFECT_ON_CONDITION.md:1958:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:1959:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:1960:| ❌ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:1961:
+  EFFECT_ON_CONDITION.md:1962:##### Examples
+  EFFECT_ON_CONDITION.md:1963:Takes control of NPC
+  EFFECT_ON_CONDITION.md:1964:```jsonc
+> EFFECT_ON_CONDITION.md:2010:| "give_achievement" | **mandatory** | string or 
+[variable object](#variable-object) | the achievement that would be given |
+  EFFECT_ON_CONDITION.md:2011:
+  EFFECT_ON_CONDITION.md:2012:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2013:
+  EFFECT_ON_CONDITION.md:2014:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2015:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2016:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:2017:
+  EFFECT_ON_CONDITION.md:2018:##### Examples
+  EFFECT_ON_CONDITION.md:2019:Gives achievement `escaped_the_cataclysm`
+  EFFECT_ON_CONDITION.md:2020:```jsonc
+> EFFECT_ON_CONDITION.md:2024:`assign_mission: `string or [variable 
+object](#variable-object)   Will assign mission to the player.
+  EFFECT_ON_CONDITION.md:2025:
+  EFFECT_ON_CONDITION.md:2026:#### `assign_mission`
+  EFFECT_ON_CONDITION.md:2027:Will assign mission to the player
+  EFFECT_ON_CONDITION.md:2028:
+  EFFECT_ON_CONDITION.md:2029:| Syntax | Optionality | Value  | Info |
+  EFFECT_ON_CONDITION.md:2030:| --- | --- | --- | --- |
+> EFFECT_ON_CONDITION.md:2031:| "assign_mission" | **mandatory** | string or 
+[variable object](#variable-object) | Mission that would be assigned to the 
+player |
+> EFFECT_ON_CONDITION.md:2032:| "deadline" | optional | string or [variable 
+object](#variable-object) | Time point when mission will be failed 
+automatically if not already complete |
+  EFFECT_ON_CONDITION.md:2033:
+  EFFECT_ON_CONDITION.md:2034:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2035:
+  EFFECT_ON_CONDITION.md:2036:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2037:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2038:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:2039:
+  EFFECT_ON_CONDITION.md:2040:##### Examples
+  EFFECT_ON_CONDITION.md:2041:Assign you a `MISSION_REACH_FAKE_DAVE` mission 
+which must be completed within the next 17 hours
+  EFFECT_ON_CONDITION.md:2042:```jsonc
+> EFFECT_ON_CONDITION.md:2051:| "remove_active_mission" | **mandatory** | 
+string or [variable object](#variable-object) | mission that would be removed |
+  EFFECT_ON_CONDITION.md:2052:
+  EFFECT_ON_CONDITION.md:2053:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2054:
+  EFFECT_ON_CONDITION.md:2055:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2056:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2057:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:2058:
+  EFFECT_ON_CONDITION.md:2059:##### Examples
+  EFFECT_ON_CONDITION.md:2060:removes `MISSION_BONUS_KILL_BOSS` mission from 
+your list
+  EFFECT_ON_CONDITION.md:2061:```jsonc
+> EFFECT_ON_CONDITION.md:2072:| "finish_mission" | **mandatory** | string or 
+[variable object](#variable-object) | id of the mission that would be finished 
+|
+  EFFECT_ON_CONDITION.md:2073:| "success" | optional | boolean | default 
+false; if true, complete the mission as successful |
+  EFFECT_ON_CONDITION.md:2074:| "step" | optional | int | if used, complete 
+mission up to this step |
+  EFFECT_ON_CONDITION.md:2075:
+  EFFECT_ON_CONDITION.md:2076:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2077:
+  EFFECT_ON_CONDITION.md:2078:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2079:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2080:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:2081:
+  EFFECT_ON_CONDITION.md:2082:##### Examples
+> EFFECT_ON_CONDITION.md:2103:| "offer_mission" | **mandatory** | string, 
+[variable object](#variable-object) or array | id of a mission to offer |
+  EFFECT_ON_CONDITION.md:2104:
+  EFFECT_ON_CONDITION.md:2105:
+  EFFECT_ON_CONDITION.md:2106:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2107:
+  EFFECT_ON_CONDITION.md:2108:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2109:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2110:| ❌ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:2111:
+  EFFECT_ON_CONDITION.md:2112:##### Examples
+  EFFECT_ON_CONDITION.md:2113:NPC can offer mission `MISSION_GET_RELIC` now
+> EFFECT_ON_CONDITION.md:2134:| "run_eocs" | **mandatory** | string (eoc id or 
+inline eoc) or [variable object](#variable-object)) or array of eocs | EoC or 
+EoCs that would be run |
+> EFFECT_ON_CONDITION.md:2135:| "iterations" | optional | int or [variable 
+object](#variable-object)) | if used, all eocs in run_eocs would be repeated 
+this amount of times. Eocs are repeated in order; having `"run_eocs": [ "A", 
+"B" ], "repeat": 3` would look like `A, B, A, B, A, B`. Default 1 |
+> EFFECT_ON_CONDITION.md:2136:| "condition" | optional | int or [variable 
+object](#variable-object)) | if used, eoc would be run as long as this 
+condition will return true. if "condition" is used, "iterations" can be used 
+to limit amount of runs to specific amount (default is 100 runs until 
+terminated) |
+> EFFECT_ON_CONDITION.md:2137:| "time_in_future" | optional | int, duration,
+[variable object](#variable-object) or value between two | if used, EoC would 
+be activated this amount of time in future; default 0, meaning it would run 
+instantly. If eoc is global, the avatar will be u and npc will be invalid. If 
+eoc is not global, it will be queued for the current alpha if they are a 
+character (avatar or npc) and not be queued otherwise. Doesn't work with 
+"condition" and "iterations" |
+  EFFECT_ON_CONDITION.md:2138:| "randomize_time_in_future" | optional | bool | 
+used with time_in_future; if false, entire eoc array would run at the exact 
+same moment; if true, each eoc in array would pick it's own time again and 
+again |
+> EFFECT_ON_CONDITION.md:2139:| "alpha_loc","beta_loc" | optional | [variable 
+object](#variable-object) | Allows to swap talker by defining 
+`u_location_variable`, where the EoC should be run. Set the alpha/beta talker 
+to the creature at the location. |
+> EFFECT_ON_CONDITION.md:2140:| "alpha_talker","beta_talker" | optional (If 
+you use both "alpha_loc" and "alpha_talker", "alpha_talker" will be ignored, 
+same for beta.) | string, [variable object](#variable-object) | Set alpha/beta 
+talker. This can be either a `character_id` (you can get from [EOC 
+event](#event-eocs) or result of [u_set_talker](#u_set_talkernpc_set_talker) 
+), or some hard-coded values: <br> `""`: null talker <br> `"u"/"npc": the 
+alpha/beta talker of the EOC`(Should be Avatar/Character/NPC/Monster) <br> 
+`"avatar"`: your avatar|
+> EFFECT_ON_CONDITION.md:2141:| "false_eocs" | optional | string, [variable 
+object](#variable-object), inline EoC, or range of all of them | false EOCs 
+will run if<br>1. there is no creature at "alpha_loc"/"beta_loc",or<br>2. 
+"alpha_talker" or "beta_talker" doesn't exist in the game (eg. dead 
+NPC),or<br>3. alpha and beta talker are both null |
+> EFFECT_ON_CONDITION.md:2142:| "variables" | optional | pair of 
+`"variable_name": "variable"` | context variables, that would be passed to the 
+EoC; can be either a [variable object](#variable-object), or an [inline 
+variable](#inline-variables) ;<br/><br/> `expects_vars` condition can be used 
+inside running eoc to ensure every variable exist before the EoC is run |
+  EFFECT_ON_CONDITION.md:2143:
+  EFFECT_ON_CONDITION.md:2144:##### Inline Variables
+  EFFECT_ON_CONDITION.md:2145:Variable values can be declared inline and must 
+use the correct type:
+  EFFECT_ON_CONDITION.md:2146:
+  EFFECT_ON_CONDITION.md:2147:```jsonc
+  EFFECT_ON_CONDITION.md:2148:        "variables": {
+  EFFECT_ON_CONDITION.md:2149:          "dbl_val": 8,
+  EFFECT_ON_CONDITION.md:2150:          "str_val": "blorg",
+  EFFECT_ON_CONDITION.md:2151:          "i18n_val": { "i18n": true, "str": 
+"battery" },
+  EFFECT_ON_CONDITION.md:2152:          "tripoint_val": { "tripoint": [ 0, 10, 
+0 ] },
+> EFFECT_ON_CONDITION.md:2409:Store the character_id of You or NPC into a 
+variable object
+  EFFECT_ON_CONDITION.md:2410:
+  EFFECT_ON_CONDITION.md:2411:| Syntax | Optionality | Value  | Info |
+  EFFECT_ON_CONDITION.md:2412:| --- | --- | --- | --- |
+> EFFECT_ON_CONDITION.md:2413:| "u_set_talker" / "npc_set_talker" | 
+**mandatory** | [variable object](#variable-object) | the variable object to 
+store the character_id |
+  EFFECT_ON_CONDITION.md:2414:
+  EFFECT_ON_CONDITION.md:2415:##### Examples
+  EFFECT_ON_CONDITION.md:2416:
+  EFFECT_ON_CONDITION.md:2417:```jsonc
+  EFFECT_ON_CONDITION.md:2418:{
+  EFFECT_ON_CONDITION.md:2419:  "effect": [
+  EFFECT_ON_CONDITION.md:2420:    { "u_set_talker": { "global_val": 
+"u_character_id" } },
+  EFFECT_ON_CONDITION.md:2421:    { "u_message": "Your character id is 
+<global_val:u_character_id>" }
+  EFFECT_ON_CONDITION.md:2422:  ]
+  EFFECT_ON_CONDITION.md:2423:}
+> EFFECT_ON_CONDITION.md:2432:| "type" | **mandatory** | string or [variable 
+object](#variable-object) | type of thing that would be given; can be one of 
+`bionic`, `mutation`, `spell` or `recipe` |
+> EFFECT_ON_CONDITION.md:2433:| "message" | optional | string or [variable 
+object](#variable-object) | message, that would be displayed in log, once 
+remainder is used; `%s` symbol can be used in this message to write the name 
+of a thing, that would be given; message would be printed only if roll was 
+successful |
+> EFFECT_ON_CONDITION.md:2434:| "true_eocs", "false_eocs" | optional | string, 
+[variable object](#variable-object), inline EoC, or range of all of them | If 
+reminder was positive, all EoCs in `true_eocs` run, otherwise `false_eocs` run 
+|
+  EFFECT_ON_CONDITION.md:2435:
+  EFFECT_ON_CONDITION.md:2436:
+  EFFECT_ON_CONDITION.md:2437:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2438:
+  EFFECT_ON_CONDITION.md:2439:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2440:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2441:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:2442:
+  EFFECT_ON_CONDITION.md:2443:##### Examples
+  EFFECT_ON_CONDITION.md:2444:Tries to give you a mutation `A`, `B` or `C`, if 
+you don't have one, with message `You got %s!`; If roll is successful, 
+`EOC_SUCCESS` is run, otherwise `EOC_FAIL` is run
+> EFFECT_ON_CONDITION.md:2534:| "var" | **mandatory** | [variable 
+objects](#variable-object) | Variable to store value in the list. |
+  EFFECT_ON_CONDITION.md:2535:| "effect" | **mandatory** | effect | Effect(s) 
+executed. |
+  EFFECT_ON_CONDITION.md:2536:| "target" | **mandatory** | See below | Changes 
+depending on the value of "foreach". See below. |
+  EFFECT_ON_CONDITION.md:2537:
+  EFFECT_ON_CONDITION.md:2538:The correspondence between "foreach" and 
+"target" is as follows.
+  EFFECT_ON_CONDITION.md:2539:
+  EFFECT_ON_CONDITION.md:2540:| "foreach" | Value | Info |
+  EFFECT_ON_CONDITION.md:2541:| --- | --- | --- |
+  EFFECT_ON_CONDITION.md:2542:| "ids" | string | List the IDs of objects that 
+appear in the game. `"bodypart"`, `"flag"`, `"trait"`, `"vitamin"` are 
+available. |
+  EFFECT_ON_CONDITION.md:2543:| "item_group" | string | List the IDs of items 
+in the item group. |
+  EFFECT_ON_CONDITION.md:2544:| "monstergroup" | string | List the IDs of 
+monsters in the monster group. |
+> EFFECT_ON_CONDITION.md:2545:| "array" | array of strings or [variable 
+objects](#variable-object) | List simple strings. |
+  EFFECT_ON_CONDITION.md:2546:
+  EFFECT_ON_CONDITION.md:2547:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2548:
+  EFFECT_ON_CONDITION.md:2549:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2550:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2551:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:2552:
+  EFFECT_ON_CONDITION.md:2553:##### Examples
+  EFFECT_ON_CONDITION.md:2554:Resets all of your vitamins.
+  EFFECT_ON_CONDITION.md:2555:```jsonc
+> EFFECT_ON_CONDITION.md:2569:| "u_pickup_items" / "npc_pickup_items" | 
+**mandatory** | [variable object](#variable-object) | location variable of the 
+center of pickup |
+> EFFECT_ON_CONDITION.md:2570:| "max_mass" | optional | int or [variable 
+object](#variable-object) | default -1 (unlimited), max weight of a single 
+item you try to pick up, in grams |
+> EFFECT_ON_CONDITION.md:2571:| "max_volume" | optional | int or [variable 
+object](#variable-object) | default -1 (unlimited), max volume of a single 
+item you try to pick up, in milliliters |
+> EFFECT_ON_CONDITION.md:2572:| "extra_moves_per_item" | optional | int or 
+[variable object](#variable-object) | additional time penalty for picking up 
+items via this effect, in moves. Multiplied by the distance between the 
+character that picks up and the item |
+  EFFECT_ON_CONDITION.md:2573:
+  EFFECT_ON_CONDITION.md:2574:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2575:
+  EFFECT_ON_CONDITION.md:2576:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2577:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2578:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:2579:
+  EFFECT_ON_CONDITION.md:2580:##### Examples
+  EFFECT_ON_CONDITION.md:2581:Pick up items exactly from the positions you are 
+standing on
+  EFFECT_ON_CONDITION.md:2582:```jsonc
+> EFFECT_ON_CONDITION.md:2593:| "unique_ids" | optional | string, [variable 
+objects](#variable-object) or array | id of NPCs that would be affected; lack 
+of ids make effect run EoC on every NPC in your reality bubble, if `"local": 
+true`, and to every NPC in the world, if `"local": false`; unique ID of every 
+npc is specified in mapgen, using `npcs` or `place_npcs` |
+  EFFECT_ON_CONDITION.md:2594:| "local" | optional | boolean | default false; 
+if true, the effect is run for every NPC in the world; if false, effect is run 
+only to NPC in your reality bubble |
+> EFFECT_ON_CONDITION.md:2595:| "npc_range" | optional | int or [variable 
+object](#variable-object) | if used and neither 'z_min' nor 'z_max' is 
+specified, only NPC having the same z position as the player in this range are 
+affected |
+> EFFECT_ON_CONDITION.md:2596:| "z_min" | optional | int or [variable 
+object](#variable-object) | if used, only NPC'z position >= z_min are affected 
+|
+> EFFECT_ON_CONDITION.md:2597:| "z_max" | optional | int or [variable 
+object](#variable-object) | if used, only NPC'z position <= z_max are affected 
+|
+  EFFECT_ON_CONDITION.md:2598:| "npc_must_see" | optional | boolean | default 
+false; if true, only NPC you can see are affected |
+  EFFECT_ON_CONDITION.md:2599:
+  EFFECT_ON_CONDITION.md:2600:example of specifying `unique_id` in mapgen 
+using `npcs`:
+  EFFECT_ON_CONDITION.md:2601:```jsonc
+  EFFECT_ON_CONDITION.md:2602:"npcs": { "T": { "class": "guard", "unique_id": 
+"GUARD7" } },
+  EFFECT_ON_CONDITION.md:2603:```
+  EFFECT_ON_CONDITION.md:2604:
+  EFFECT_ON_CONDITION.md:2605:and using `place_npcs`:
+  EFFECT_ON_CONDITION.md:2606:```jsonc
+  EFFECT_ON_CONDITION.md:2607:"place_npcs": [ { "class": "arsonist", "x": 9, 
+"y": 1, "unique_id": "GUARD7" } ],
+> EFFECT_ON_CONDITION.md:2661:| "mtype_ids" | optional | array or [variable 
+objects](#variable-object) | mtype_id(s) that should be affected |
+> EFFECT_ON_CONDITION.md:2662:| "monster_range" | optional | int or [variable 
+object](#variable-object) | if used and neither 'z_min' nor 'z_max' is 
+specified, only monsters having the same z position as the player in this 
+range are affected |
+> EFFECT_ON_CONDITION.md:2663:| "z_min" | optional | int or [variable 
+object](#variable-object) | if used, only NPC'z position >= z_min are affected 
+|
+> EFFECT_ON_CONDITION.md:2664:| "z_max" | optional | int or [variable 
+object](#variable-object) | if used, only NPC'z position <= z_max are affected 
+|
+  EFFECT_ON_CONDITION.md:2665:| "monster_must_see" | optional | boolean | 
+default false; if true, only monsters you can see are affected |
+  EFFECT_ON_CONDITION.md:2666:
+  EFFECT_ON_CONDITION.md:2667:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2668:
+  EFFECT_ON_CONDITION.md:2669:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2670:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2671:| ❌ | ❌ | ✔️ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:2672:
+  EFFECT_ON_CONDITION.md:2673:##### Examples
+  EFFECT_ON_CONDITION.md:2674:
+> EFFECT_ON_CONDITION.md:2709:| "u_run_inv_eocs" / "npc_run_inv_eocs" | 
+**mandatory** | string or [variable object](#variable-object) | way the item 
+would be picked; <br/>values can be:<br/>`all` - all items that match the 
+conditions are picked;<br/> `random` - from all items that match the 
+conditions, one picked;<br/>`manual` - menu is open with all items that can be 
+picked, and you can choose one;<br/>`manual_mult` - same as `manual`, but 
+multiple items can be picked |
+  EFFECT_ON_CONDITION.md:2710:| "search_data" | optional | `search_data` | 
+sets the condition(s) for the target item; lack of search_data means any item 
+can be picked; see [search_data](#search_data) for syntax |
+> EFFECT_ON_CONDITION.md:2711:| "title" | optional | string or [variable 
+object](#variable-object) | name of the menu, that would be shown, if `manual` 
+or `manual_mult` is used |
+> EFFECT_ON_CONDITION.md:2712:| "true_eocs" / "false_eocs" | optional | 
+string, [variable object](#variable-object), inline EoC, or range of all of 
+them | if item was picked successfully, all EoCs from `true_eocs` are run, 
+otherwise all EoCs from `false_eocs` are run; picked item is returned as npc; 
+for example, `n_hp()` return hp of an item |
+  EFFECT_ON_CONDITION.md:2713:
+  EFFECT_ON_CONDITION.md:2714:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2715:
+  EFFECT_ON_CONDITION.md:2716:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2717:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2718:| ❌ | ❌ | ❌ | ❌ | ✔️ | ❌ |
+  EFFECT_ON_CONDITION.md:2719:
+  EFFECT_ON_CONDITION.md:2720:##### Examples
+  EFFECT_ON_CONDITION.md:2721:Picks an item in character's hands, and run 
+`EOC_DESTROY_ITEM` EoC on it
+  EFFECT_ON_CONDITION.md:2722:```jsonc
+> EFFECT_ON_CONDITION.md:2773:| "zone_range" | optional | int or [variable 
+object](#variable-object) | if used, only fixed zone in this range are 
+affected |
+> EFFECT_ON_CONDITION.md:2774:| "z_min" | optional | int or [variable 
+object](#variable-object) | if used, only fixed zone'z position >= z_min are 
+affected |
+> EFFECT_ON_CONDITION.md:2775:| "z_max" | optional | int or [variable 
+object](#variable-object) | if used, only fixed zone'z position <= z_max are 
+affected |
+  EFFECT_ON_CONDITION.md:2776:
+  EFFECT_ON_CONDITION.md:2777:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2778:
+  EFFECT_ON_CONDITION.md:2779:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle | Fixed Zone|
+  EFFECT_ON_CONDITION.md:2780:| ------ | --------- | ---- | ------- | --- | 
+---- | ----|
+  EFFECT_ON_CONDITION.md:2781:| ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔️ |
+  EFFECT_ON_CONDITION.md:2782:
+  EFFECT_ON_CONDITION.md:2783:##### Examples
+  EFFECT_ON_CONDITION.md:2784:
+  EFFECT_ON_CONDITION.md:2785:All fixed zones in range 24, z position >= 1, 
+that you can see, run `u_location_variable` and `u_teleport`, we move fix 
+zones in this example
+> EFFECT_ON_CONDITION.md:2815:| "u_map_run_eocs", "npc_map_run_eocs" | 
+**mandatory** | string, [variable object](#variable-object) or array | EoC or 
+EoCs that would be run |
+> EFFECT_ON_CONDITION.md:2816:| "store_coordinates_in" | optional | [variable 
+object](#variable-object) | variable, where tested coordinate is stored |
+  EFFECT_ON_CONDITION.md:2817:| "condition" | optional | condition | condition 
+that would be checked if eoc need to be run or not. Can (and intended to) use 
+variable from `store_coordinates_in`. Default true (run always) |
+> EFFECT_ON_CONDITION.md:2818:| "target_var" | optional | [variable 
+object](#variable-object) | location variable, around which the game should 
+scan; if omitted, sticks to `u_` or `npc_` position |
+> EFFECT_ON_CONDITION.md:2819:| "range" | optional | int or [variable 
+object](#variable-object) | how big the search radius should be; default 1 ( 
+3x3 square with character in the middle ) |
+  EFFECT_ON_CONDITION.md:2820:| stop_at_first | optional | bool | If true, 
+stops execution after the first `condition` is met; if false, runs EoC on all 
+tiles that met condition. Default false |
+  EFFECT_ON_CONDITION.md:2821:
+  EFFECT_ON_CONDITION.md:2822:##### Examples
+  EFFECT_ON_CONDITION.md:2823:
+  EFFECT_ON_CONDITION.md:2824:Picks range of 6 tiles around the player, and 
+check is there any terrain with `TREE` flag
+  EFFECT_ON_CONDITION.md:2825:```jsonc
+  EFFECT_ON_CONDITION.md:2826:{
+  EFFECT_ON_CONDITION.md:2827:  "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:2828:  "id": "SOME_TEST_EOC",
+  EFFECT_ON_CONDITION.md:2829:  "effect": [
+> EFFECT_ON_CONDITION.md:2874:| "u_map_run_item_eocs", "npc_map_run_item_eocs" 
+| **mandatory** | string or [variable object](#variable-object) | way the item 
+would be picked; <br/>values can be:<br/>`all` - all items that match the 
+conditions are picked;<br/> `random` - from all items that match the 
+conditions, one picked;<br/>`manual` - menu is open with all items that can be 
+picked, and you can choose one;<br/>`manual_mult` - same as `manual`, but 
+multiple items can be picked |
+  EFFECT_ON_CONDITION.md:2875:| "loc" | optional | location variable | 
+location, where items would be scanned; lack of it would scan only tile the 
+talker stands on |
+> EFFECT_ON_CONDITION.md:2876:| "min_radius", "max_radius" | optional | int or 
+[variable object](#variable-object) | radius around the location/talker that 
+would be searched |
+> EFFECT_ON_CONDITION.md:2877:| "title" | optional | string or [variable 
+object](#variable-object) | name of the menu that would be shown, if `manual` 
+or `manual_mult` values are used |
+  EFFECT_ON_CONDITION.md:2878:| "search_data" | optional | `search_data` | 
+sets the condition(s) for the target item; lack of search_data means any item 
+can be picked; see [search_data](#search_data) for syntax |
+  EFFECT_ON_CONDITION.md:2879:| "accessible" | optional | boolean | if true or 
+unspecified then only accessible items are found |
+> EFFECT_ON_CONDITION.md:2880:| "true_eocs", "false_eocs" | optional | string, 
+[variable object](#variable-object), inline EoC, or range of all of them | if 
+item was picked successfully, all EoCs from `true_eocs` are run, otherwise all 
+EoCs from `false_eocs` are run; picked item is returned as npc |
+  EFFECT_ON_CONDITION.md:2881:
+  EFFECT_ON_CONDITION.md:2882:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:2883:
+  EFFECT_ON_CONDITION.md:2884:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:2885:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:2886:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:2887:
+  EFFECT_ON_CONDITION.md:2888:##### Examples
+  EFFECT_ON_CONDITION.md:2889:
+  EFFECT_ON_CONDITION.md:2890:Run `EOC_GOOD` on all items 5-10 tiles around 
+you (but not tiles 1-4 tiles around you)
+> EFFECT_ON_CONDITION.md:2969:| "signal_hordes" | **mandatory** | [variable 
+object](#variable-object) | location variable that horde will try to reach |
+> EFFECT_ON_CONDITION.md:2970:| "signal_power" | **mandatory** | int or 
+[variable object](#variable-object) | default 0; the strength of a signal, ie 
+how far it would propagate around the signal, in tiles |
+  EFFECT_ON_CONDITION.md:2971:
+  EFFECT_ON_CONDITION.md:2972:##### Examples
+  EFFECT_ON_CONDITION.md:2973:
+  EFFECT_ON_CONDITION.md:2974:Alert horde in 200 meter range
+  EFFECT_ON_CONDITION.md:2975:```jsonc
+  EFFECT_ON_CONDITION.md:2976:  {
+  EFFECT_ON_CONDITION.md:2977:    "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:2978:    "id": "EOC_TEST",
+  EFFECT_ON_CONDITION.md:2979:    "effect": [
+  EFFECT_ON_CONDITION.md:2980:      { "u_location_variable": { "context_val": 
+"your_pos" } },
+> EFFECT_ON_CONDITION.md:2991:| "reveal_map" | **mandatory** | [variable 
+object](#variable-object) | location variable, around which the map would be 
+revealed |
+> EFFECT_ON_CONDITION.md:2992:| "radius" | **mandatory** | int or [variable 
+object](#variable-object) | default 0; the size of revealed zone |
+  EFFECT_ON_CONDITION.md:2993:
+  EFFECT_ON_CONDITION.md:2994:##### Examples
+  EFFECT_ON_CONDITION.md:2995:
+  EFFECT_ON_CONDITION.md:2996:Reveal the zone three tiles around the character
+  EFFECT_ON_CONDITION.md:2997:```jsonc
+  EFFECT_ON_CONDITION.md:2998:  {
+  EFFECT_ON_CONDITION.md:2999:    "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:3000:    "id": "EOC_TEST",
+  EFFECT_ON_CONDITION.md:3001:    "effect": [
+  EFFECT_ON_CONDITION.md:3002:      { "set_string_var": { "mutator": 
+"u_loc_relative", "target": "(0,0,0)" }, "target_var": { "context_val": "loc" 
+} },
+> EFFECT_ON_CONDITION.md:3040:| "reveal_route" | **mandatory** | [variable 
+object](#variable-object) | location variable, starting point in the route |
+> EFFECT_ON_CONDITION.md:3041:| "target_var" | **mandatory** | [variable 
+object](#variable-object) | location variable, ending point in the route |
+> EFFECT_ON_CONDITION.md:3042:| "radius" |  | int or [variable 
+object](#variable-object) | the size of revealed path |
+  EFFECT_ON_CONDITION.md:3043:| "road_only" | optional | boolean | default 
+false; if true, reveal only road tiles |
+  EFFECT_ON_CONDITION.md:3044:
+  EFFECT_ON_CONDITION.md:3045:##### Examples
+  EFFECT_ON_CONDITION.md:3046:
+  EFFECT_ON_CONDITION.md:3047:Reveal the path between you and 50 overmap tiles 
+west of you
+  EFFECT_ON_CONDITION.md:3048:```jsonc
+  EFFECT_ON_CONDITION.md:3049:  {
+  EFFECT_ON_CONDITION.md:3050:    "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:3051:    "id": "EOC_TEST",
+  EFFECT_ON_CONDITION.md:3052:    "effect": [
+> EFFECT_ON_CONDITION.md:3085:| "closest_city" | **mandatory** | [variable 
+object](#variable-object) | location variable, center of the found city |
+  EFFECT_ON_CONDITION.md:3086:| "known" | optional | boolean | default true; 
+if true, picks the closest city you know (has yellow text of the city name on 
+your map), otherwise picks the closest city even if you didn't visit it yet |
+  EFFECT_ON_CONDITION.md:3087:
+  EFFECT_ON_CONDITION.md:3088:Additionally sends context variables `city_name` 
+(string) and `city_size` (int)
+  EFFECT_ON_CONDITION.md:3089:
+  EFFECT_ON_CONDITION.md:3090:##### Examples
+  EFFECT_ON_CONDITION.md:3091:
+  EFFECT_ON_CONDITION.md:3092:Stores coordinates of closest known city, and 
+print variables
+  EFFECT_ON_CONDITION.md:3093:```jsonc
+  EFFECT_ON_CONDITION.md:3094:  {
+  EFFECT_ON_CONDITION.md:3095:    "type": "effect_on_condition",
+> EFFECT_ON_CONDITION.md:3125:| "weighted_list_eocs" | **mandatory** | n/a | 
+EoC that would be run, and it's weight; EoC can be either id or inline EoC, 
+and weight can be int or variable object |
+  EFFECT_ON_CONDITION.md:3126:
+  EFFECT_ON_CONDITION.md:3127:##### Examples
+  EFFECT_ON_CONDITION.md:3128:
+  EFFECT_ON_CONDITION.md:3129:Run one EoC from the list
+  EFFECT_ON_CONDITION.md:3130:```jsonc
+  EFFECT_ON_CONDITION.md:3131:{
+  EFFECT_ON_CONDITION.md:3132:  "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:3133:  "id": "EOC_WEIGHT",
+  EFFECT_ON_CONDITION.md:3134:  "effect": {
+  EFFECT_ON_CONDITION.md:3135:    "weighted_list_eocs": [
+> EFFECT_ON_CONDITION.md:3153:| "run_eoc_selector" | **mandatory** | array of 
+strings or [variable objects](#variable-object) or inline EOCs| list of EoCs, 
+that could be picked; conditions of the listed EoCs would be checked, and one 
+that do not pass would be grayed out |
+> EFFECT_ON_CONDITION.md:3154:| "names" | optional | array of strings or 
+[variable objects](#variable-object) | name of the option, that would be shown 
+on the list; amount of names should be equal amount of EoCs |
+> EFFECT_ON_CONDITION.md:3155:| "descriptions" | optional | array of strings 
+or [variable objects](#variable-object) | description of the options, that 
+would be shown on the list; amount of descriptions should be equal amount of 
+EoCs |
+  EFFECT_ON_CONDITION.md:3156:| "keys" | optional | single character | a 
+character, that would be used as a shortcut to pick each EoC; amount of keys 
+should be equal amount of EoCs |
+  EFFECT_ON_CONDITION.md:3157:| "title" | optional | string | Text, that would 
+be shown as the name of the list; Default `Select an option.` |
+  EFFECT_ON_CONDITION.md:3158:| "hide_failing" | optional | boolean | if true, 
+the options, that fail their check, would be completely removed from the list, 
+instead of being grayed out |
+  EFFECT_ON_CONDITION.md:3159:| "allow_cancel" | optional | boolean | if true, 
+you can quit the menu without selecting an option, no effect will occur |
+  EFFECT_ON_CONDITION.md:3160:| "hilight_disabled" | optional | boolean | if 
+true, the option, that fail their check, would still be navigateable, meaning 
+you can highlight it and read it's description. If `allow_cancel` is true, 
+picking it would be considered same as quitting |
+> EFFECT_ON_CONDITION.md:3161:| "variables" | optional | pair of 
+`"variable_name": "variable"` | variables, that would be passed to the EoCs; 
+can be either a [variable object](#variable-object), or an [inline 
+variable](#inline-variables); `expects_vars` condition can be used to ensure 
+every variable exist before the EoC is run |
+  EFFECT_ON_CONDITION.md:3162:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3163:
+  EFFECT_ON_CONDITION.md:3164:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3165:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3166:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3167:
+  EFFECT_ON_CONDITION.md:3168:##### Examples
+  EFFECT_ON_CONDITION.md:3169:you can pick one of four options from `Choose 
+your destiny` list;
+  EFFECT_ON_CONDITION.md:3170:```jsonc
+  EFFECT_ON_CONDITION.md:3171:{
+> EFFECT_ON_CONDITION.md:3193:| "u_pick_bodypart","npc_pick_bodypart" | 
+**mandatory** | [variable object](#variable-object) | variable where the 
+bodypart will be stored |
+> EFFECT_ON_CONDITION.md:3194:| "whitelist_flag" | optional | string or 
+[variable object](#variable-object) | If used, only bodyparts that has this 
+flag will be allowed |
+> EFFECT_ON_CONDITION.md:3195:| "blacklist_flag" | optional | string or 
+[variable object](#variable-object) | If used, bodyparts that has this flag 
+are excluded |
+> EFFECT_ON_CONDITION.md:3196:| "whitelist_type" | optional | array of strings 
+or [variable objects](#variable-object) | If used, only bodyparts of this type 
+will be allowed |
+> EFFECT_ON_CONDITION.md:3197:| "blacklist_type" | optional | array of strings 
+or [variable objects](#variable-object) | If used, bodyparts of this type are 
+excluded |
+  EFFECT_ON_CONDITION.md:3198:| "wounded" | optional | bool | default unset; 
+if true, only bodyparts that have wounds are allowed; if false, such bodyparts 
+are excluded |
+  EFFECT_ON_CONDITION.md:3199:| "pick_random" | optional | bool | default 
+false; if true, or if talker is not an avatar, no selector will appear, and a 
+random bodypart out of the possible will be assigned; if false, the list will 
+appear, allowing to pick the limb manually |
+  EFFECT_ON_CONDITION.md:3200:| "allow_cancel" | optional | bool | allows the 
+menu to be cancelled |
+> EFFECT_ON_CONDITION.md:3201:| "title" | optional | string or [variable 
+object](#variable-object) | title of the menu that appears if pick_random is 
+false |
+  EFFECT_ON_CONDITION.md:3202:
+  EFFECT_ON_CONDITION.md:3203:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3204:
+  EFFECT_ON_CONDITION.md:3205:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3206:| ------ | --- | ---- | ------- | --- | ---- |
+  EFFECT_ON_CONDITION.md:3207:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3208:
+  EFFECT_ON_CONDITION.md:3209:##### Examples
+  EFFECT_ON_CONDITION.md:3210:
+  EFFECT_ON_CONDITION.md:3211:Allows to pick any bodypart and store it in 
+context val `bp`
+> EFFECT_ON_CONDITION.md:3226:| "u_add_wound","npc_add_wound" | **mandatory** 
+| string or [variable object](#variable-object) | id of a bodypart where the 
+wound should be added |
+> EFFECT_ON_CONDITION.md:3227:| "wound_id" | optional | string or [variable 
+object](#variable-object) | id of a wound that will be applied |
+  EFFECT_ON_CONDITION.md:3228:
+  EFFECT_ON_CONDITION.md:3229:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3230:
+  EFFECT_ON_CONDITION.md:3231:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3232:| ------ | --- | ---- | ------- | --- | ---- |
+  EFFECT_ON_CONDITION.md:3233:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3234:
+  EFFECT_ON_CONDITION.md:3235:##### Examples
+  EFFECT_ON_CONDITION.md:3236:
+  EFFECT_ON_CONDITION.md:3237:Adds deep_scratch to bodypart alpha talker picks 
+from
+> EFFECT_ON_CONDITION.md:3256:| "u_remove_wound","npc_remove_wound" | 
+**mandatory** | string or [variable object](#variable-object) | id of a 
+bodypart where the wound should be added |
+> EFFECT_ON_CONDITION.md:3257:| "wound_id" | optional | array of strings or 
+[variable objects](#variable-object) | id of a wounds that will be removed |
+  EFFECT_ON_CONDITION.md:3258:
+  EFFECT_ON_CONDITION.md:3259:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3260:
+  EFFECT_ON_CONDITION.md:3261:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3262:| ------ | --- | ---- | ------- | --- | ---- |
+  EFFECT_ON_CONDITION.md:3263:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3264:
+  EFFECT_ON_CONDITION.md:3265:##### Examples
+  EFFECT_ON_CONDITION.md:3266:
+  EFFECT_ON_CONDITION.md:3267:Removes all scratch and deep_scratch wounds from 
+bodypart alpha talker picks from
+> EFFECT_ON_CONDITION.md:3286:| "u_deal_damage" / "npc_deal_damage" | 
+**mandatory** | string or [variable object](#variable-object) | Damage type 
+that would be dealt |
+> EFFECT_ON_CONDITION.md:3287:| "amount" | optional | int or [variable 
+object](#variable-object) | Amount of damage that would be dealt; Default 0 |
+> EFFECT_ON_CONDITION.md:3288:| "bodypart" | optional | string or [variable 
+object](#variable-object) | Bodypart that take the damage. Reminder that only 
+characters can have limbs. Default is RANDOM |
+> EFFECT_ON_CONDITION.md:3289:| "arpen" | optional | int or [variable 
+object](#variable-object) | Armor penetration of attack; Default 0 |
+> EFFECT_ON_CONDITION.md:3290:| "arpen_mult" | optional | int or [variable 
+object](#variable-object) | Multiplier for armor penetration; Default 1 |
+> EFFECT_ON_CONDITION.md:3291:| "dmg_mult" | optional | int or [variable 
+object](#variable-object) | Multiplier for damage amount. Default 1 |
+> EFFECT_ON_CONDITION.md:3292:| "min_hit" | optional | int or [variable 
+object](#variable-object) | If bodypart is RANDOM, limit body part only to 
+bodyparts that has `hit_size` bigger than this; default -1 |
+> EFFECT_ON_CONDITION.md:3293:| "max_hit" | optional | int or [variable 
+object](#variable-object) | If bodypart is RANDOM, limit body part only to 
+bodyparts that has `hit_size` smaller than this; default the size of your 
+biggest body part |
+  EFFECT_ON_CONDITION.md:3294:| "can_attack_high" | optional | bool | If true, 
+can attack limbs with flag LIMB_UPPER, if false, such limbs are discarded; 
+Default true |
+> EFFECT_ON_CONDITION.md:3295:| "hit_roll" | optional | int or [variable 
+object](#variable-object) | hit_roll |
+  EFFECT_ON_CONDITION.md:3296:
+  EFFECT_ON_CONDITION.md:3297:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3298:
+  EFFECT_ON_CONDITION.md:3299:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3300:| ------ | --- | ---- | ------- | --- | ---- |
+  EFFECT_ON_CONDITION.md:3301:| ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3302:
+  EFFECT_ON_CONDITION.md:3303:##### Examples
+  EFFECT_ON_CONDITION.md:3304:
+  EFFECT_ON_CONDITION.md:3305:Deal 20 biological damage to your torso
+> EFFECT_ON_CONDITION.md:3320:| "u_mutate" / "npc_mutate" | **mandatory** | 
+int, float or [variable object](#variable-object) | one in `int` chance of 
+causing a random mutation, with 0 only using the highest category |
+  EFFECT_ON_CONDITION.md:3321:| "use_vitamins" | optional | boolean | default 
+true; if true, mutation require vitamins to work |
+  EFFECT_ON_CONDITION.md:3322:
+  EFFECT_ON_CONDITION.md:3323:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3324:
+  EFFECT_ON_CONDITION.md:3325:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3326:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3327:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3328:
+  EFFECT_ON_CONDITION.md:3329:##### Examples
+  EFFECT_ON_CONDITION.md:3330:```jsonc
+> EFFECT_ON_CONDITION.md:3345:| "u_mutate_category" / "npc_mutate_category" | 
+**mandatory** | string or [variable object](#variable-object) | mutation 
+category |
+  EFFECT_ON_CONDITION.md:3346:| "use_vitamins" | optional | boolean | same as 
+in `u_mutate` |
+  EFFECT_ON_CONDITION.md:3347:
+  EFFECT_ON_CONDITION.md:3348:##### Examples
+  EFFECT_ON_CONDITION.md:3349:
+  EFFECT_ON_CONDITION.md:3350:```jsonc
+  EFFECT_ON_CONDITION.md:3351:{ "u_mutate_category": "PLANT" }
+  EFFECT_ON_CONDITION.md:3352:```
+  EFFECT_ON_CONDITION.md:3353:
+  EFFECT_ON_CONDITION.md:3354:```
+  EFFECT_ON_CONDITION.md:3355:{ "u_mutate_category": { "global_val": 
+"next_mutation" }
+> EFFECT_ON_CONDITION.md:3364:| "u_mutate_towards" / "npc_mutate_towards" | 
+**mandatory** | string or [variable object](#variable-object) | Trait ID |
+> EFFECT_ON_CONDITION.md:3365:| "category"     | optional | string or 
+[variable object](#variable-object) | default ANY, defines which category to 
+use for the mutation steps - necessary for vitamin usage
+  EFFECT_ON_CONDITION.md:3366:| "use_vitamins" | optional | boolean | same as 
+in `u_mutate`, requires a defined `category` |
+  EFFECT_ON_CONDITION.md:3367:
+  EFFECT_ON_CONDITION.md:3368:##### Examples
+  EFFECT_ON_CONDITION.md:3369:Mutate towards Tail Stub (removing any 
+incompatibilities) using the category set in the variable, deprecating that 
+vitamin and using the category's base trait removal chance/multiplier.
+  EFFECT_ON_CONDITION.md:3370:```jsonc
+  EFFECT_ON_CONDITION.md:3371:      {
+  EFFECT_ON_CONDITION.md:3372:        "u_mutate_towards": "TAIL_STUB",
+  EFFECT_ON_CONDITION.md:3373:        "category": { "u_val": 
+"upcoming_mutation_category", },
+  EFFECT_ON_CONDITION.md:3374:        "use_vitamins": true
+  EFFECT_ON_CONDITION.md:3375:      },
+> EFFECT_ON_CONDITION.md:3384:| "u/npc_set_trait_purifiablility" | 
+**mandatory** | string or [variable object](#variable-object) | id of the 
+trait to change
+  EFFECT_ON_CONDITION.md:3385:| "purifiable" | **mandatory** | bool | `true` 
+adds the trait to the unpurifiable trait list, `false` removes it |
+  EFFECT_ON_CONDITION.md:3386:
+  EFFECT_ON_CONDITION.md:3387:```jsonc
+  EFFECT_ON_CONDITION.md:3388:{
+  EFFECT_ON_CONDITION.md:3389:  "u_set_trait_purifiability": "BEAK",   // 
+Trait ID to change
+  EFFECT_ON_CONDITION.md:3390:  "purifiable": false   // Turns the trait 
+unpurifiable for the talker
+  EFFECT_ON_CONDITION.md:3391:}
+  EFFECT_ON_CONDITION.md:3392:
+  EFFECT_ON_CONDITION.md:3393:```
+  EFFECT_ON_CONDITION.md:3394:
+> EFFECT_ON_CONDITION.md:3401:| "u_add_effect" / "npc_add_effect" | 
+**mandatory** | string or [variable object](#variable-object) | id of effect 
+to give |
+> EFFECT_ON_CONDITION.md:3402:| "duration" | **mandatory** | int, duration or 
+[variable object](#variable-object) | length of the effect; both int 
+(`"duration": 60`), and duration string (`"duration": "1 m"`) works; 
+`PERMANENT` can be used to give a permanent effect |
+> EFFECT_ON_CONDITION.md:3403:| "target_part" | optional | string or [variable 
+object](#variable-object) | default is "whole body"; if used, only specified 
+body part would be used. `RANDOM` can be used to pick a random body part |
+> EFFECT_ON_CONDITION.md:3404:| "intensity" | optional | int, float or 
+[variable object](#variable-object) | default 0; intensity of the effect |
+  EFFECT_ON_CONDITION.md:3405:| "force_bool" | optional | boolean | default 
+false; if true, all immunities would be ignored |
+  EFFECT_ON_CONDITION.md:3406:
+  EFFECT_ON_CONDITION.md:3407:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3408:
+  EFFECT_ON_CONDITION.md:3409:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3410:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3411:| ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3412:
+  EFFECT_ON_CONDITION.md:3413:##### Examples
+  EFFECT_ON_CONDITION.md:3414:Apply effect `drunk` for 4.5 hours:
+> EFFECT_ON_CONDITION.md:3441:| "u_add_bionic"/ "npc_add_bionic" | 
+**mandatory** | string or [variable object](#variable-object) | Your character 
+or the NPC will gain the bionic; Only one bionic per effect |
+  EFFECT_ON_CONDITION.md:3442:
+  EFFECT_ON_CONDITION.md:3443:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3444:
+  EFFECT_ON_CONDITION.md:3445:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3446:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3447:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3448:
+  EFFECT_ON_CONDITION.md:3449:##### Examples
+  EFFECT_ON_CONDITION.md:3450:Install 1 `bio_power_storage` onto your 
+character:
+  EFFECT_ON_CONDITION.md:3451:```jsonc
+> EFFECT_ON_CONDITION.md:3466:| "u_lose_bionic" / "npc_lose_bionic"  | 
+**mandatory** | string or [variable object](#variable-object) | Your character 
+or the NPC will lose the bionic |
+  EFFECT_ON_CONDITION.md:3467:
+  EFFECT_ON_CONDITION.md:3468:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3469:
+  EFFECT_ON_CONDITION.md:3470:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3471:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3472:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3473:
+  EFFECT_ON_CONDITION.md:3474:##### Examples
+  EFFECT_ON_CONDITION.md:3475:Uninstall 1 `bio_power_storage` from your 
+character:
+  EFFECT_ON_CONDITION.md:3476:```jsonc
+> EFFECT_ON_CONDITION.md:3491:| "u_add_trait" / "npc_add_trait" | 
+**mandatory** | string or [variable object](#variable-object) | id of trait 
+that should be given |
+> EFFECT_ON_CONDITION.md:3492:| "variant" | optional | string or [variable 
+object](#variable-object) | id of the trait's variant |
+  EFFECT_ON_CONDITION.md:3493:
+  EFFECT_ON_CONDITION.md:3494:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3495:
+  EFFECT_ON_CONDITION.md:3496:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3497:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3498:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3499:
+  EFFECT_ON_CONDITION.md:3500:##### Examples
+  EFFECT_ON_CONDITION.md:3501:Adds `TELEPATH` trait to the character:
+  EFFECT_ON_CONDITION.md:3502:```jsonc
+> EFFECT_ON_CONDITION.md:3522:| "u_lose_trait" / "npc_lose_trait" | 
+**mandatory** | string or [variable object](#variable-object) | id of mutation 
+to be removed; if character or NPC has no such mutation, nothing happens |
+  EFFECT_ON_CONDITION.md:3523:
+  EFFECT_ON_CONDITION.md:3524:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3525:
+  EFFECT_ON_CONDITION.md:3526:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3527:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3528:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3529:
+  EFFECT_ON_CONDITION.md:3530:##### Examples
+  EFFECT_ON_CONDITION.md:3531:
+  EFFECT_ON_CONDITION.md:3532:`CHITIN` mutation is removed from character:
+> EFFECT_ON_CONDITION.md:3548:| "u_lose_category" / "npc_lose_category" | 
+**mandatory** | string or [variable object](#variable-object) | id of mutation 
+category to be removed; if character or NPC has no such mutation, nothing 
+happens |
+  EFFECT_ON_CONDITION.md:3549:
+  EFFECT_ON_CONDITION.md:3550:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3551:
+  EFFECT_ON_CONDITION.md:3552:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3553:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3554:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3555:
+  EFFECT_ON_CONDITION.md:3556:##### Examples
+  EFFECT_ON_CONDITION.md:3557:
+  EFFECT_ON_CONDITION.md:3558:`URSINE` mutations are removed from character:
+> EFFECT_ON_CONDITION.md:3569:| "u_lose_effect" / "npc_lose_effect" | 
+**mandatory** | string, [variable object](#variable-object), or array of both 
+| id of effect or effects to be removed; if character or NPC has no such 
+effect, nothing happens |
+> EFFECT_ON_CONDITION.md:3570:| "target_part" | optional | string or [variable 
+object](#variable-object) | default is "whole body"; if used, only specified 
+body part would be used. `ALL` can be used to remove effect from all bodyparts 
+talker has |
+  EFFECT_ON_CONDITION.md:3571:
+  EFFECT_ON_CONDITION.md:3572:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3573:
+  EFFECT_ON_CONDITION.md:3574:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3575:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3576:| ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3577:
+  EFFECT_ON_CONDITION.md:3578:##### Examples
+  EFFECT_ON_CONDITION.md:3579:Removes `infection` effect from player:
+  EFFECT_ON_CONDITION.md:3580:```jsonc
+> EFFECT_ON_CONDITION.md:3609:| "u_activate_trait" / "npc_activate_trait" | 
+**mandatory** | string or [variable object](#variable-object) | id of 
+trait/mutation to be activated |
+  EFFECT_ON_CONDITION.md:3610:
+  EFFECT_ON_CONDITION.md:3611:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3612:
+  EFFECT_ON_CONDITION.md:3613:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3614:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3615:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3616:
+  EFFECT_ON_CONDITION.md:3617:##### Examples
+  EFFECT_ON_CONDITION.md:3618:`process_mutation` mutation would be activated, 
+which trigger all effect it can cause, including `activated_eocs` inside the 
+mutation
+  EFFECT_ON_CONDITION.md:3619:```jsonc
+> EFFECT_ON_CONDITION.md:3634:| "u_deactivate_trait" / "u_deactivate_trait" | 
+**mandatory** | string or [variable object](#variable-object) | id of 
+trait/mutation to be deactivated |
+  EFFECT_ON_CONDITION.md:3635:
+  EFFECT_ON_CONDITION.md:3636:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3637:
+  EFFECT_ON_CONDITION.md:3638:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3639:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3640:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3641:
+  EFFECT_ON_CONDITION.md:3642:##### Examples
+  EFFECT_ON_CONDITION.md:3643:Deactivate `BIOLUM1_active` trait:
+  EFFECT_ON_CONDITION.md:3644:```jsonc
+> EFFECT_ON_CONDITION.md:3659:| "u_learn_martial_art" / 
+"npc_learn_martial_art" | **mandatory** | string or [variable 
+object](#variable-object) | martial art, that would be learned |
+  EFFECT_ON_CONDITION.md:3660:
+  EFFECT_ON_CONDITION.md:3661:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3662:
+  EFFECT_ON_CONDITION.md:3663:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3664:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3665:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3666:
+  EFFECT_ON_CONDITION.md:3667:##### Examples
+  EFFECT_ON_CONDITION.md:3668:The character learn Eskrima
+  EFFECT_ON_CONDITION.md:3669:```jsonc
+> EFFECT_ON_CONDITION.md:3684:| "u_forget_martial_art" / 
+"npc_forget_martial_art" | **mandatory** | string or [variable 
+object](#variable-object) | id of martial art to forget |
+  EFFECT_ON_CONDITION.md:3685:
+  EFFECT_ON_CONDITION.md:3686:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3687:
+  EFFECT_ON_CONDITION.md:3688:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3689:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3690:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:3691:
+  EFFECT_ON_CONDITION.md:3692:##### Examples
+  EFFECT_ON_CONDITION.md:3693:Character forget Eskrima
+  EFFECT_ON_CONDITION.md:3694:```jsonc
+> EFFECT_ON_CONDITION.md:3823:| "copy_var" | **mandatory** | [variable 
+object](#variable-object) | source variable |
+> EFFECT_ON_CONDITION.md:3824:| "target_var" | **mandatory** | [variable 
+object](#variable-object) | target variable |
+  EFFECT_ON_CONDITION.md:3825:
+  EFFECT_ON_CONDITION.md:3826:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:3827:
+  EFFECT_ON_CONDITION.md:3828:No talker is needed.
+  EFFECT_ON_CONDITION.md:3829:
+  EFFECT_ON_CONDITION.md:3830:##### Examples
+  EFFECT_ON_CONDITION.md:3831:
+  EFFECT_ON_CONDITION.md:3832:```jsonc
+  EFFECT_ON_CONDITION.md:3833:{ "copy_var": { "context_val": "bodypart" }, 
+"target_var": { "global_val": "IMPREGNATED_BODYPART" } }
+  EFFECT_ON_CONDITION.md:3834:```
+> EFFECT_ON_CONDITION.md:3837:Store string from `set_string_var` in the 
+variable object `target_var`
+  EFFECT_ON_CONDITION.md:3838:
+  EFFECT_ON_CONDITION.md:3839:
+  EFFECT_ON_CONDITION.md:3840:| Syntax | Optionality | Value  | Info |
+  EFFECT_ON_CONDITION.md:3841:| --- | --- | --- | --- |
+  EFFECT_ON_CONDITION.md:3842:| "set_string_var" | **mandatory** | string, 
+[mutator](NPCs.md#mutators), or array of both | value, that would be put into 
+`target_var` |
+> EFFECT_ON_CONDITION.md:3843:| "target_var" | **mandatory** | [variable 
+object](#variable-object) | variable, that accept the value; usually 
+`context_val` |
+  EFFECT_ON_CONDITION.md:3844:| "parse_tags" | optional | boolean | Allo if 
+parse [custom entries](NPCs.md#customizing-npc-speech) in string before 
+storing |
+  EFFECT_ON_CONDITION.md:3845:| "i18n"       | optional | boolean | Whether 
+the string values should be localized |
+  EFFECT_ON_CONDITION.md:3846:| "string_input" | optional | object | Accepts 
+user input. When using `string_input`, the user will input a string and assign 
+it to `target_var`. If the input is canceled, the value in `set_string_var` 
+will be assigned as the default value. See details in the table below. |
+  EFFECT_ON_CONDITION.md:3847:
+  EFFECT_ON_CONDITION.md:3848:##### String Input Details
+  EFFECT_ON_CONDITION.md:3849:
+  EFFECT_ON_CONDITION.md:3850:| Property | Optionality | Type | Description |
+  EFFECT_ON_CONDITION.md:3851:| --- | --- | --- | --- |
+> EFFECT_ON_CONDITION.md:3852:| "title" | optional | string, [variable 
+object](#variable-object) | The title of the input popup window, can be 
+localized (e.g., `"title": { "i18n": true, "str": "Input a value:" }`). |
+> EFFECT_ON_CONDITION.md:3853:| "description" | optional | string, [variable 
+object](#variable-object) | The description of the input popup window, can be 
+localized. |
+> EFFECT_ON_CONDITION.md:3854:| "default_text" | optional | string, [variable 
+object](##variable-object) | The default text in the input popup window, can 
+be localized. |
+  EFFECT_ON_CONDITION.md:3855:| "width" | optional | integer | The character 
+length of the input box. Default is 20. |
+  EFFECT_ON_CONDITION.md:3856:| "identifier" | optional | string | Input boxes 
+with the same identifier share input history. Default is `""`. |
+  EFFECT_ON_CONDITION.md:3857:| "only_digits" | optional | boolean | Whether 
+the input is purely numeric. Default is false. |
+  EFFECT_ON_CONDITION.md:3858:
+  EFFECT_ON_CONDITION.md:3859:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3860:
+  EFFECT_ON_CONDITION.md:3861:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3862:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3863:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:3864:
+> EFFECT_ON_CONDITION.md:3915:| "set_condition" | **mandatory** | string or 
+[variable object](#variable-object) | id of condition |
+  EFFECT_ON_CONDITION.md:3916:| "condition" | **mandatory** | [dialogue 
+condition](#dialogue-conditions) | condition itself |
+  EFFECT_ON_CONDITION.md:3917:
+  EFFECT_ON_CONDITION.md:3918:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3919:
+  EFFECT_ON_CONDITION.md:3920:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3921:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3922:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:3923:
+  EFFECT_ON_CONDITION.md:3924:##### Examples
+  EFFECT_ON_CONDITION.md:3925:Save the condition  `season is not winter, and 
+it is a daytime` into `random_enc_condition` variable, then call the EoC 
+`second_test`. Second EoC uses `random_enc_condition` to check and print 
+message
+> EFFECT_ON_CONDITION.md:3949:| "dimension_name" | **mandatory** | [variable 
+object](#variable-object) | variable, that accept the value; usually 
+`context_val` |
+  EFFECT_ON_CONDITION.md:3950:
+  EFFECT_ON_CONDITION.md:3951:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3952:
+  EFFECT_ON_CONDITION.md:3953:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3954:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3955:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:3956:
+  EFFECT_ON_CONDITION.md:3957:##### Examples
+  EFFECT_ON_CONDITION.md:3958:Saves the current dimension into 
+`dimension_name` variable and display it in a message:
+  EFFECT_ON_CONDITION.md:3959:```jsonc
+> EFFECT_ON_CONDITION.md:3969:| "u_location_variable" / 
+"npc_location_variable" | **mandatory** | [variable object](#variable-object) 
+| variable, where the location would be saved |
+> EFFECT_ON_CONDITION.md:3970:| "min_radius", "max_radius" | optional | int, 
+float or [variable object](#variable-object) | default 0; radius around the 
+player or NPC, where the location would be searched |
+  EFFECT_ON_CONDITION.md:3971:| "outdoor_only" | optional | boolean | default 
+false; if true, only outdoor values would be picked |
+  EFFECT_ON_CONDITION.md:3972:| "passable_only" | optional | boolean | default 
+false; if true, only passable values would be picked |
+  EFFECT_ON_CONDITION.md:3973:| "target_params" | optional | 
+assign_mission_target | if used, the search would be performed not from `u_` 
+or `npc_` location, but from `mission_target`. it uses an 
+[assign_mission_target](MISSIONS_JSON.md) syntax |
+> EFFECT_ON_CONDITION.md:3974:| "x_adjust", "y_adjust", "z_adjust" | optional 
+| int, float or [variable object](#variable-object) | add this amount to `x`, 
+`y` or `z` coordinate in the end; `"x_adjust": 2` would save the coordinate 
+with 2 tile shift to the right from targeted |
+  EFFECT_ON_CONDITION.md:3975:| "z_override" | optional | boolean | default is 
+false; if true, instead of adding up to `z` level, override it with absolute 
+value; `"z_adjust": 3` with `"z_override": true` turn the value of `z` to `3` |
+> EFFECT_ON_CONDITION.md:3976:| "terrain" / "furniture" / "field" / "trap" / 
+"monster" / "zone" / "npc" | optional | string or [variable 
+object](#variable-object) | if used, search the entity with corresponding id 
+between `target_min_radius` and `target_max_radius`; if empty string is used 
+(e.g. `"monster": ""`), return any entity from the same radius  |
+> EFFECT_ON_CONDITION.md:3977:| "target_min_radius", "target_max_radius" | 
+optional | int, float or [variable object](#variable-object) | default 0, min 
+and max radius for search, if previous field was used |
+> EFFECT_ON_CONDITION.md:3978:| "true_eocs", "false_eocs" | optional | string, 
+[variable object](#variable-object), inline EoC, or range of all of them | if 
+the location was found, all EoCs from `true_eocs` are run, otherwise all EoCs 
+from `false_eocs` are run |
+  EFFECT_ON_CONDITION.md:3979:
+  EFFECT_ON_CONDITION.md:3980:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:3981:
+  EFFECT_ON_CONDITION.md:3982:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:3983:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:3984:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:3985:
+  EFFECT_ON_CONDITION.md:3986:##### Examples
+  EFFECT_ON_CONDITION.md:3987:Saves the current location into `i_am_here` 
+variable:
+  EFFECT_ON_CONDITION.md:3988:```jsonc
+> EFFECT_ON_CONDITION.md:4044:| "location_variable_adjust" | **mandatory** | 
+[variable object](#variable-object) | variable, where the location would be 
+saved |
+> EFFECT_ON_CONDITION.md:4045:| "x_adjust", "y_adjust", "z_adjust" | optional 
+| int, float or [variable object](#variable-object) | add this amount to `x`, 
+`y` or `z` coordinate in the end; `"x_adjust": 2` would save the coordinate 
+with 2 tile shift to the right from targeted |
+  EFFECT_ON_CONDITION.md:4046:| "z_override" | optional | boolean | default is 
+false; if true, instead of adding up to `z` level, override it with absolute 
+value; `"z_adjust": 3` with `"z_override": true` turn the value of `z` to `3` |
+  EFFECT_ON_CONDITION.md:4047:| "overmap_tile" | optional | boolean | default 
+is false; if true, the adjustments will be made in overmap tiles rather than 
+map tiles |
+  EFFECT_ON_CONDITION.md:4048:
+  EFFECT_ON_CONDITION.md:4049:
+  EFFECT_ON_CONDITION.md:4050:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4051:
+  EFFECT_ON_CONDITION.md:4052:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4053:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4054:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:4055:
+> EFFECT_ON_CONDITION.md:4133:| "u_learn_recipe" / "npc_learn_recipe" | 
+**mandatory** | string or [variable object](#variable-object) | Recipe, that 
+would be learned |
+  EFFECT_ON_CONDITION.md:4134:
+  EFFECT_ON_CONDITION.md:4135:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4136:
+  EFFECT_ON_CONDITION.md:4137:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4138:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4139:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4140:
+  EFFECT_ON_CONDITION.md:4141:##### Examples
+  EFFECT_ON_CONDITION.md:4142:You learn a recipe of cattail_jelly
+  EFFECT_ON_CONDITION.md:4143:```jsonc
+> EFFECT_ON_CONDITION.md:4158:| "u_forget_recipe" / "npc_forget_recipe" | 
+**mandatory** | string or [variable object](#variable-object) | recipe/recipe 
+category to be forgotten |
+  EFFECT_ON_CONDITION.md:4159:| "category" | optional, defaults to false 
+unless subcategory is specified | bool | whether the above field should be 
+interpreted as a category instead of a singular recipe |
+> EFFECT_ON_CONDITION.md:4160:| "subcategory" | optional | string or [variable 
+object](#variable-object) | recipe subcategory of the specified category to be 
+forgotten |
+  EFFECT_ON_CONDITION.md:4161:
+  EFFECT_ON_CONDITION.md:4162:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4163:
+  EFFECT_ON_CONDITION.md:4164:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4165:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4166:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4167:
+  EFFECT_ON_CONDITION.md:4168:##### Examples
+  EFFECT_ON_CONDITION.md:4169:You forget the recipe `inventor_research_base_1`
+  EFFECT_ON_CONDITION.md:4170:```jsonc
+> EFFECT_ON_CONDITION.md:4195:| "npc_first_topic" | **mandatory** | string or 
+[variable object](#variable-object)  | topic, that would be used |
+  EFFECT_ON_CONDITION.md:4196:
+  EFFECT_ON_CONDITION.md:4197:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4198:
+  EFFECT_ON_CONDITION.md:4199:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4200:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4201:| ❌ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4202:
+  EFFECT_ON_CONDITION.md:4203:##### Examples
+  EFFECT_ON_CONDITION.md:4204:Override the initial lighthouse girl topic 
+`TALK_lighthouse_girl_start` with `TALK_lighthouse_girl_safe`
+  EFFECT_ON_CONDITION.md:4205:```jsonc
+> EFFECT_ON_CONDITION.md:4216:| "u_add_wet" /"npc_add_wet" | **mandatory** | 
+int, float or [variable object](#variable-object) | How much wetness would be 
+added (in percent) |
+  EFFECT_ON_CONDITION.md:4217:
+  EFFECT_ON_CONDITION.md:4218:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4219:
+  EFFECT_ON_CONDITION.md:4220:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4221:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4222:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4223:
+  EFFECT_ON_CONDITION.md:4224:##### Examples
+  EFFECT_ON_CONDITION.md:4225:Makes you 10% wet (whatever that means)
+  EFFECT_ON_CONDITION.md:4226:```jsonc
+> EFFECT_ON_CONDITION.md:4236:| "u_make_sound" /"npc_make_sound" | 
+**mandatory** | string or [variable object](#variable-object) | description of 
+the sound |
+> EFFECT_ON_CONDITION.md:4237:| "volume" | **mandatory** | int, float or 
+[variable object](#variable-object) | how loud the sound is (1 unit = 1 tile 
+around the character) |
+> EFFECT_ON_CONDITION.md:4238:| "type" | **mandatory** | string or [variable 
+object](#variable-object) | Type of the sound; Could be one of `background`, 
+`weather`, `music`, `movement`, `speech`, `electronic_speech`, `activity`, 
+`destructive_activity`, `alarm`, `combat`, `alert`, or `order` |
+> EFFECT_ON_CONDITION.md:4239:| "target_var" | optional | [variable 
+object](#variable-object) | if set, the center of the sound would be centered 
+in this variable's coordinates instead of you or NPC |
+  EFFECT_ON_CONDITION.md:4240:| "snippet" | optional | boolean | default 
+false; if true, `_make_sound` would use a snippet of provided id instead of a 
+message |
+  EFFECT_ON_CONDITION.md:4241:| "same_snippet" | optional | boolean | default 
+false; if true, it will connect the talker and snippet, and will always 
+provide the same snippet, if used by this talker; require snippets to have 
+id's set |
+  EFFECT_ON_CONDITION.md:4242:
+  EFFECT_ON_CONDITION.md:4243:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4244:
+  EFFECT_ON_CONDITION.md:4245:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4246:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4247:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:4248:
+  EFFECT_ON_CONDITION.md:4249:##### Examples
+> EFFECT_ON_CONDITION.md:4276:| "u_mod_healthy" / "npc_mod_healthy" | 
+**mandatory** | int, float or [variable object](#variable-object) | Amount of 
+health to be added |
+> EFFECT_ON_CONDITION.md:4277:| "cap" | optional | int, float or [variable 
+object](#variable-object) | cap for healthiness, beyond which it can't go 
+further |
+  EFFECT_ON_CONDITION.md:4278:
+  EFFECT_ON_CONDITION.md:4279:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4280:
+  EFFECT_ON_CONDITION.md:4281:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4282:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4283:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4284:
+  EFFECT_ON_CONDITION.md:4285:##### Examples
+  EFFECT_ON_CONDITION.md:4286:Your health is decreased by 1, but not smaller 
+than -200
+  EFFECT_ON_CONDITION.md:4287:```jsonc
+> EFFECT_ON_CONDITION.md:4298:| "u_add_morale" / "npc_add_morale" | 
+**mandatory** | string or [variable object](#variable-object) | `morale_type`, 
+that would be given by effect |
+> EFFECT_ON_CONDITION.md:4299:| "bonus" | **mandatory** | int, [variable 
+object](#variable-object) or array of both | default 1; mood bonus or penalty, 
+that would be given by effect; can be stacked up to `max_bonus` cap, but each 
+bonus is lower than previous (e.g. `bonus` of 100 gives mood bonus as 100, 
+141, 172, 198, 221 and so on) |
+> EFFECT_ON_CONDITION.md:4300:| "max_bonus" | **mandatory** | int, [variable 
+object](#variable-object) or array of both | default false; cap, beyond which 
+mood won't increase or decrease |
+> EFFECT_ON_CONDITION.md:4301:| "duration" | optional | int, duration or 
+[variable object](#variable-object) | default 1 hour; how long the morale 
+effect would last |
+> EFFECT_ON_CONDITION.md:4302:| "decay_start" | optional | int, duration or 
+[variable object](#variable-object) | default 30 min; when the morale effect 
+would start to decay |
+  EFFECT_ON_CONDITION.md:4303:| "capped" | optional | boolean | default false; 
+if true, `bonus` is not decreased when stacked (e.g. `bonus` of 100 gives mood 
+bonus as 100, 200, 300 and so on) |
+  EFFECT_ON_CONDITION.md:4304:
+  EFFECT_ON_CONDITION.md:4305:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4306:
+  EFFECT_ON_CONDITION.md:4307:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4308:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4309:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4310:
+  EFFECT_ON_CONDITION.md:4311:##### Examples
+  EFFECT_ON_CONDITION.md:4312:Gives `morale_afs_drugs` thought with +1 mood 
+bonus
+> EFFECT_ON_CONDITION.md:4336:| "u_lose_morale" / "npc_lose_morale" | 
+**mandatory** | string or [variable object](#variable-object) | thought to 
+remove |
+  EFFECT_ON_CONDITION.md:4337:
+  EFFECT_ON_CONDITION.md:4338:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4339:
+  EFFECT_ON_CONDITION.md:4340:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4341:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4342:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4343:
+  EFFECT_ON_CONDITION.md:4344:##### Examples
+  EFFECT_ON_CONDITION.md:4345:removes `bad_mood` morale from you
+  EFFECT_ON_CONDITION.md:4346:```jsonc
+> EFFECT_ON_CONDITION.md:4364:| "u_unset_flag" / "npc_unset_flag" | 
+**mandatory** | array of pairs, in pair is string or [variable 
+object](#variable-object) | runs the effect |
+> EFFECT_ON_CONDITION.md:4365:| "item"  | **mandatory** | string or [variable 
+object](#variable-object) | id of item that should be removed |
+> EFFECT_ON_CONDITION.md:4366:| "amount"  | **mandatory** | int or [variable 
+object](#variable-object) | amount of items or charges that should be removed |
+  EFFECT_ON_CONDITION.md:4367:
+  EFFECT_ON_CONDITION.md:4368:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4369:
+  EFFECT_ON_CONDITION.md:4370:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4371:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4372:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4373:
+  EFFECT_ON_CONDITION.md:4374:##### Examples
+  EFFECT_ON_CONDITION.md:4375:Consume 10 blankets. Effect allows to be 
+consumed any item, so in this case player may have 3 `blanket`, 2 
+`blanket_fur`, and 5 `electric_blanket`, and effect would consume all of it
+  EFFECT_ON_CONDITION.md:4376:```jsonc
+> EFFECT_ON_CONDITION.md:4440:| "u_set_fac_relation" /"npc_set_fac_relation" | 
+**mandatory** | string or [variable object](#variable-object) | Rule to set. 
+See [the factions doc](FACTIONS.md#faction-relations) for a list of rules and 
+what they cover.  |
+  EFFECT_ON_CONDITION.md:4441:| "set_value_to" | optional | boolean | default 
+true; Whether to set, or unset, this rule. |
+  EFFECT_ON_CONDITION.md:4442:
+  EFFECT_ON_CONDITION.md:4443:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4444:
+  EFFECT_ON_CONDITION.md:4445:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4446:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4447:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4448:
+  EFFECT_ON_CONDITION.md:4449:##### Examples
+  EFFECT_ON_CONDITION.md:4450:Adds the "share public goods" rule
+> EFFECT_ON_CONDITION.md:4465:| "u_add_faction_trust" | **mandatory** | int, 
+float or [variable object](#variable-object) | amount of trust to give or 
+remove |
+  EFFECT_ON_CONDITION.md:4466:
+  EFFECT_ON_CONDITION.md:4467:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4468:
+  EFFECT_ON_CONDITION.md:4469:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4470:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4471:| ❌ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4472:
+  EFFECT_ON_CONDITION.md:4473:##### Examples
+  EFFECT_ON_CONDITION.md:4474:adds 5 points to faction trust
+  EFFECT_ON_CONDITION.md:4475:```jsonc
+> EFFECT_ON_CONDITION.md:4489:| "u_message" /"npc_message" /"message" | 
+**mandatory** | string or [variable object](#variable-object) | message, that 
+would be printed; If `snippet` is true, id of a snippet that would be printed. 
+ Custom [tags](./NPCs.md#special-custom-entries) can be added to the message. |
+> EFFECT_ON_CONDITION.md:4490:| "type" | optional | string or [variable 
+object](#variable-object) | default neutral; how the message would be 
+displayed in log (usually means the color); could be any of good (green), 
+neutral (white), bad (red), mixed (purple), warning (yellow), info (blue), 
+debug (appear only if debug mode is on), headshot (purple), critical (yellow), 
+grazing (blue) |
+  EFFECT_ON_CONDITION.md:4491:| "sound" | optional | boolean | default false; 
+if true, shows message only if player is not deaf |
+  EFFECT_ON_CONDITION.md:4492:| "outdoor_only" | optional | boolean | default 
+false; if true, and `sound` is true, the message is harder to hear if you are 
+underground |
+  EFFECT_ON_CONDITION.md:4493:| "snippet" | optional | boolean | default 
+false; if true, the effect instead display a random snippet from `u_message` |
+  EFFECT_ON_CONDITION.md:4494:| "store_in_lore" | optional | boolean | default 
+false; if true, and message is snippet, the snippet would be stored in lore 
+tab |
+  EFFECT_ON_CONDITION.md:4495:| "same_snippet" | optional | boolean | default 
+false; if true, and `snippet` is true, it will connect the talker and snippet, 
+and will always provide the same snippet, if used by this talker; require 
+snippets to have id's set |
+  EFFECT_ON_CONDITION.md:4496:| "popup" | optional | boolean | default false; 
+if true, the message would generate a popup with `u_message` |
+  EFFECT_ON_CONDITION.md:4497:| "popup_flag" | optional | string | default 
+PF_NONE; if specified, the popup is modified by the specified flag, for 
+allowed values see below |
+  EFFECT_ON_CONDITION.md:4498:| "popup_w_interrupt_query" | optional | boolean 
+| default false; if true, and `popup` is true, the popup will interrupt any 
+activity to send a message |
+  EFFECT_ON_CONDITION.md:4499:| "interrupt_type" | optional | boolean | 
+default is "neutral"; `distraction_type`, that would be used to interrupt, one 
+that used in distraction manager; full list exist inactivity_type.cpp |
+  EFFECT_ON_CONDITION.md:4500:
+> EFFECT_ON_CONDITION.md:4539:| "id" | **mandatory** | string or [variable 
+object](#variable-object) | part of `_cast_spell`; define the id of spell to 
+cast |
+  EFFECT_ON_CONDITION.md:4540:| "hit_self" | optional | boolean | part of 
+`_cast_spell`; default false; if true, the spell could affect the caster 
+(either as self damage from AoE spell, or as applying effect for buff spell) |
+> EFFECT_ON_CONDITION.md:4541:| "message" | optional | string or [variable 
+object](#variable-object) | part of `_cast_spell`; message to send when spell 
+is casted |
+> EFFECT_ON_CONDITION.md:4542:| "npc_message" | optional | string or [variable 
+object](#variable-object) | part of `_cast_spell`; message if npc uses |
+> EFFECT_ON_CONDITION.md:4543:| "min_level", "max_level" | optional | int, 
+float or [variable object](#variable-object) | part of `_cast_spell`; level of 
+the spell that would be casted (min level define what the actual spell level 
+would be casted, adding max_level make EoC pick a random level between min and 
+max) |
+  EFFECT_ON_CONDITION.md:4544:| "targeted" | optional | boolean | default 
+false; if true, allow you to aim casted spell, otherwise cast it in the 
+location set by "loc" |
+> EFFECT_ON_CONDITION.md:4545:| "loc" | optional | [variable 
+object](#variable-object) | Set target location of the spell. If not used, 
+target to caster's location |
+> EFFECT_ON_CONDITION.md:4546:| "true_eocs", "false_eocs" | optional | string, 
+[variable object](#variable-object), inline EoC, or range of all of them | if 
+spell was casted successfully, all EoCs from `true_eocs` are run, otherwise 
+all EoCs from `false_eocs` are run |
+  EFFECT_ON_CONDITION.md:4547:
+  EFFECT_ON_CONDITION.md:4548:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4549:
+  EFFECT_ON_CONDITION.md:4550:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4551:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4552:| ✔️ | ✔️ | ✔️ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4553:
+  EFFECT_ON_CONDITION.md:4554:##### Examples
+  EFFECT_ON_CONDITION.md:4555:You cast `spell_1` spell
+  EFFECT_ON_CONDITION.md:4556:```jsonc
+> EFFECT_ON_CONDITION.md:4625:| "u_assign_activity" / "npc_assign_activity" | 
+**mandatory** | string or [variable object](#variable-object), | id of 
+activity to start |
+> EFFECT_ON_CONDITION.md:4626:| "duration" | **mandatory** | int, duration or 
+[variable object](#variable-object) | how long the activity would last |
+  EFFECT_ON_CONDITION.md:4627:
+  EFFECT_ON_CONDITION.md:4628:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4629:
+  EFFECT_ON_CONDITION.md:4630:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4631:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4632:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4633:
+  EFFECT_ON_CONDITION.md:4634:##### Examples
+  EFFECT_ON_CONDITION.md:4635:
+  EFFECT_ON_CONDITION.md:4636:You assign activity `ACT_GAME` for 45 minutes
+> EFFECT_ON_CONDITION.md:4664:| "u_teleport", / "npc_teleport" | **mandatory** 
+| [variable object](#variable-object) | location to teleport; should use 
+`target_var`, created previously |
+> EFFECT_ON_CONDITION.md:4665:| "success_message" | optional | string or 
+[variable object](#variable-object) | message, that would be printed, if 
+teleportation was successful |
+> EFFECT_ON_CONDITION.md:4666:| "fail_message" | optional | string or 
+[variable object](#variable-object) | message, that would be printed, if 
+teleportation was failed, like if coordinates contained creature or impassable 
+obstacle (like wall) |
+  EFFECT_ON_CONDITION.md:4667:| "force" | optional | boolean | default false; 
+if true, teleportation can't fail - any creature, that stand on target 
+coordinates, would be brutally telefragged, and if impassable obstacle occur, 
+the closest point would be picked instead. For the vehicle, collision test 
+will be skipped. |
+  EFFECT_ON_CONDITION.md:4668:| "force_safe" | optional | boolean | default 
+false; if true, teleportation cannot^(tm) fail.  If there is a creature or 
+obstacle at the target coordinate, the closest passable point within 5 
+horizontal tiles is picked instead.  If there is no point, the creature 
+remains where they are. |
+  EFFECT_ON_CONDITION.md:4669:
+  EFFECT_ON_CONDITION.md:4670:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4671:
+  EFFECT_ON_CONDITION.md:4672:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4673:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4674:| ✔️ | ✔️ | ❌ | ❌ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:4675:
+  EFFECT_ON_CONDITION.md:4676:##### Examples
+> EFFECT_ON_CONDITION.md:4699:| "npc_travel_radius" | optional | int or 
+[variable object](#variable-object) | default 0; if a value above 0 is 
+specified, the NPCs within that radius around the player will be transported 
+with them when dimension hopping. |
+> EFFECT_ON_CONDITION.md:4700:| "npc_travel_filter" | optional | string or 
+[variable object](#variable-object) | default `all`; Acceps the following 
+values: `all`, `follower`, `enemy`. Does nothing if `npc_travel_radius` is 0. |
+> EFFECT_ON_CONDITION.md:4701:| "item_travel_radius" | optional | int or 
+[variable object](#variable-object) | default -1; if a value 0 or above is 
+specified, the items within that radius around the player will be transported 
+with them when dimension hopping. |
+> EFFECT_ON_CONDITION.md:4702:| "target_location" | optional | [variable 
+object](#variable-object) | default is the player's location; if present this 
+variable will be used as the center point for items in conjunction with 
+`item_travel_radius` |
+> EFFECT_ON_CONDITION.md:4703:| "region_type" | optional | string or [variable 
+object](#variable-object) | default `default`; The dimension is generated with 
+the region settings of a `region_settings_new` object. |
+  EFFECT_ON_CONDITION.md:4704:
+  EFFECT_ON_CONDITION.md:4705:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4706:
+  EFFECT_ON_CONDITION.md:4707:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4708:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4709:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4710:
+  EFFECT_ON_CONDITION.md:4711:
+  EFFECT_ON_CONDITION.md:4712:##### Examples
+  EFFECT_ON_CONDITION.md:4713:
+> EFFECT_ON_CONDITION.md:4731:| "target_var" | optional | [variable 
+object](#variable-object) | if used, explosion will occur where the variable 
+point to |
+  EFFECT_ON_CONDITION.md:4732:| "emp_blast" | optional | bool | if used, the 
+emp blast would appear at the center of the explosion (only at the center, no 
+matter the size of explosion.  If you want the explosion to have an area, see 
+examples below). Default false |
+  EFFECT_ON_CONDITION.md:4733:| "scrambler_blast" | optional | bool | if used, 
+the scrambler blast would appear at the center of the explosion (only at the 
+center, no matter the size of explosion). Default false |
+  EFFECT_ON_CONDITION.md:4734:| "flashbang" | optional | bool | if used, the 
+flashbang explosion happens. Default false |
+  EFFECT_ON_CONDITION.md:4735:| "flashbang_avatar_is_immune" | optional | bool 
+| if used with `flashbang`, the flashbang explosion won't affect the avatar 
+(to protect alpha/beta talker, if they are not an avatar, other means need to 
+be used, like FLASH_PROTECTION flag for character and FLASHBANGPROOF flag for 
+monster ) |
+> EFFECT_ON_CONDITION.md:4736:| "flashbang_radius" | optional | int, duration 
+or [variable object](#variable-object) | if used with `flashbang`, the 
+flashbang explosion would be this big. Doesn't affect flashbang loudness. 
+Default is 8 |
+  EFFECT_ON_CONDITION.md:4737:
+  EFFECT_ON_CONDITION.md:4738:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4739:
+  EFFECT_ON_CONDITION.md:4740:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4741:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4742:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:4743:
+  EFFECT_ON_CONDITION.md:4744:##### Examples
+  EFFECT_ON_CONDITION.md:4745:
+  EFFECT_ON_CONDITION.md:4746:You pick a tile using u_query_omt, then the 
+explosion is caused at this position
+> EFFECT_ON_CONDITION.md:4810:| "u_knockback", / "npc_knockback" | 
+**mandatory** | int or [variable object](#variable-object) | how strong the 
+push will be, in tiles |
+> EFFECT_ON_CONDITION.md:4811:| "stun" | optional | int or [variable 
+object](#variable-object) | how long `stunned` effect be applied on the talker 
+|
+> EFFECT_ON_CONDITION.md:4812:| "dam_mult" | optional | int or [variable 
+object](#variable-object) | if target hit an obstacle in the middle of the 
+knockback, it takes a damage and additional stun duraction equal to the 
+knockback left multiplied by this dam_mult; if knockback is 10 (10 tiles), and 
+creature hit an obstacle in 4 tiles, the rest 6 tiles would convert in 6 
+damage, multiplied by dam_mult (and adds 6 second of stun) |
+> EFFECT_ON_CONDITION.md:4813:| "target_var" | optional | [variable 
+object](#variable-object) | if used, instead of alpha or beta talker position, 
+creature at this position will be sent flying |
+> EFFECT_ON_CONDITION.md:4814:| "direction_var" | optional | [variable 
+object](#variable-object) | if used, the push would be calculated as coming 
+from this direction (if creature is in the center, and direction_var is from 
+west, the creature will be knockbacked to east ). If not used, the game would 
+roll a random direction |
+  EFFECT_ON_CONDITION.md:4815:
+  EFFECT_ON_CONDITION.md:4816:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4817:
+  EFFECT_ON_CONDITION.md:4818:| Avatar | Character | NPC | Monster |  
+Furniture | Item |
+  EFFECT_ON_CONDITION.md:4819:| ------ | --------- | ---- | ------- | --- |
+  EFFECT_ON_CONDITION.md:4820:| ✔️ | ✔️ | ✔️ | ✔️ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4821:
+  EFFECT_ON_CONDITION.md:4822:##### Examples
+  EFFECT_ON_CONDITION.md:4823:
+  EFFECT_ON_CONDITION.md:4824:Beta talker is knocked back for 7 tiles and for 
+20 seconds
+> EFFECT_ON_CONDITION.md:4862:| "u_query_omt", / "npc_query_omt" | 
+**mandatory** | [variable object](#variable-object) | variable, where 
+coordinate be stored; if query is cancelled or player picks the tile farther 
+than `distance_limit`, the variable is not stored, so conditoon like `{ 
+"math": [ "has_var(_pos)" ] }` should be used to ensure variable was picked 
+correctly |
+> EFFECT_ON_CONDITION.md:4863:| "message" | **mandatory** | string or 
+[variable object](#variable-object) | message, that is printed on upper left 
+corner of overmap UI |
+> EFFECT_ON_CONDITION.md:4864:| "target_var" | optional | [variable 
+object](#variable-object) | if set, the center is not where the avatar is, but 
+this coordinate |
+> EFFECT_ON_CONDITION.md:4865:| "distance_limit" | optional | int or [variable 
+object](#variable-object) | default infinite; radius, which player is able to 
+pick, otherwise no variable is stored. The border is highlighted for user |
+> EFFECT_ON_CONDITION.md:4866:| "spread" | optional | int or [variable 
+object](#variable-object) | default 1; since map allows only precision of OMT 
+level, the player choice is then converted to absolute coordinates, and 
+adjusted to point to the center of overmap; spread respond for additional 
+precision loss, "how far the tile gonna be picked from the center of OMT"; 
+default value would result in you picking roughly the center of the OM |
+  EFFECT_ON_CONDITION.md:4867:
+  EFFECT_ON_CONDITION.md:4868:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:4869:
+  EFFECT_ON_CONDITION.md:4870:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:4871:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4872:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4873:
+  EFFECT_ON_CONDITION.md:4874:##### Examples
+  EFFECT_ON_CONDITION.md:4875:
+  EFFECT_ON_CONDITION.md:4876:You pick a `distance_limit` using `num_input`, 
+then open map, and if allowed OM is picked, print a message with `pos`
+> EFFECT_ON_CONDITION.md:4932:| "target_var" | optional | [variable 
+object](#variable-object) | variable, where coordinate be stored; if query is 
+cancelled, the variable is not stored, so conditoon like `{ "math": [ 
+"has_var(_pos)" ] }` should be used to ensure variable was picked correctly |
+> EFFECT_ON_CONDITION.md:4933:| "range" | optional | int or [variable 
+object](#variable-object) | defines the selectable range for `line_of_sight` 
+(**mandatory** for `line_of_sight`, otherwise not required) |
+  EFFECT_ON_CONDITION.md:4934:| "z_level" | optional | bool | if `anywhere` is 
+picked, defines if you can pick tiles on another z-levels |
+> EFFECT_ON_CONDITION.md:4935:| "message" | optional | string or [variable 
+object](#variable-object) | text, that is displayed while selecting |
+> EFFECT_ON_CONDITION.md:4936:| "center_var" | optional | [variable 
+object](#variable-object) | if used, query would be centered around this 
+coordinates, and not from talker current position. Works only for `anywhere` 
+type |
+  EFFECT_ON_CONDITION.md:4937:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:4938:
+  EFFECT_ON_CONDITION.md:4939:| Avatar | Character | NPC | Monster |  
+Furniture | Item | Vehicle |
+  EFFECT_ON_CONDITION.md:4940:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:4941:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4942:
+  EFFECT_ON_CONDITION.md:4943:#### Examples
+  EFFECT_ON_CONDITION.md:4944:Display coordinates of selected tile.
+  EFFECT_ON_CONDITION.md:4945:```jsonc
+  EFFECT_ON_CONDITION.md:4946:{ "u_query_tile": "line_of_sight", "target_var": 
+{ "context_val": "pos" }, "message": "Select point", "range": 10 },
+> EFFECT_ON_CONDITION.md:4959:| "u_choose_adjacent_highlight", / 
+"npc_choose_adjacent_highlight" | **mandatory** | [variable 
+object](#variable-object) | variable, where coordinate be stored; if query is 
+cancelled, player picks tile that is not allowed or cancels the input, the 
+variable is not stored, so conditoon like `{ "math": [ "has_var(_pos)" ] }` 
+should be used to ensure variable was picked correctly |
+> EFFECT_ON_CONDITION.md:4960:| "target_var" | optional | [variable 
+object](#variable-object) | if used, the 3x3 area would be centered not around 
+talker, but around this point. Keybinds and picking would work as usually, you 
+could pick it using numpad |
+  EFFECT_ON_CONDITION.md:4961:| "condition" | optional | condition | can be 
+used to filter the specific tiles from the list. If not used, all tiles are 
+allowed. Coordinates for tiles are stored in `loc` context variable, and 
+checked one by one before showing to the player |
+  EFFECT_ON_CONDITION.md:4962:| "allow_vertical" | optional | bool | if true, 
+allows to pick tiles 1 z-level above or below. Default false |
+  EFFECT_ON_CONDITION.md:4963:| "allow_autoselect" | optional | bool | if 
+true, and there is only one matching result, and player has 
+`AUTOSELECT_SINGLE_VALID_TARGET` on, the game gonna pick valid object 
+automatically instead of asking player which one (literally) should be picked |
+> EFFECT_ON_CONDITION.md:4964:| "message" | optional | string or [variable 
+object](#variable-object) | text, that is displayed while selecting |
+> EFFECT_ON_CONDITION.md:4965:| "failure_message" | optional | string or 
+[variable object](#variable-object) | if `allow_autoselect` is true, and 
+condition returned no allowed tiles, this message is printed |
+> EFFECT_ON_CONDITION.md:4966:| "false_eocs" | optional | string, [variable 
+object](#variable-object), inline EoC, or range of all of them | if no tiles 
+can be picked, all EoCs in this field will be run, same with failure message |
+  EFFECT_ON_CONDITION.md:4967:
+  EFFECT_ON_CONDITION.md:4968:#### Valid talkers:
+  EFFECT_ON_CONDITION.md:4969:
+  EFFECT_ON_CONDITION.md:4970:| Avatar | Character | NPC | Monster |  
+Furniture | Item |
+  EFFECT_ON_CONDITION.md:4971:| ------ | --------- | ---- | ------- | --- |
+  EFFECT_ON_CONDITION.md:4972:| ✔️ | ❌ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:4973:
+  EFFECT_ON_CONDITION.md:4974:#### Examples
+  EFFECT_ON_CONDITION.md:4975:Allow to selects one tile around the u
+  EFFECT_ON_CONDITION.md:4976:```jsonc
+> EFFECT_ON_CONDITION.md:5019:| "mirror_coordinates" | **mandatory** | 
+[variable object](#variable-object) | variable, where the mirrored coordinate 
+be stored |
+> EFFECT_ON_CONDITION.md:5020:| "center_var" | **mandatory** | [variable 
+object](#variable-object) | variable with coordinates that would be the center 
+between `relative_var` and `mirror_coordinates` |
+> EFFECT_ON_CONDITION.md:5021:| "relative_var" | **mandatory** | [variable 
+object](#variable-object) | variable, that would be used to generate 
+`mirror_coordinates` |
+  EFFECT_ON_CONDITION.md:5022:
+  EFFECT_ON_CONDITION.md:5023:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:5024:
+  EFFECT_ON_CONDITION.md:5025:| Avatar | Character | NPC | Monster |  
+Furniture | Item |
+  EFFECT_ON_CONDITION.md:5026:| ------ | --------- | ---- | ------- | --- |
+  EFFECT_ON_CONDITION.md:5027:| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |
+  EFFECT_ON_CONDITION.md:5028:
+  EFFECT_ON_CONDITION.md:5029:##### Examples
+  EFFECT_ON_CONDITION.md:5030:
+  EFFECT_ON_CONDITION.md:5031:You pick `first` and `center` locations and 
+store it, then mirror them to create `second` coordinate
+> EFFECT_ON_CONDITION.md:5127:| "u_attack" / "npc_attack" | **mandatory** | 
+string, boolean or [variable object](#variable-object) | technique, that would 
+be used; `"tec_none"` can be used, in this case a default autoattack would be 
+used |
+  EFFECT_ON_CONDITION.md:5128:| "allow_special" | optional | boolean | default 
+true; if true, special attacks should be selected (`special_attack` that 
+monsters can use, like `monster_attack` or `spell`) |
+  EFFECT_ON_CONDITION.md:5129:| "allow_unarmed" | optional | boolean | default 
+true; if true, unarmed techniques can be considered |
+> EFFECT_ON_CONDITION.md:5130:| "forced_movecost" | optional | int or 
+[variable object](#variable-object) | default -1; If used, attack will consume 
+this amount of moves (100 moves = 1 second); negative value make it use the 
+default movecost of attack |
+  EFFECT_ON_CONDITION.md:5131:
+  EFFECT_ON_CONDITION.md:5132:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:5133:
+  EFFECT_ON_CONDITION.md:5134:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:5135:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:5136:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:5137:
+  EFFECT_ON_CONDITION.md:5138:##### Examples
+  EFFECT_ON_CONDITION.md:5139:you use autoattack
+  EFFECT_ON_CONDITION.md:5140:```jsonc
+> EFFECT_ON_CONDITION.md:5188:| "u_set_flag" / "npc_set_flag" | **mandatory** 
+| string or [variable object](#variable-object) | id of flag that should be 
+given |
+  EFFECT_ON_CONDITION.md:5189:
+  EFFECT_ON_CONDITION.md:5190:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:5191:
+  EFFECT_ON_CONDITION.md:5192:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:5193:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:5194:| ❌ | ❌ | ❌ | ❌ | ✔️ | ❌ |
+  EFFECT_ON_CONDITION.md:5195:
+  EFFECT_ON_CONDITION.md:5196:##### Examples
+  EFFECT_ON_CONDITION.md:5197:Make item filthy
+  EFFECT_ON_CONDITION.md:5198:```jsonc
+> EFFECT_ON_CONDITION.md:5207:| "u_unset_flag" / "npc_unset_flag" | 
+**mandatory** | string or [variable object](#variable-object) | id of flag 
+that should be remove |
+  EFFECT_ON_CONDITION.md:5208:
+  EFFECT_ON_CONDITION.md:5209:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:5210:
+  EFFECT_ON_CONDITION.md:5211:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:5212:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:5213:| ❌ | ❌ | ❌ | ❌ | ✔️ | ❌ |
+  EFFECT_ON_CONDITION.md:5214:
+  EFFECT_ON_CONDITION.md:5215:##### Examples
+  EFFECT_ON_CONDITION.md:5216:Make item clean
+  EFFECT_ON_CONDITION.md:5217:```jsonc
+> EFFECT_ON_CONDITION.md:5226:| "u_activate" / "npc_activate" | **mandatory** 
+| string or [variable object](#variable-object) |  use action id of item that 
+activate |
+> EFFECT_ON_CONDITION.md:5227:| "target_var" | optional | [variable 
+object](#variable-object) | if set, target location is forced this variable's 
+coordinates |
+  EFFECT_ON_CONDITION.md:5228:
+  EFFECT_ON_CONDITION.md:5229:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:5230:
+  EFFECT_ON_CONDITION.md:5231:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:5232:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:5233:| ✔️ | ✔️ | ❌ | ❌ | ❌ | ❌ |
+  EFFECT_ON_CONDITION.md:5234:
+  EFFECT_ON_CONDITION.md:5235:##### Examples
+  EFFECT_ON_CONDITION.md:5236:Force you consume drug item
+  EFFECT_ON_CONDITION.md:5237:```jsonc
+> EFFECT_ON_CONDITION.md:5246:| "u_set_fault" / "npc_set_fault" | 
+**mandatory** | string or [variable object](#variable-object) | id of a fault 
+applied |
+  EFFECT_ON_CONDITION.md:5247:| "force" | optional | bool | if true, the fault 
+is applied onto item even if item do not define it as possible fault. Default 
+false |
+  EFFECT_ON_CONDITION.md:5248:| "message" | optional | bool | if truem the 
+fault would print a message defined in fault `message` field. Default true |
+  EFFECT_ON_CONDITION.md:5249:
+  EFFECT_ON_CONDITION.md:5250:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:5251:
+  EFFECT_ON_CONDITION.md:5252:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:5253:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:5254:| ❌ | ❌ | ❌ | ❌ | ✔️ | ❌ |
+  EFFECT_ON_CONDITION.md:5255:
+  EFFECT_ON_CONDITION.md:5256:##### Examples
+> EFFECT_ON_CONDITION.md:5267:| "u_set_random_fault_of_type" / 
+"npc_set_random_fault_of_type" | **mandatory** | string or [variable 
+object](#variable-object) | type of a fault applied |
+  EFFECT_ON_CONDITION.md:5268:| "force" | optional | bool | if true, the fault 
+is applied onto item even if item do not define it as possible fault. Default 
+false |
+  EFFECT_ON_CONDITION.md:5269:| "message" | optional | bool | if truem the 
+fault would print a message defined in fault `message` field. Default true |
+  EFFECT_ON_CONDITION.md:5270:
+  EFFECT_ON_CONDITION.md:5271:##### Valid talkers:
+  EFFECT_ON_CONDITION.md:5272:
+  EFFECT_ON_CONDITION.md:5273:| Avatar | NPC | Monster | Furniture | Item | 
+Vehicle |
+  EFFECT_ON_CONDITION.md:5274:| ------ | --------- | ---- | ------- | --- | 
+---- |
+  EFFECT_ON_CONDITION.md:5275:| ❌ | ❌ | ❌ | ❌ | ✔️ | ❌ |
+  EFFECT_ON_CONDITION.md:5276:
+  EFFECT_ON_CONDITION.md:5277:##### Examples
+> EFFECT_ON_CONDITION.md:5309:| "map_spawn_item" | **mandatory** | string or 
+[variable object](#variable-object) | id of item or item group that should 
+spawn |
+> EFFECT_ON_CONDITION.md:5310:| "loc" | optional | [variable 
+object](#variable-object) | Location that the item spawns. If not used, spawns 
+from player's location |
+> EFFECT_ON_CONDITION.md:5311:| "count" | optional | int or [variable 
+object](#variable-object) | default 1; Number of item copies |
+> EFFECT_ON_CONDITION.md:5312:| "container" | optional | string or [variable 
+object](#variable-object) | id of container. Item is contained in container if 
+specified |
+  EFFECT_ON_CONDITION.md:5313:| "use_item_group" | optional | bool | default 
+false; If true, it will instead create items from the item group given. 
+("count" and "containter" will be ignored since they are defined in the item 
+group.) |
+> EFFECT_ON_CONDITION.md:5314:| "flags" | optional | array of string or 
+[variable object](#variable-object) | The item will have all the flags from 
+the array `flags` |
+  EFFECT_ON_CONDITION.md:5315:
+  EFFECT_ON_CONDITION.md:5316:##### Examples
+  EFFECT_ON_CONDITION.md:5317:Spawn a plastic bottle on ground
+  EFFECT_ON_CONDITION.md:5318:```jsonc
+  EFFECT_ON_CONDITION.md:5319:{
+  EFFECT_ON_CONDITION.md:5320:  "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:5321:  "id": "EOC_map_spawn_item",
+  EFFECT_ON_CONDITION.md:5322:  "effect": [
+  EFFECT_ON_CONDITION.md:5323:    { "set_string_var": { "mutator": 
+"u_loc_relative", "target": "(0,1,0)" }, "target_var": { "context_val": "loc" 
+} },
+  EFFECT_ON_CONDITION.md:5324:    { "map_spawn_item": "bottle_plastic", "loc": 
+{ "mutator": "u_loc_relative", "target": "(0,1,0)" } }
+> EFFECT_ON_CONDITION.md:5338:| "mapgen_update" | **mandatory** | string, 
+[variable objects](#variable-object) or array | With no other parameters, 
+update the overmap tile at player's current location with changes in 
+`update_mapgen_id` id.  If array is used, the map would be updated for each id 
+|
+> EFFECT_ON_CONDITION.md:5339:| "time_in_future" | optional | int, duration, 
+[variable object](#variable-object)) or value between two  | If used, the map 
+change would be delayed for this amount of time.  "infinity" could be used, to 
+make location not update until `key` event happen |
+> EFFECT_ON_CONDITION.md:5340:| "key" | optional | string or [variable 
+object](#variable-object) | id of the event, that you can call outside of EoC 
+to trigger map update.  Key should be 
+[alter_timed_events](#alter_timed_events) |
+> EFFECT_ON_CONDITION.md:5341:| "target_var" | optional | [variable 
+objects](#variable-object) | if used, the target from variable would be used 
+instead of player's current location.  It uses 
+[assign_mission_target](MISSIONS_JSON.md) syntax |
+  EFFECT_ON_CONDITION.md:5342:
+  EFFECT_ON_CONDITION.md:5343:##### Examples
+  EFFECT_ON_CONDITION.md:5344:Update the map with `map_spawn_seller` map
+  EFFECT_ON_CONDITION.md:5345:
+  EFFECT_ON_CONDITION.md:5346:```jsonc
+  EFFECT_ON_CONDITION.md:5347:{ "mapgen_update": "map_spawn_seller" }
+  EFFECT_ON_CONDITION.md:5348:```
+  EFFECT_ON_CONDITION.md:5349:
+  EFFECT_ON_CONDITION.md:5350:Update the map with `map_spawn_terrain`, then 
+`map_spawn_furniture`, then `map_spawn_trap`, then `map_spawn_field`
+  EFFECT_ON_CONDITION.md:5351:```jsonc
+> EFFECT_ON_CONDITION.md:5375:| "revert_location" | **mandatory** | [variable 
+object](#variable-object) | id of variable, where the location would be stored 
+|
+> EFFECT_ON_CONDITION.md:5376:| "time_in_future" | **mandatory** | int, 
+duration, [variable object](#variable-object)) or value between two  | when 
+the location should be reverted; "infinity" could be used, to make location 
+not update until `key` event happen |
+> EFFECT_ON_CONDITION.md:5377:| "key" | optional | string or [variable 
+objects](#variable-object) | id of the event, that you can call outside of EoC 
+to trigger location reverse.  Key should be 
+[alter_timed_events](#alter_timed_events) |
+  EFFECT_ON_CONDITION.md:5378:
+  EFFECT_ON_CONDITION.md:5379:##### Examples
+  EFFECT_ON_CONDITION.md:5380:Store `vitrified_farm_ground`. When 
+`vitrified_farm_escape_key` is called, the location is reverted
+  EFFECT_ON_CONDITION.md:5381:```jsonc
+  EFFECT_ON_CONDITION.md:5382:{
+  EFFECT_ON_CONDITION.md:5383:  "revert_location": { "global_val": 
+"vitrified_farm_ground" },
+  EFFECT_ON_CONDITION.md:5384:  "time_in_future": "infinite",
+  EFFECT_ON_CONDITION.md:5385:  "key": "vitrified_farm_escape_key"
+  EFFECT_ON_CONDITION.md:5386:},
+  EFFECT_ON_CONDITION.md:5387:```
+> EFFECT_ON_CONDITION.md:5394:| "alter_timed_events" | **mandatory** | string 
+or [variable object](#variable-object) | id of the event, that you can call 
+outside of EoC to trigger map update.  Key should be 
+[alter_timed_events](#alter_timed_events) |
+> EFFECT_ON_CONDITION.md:5395:| "time_in_future" | optional | int, duration, 
+[variable object](#variable-object)) or value between two  | If used, all 
+related effects would be triggered not instantly, but this amount of time 
+after the trigger |
+  EFFECT_ON_CONDITION.md:5396:
+  EFFECT_ON_CONDITION.md:5397:##### Examples
+  EFFECT_ON_CONDITION.md:5398:Trigger every effect, that has `portal_dungeon` 
+as a key
+  EFFECT_ON_CONDITION.md:5399:```jsonc
+  EFFECT_ON_CONDITION.md:5400:{ "alter_timed_events": "portal_dungeon" }
+  EFFECT_ON_CONDITION.md:5401:```
+  EFFECT_ON_CONDITION.md:5402:
+  EFFECT_ON_CONDITION.md:5403:for example, if this effect would exist, and 
+`alter_timed_events` occur, the location would be reverted
+  EFFECT_ON_CONDITION.md:5404:```jsonc
+  EFFECT_ON_CONDITION.md:5405:{
+> EFFECT_ON_CONDITION.md:5423:| "custom_light_level" | **mandatory** | int, 
+[variable object](#variable-object) or value between two | level of light from 
+0 to 125, where 0 is complete darkness, where 125 is daylight |
+> EFFECT_ON_CONDITION.md:5424:| "length" | **mandatory** | int, duration, 
+[variable object](#variable-object) or value between two | how long the effect 
+would last |
+> EFFECT_ON_CONDITION.md:5425:| "key" | optional | string or [variable 
+object](#variable-object) | id of the event, that you can call outside of EoC 
+to trigger map update.  Key should be 
+[alter_timed_events](#alter_timed_events) |
+  EFFECT_ON_CONDITION.md:5426:
+  EFFECT_ON_CONDITION.md:5427:##### Examples
+  EFFECT_ON_CONDITION.md:5428:Highlight the world for 1-10 seconds
+  EFFECT_ON_CONDITION.md:5429:```jsonc
+  EFFECT_ON_CONDITION.md:5430:{ "custom_light_level": 100, "length": [ "1 
+seconds", "10 seconds" ] }
+  EFFECT_ON_CONDITION.md:5431:```
+  EFFECT_ON_CONDITION.md:5432:
+  EFFECT_ON_CONDITION.md:5433:Darken the world for 1 day or until 
+`who_turn_off_the_light` would be triggered
+  EFFECT_ON_CONDITION.md:5434:```jsonc
+  EFFECT_ON_CONDITION.md:5435:{ "custom_light_level": 0, "length": "1 day", 
+"key": "who_turn_off_the_light" }
+> EFFECT_ON_CONDITION.md:5443:| "u_transform_radius" / "npc_transform_radius" 
+| **mandatory** | int or [variable object](#variable-object) | range, where 
+transformation occur |
+> EFFECT_ON_CONDITION.md:5444:| "ter_furn_transform" | **mandatory** | string 
+or [variable object](#variable-object) | 
+[`ter_furn_transform`](#TER_FURN_TRANSFORM.md), that would be used to 
+transform territory around |
+> EFFECT_ON_CONDITION.md:5445:| "target_var" | optional | [variable 
+object](#variable-object) | if used, the target from variable would be used 
+instead of player's current location.  It uses 
+[assign_mission_target](MISSIONS_JSON.md) syntax |
+> EFFECT_ON_CONDITION.md:5446:| "time_in_future" | optional | int, duration, 
+[variable object](#variable-object) or value between two | delay when the 
+location should be transformed; "infinity" could be used, to make location not 
+update until `key` event happen  |
+> EFFECT_ON_CONDITION.md:5447:| "key" | optional | string or [variable 
+object](#variable-object)) | id of the event, that you can call outside of EoC 
+to trigger map update.  Key should be 
+[alter_timed_events](#alter_timed_events) |
+  EFFECT_ON_CONDITION.md:5448:
+  EFFECT_ON_CONDITION.md:5449:##### Examples
+  EFFECT_ON_CONDITION.md:5450:transform everything 5 tiles around player 
+according to `merc_spike_transform`
+  EFFECT_ON_CONDITION.md:5451:```jsonc
+  EFFECT_ON_CONDITION.md:5452:{ "u_transform_radius": 5, "ter_furn_transform": 
+"merc_spike_transform" }
+  EFFECT_ON_CONDITION.md:5453:```
+  EFFECT_ON_CONDITION.md:5454:
+  EFFECT_ON_CONDITION.md:5455:transform the `door_transform` 2 tiles around 
+player, according `detonate_the_door`, in 2-10 seconds, or if `detonator` 
+event happens
+  EFFECT_ON_CONDITION.md:5456:```jsonc
+  EFFECT_ON_CONDITION.md:5457:{
+> EFFECT_ON_CONDITION.md:5471:| "transform_line" | **mandatory** | string or 
+[variable object](#variable-object) | 
+[ter_furn_transform](TER_FURN_TRANSFORM.md), that would be used to transform 
+terrain |
+> EFFECT_ON_CONDITION.md:5472:| "first", "second" | **mandatory** | [variable 
+object](#variable-object) | coordinates, created by `u_location_variable`, 
+between which the line would be drawn |
+  EFFECT_ON_CONDITION.md:5473:
+  EFFECT_ON_CONDITION.md:5474:##### Examples
+  EFFECT_ON_CONDITION.md:5475:change the terrain between `point_0` and 
+`point_1` according to `blood_trail` ter_furn_transform
+  EFFECT_ON_CONDITION.md:5476:```jsonc
+  EFFECT_ON_CONDITION.md:5477:{
+  EFFECT_ON_CONDITION.md:5478:  "transform_line": "blood_trail",
+  EFFECT_ON_CONDITION.md:5479:  "first": { "global_val": "point_0" },
+  EFFECT_ON_CONDITION.md:5480:  "second": { "global_val": "point_1" }
+  EFFECT_ON_CONDITION.md:5481:}
+  EFFECT_ON_CONDITION.md:5482:```
+> EFFECT_ON_CONDITION.md:5489:| "place_override" | **mandatory** | string or 
+[variable object](#variable-object) | new name of the location;  |
+> EFFECT_ON_CONDITION.md:5490:| "length" | **mandatory** | int, duration, 
+[variable object](#variable-object) or value between two | how long changed 
+name would last; "infinity" could be used, to make location not revert until 
+`key` event happen |
+> EFFECT_ON_CONDITION.md:5491:| "key" | optional | string or [variable 
+object](#variable-object) | id of the event, that you can call outside of EoC 
+to trigger map update.  Key should be 
+[alter_timed_events](#alter_timed_events) |
+  EFFECT_ON_CONDITION.md:5492:
+  EFFECT_ON_CONDITION.md:5493:##### Examples
+  EFFECT_ON_CONDITION.md:5494:change the name of your current location to 
+`devilish place` to 11 minutes 6 seconds (666 seconds)
+  EFFECT_ON_CONDITION.md:5495:```jsonc
+  EFFECT_ON_CONDITION.md:5496:{
+  EFFECT_ON_CONDITION.md:5497:  "place_override": "devilish place",
+  EFFECT_ON_CONDITION.md:5498:  "length": 666
+  EFFECT_ON_CONDITION.md:5499:}
+  EFFECT_ON_CONDITION.md:5500:```
+  EFFECT_ON_CONDITION.md:5501:
+> EFFECT_ON_CONDITION.md:5526:| "u_spawn_monster", "npc_spawn_monster" | 
+**mandatory** | string or [variable object](#variable-object) | monster or 
+monstergroup that would be spawned, using "" picks randomly from nearby 
+monsters |
+> EFFECT_ON_CONDITION.md:5527:| "real_count" | optional | int, [variable 
+object](#variable-object) or value between two | default 0; amount of 
+monsters, that would be spawned |
+> EFFECT_ON_CONDITION.md:5528:| "hallucination_count" | optional | int, 
+[variable object](#variable-object) or value between two | default 0; amount 
+of hallucination versions of the monster that would be spawned |
+  EFFECT_ON_CONDITION.md:5529:| "group" | optional | boolean | default false; 
+if true, `_spawn_monster` will spawn a monster from `monstergroup` |
+  EFFECT_ON_CONDITION.md:5530:| "single_target" | optional | boolean | default 
+false; if true, `_spawn_monster` the game pick only one monster from the 
+provided `monstergroup` or from nearby monsters |
+> EFFECT_ON_CONDITION.md:5531:| "min_radius", "max_radius" | optional | int, 
+[variable object](#variable-object) or value between two | default 1 and 10 
+respectively; range around the target, where the monster would spawn |
+  EFFECT_ON_CONDITION.md:5532:| "outdoor_only"/ "indoor_only" | optional | 
+boolean | default false; if used, monsters would be able to spawn only outside 
+or only inside buildings |
+  EFFECT_ON_CONDITION.md:5533:| "open_air_allowed" | optional | boolean | 
+default false; if true, monsters can spawn in the open air |
+> EFFECT_ON_CONDITION.md:5534:| "target_range" | optional | int, [variable 
+object](#variable-object) or value between two | if `_spawn_monster` is empty, 
+pick a random hostile critter from this amount of tiles from target |
+> EFFECT_ON_CONDITION.md:5535:| "lifespan" | optional | int, duration, 
+[variable object](#variable-object) or value between two | if used, critters 
+would live that amount of time, and disappear in the end |
+> EFFECT_ON_CONDITION.md:5536:| "target_var" | optional | [variable 
+object](#variable-object) | if used, the monster would spawn from this 
+location instead of you or NPC |
+  EFFECT_ON_CONDITION.md:5537:| "temporary_drop_items" | optional | boolean | 
+default false; if true, monsters summoned with a lifespan will still drop 
+items and leave a corpse.
+> EFFECT_ON_CONDITION.md:5538:| "mon_variables" | optional | [variable 
+object](#variable-object) or [inline variables](#inline-variables) | if used, 
+the monster would have this variables when spawned.
+  EFFECT_ON_CONDITION.md:5539:| "summoner_is_alpha", "summoner_is_beta" | 
+optional | bool | if used, the monster would define alpha/beta talker as it's 
+summoner
+> EFFECT_ON_CONDITION.md:5540:| "spawn_message", "spawn_message_plural" | 
+optional | string or [variable object](#variable-object) | if you see monster 
+or monsters that was spawned, related message would be printed |
+> EFFECT_ON_CONDITION.md:5541:| "true_eocs", "false_eocs" | optional | string, 
+[variable object](#variable-object), inline EoC, or range of all of them | if 
+at least 1 monster was spawned, all EoCs from `true_eocs` are run, otherwise 
+all EoCs from `false_eocs` are run |
+  EFFECT_ON_CONDITION.md:5542:
+  EFFECT_ON_CONDITION.md:5543:##### Examples
+  EFFECT_ON_CONDITION.md:5544:Spawn 2-5 zombies in range 3-24 around player 
+with lifespan 40-120 seconds, with messages if player see spawn
+  EFFECT_ON_CONDITION.md:5545:```jsonc
+  EFFECT_ON_CONDITION.md:5546:{
+  EFFECT_ON_CONDITION.md:5547:  "u_spawn_monster": "mon_zombie",
+  EFFECT_ON_CONDITION.md:5548:  "real_count": [ 2, 5 ],
+  EFFECT_ON_CONDITION.md:5549:  "min_radius": [ 3, 5 ],
+  EFFECT_ON_CONDITION.md:5550:  "max_radius": [ 11, 24 ],
+  EFFECT_ON_CONDITION.md:5551:  "lifespan": [ "40 seconds", "2 minutes" ],
+> EFFECT_ON_CONDITION.md:5584:| "u_spawn_npc", "npc_spawn_npc" | **mandatory** 
+| string or [variable object](#variable-object) | class of NPC, that would be 
+spawned |
+> EFFECT_ON_CONDITION.md:5585:| "unique_id" | optional | string or [variable 
+object](#variable-object) | --- |
+> EFFECT_ON_CONDITION.md:5586:| "traits" | optional | string, [variable 
+object](#variable-object) or array | additional traits/mutations that NPC 
+would have upon spawn |
+> EFFECT_ON_CONDITION.md:5587:| "real_count" | optional | int, [variable 
+object](#variable-object) or value between two | default 0; amount of NPCs, 
+that would be spawned |
+> EFFECT_ON_CONDITION.md:5588:| "hallucination_count" | optional | int, 
+[variable object](#variable-object) or value between two | default 0; amount 
+of hallucination versions of NPC that would be spawned |
+> EFFECT_ON_CONDITION.md:5589:| "min_radius", "max_radius" | optional | int, 
+[variable object](#variable-object) or value between two | default 1 and 10 
+respectively; range around the target, where the monster would spawn |
+  EFFECT_ON_CONDITION.md:5590:| "outdoor_only"/ "indoor_only" | optional | 
+boolean | default false; if used, NPC would be able to spawn only outside or 
+only inside buildings |
+  EFFECT_ON_CONDITION.md:5591:| "open_air_allowed" | optional | boolean | 
+default false; if true, NPC can spawn in the open air |
+> EFFECT_ON_CONDITION.md:5592:| "lifespan" | optional | int, duration, 
+[variable object](#variable-object) or value between two | if used, NPC would 
+live that amount of time, and disappear in the end |
+> EFFECT_ON_CONDITION.md:5593:| "target_var" | optional | [variable 
+object](#variable-object) | if used, the NPC would spawn from this location 
+instead of you or NPC |
+> EFFECT_ON_CONDITION.md:5594:| "spawn_message", "spawn_message_plural" | 
+optional | string or [variable object](#variable-object) | if you see NPC or 
+NPCs that was spawned, related message would be printed |
+> EFFECT_ON_CONDITION.md:5595:| "true_eocs", "false_eocs" | optional | string, 
+[variable object](#variable-object), inline EoC, or range of all of them | if 
+at least 1 monster was spawned, all EoCs from `true_eocs` are run, otherwise 
+all EoCs from `false_eocs` are run |
+  EFFECT_ON_CONDITION.md:5596:
+  EFFECT_ON_CONDITION.md:5597:##### Examples
+  EFFECT_ON_CONDITION.md:5598:Spawn 2 hallucination `portal_person`s, outdoor, 
+3-5 tiles around the player, for 1-3 minutes and with messages
+  EFFECT_ON_CONDITION.md:5599:```jsonc
+  EFFECT_ON_CONDITION.md:5600:{
+  EFFECT_ON_CONDITION.md:5601:  "u_spawn_npc": "portal_person",
+  EFFECT_ON_CONDITION.md:5602:  "hallucination_count": 2,
+  EFFECT_ON_CONDITION.md:5603:  "outdoor_only": true,
+  EFFECT_ON_CONDITION.md:5604:  "min_radius": 3,
+  EFFECT_ON_CONDITION.md:5605:  "max_radius": 5,
+> EFFECT_ON_CONDITION.md:5617:| "set_trap" | **mandatory** | string or 
+[variable object](#variable-object) | id of trap to spawn |
+> EFFECT_ON_CONDITION.md:5618:| "location" | **mandatory** | [variable 
+object](#variable-object) | the trap would spawn from this location |
+> EFFECT_ON_CONDITION.md:5619:| "radius" | optional | int, [variable 
+object](#variable-object) or value between two | default 1; radius in which 
+all traps will be spawned |
+  EFFECT_ON_CONDITION.md:5620:| "square" | optional | boolean | default false; 
+if true, the field spawned will be a square, otherwise it will be a circle |
+  EFFECT_ON_CONDITION.md:5621:
+  EFFECT_ON_CONDITION.md:5622:##### Examples
+  EFFECT_ON_CONDITION.md:5623:Select the area, and spawn bear traps 5 tiles 
+around it
+  EFFECT_ON_CONDITION.md:5624:```jsonc
+  EFFECT_ON_CONDITION.md:5625:  {
+  EFFECT_ON_CONDITION.md:5626:    "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:5627:    "id": "EOC_PLACE_TRAP",
+  EFFECT_ON_CONDITION.md:5628:    "effect": [
+  EFFECT_ON_CONDITION.md:5629:      { "u_query_tile": "anywhere", 
+"target_var": { "context_val": "pos" }, "message": "Select point" },
+> EFFECT_ON_CONDITION.md:5640:| "set_terrain" | **mandatory** | string or 
+[variable object](#variable-object) | id of terrain to spawn |
+> EFFECT_ON_CONDITION.md:5641:| "location" | **mandatory** | [variable 
+object](#variable-object) | the trap would spawn from this location |
+> EFFECT_ON_CONDITION.md:5642:| "radius" | optional | int, [variable 
+object](#variable-object) or value between two | default 1; radius in which 
+all terrain will be spawned |
+  EFFECT_ON_CONDITION.md:5643:| "avoid_creatures" | optional | boolean | 
+default false; if true, terrain will not be spawned if some other creature 
+stands on it |
+  EFFECT_ON_CONDITION.md:5644:| "square" | optional | boolean | default false; 
+if true, the field spawned will be a square, otherwise it will be a circle |
+  EFFECT_ON_CONDITION.md:5645:
+  EFFECT_ON_CONDITION.md:5646:##### Examples
+  EFFECT_ON_CONDITION.md:5647:Select the area, and spawn thin ice 5 tiles 
+around it
+  EFFECT_ON_CONDITION.md:5648:```jsonc
+  EFFECT_ON_CONDITION.md:5649:  {
+  EFFECT_ON_CONDITION.md:5650:    "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:5651:    "id": "EOC_PLACE_TERRAIN",
+  EFFECT_ON_CONDITION.md:5652:    "effect": [
+> EFFECT_ON_CONDITION.md:5664:| "set_furniture" | **mandatory** | string or 
+[variable object](#variable-object) | id of furniture to spawn |
+> EFFECT_ON_CONDITION.md:5665:| "location" | **mandatory** | [variable 
+object](#variable-object) | the trap would spawn from this location |
+> EFFECT_ON_CONDITION.md:5666:| "radius" | optional | int, [variable 
+object](#variable-object) or value between two | default 1; radius in which 
+all furniture will be spawned |
+  EFFECT_ON_CONDITION.md:5667:| "avoid_creatures" | optional | boolean | 
+default false; if true, furniture will not be spawned if some other creature 
+stands on it |
+  EFFECT_ON_CONDITION.md:5668:| "square" | optional | boolean | default false; 
+if true, the field spawned will be a square, otherwise it will be a circle |
+  EFFECT_ON_CONDITION.md:5669:
+  EFFECT_ON_CONDITION.md:5670:##### Examples
+  EFFECT_ON_CONDITION.md:5671:Select the area, and spawn tables 5 tiles around 
+it
+  EFFECT_ON_CONDITION.md:5672:```jsonc
+  EFFECT_ON_CONDITION.md:5673:  {
+  EFFECT_ON_CONDITION.md:5674:    "type": "effect_on_condition",
+  EFFECT_ON_CONDITION.md:5675:    "id": "EOC_PLACE_FURNITURE",
+  EFFECT_ON_CONDITION.md:5676:    "effect": [
+> EFFECT_ON_CONDITION.md:5688:| "u_set_field", "npc_set_field" | **mandatory** 
+| string or [variable object](#variable-object) | id of field to spawn around 
+the player |
+> EFFECT_ON_CONDITION.md:5689:| "intensity" | optional | int, [variable 
+object](#variable-object) or value between two | default 1; intensity of field 
+to spawn. Each field evaluate intensity separately, so `[1, 5]` would spawn 
+fields of intensity from 1 to 5 |
+> EFFECT_ON_CONDITION.md:5690:| "radius" | optional | int, [variable 
+object](#variable-object) or value between two | default 1; radius of a field 
+to spawn |
+> EFFECT_ON_CONDITION.md:5691:| "age" | optional | int, duration, [variable 
+object](#variable-object) or value between two | default 1 second; how long 
+the field would last. Each field evaluate age separately |
+  EFFECT_ON_CONDITION.md:5692:| "outdoor_only"/ "indoor_only" | optional | 
+boolean | default false; if used, field would be spawned only outside or only 
+inside buildings |
+  EFFECT_ON_CONDITION.md:5693:| "hit_player" | optional | boolean | default 
+true; if field spawn where the player is, process like player stepped on this 
+field |
+  EFFECT_ON_CONDITION.md:5694:| "square" | optional | boolean | default false; 
+if true, the field spawned will be a square, otherwise it will be a circle |
+> EFFECT_ON_CONDITION.md:5695:| "target_var" | optional | [variable 
+object](#variable-object) | if used, the field would spawn from this location 
+instead of you or NPC |
+  EFFECT_ON_CONDITION.md:5696:
+  EFFECT_ON_CONDITION.md:5697:##### Examples
+  EFFECT_ON_CONDITION.md:5698:Spawn blood 10 tiles around the player outdoor
+  EFFECT_ON_CONDITION.md:5699:```jsonc
+  EFFECT_ON_CONDITION.md:5700:{ "u_set_field": "fd_blood", "radius": 10, 
+"outdoor_only": true, "intensity": 3 }
+  EFFECT_ON_CONDITION.md:5701:```
+  EFFECT_ON_CONDITION.md:5702:
+  EFFECT_ON_CONDITION.md:5703:#### `u_emit`, `npc_emit`
+  EFFECT_ON_CONDITION.md:5704:Emit a field using `type: emit`
+  EFFECT_ON_CONDITION.md:5705:
+> EFFECT_ON_CONDITION.md:5708:| "u_emit", "npc_emit" | **mandatory** | string 
+or [variable object](#variable-object) | id of emit that would be spawned |
+> EFFECT_ON_CONDITION.md:5709:| "chance_mult" | optional | int, [variable 
+object](#variable-object) or value between two | default 1; multiplies emit 
+`chance` field on this number |
+> EFFECT_ON_CONDITION.md:5710:| "target_var" | optional | [variable 
+object](#variable-object) | if used, the emission would spawn from this 
+location instead of you or NPC |
+  EFFECT_ON_CONDITION.md:5711:
+  EFFECT_ON_CONDITION.md:5712:##### Examples
+  EFFECT_ON_CONDITION.md:5713:Spawn `emit_tear_gas_toad` (spawns 3 
+`fd_tear_gas`) with double of it's chance ( 15 * 2 = 30% chance ) around the 
+player
+  EFFECT_ON_CONDITION.md:5714:```jsonc
+  EFFECT_ON_CONDITION.md:5715:{ "u_emit": "emit_tear_gas_toad", "chance_mult": 
+2 }
+  EFFECT_ON_CONDITION.md:5716:```
+  EFFECT_ON_CONDITION.md:5717:
+  EFFECT_ON_CONDITION.md:5718:Does the same, but spawns it from coordinates, 
+stored in context var `loc`
+  EFFECT_ON_CONDITION.md:5719:```jsonc
+  EFFECT_ON_CONDITION.md:5720:{ "u_emit": "emit_tear_gas_toad", "chance_mult": 
+2, "target_var": { "context_val": "loc" } }
+> EFFECT_ON_CONDITION.md:5728:| "turn_cost" | **mandatory** | number, 
+duration, [variable object](#variable-object) or value between two | how long 
+the action takes as a duration |
+  EFFECT_ON_CONDITION.md:5729:
+  EFFECT_ON_CONDITION.md:5730:##### Examples
+  EFFECT_ON_CONDITION.md:5731:
+  EFFECT_ON_CONDITION.md:5732:```jsonc
+  EFFECT_ON_CONDITION.md:5733:{
+  EFFECT_ON_CONDITION.md:5734:  "effect": [
+  EFFECT_ON_CONDITION.md:5735:    { "turn_cost": "1 sec" }
+  EFFECT_ON_CONDITION.md:5736:  ]
+  EFFECT_ON_CONDITION.md:5737:}
+  EFFECT_ON_CONDITION.md:5738:```
+> EFFECT_ON_CONDITION.md:5752:| "transform_item" | **mandatory** | string or 
+[variable object](#variable-object) | item ID to transform to |
+  EFFECT_ON_CONDITION.md:5753:| "active" | optional | boolean | if true, 
+activate the item |
+  EFFECT_ON_CONDITION.md:5754:
+  EFFECT_ON_CONDITION.md:5755:##### Examples
+  EFFECT_ON_CONDITION.md:5756:
+  EFFECT_ON_CONDITION.md:5757:```jsonc
+  EFFECT_ON_CONDITION.md:5758:{
+  EFFECT_ON_CONDITION.md:5759:  "condition": "has_ammo",
+  EFFECT_ON_CONDITION.md:5760:  "effect": [
+  EFFECT_ON_CONDITION.md:5761:    { "transform_item": "chainsaw_on", "active": 
+true }
+  EFFECT_ON_CONDITION.md:5762:  ],
+> EFFECT_ON_CONDITION.md:5783:| "id" | string, [variable 
+object](#variable-object) or array of strings or variable objects | if used, 
+filter the list of items by item id |
+> EFFECT_ON_CONDITION.md:5784:| "id_blacklist" | string, [variable 
+object](#variable-object) or array of strings or variable objects | if used, 
+excludes items from the list by their id |
+> EFFECT_ON_CONDITION.md:5785:| "category" | string, [variable 
+object](#variable-object) or array of strings or variable objects | filter the 
+list of items by their category |
+> EFFECT_ON_CONDITION.md:5786:| "flags" | string, [variable 
+object](#variable-object) or array of strings or variable objects | filter the 
+list of items by flags they have |
+> EFFECT_ON_CONDITION.md:5787:| "excluded_flags" | string, [variable 
+object](#variable-object) or array of strings or variable objects | excludes 
+items from the list by flags they have |
+> EFFECT_ON_CONDITION.md:5788:| "material" | string, [variable 
+object](#variable-object) or array of strings or variable objects | filter the 
+list of items by their material |
+  EFFECT_ON_CONDITION.md:5789:| "uses_energy" | boolean | filter the list of 
+items by whether or not they use energy. `true` would pick only items that use 
+energy, `false` would pick all items that do not use energy |
+  EFFECT_ON_CONDITION.md:5790:| "is_chargeable" | boolean | filter the list of 
+items by whether or not they are chargeable.  `true` will only return 
+electrical items that can hold more charge.  `false` will only return 
+electrical items that cannot hold more charge (ie, fully charged items or ups 
+/ bionic items).
+  EFFECT_ON_CONDITION.md:5791:| "worn_only" | boolean | return only items you 
+wear (clothes) |
+  EFFECT_ON_CONDITION.md:5792:| "wielded_only" | boolean | return only item 
+you hold in your hands right now. if you hold nothing, and picking object is 
+not manual, it return string `none` |
+  EFFECT_ON_CONDITION.md:5793:| "held_only" | boolean | return both items you 
+wear and item you hold in your hands |
+  EFFECT_ON_CONDITION.md:5794:| "condition" | condition object | allows to use 
+same conditions as EoC. Alpha talker in this case is whoever runs the effect, 
+and beta is the item |
+  EFFECT_ON_CONDITION.md:5795:
+  EFFECT_ON_CONDITION.md:5796:Examples:
+  EFFECT_ON_CONDITION.md:5797:
+  EFFECT_ON_CONDITION.md:5798:```jsonc
+
+

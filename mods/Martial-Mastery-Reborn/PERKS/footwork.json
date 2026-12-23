@@ -1,0 +1,32 @@
+[
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_FOOTWORK_1",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Footwork I"
+    },
+    "description": "You are learning to use your legs and movement in combat.\nA tiny bonus to accuracy and dodge.",
+    "flags": "MELEE_PERK_FOOTWORK_1"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_FOOTWORK_2",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Footwork II"
+    },
+    "description": "You are starting to understand how this works.\nA small bonus to accuracy and dodge.",
+    "flags": "MELEE_PERK_FOOTWORK_2"
+  },
+  {
+    "type": "mutation",
+    "id": "MELEE_PERK_BASE_SWITCH",
+    "copy-from": "MELEE_PERK_BASE",
+    "name": {
+      "str": "Base Switch"
+    },
+    "description": "You have noticed that having your dominant leg in front or behind changes how you fight.\nA tiny bonus to accuracy and +1% critical chance.",
+    "flags": "MELEE_PERK_BASE_SWITCH"
+  }
+]

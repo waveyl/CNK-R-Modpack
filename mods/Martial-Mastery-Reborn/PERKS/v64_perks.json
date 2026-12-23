@@ -1,0 +1,390 @@
+[
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_FAIL_FEINT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Failure Feint"
+  },
+  "description": "When an attack misses, the miss turns into a feint, for a little stamina.  Unarmed.",
+  "flags": "MELEE_PERK_FAIL_FEINT"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_FEINT_IMP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Feint"
+  },
+  "description": "An improved Basic Feint: faster, a little cheaper in stamina and more effective.  Unarmed.",
+  "flags": "MELEE_PERK_FEINT_IMP"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_FEINT_REPOS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Feint of Reposition"
+  },
+  "description": "When a Failure Feint is executed there is a small chance a strike follows right away in the same turn.",
+  "flags": "MELEE_PERK_FEINT_REPOS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_FEINT_PLUS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Feint +"
+  },
+  "description": "A much faster feint that barely costs stamina when it comes from a missed blow, and costs less when you start it.  Uses the momentum of the blow better.",
+  "flags": "MELEE_PERK_FEINT_PLUS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_ARM_FEINT_BASIC",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Basic Armed Feint"
+  },
+  "description": "A basic feint with a weapon.  Works with any melee weapon but does not turn a miss into a feint.",
+  "flags": "MELEE_PERK_ARM_FEINT_BASIC"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_ARM_FEINT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Armed Feint"
+  },
+  "description": "An improved Basic Armed Feint: a little less stamina and faster.",
+  "flags": "MELEE_PERK_ARM_FEINT"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_ARM_FAIL_FEINT",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Armed Failure Feint"
+  },
+  "description": "When a weapon attack misses, the miss turns into a feint.",
+  "flags": "MELEE_PERK_ARM_FAIL_FEINT"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_ARM_FEINT_REP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Repeated Armed Feint"
+  },
+  "description": "When an Armed Failure Feint is applied there is a small chance of attacking right after it in the same turn.",
+  "flags": "MELEE_PERK_ARM_FEINT_REP"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_DIAG_DOWN",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Diagonal Up To Down"
+  },
+  "description": "A diagonal blade strike from above: fairly high damage and bleeding.",
+  "flags": "MELEE_PERK_SW_DIAG_DOWN"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_DIAG_UP",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Diagonal Down To Up"
+  },
+  "description": "A diagonal strike from below: a bit less damage than the downward one, same bleeding and faster.",
+  "flags": "MELEE_PERK_SW_DIAG_UP"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_DIAG_FLOW",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Diagonal Flow"
+  },
+  "description": "A low to medium chance of two different diagonal cuts in one go for half the stamina.",
+  "flags": "MELEE_PERK_SW_DIAG_FLOW"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_DIAG_FLOW_PLUS",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Diagonal Flow +"
+  },
+  "description": "The flow happens more often.",
+  "flags": "MELEE_PERK_SW_DIAG_FLOW_PLUS"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_HORIZON",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Horizon Cut"
+  },
+  "description": "A horizontal cut: medium damage, a bit more bleeding, a small chance to hit the arms (hurting their accuracy) or the neck (ignoring much armor, massive bleeding).",
+  "flags": "MELEE_PERK_SW_HORIZON"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_MOULINET",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Moulinet"
+  },
+  "description": "A circular movement without a full spin: your next attack is faster, ignores a little armor and hits a bit harder with more critical.",
+  "flags": "MELEE_PERK_SW_MOULINET"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_CUT_NECK",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Cut to the Neck"
+  },
+  "description": "A direct cut to the neck: ignores much armor, huge bleeding, a small chance of killing in one blow.  Fast and cheap.",
+  "flags": "MELEE_PERK_SW_CUT_NECK"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_POMEL",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Pommel Direct Hit"
+  },
+  "description": "A fast pommel strike to the face: stuns 1 to 2 turns, ignores about 20% armor, little stamina.  Can follow a miss right away.",
+  "flags": "MELEE_PERK_SW_POMEL"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_POMEL_BRUTAL",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Brutal Pommel Strike"
+  },
+  "description": "A brutal top-down pommel strike: massive damage, ignores 35% armor, more stamina than the direct hit.",
+  "flags": "MELEE_PERK_SW_POMEL_BRUTAL"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_EXEC_STRIKE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Execution Strike"
+  },
+  "description": "On a downed target you drive the blade in with all your strength: very high damage, keeps the target down, lots of bleeding.",
+  "flags": "MELEE_PERK_SW_EXEC_STRIKE"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_LONG_TRUST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Long Thrust"
+  },
+  "description": "A very long thrust that reaches as far as a spear, with a 3 turn cooldown.",
+  "flags": "MELEE_PERK_SW_LONG_TRUST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_TRUST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Thrust"
+  },
+  "description": "A simple thrust: medium damage, a bit more bleeding, fast and cheap.  Good to continue with another attack.",
+  "flags": "MELEE_PERK_SW_TRUST"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_LEG",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Strike to the Legs"
+  },
+  "description": "A strike at the legs: good chance of a minor injury, medium chance of a lasting one, a medium to high chance the enemy falls, a small chance of stun.  1 turn cooldown.",
+  "flags": "MELEE_PERK_SW_LEG"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_LEG_HEAVY",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Heavy Strike to the Legs"
+  },
+  "description": "A powerful strike at the legs: can take the leg off in one blow, more damage and bleeding.  2 turn cooldown.",
+  "flags": "MELEE_PERK_SW_LEG_HEAVY"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_OVERHEAD",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Overhead"
+  },
+  "description": "A strong, brutal strike from above, straight to the skull: ignores 40% of armor, stuns, can kill unarmored targets in one blow.  Costs a lot of energy, 3 turn cooldown.",
+  "flags": "MELEE_PERK_SW_OVERHEAD"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_GET_OFF",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Get Off"
+  },
+  "description": "You try to push the target with your sword so it lets go: small bonus to break a grab.",
+  "flags": "MELEE_PERK_SW_GET_OFF"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_SLICE_FREEDOM",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Slice of Freedom"
+  },
+  "description": "Like Get Off but you cut the target while pushing: medium to fairly high cut, a small bonus to break free.",
+  "flags": "MELEE_PERK_SW_SLICE_FREEDOM"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_SIDE_GETAWAY",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Side Getaway Thrust"
+  },
+  "description": "A thrust to the side that also frees you: high bleeding, a medium to low chance the target falls, medium chance of pushing it away.  Usable while grabbing too.",
+  "flags": "MELEE_PERK_SW_SIDE_GETAWAY"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_FREE_PUNCH",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Free Punch"
+  },
+  "description": "A punch to push the target away: low to medium damage, a chance to push it a tile away and a small chance of stun.  Breaks a grab or can be used while grabbing.",
+  "flags": "MELEE_PERK_SW_FREE_PUNCH"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_ST_DUELIST",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Duelist Stance"
+  },
+  "description": "Sword held in both hands, slightly forward.  Good against everything: a defense bonus against armed opponents.  Weakness: you are very limited when grabbed.",
+  "flags": "MELEE_PERK_SW_ST_DUELIST",
+  "enchantments": [
+   "melee_perk_ench_sw_duelist"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_ST_HALF",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Half Sword Stance"
+  },
+  "description": "One hand near the point, the other on the grip.  High defense and bonus against grabs; only thrusts, pommel strikes, executions and the Saw Cut are available.  Thrusts are more accurate, faster and stronger.",
+  "flags": "MELEE_PERK_SW_ST_HALF",
+  "enchantments": [
+   "melee_perk_ench_sw_half"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_ST_OVER",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Over Shoulder Stance"
+  },
+  "description": "Sword resting over the shoulder: diagonal attacks are faster, more accurate and have 5% more critical.  Dodge goes up but defense drops drastically.",
+  "flags": "MELEE_PERK_SW_ST_OVER",
+  "enchantments": [
+   "melee_perk_ench_sw_over"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_ST_ONE",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "One Handed Stance"
+  },
+  "description": "Sword held like a one-handed sword: thrusts reach 2 tiles with a random cooldown.  Better dodge, a little less defense.",
+  "flags": "MELEE_PERK_SW_ST_ONE",
+  "enchantments": [
+   "melee_perk_ench_sw_one"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_ST_ONEINV",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "One Handed Inverted Stance"
+  },
+  "description": "Like the one handed stance, blade down and hilt up: blade attacks can strike twice with a 3 turn cooldown, stronger pommel strikes, better dodge and defense, but crits against you go up.",
+  "flags": "MELEE_PERK_SW_ST_ONEINV",
+  "enchantments": [
+   "melee_perk_ench_sw_oneinv"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "perk_sw_stances",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Sword Stances"
+  },
+  "description": "Choose or drop your two-handed sword stance.",
+  "active": true,
+  "activated_eocs": [
+   "EOC_V64_OPEN_SW_STANCES"
+  ]
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_SW_SAW",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Saw Cut"
+  },
+  "description": "Only in Half Sword Stance, while grabbing or being grabbed: you use the sword like a saw, 2 to 4 hits of medium-low damage with extremely high bleeding.",
+  "flags": "MELEE_PERK_SW_SAW"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BREAK_GRAB_BETTER",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Better Grab Break"
+  },
+  "description": "An improved Basic Grab Break: easier to break the hold (replaces the basic one).",
+  "flags": "MELEE_PERK_BREAK_GRAB_BETTER"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_CLINCH_BETTER",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Better Clinch"
+  },
+  "description": "Grabbing while hitting no longer has such bad drawbacks; it is easier to land blows while holding (replaces Basic Clinch).",
+  "flags": "MELEE_PERK_CLINCH_BETTER"
+ },
+ {
+  "type": "mutation",
+  "id": "MELEE_PERK_BPC",
+  "copy-from": "MELEE_PERK_BASE",
+  "name": {
+   "str": "Better Positioning Clinches"
+  },
+  "description": "A bonus depending on the part you hold: head (standing) more accuracy and a little harder to be hit; arms more accuracy.",
+  "flags": "MELEE_PERK_BPC"
+ }
+]
