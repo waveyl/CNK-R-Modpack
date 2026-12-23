@@ -155,13 +155,13 @@
       { "math": [ "br1_depart_2_h = br1_depart_2 > 12 ? br1_depart_2 - 12 : br1_depart_2" ] },
       {
         "if": { "math": [ "br1_depart_1 >= 12" ] },
-        "then": [ { "set_string_var": "PM", "target_var": { "global_val": "br1_depart_1_ap" } } ],
-        "else": [ { "set_string_var": "AM", "target_var": { "global_val": "br1_depart_1_ap" } } ]
+        "then": [ { "set_string_var": "PM", "i18n": true, "target_var": { "global_val": "br1_depart_1_ap" } } ],
+        "else": [ { "set_string_var": "AM", "i18n": true, "target_var": { "global_val": "br1_depart_1_ap" } } ]
       },
       {
         "if": { "math": [ "br1_depart_2 >= 12" ] },
-        "then": [ { "set_string_var": "PM", "target_var": { "global_val": "br1_depart_2_ap" } } ],
-        "else": [ { "set_string_var": "AM", "target_var": { "global_val": "br1_depart_2_ap" } } ]
+        "then": [ { "set_string_var": "PM", "i18n": true, "target_var": { "global_val": "br1_depart_2_ap" } } ],
+        "else": [ { "set_string_var": "AM", "i18n": true, "target_var": { "global_val": "br1_depart_2_ap" } } ]
       }
     ]
   },
@@ -586,7 +586,7 @@
     "//": "Examining the runner board: one line per runner from the globals EOC_BR1_RUNNER_TICK keeps (br1_rs_N state, br1_rn_N next allowed run, br1_ld_N day of last departure, br1_rd_N destination).",
     "effect": [
       { "run_eocs": "EOC_BR1_RUNNER_SCHEDULE" },
-      { "set_string_var": "JONAH", "target_var": { "global_val": "br1_bl_name" } },
+      { "set_string_var": "JONAH", "i18n": true, "target_var": { "global_val": "br1_bl_name" } },
       { "math": [ "br1_bl_dead = br1_runner_dead_1" ] },
       { "math": [ "br1_bl_state = br1_rs_1" ] },
       { "math": [ "br1_bl_next = br1_rn_1" ] },
@@ -606,7 +606,7 @@
         "target_var": { "global_val": "br1_board_1" },
         "parse_tags": true
       },
-      { "set_string_var": "ROSA", "target_var": { "global_val": "br1_bl_name" } },
+      { "set_string_var": "ROSA", "i18n": true, "target_var": { "global_val": "br1_bl_name" } },
       { "math": [ "br1_bl_dead = br1_runner_dead_2" ] },
       { "math": [ "br1_bl_state = br1_rs_2" ] },
       { "math": [ "br1_bl_next = br1_rn_2" ] },
@@ -641,7 +641,7 @@
         "if": { "math": [ "br1_bl_dead == 1" ] },
         "then": [
           {
-            "set_string_var": "<global_val:br1_bl_name>: name crossed out.  Nobody has rubbed it off.",
+            "set_string_var": "<global_val:br1_bl_name>: name crossed out.  Nobody has rubbed it off.", "i18n": true,
             "target_var": { "global_val": "br1_bl_line" },
             "parse_tags": true
           }
@@ -651,7 +651,7 @@
             "if": { "math": [ "br1_bl_state == 3" ] },
             "then": [
               {
-                "set_string_var": "<global_val:br1_bl_name>: OVERDUE.",
+                "set_string_var": "<global_val:br1_bl_name>: OVERDUE.", "i18n": true,
                 "target_var": { "global_val": "br1_bl_line" },
                 "parse_tags": true
               }
@@ -664,7 +664,7 @@
                     "if": { "math": [ "br1_bl_dest == 1" ] },
                     "then": [
                       {
-                        "set_string_var": "<global_val:br1_bl_name>: OUT, to the squatter camps.  Back in a day or two.",
+                        "set_string_var": "<global_val:br1_bl_name>: OUT, to the squatter camps.  Back in a day or two.", "i18n": true,
                         "target_var": { "global_val": "br1_bl_line" },
                         "parse_tags": true
                       }
@@ -674,7 +674,7 @@
                         "if": { "math": [ "br1_bl_dest == 2" ] },
                         "then": [
                           {
-                            "set_string_var": "<global_val:br1_bl_name>: OUT, to a lobby.  Back in a day or two.",
+                            "set_string_var": "<global_val:br1_bl_name>: OUT, to a lobby.  Back in a day or two.", "i18n": true,
                             "target_var": { "global_val": "br1_bl_line" },
                             "parse_tags": true
                           }
@@ -684,14 +684,14 @@
                             "if": { "math": [ "br1_bl_dest == 3" ] },
                             "then": [
                               {
-                                "set_string_var": "<global_val:br1_bl_name>: OUT, to a generator room.  Back in a day or two.",
+                                "set_string_var": "<global_val:br1_bl_name>: OUT, to a generator room.  Back in a day or two.", "i18n": true,
                                 "target_var": { "global_val": "br1_bl_line" },
                                 "parse_tags": true
                               }
                             ],
                             "else": [
                               {
-                                "set_string_var": "<global_val:br1_bl_name>: OUT, scavenging the lanes.  Back in a day or two.",
+                                "set_string_var": "<global_val:br1_bl_name>: OUT, scavenging the lanes.  Back in a day or two.", "i18n": true,
                                 "target_var": { "global_val": "br1_bl_line" },
                                 "parse_tags": true
                               }
@@ -707,7 +707,7 @@
                     "if": { "math": [ "br1_bl_left == br1_sched_day" ] },
                     "then": [
                       {
-                        "set_string_var": "<global_val:br1_bl_name>: in.  Done for today.",
+                        "set_string_var": "<global_val:br1_bl_name>: in.  Done for today.", "i18n": true,
                         "target_var": { "global_val": "br1_bl_line" },
                         "parse_tags": true
                       }
@@ -717,7 +717,7 @@
                         "if": { "math": [ "br1_bl_next > br1_sched_midnight + br1_bl_depart * 3600" ] },
                         "then": [
                           {
-                            "set_string_var": "<global_val:br1_bl_name>: in.  Resting.  No run today.",
+                            "set_string_var": "<global_val:br1_bl_name>: in.  Resting.  No run today.", "i18n": true,
                             "target_var": { "global_val": "br1_bl_line" },
                             "parse_tags": true
                           }
@@ -727,7 +727,7 @@
                             "if": { "math": [ "time_since('midnight') < br1_bl_depart * 3600" ] },
                             "then": [
                               {
-                                "set_string_var": "<global_val:br1_bl_name>: in.  Leaves at <global_val:br1_bl_h> <global_val:br1_bl_ap>.",
+                                "set_string_var": "<global_val:br1_bl_name>: in.  Leaves at <global_val:br1_bl_h> <global_val:br1_bl_ap>.", "i18n": true,
                                 "target_var": { "global_val": "br1_bl_line" },
                                 "parse_tags": true
                               }
@@ -737,14 +737,14 @@
                                 "if": { "math": [ "br1_runner_out == 1" ] },
                                 "then": [
                                   {
-                                    "set_string_var": "<global_val:br1_bl_name>: in.  Was due out at <global_val:br1_bl_h> <global_val:br1_bl_ap>; waiting for the other runner to get back.",
+                                    "set_string_var": "<global_val:br1_bl_name>: in.  Was due out at <global_val:br1_bl_h> <global_val:br1_bl_ap>; waiting for the other runner to get back.", "i18n": true,
                                     "target_var": { "global_val": "br1_bl_line" },
                                     "parse_tags": true
                                   }
                                 ],
                                 "else": [
                                   {
-                                    "set_string_var": "<global_val:br1_bl_name>: in.  Due out at <global_val:br1_bl_h> <global_val:br1_bl_ap>.  Any minute now.",
+                                    "set_string_var": "<global_val:br1_bl_name>: in.  Due out at <global_val:br1_bl_h> <global_val:br1_bl_ap>.  Any minute now.", "i18n": true,
                                     "target_var": { "global_val": "br1_bl_line" },
                                     "parse_tags": true
                                   }
@@ -767,7 +767,7 @@
         "if": { "and": [ { "math": [ "br1_bl_dead != 1" ] }, { "math": [ "br1_bl_state == 1" ] }, { "math": [ "br1_bl_home == 1" ] } ] },
         "then": [
           {
-            "set_string_var": "<global_val:br1_bl_name>: back for a rest.  Heading out again after.",
+            "set_string_var": "<global_val:br1_bl_name>: back for a rest.  Heading out again after.", "i18n": true,
             "target_var": { "global_val": "br1_bl_line" },
             "parse_tags": true
           }

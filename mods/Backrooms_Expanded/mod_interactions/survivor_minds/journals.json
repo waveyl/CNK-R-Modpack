@@ -11,6 +11,7 @@
     "type": "item_group",
     "id": "br_sm_overrun_journals",
     "subtype": "distribution",
+    "//modzh:translate_variables": [ "sm_journal_owner", "sm_journal_text" ],
     "//": "One of these journals. Survivor Minds' journal item (sm_journal) reads the item variables sm_journal_owner and sm_journal_text, the same ones its NPCs fill in each morning, so a pre-written one reads like any other found journal. Mention only what an overrun squatter camp holds: sandbags, a brazier, the drip pool, wretches, the dark.",
     "items": [
       {
