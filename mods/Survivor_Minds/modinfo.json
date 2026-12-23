@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "survivor_minds",
+    "name": "Survivor Minds",
+    "authors": [ "Xbro10" ],
+    "maintainers": [ "Xbro10" ],
+    "description": "NPCs with inner lives: journals, wall markings, daily routines, personality-driven reactions and shared knowledge.  Works with or without the Backrooms.",
+    "category": "misc_additions",
+    "dependencies": [ "dda" ],
+    "version": "0.1.0"
+  }
+]
