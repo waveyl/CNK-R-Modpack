@@ -9,6 +9,7 @@ from urllib.parse import quote
 
 from ._vendor.string_extractor import message
 from ._vendor.string_extractor.parser import parsers
+from ._vendor.string_extractor.write_text import write_text, write_variable
 from .files import Error, decode, source_files
 
 Location = tuple[str | int, ...]
@@ -98,11 +99,50 @@ def _parser_input(obj):
     return obj
 
 
+def _objects(value):
+    if isinstance(value, dict):
+        yield value
+        for key, child in value.items():
+            if not key.startswith("//"):
+                yield from _objects(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _objects(child)
+
+
+def _extra_messages(obj, label):
+    """Player-facing fields missing from the bundled CDDA extractor."""
+    kind = obj["type"].lower()
+    if kind in {"effect_on_condition", "talk_topic", "mission_definition"}:
+        for effect in _objects(obj):
+            if "u_travel_to_dimension" in effect:
+                for key in ("success_message", "fail_message"):
+                    write_variable(effect.get(key), label, comment=f"Dimension travel {key}")
+    elif kind in {"mapgen", "palette"}:
+        for part in _objects(obj):
+            marks = part.get("graffiti")
+            if isinstance(marks, dict):
+                for mark in marks.values():
+                    if isinstance(mark, dict):
+                        write_text(mark.get("text"), label, comment="Graffiti on the map")
+    elif kind == "item_group" and "//modzh:translate_variables" in obj:
+        names = obj["//modzh:translate_variables"]
+        if not isinstance(names, list) or not all(isinstance(n, str) and n for n in names):
+            raise Error(f"{label} — //modzh:translate_variables 必须是变量名列表")
+        for entry in _objects(obj):
+            for variables in entry.get("variables", []):
+                for name in names:
+                    text = variables.get(name)
+                    if isinstance(text, str):
+                        write_text(text, label, comment=f"Item variable {name}")
+
+
 def _messages(parser, obj, label):
     # Upstream accumulates process-wide messages for its POT writer. Keep each
     # invocation isolated, including after a malformed input.
     try:
         parser(_parser_input(obj), label)
+        _extra_messages(obj, label)
         for group in message.messages.values():
             for msg in group:
                 yield msg.text, msg.context, msg.comments, bool(msg.text_plural)
@@ -236,6 +276,9 @@ def _replacements(document, edits: dict[Hit, str]):
         if not isinstance(container[path[-1]], str):
             raise Error(f"回填目标不是字符串 {pointer(path)}")
         values[path] = text
+        # Item variables carry literal data, not CDDA translation objects.
+        if hit.kind.lower() == "item_group" and "variables" in path:
+            continue
         structured = path[-1] in ("str", "str_pl", "str_sp")
         if hit.plural:
             if structured:

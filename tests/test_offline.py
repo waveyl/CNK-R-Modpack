@@ -174,6 +174,58 @@ class Offline(Workspace):
         objects[1]["extend"]["entries"][0]["message"] = "不收油"
         self.assertEqual(json.loads(self.package()["mods/测试 Mod/shop.json"]), objects)
 
+    def test_dimension_messages_and_keyed_graffiti_leave_references_alone(self):
+        travel = {
+            "u_travel_to_dimension": "other",
+            "success_message": "You arrive.",
+            "fail_message": {"global_val": "reason", "default_str": "Try again."},
+        }
+        marks = {"a": {"text": "Stay out"}, "b": {"snippet": "graffiti_pool"}}
+        objects = [
+            {"type": "effect_on_condition", "id": "trip", "effect": [{"then": [travel]}]},
+            {"type": "mapgen", "object": {"graffiti": marks}},
+        ]
+        (self.folder / "travel.json").write_bytes(encode(objects))
+        terms = scan(self.folder).terms
+        for key in ("other", "reason", "graffiti_pool"):
+            self.assertNotIn(Term(key), terms)
+        self.snapshot.write_bytes(
+            encode([row("You arrive.", "到了。"), row("Try again.", "再试试。"), row("Stay out", "别进来")])
+        )
+        self.cli("build")
+        travel["success_message"] = "到了。"
+        travel["fail_message"]["default_str"] = "再试试。"
+        marks["a"]["text"] = "别进来"
+        self.assertEqual(json.loads(self.package()["mods/测试 Mod/travel.json"]), objects)
+
+    def test_item_variables_require_an_explicit_list_and_stay_plain_strings(self):
+        variables = {"owner": "Alex", "note": "First day", "route": "internal"}
+        objects = [
+            {
+                "type": "item_group",
+                "id": "notes",
+                "//modzh:translate_variables": ["owner", "note"],
+                "items": [{"item": "paper", "variables": [variables]}],
+            },
+            {
+                "type": "item_group",
+                "id": "other",
+                "entries": [{"item": "paper", "variables": [{"note": "First day"}]}],
+            },
+        ]
+        (self.folder / "notes.json").write_bytes(encode(objects))
+        terms = scan(self.folder).terms
+        self.assertNotIn(Term("internal"), terms)
+        self.assertNotIn(Term("owner"), terms)
+        self.assertEqual(len(terms[Term("First day")]), 1)
+        self.snapshot.write_bytes(encode([row("First day", "“第一天”"), row("Alex", "亚历克斯")]))
+        self.cli("build")
+        variables.update(note="“第一天”", owner="亚历克斯")
+        self.assertEqual(json.loads(self.package()["mods/测试 Mod/notes.json"]), objects)
+        objects[0]["//modzh:translate_variables"] = "note"
+        (self.folder / "notes.json").write_bytes(encode(objects))
+        self.assertIn("translate_variables", self.cli("check", status=1))
+
     def test_chinese_style_is_local_to_the_translated_string(self):
         objs = [
             {"type": "snippet", "category": "<story>", "text": ["Pause...", "Still here"]},
