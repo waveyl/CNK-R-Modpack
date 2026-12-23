@@ -18,10 +18,13 @@
 | 东方Project职业模组扩展包 | [Cataclysm-DDA-Touhou-Expansion](mods/Cataclysm-DDA-Touhou-Expansion/) | `Touhou_expansion` | 东方Project职业模组 |
 | 奥术：诡秘万古（Standing-Storm 版） | [Arcana-Standing-Storm](mods/Arcana-Standing-Storm/) | `Arcana` | 游戏本体 |
 | 武道绝学·重生 | [Martial-Mastery-Reborn](mods/Martial-Mastery-Reborn/) | `perk_melee_system_northen_raider` | 游戏本体 |
+| 幸存者心声 | [Survivor_Minds](mods/Survivor_Minds/) | `survivor_minds` | 游戏本体 |
 
 多个版本的奥术可能共用游戏 ID `Arcana`，请只安装其中一个。
 
 「武道绝学·重生」与游戏自带的「武道绝学」（`perk_melee_system`）共用部分招式和菜单，建议只启用其中一个。
+
+「幸存者心声」中，若在作者分支启用 NPC 自主行为，幸存者还可能在晨间日记里写到自己的孤独或恐惧。加布里埃尔目前只能通过调试菜单生成。
 
 ### 上游仓库
 
@@ -31,3 +34,4 @@
 - [RedMisao/Cataclysm-DDA-Touhou-Expansion](https://github.com/RedMisao/Cataclysm-DDA-Touhou-Expansion)
 - [Standing-Storm/cdda-arcana-mod](https://github.com/Standing-Storm/cdda-arcana-mod)
 - [healedworrior-glitch/Martial-Mastery-Reborn](https://github.com/healedworrior-glitch/Martial-Mastery-Reborn)
+- [XbroBuildz/cdda-mods](https://github.com/XbroBuildz/cdda-mods)
