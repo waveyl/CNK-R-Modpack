@@ -140,7 +140,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "backfloorchamber" ],
+    "om_terrain": "backfloorchamber",
     "weight": 6000,
     "//": "Pillar hall (Backrooms Wiki, Level 0): a whole Lobby square of open carpet with 2x2 pillars every 4 tiles, under the usual ceiling-light grid (pillars sit between the lights). About 1 square in 17 (weight 6000 against 100000 for the normal square in lights.json). Sometimes a small room.",
     "object": {
