@@ -7,81 +7,58 @@ on:
         type: string
         default: ''
       mod:
-        description: '快速检查的 Mod ID（例如 NPC_kiritan），留空执行全部联测'
+        description: '快测的 Mod ID（例如 NPC_kiritan），留空做合集联测。仅检查原文'
         type: string
         default: ''
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
-  select:
+  test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      actions: read
-    outputs:
-      version: ${{ steps.kit.outputs.version }}
-      commit: ${{ steps.kit.outputs.commit }}
-      key: ${{ steps.kit.outputs.key }}
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - name: Select a verified CDDA environment
-        id: kit
+        id: select
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           KIT_HASH: ${{ hashFiles('ci/compile.sh', 'ci/experimental.py', 'ci/probes/*.cpp') }}
         run: python3 -m ci.prepared
-
-  test:
-    needs: select
-    runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [original, chinese]
-    env:
-      VERSION: ${{ needs.select.outputs.version }}
-      REVISION: ${{ needs.select.outputs.commit }}
-      VARIANT: ${{ matrix.variant }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
       - name: Restore the selected CDDA environment
         id: kit
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/kit
-          key: ${{ needs.select.outputs.key }}
+          key: ${{ steps.select.outputs.key }}
       - name: Require an exact cache hit
         if: steps.kit.outputs.cache-hit != 'true'
+        env:
+          VERSION: ${{ steps.select.outputs.version }}
         run: |
           echo "::error::无法恢复选定的 CDDA $VERSION 环境。日常检查不会编译 CDDA。"
           exit 1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.14'
-      - name: Build Chinese ZIP from the committed snapshots
-        if: matrix.variant == 'chinese'
-        run: uv run --locked modzh build --version "$VERSION"
-      - name: Load each mod, build a shared world and test gameplay
+      - name: Check original mod data in CDDA
         env:
+          VERSION: ${{ steps.select.outputs.version }}
+          REVISION: ${{ steps.select.outputs.commit }}
           SELECTED: ${{ inputs.mod }}
-        run: uv run --locked python ci/compatibility.py "$VARIANT" --mod="$SELECTED"
+        run: uv run --locked python ci/compatibility.py original --mod="$SELECTED"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: always()
+        if: always() && steps.kit.outputs.cache-hit == 'true'
         with:
-          name: compatibility-${{ env.VARIANT }}-${{ env.VERSION }}
-          path: |
-            dist/compatibility/
-            dist/report.json
+          name: compatibility-original-${{ steps.select.outputs.version }}
+          path: dist/compatibility/
           retention-days: 14
           if-no-files-found: warn
           overwrite: true

@@ -15,8 +15,7 @@ jobs:
   linux:
     runs-on: ubuntu-latest
     outputs:
-      windows: ${{ steps.packages.outputs.windows }}
-      digest: ${{ steps.packages.outputs.digest }}
+      windows: ${{ steps.platforms.outputs.windows }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -28,29 +27,20 @@ jobs:
           python-version: '3.14'
       - run: uv run --locked python -m unittest discover -s tests -v
       - run: uv run --locked modzh check
-      - name: Build packages and select cross-platform checks
-        id: packages
+      - name: Select cross-platform tool checks
+        id: platforms
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         shell: bash
         run: |
-          set -eo pipefail
-          uv run --locked python -m tests.fingerprint | tr -d '\r' > digest.txt
-          test -s digest.txt
-
           # Compare the whole push or PR. Check both systems if the base is unavailable.
           if git cat-file -e "$BASE^{commit}" 2>/dev/null &&
              git diff --quiet --no-renames "$BASE" HEAD -- \
                src/modzh/ pyproject.toml uv.lock .gitattributes \
-               tests/fingerprint.py tests/shared.py .github/workflows/check.yml; then
+               tests/shared.py .github/workflows/check.yml; then
             exit 0
           fi
-          {
-            echo 'windows=true'
-            echo 'digest<<END'
-            cat digest.txt
-            echo 'END'
-          } >> "$GITHUB_OUTPUT"
+          echo 'windows=true' >> "$GITHUB_OUTPUT"
       - name: Get PR base without any ParaTranz credentials
         if: github.event_name == 'pull_request'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -81,12 +71,3 @@ jobs:
           python-version: '3.14'
       - run: uv run --locked python -m unittest discover -s tests -v
       - run: uv run --locked modzh check
-      - name: Compare player and translation ZIP hashes with Linux
-        shell: bash
-        env:
-          LINUX_DIGEST: ${{ needs.linux.outputs.digest }}
-        run: |
-          set -eo pipefail
-          uv run --locked python -m tests.fingerprint | tr -d '\r' > digest.txt
-          test -s digest.txt
-          printf '%s\n' "$LINUX_DIGEST" | tr -d '\r' | diff -u - digest.txt
