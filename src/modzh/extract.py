@@ -80,11 +80,29 @@ def parent(obj, path):
     return obj
 
 
+def _parser_input(obj):
+    # Adapt only the parser's view. Field lookup and rendering need the original
+    # paths, including extend.entries, and the same string objects.
+    kind = obj["type"].lower()
+    if kind == "palette" and isinstance(obj.get("signs"), dict):
+        # A snippet ID points to text extracted from its own definition.
+        signs = {
+            key: sign
+            for key, sign in obj["signs"].items()
+            if "signage" in sign or not sign.get("snippet")
+        }
+        return {**obj, "signs": signs}
+    if kind in {"shopkeeper_whitelist", "shopkeeper_blacklist"} and "copy-from" in obj:
+        extra = obj.get("extend", {}).get("entries", [])
+        return {**obj, "entries": [*obj.get("entries", []), *extra]}
+    return obj
+
+
 def _messages(parser, obj, label):
     # Upstream accumulates process-wide messages for its POT writer. Keep each
     # invocation isolated, including after a malformed input.
     try:
-        parser(obj, label)
+        parser(_parser_input(obj), label)
         for group in message.messages.values():
             for msg in group:
                 yield msg.text, msg.context, msg.comments, bool(msg.text_plural)
