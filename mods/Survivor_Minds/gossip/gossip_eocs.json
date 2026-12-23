@@ -20,27 +20,27 @@
         "if": { "math": [ "abs(sm_ew) * 2 <= abs(sm_ns)" ] },
         "then": {
           "if": { "math": [ "sm_ns > 0" ] },
-          "then": { "set_string_var": "north", "target_var": { "global_val": "sm_dir" } },
-          "else": { "set_string_var": "south", "target_var": { "global_val": "sm_dir" } }
+          "then": { "set_string_var": "north", "i18n": true, "target_var": { "global_val": "sm_dir" } },
+          "else": { "set_string_var": "south", "i18n": true, "target_var": { "global_val": "sm_dir" } }
         },
         "else": {
           "if": { "math": [ "abs(sm_ns) * 2 <= abs(sm_ew)" ] },
           "then": {
             "if": { "math": [ "sm_ew > 0" ] },
-            "then": { "set_string_var": "east", "target_var": { "global_val": "sm_dir" } },
-            "else": { "set_string_var": "west", "target_var": { "global_val": "sm_dir" } }
+            "then": { "set_string_var": "east", "i18n": true, "target_var": { "global_val": "sm_dir" } },
+            "else": { "set_string_var": "west", "i18n": true, "target_var": { "global_val": "sm_dir" } }
           },
           "else": {
             "if": { "math": [ "sm_ns > 0" ] },
             "then": {
               "if": { "math": [ "sm_ew > 0" ] },
-              "then": { "set_string_var": "northeast", "target_var": { "global_val": "sm_dir" } },
-              "else": { "set_string_var": "northwest", "target_var": { "global_val": "sm_dir" } }
+              "then": { "set_string_var": "northeast", "i18n": true, "target_var": { "global_val": "sm_dir" } },
+              "else": { "set_string_var": "northwest", "i18n": true, "target_var": { "global_val": "sm_dir" } }
             },
             "else": {
               "if": { "math": [ "sm_ew > 0" ] },
-              "then": { "set_string_var": "southeast", "target_var": { "global_val": "sm_dir" } },
-              "else": { "set_string_var": "southwest", "target_var": { "global_val": "sm_dir" } }
+              "then": { "set_string_var": "southeast", "i18n": true, "target_var": { "global_val": "sm_dir" } },
+              "else": { "set_string_var": "southwest", "i18n": true, "target_var": { "global_val": "sm_dir" } }
             }
           }
         }
@@ -81,7 +81,7 @@
         "u_location_variable": { "global_val": "sm_target" },
         "terrain": "t_br1_tap",
         "target_max_radius": 40,
-        "true_eocs": [ { "id": "EOC_SM_WATER_TAP", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "the Breakroom tap", "target_var": { "global_val": "sm_water_kind" } } ] } ]
+        "true_eocs": [ { "id": "EOC_SM_WATER_TAP", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "the Breakroom tap", "i18n": true, "target_var": { "global_val": "sm_water_kind" } } ] } ]
       },
       {
         "if": { "math": [ "sm_water_found == 0" ] },
@@ -89,7 +89,7 @@
           "u_location_variable": { "global_val": "sm_target" },
           "terrain": "t_br1_drip_pool",
           "target_max_radius": 40,
-          "true_eocs": [ { "id": "EOC_SM_WATER_DRIP", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "a drip pool, boil it", "target_var": { "global_val": "sm_water_kind" } } ] } ]
+          "true_eocs": [ { "id": "EOC_SM_WATER_DRIP", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "a drip pool, boil it", "i18n": true, "target_var": { "global_val": "sm_water_kind" } } ] } ]
         }
       },
       {
@@ -98,7 +98,7 @@
           "u_location_variable": { "global_val": "sm_target" },
           "terrain": "t_water_pump",
           "target_max_radius": 40,
-          "true_eocs": [ { "id": "EOC_SM_WATER_PUMP", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "a working pump", "target_var": { "global_val": "sm_water_kind" } } ] } ]
+          "true_eocs": [ { "id": "EOC_SM_WATER_PUMP", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "a working pump", "i18n": true, "target_var": { "global_val": "sm_water_kind" } } ] } ]
         }
       },
       {
@@ -107,7 +107,7 @@
           "u_location_variable": { "global_val": "sm_target" },
           "terrain": "t_water_moving_sh",
           "target_max_radius": 40,
-          "true_eocs": [ { "id": "EOC_SM_WATER_STREAM", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "running water, a stream", "target_var": { "global_val": "sm_water_kind" } } ] } ]
+          "true_eocs": [ { "id": "EOC_SM_WATER_STREAM", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "running water, a stream", "i18n": true, "target_var": { "global_val": "sm_water_kind" } } ] } ]
         }
       },
       {
@@ -116,7 +116,7 @@
           "u_location_variable": { "global_val": "sm_target" },
           "terrain": "t_water_sh",
           "target_max_radius": 40,
-          "true_eocs": [ { "id": "EOC_SM_WATER_SHALLOW", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "some shallow water, boil it", "target_var": { "global_val": "sm_water_kind" } } ] } ]
+          "true_eocs": [ { "id": "EOC_SM_WATER_SHALLOW", "effect": [ { "math": [ "sm_water_found = 1" ] }, { "set_string_var": "some shallow water, boil it", "i18n": true, "target_var": { "global_val": "sm_water_kind" } } ] } ]
         }
       },
       {
@@ -125,6 +125,7 @@
           { "run_eocs": "EOC_SM_COMPASS" },
           {
             "set_string_var": "<global_val:sm_gossip>  Water about <global_val:sm_steps> steps <global_val:sm_dir>: <global_val:sm_water_kind>.",
+            "i18n": true,
             "target_var": { "global_val": "sm_gossip" },
             "parse_tags": true
           }
@@ -147,6 +148,7 @@
               { "run_eocs": "EOC_SM_COMPASS" },
               {
                 "set_string_var": "<global_val:sm_gossip>  Somebody's already been through to the <global_val:sm_dir>; there's a LOOTED mark.",
+                "i18n": true,
                 "target_var": { "global_val": "sm_gossip" },
                 "parse_tags": true
               }
@@ -171,7 +173,7 @@
             "u_location_variable": { "global_val": "sm_target" },
             "target_params": { "om_terrain": "br1_squatter_camp", "reveal_radius": 1, "z": 0 }
           },
-          { "set_string_var": "a squatter camp", "target_var": { "global_val": "sm_tip_kind" } },
+          { "set_string_var": "a squatter camp", "i18n": true, "target_var": { "global_val": "sm_tip_kind" } },
           { "math": [ "sm_tip_found = 1" ] }
         ],
         "else": {
@@ -181,7 +183,7 @@
               "u_location_variable": { "global_val": "sm_target" },
               "target_params": { "om_terrain": "br0_thin_room", "reveal_radius": 1, "z": 0 }
             },
-            { "set_string_var": "a room where the wall ripples", "target_var": { "global_val": "sm_tip_kind" } },
+            { "set_string_var": "a room where the wall ripples", "i18n": true, "target_var": { "global_val": "sm_tip_kind" } },
             { "math": [ "sm_tip_found = 1" ] }
           ],
           "else": {
@@ -191,7 +193,7 @@
                 "u_location_variable": { "global_val": "sm_target" },
                 "target_params": { "om_terrain": "s_", "om_terrain_match_type": "PREFIX", "random": true, "search_range": 15, "reveal_radius": 1, "z": 0 }
               },
-              { "set_string_var": "a shop that looked untouched", "target_var": { "global_val": "sm_tip_kind" } },
+              { "set_string_var": "a shop that looked untouched", "i18n": true, "target_var": { "global_val": "sm_tip_kind" } },
               { "math": [ "sm_tip_found = 1" ] }
             ]
           }
@@ -204,6 +206,7 @@
           { "math": [ "sm_squares = max(1, round(sm_steps / 24))" ] },
           {
             "set_string_var": "<global_val:sm_gossip>  Oh, and I spotted <global_val:sm_tip_kind> earlier, about <global_val:sm_squares> squares <global_val:sm_dir>.  I'll mark it on your map.",
+            "i18n": true,
             "target_var": { "global_val": "sm_gossip" },
             "parse_tags": true
           }

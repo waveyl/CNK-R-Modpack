@@ -8,19 +8,20 @@
       { "math": [ "u_sm_hour = floor(time_since('midnight', 'unit':'hours'))" ] },
       {
         "if": { "and": [ { "math": [ "u_sm_hour >= 5" ] }, { "math": [ "u_sm_hour < 12" ] } ] },
-        "then": { "set_string_var": "morning", "target_var": { "u_val": "sm_period" } },
+        "then": { "set_string_var": "morning", "i18n": true, "target_var": { "u_val": "sm_period" } },
         "else": {
           "if": { "and": [ { "math": [ "u_sm_hour >= 12" ] }, { "math": [ "u_sm_hour < 17" ] } ] },
-          "then": { "set_string_var": "afternoon", "target_var": { "u_val": "sm_period" } },
+          "then": { "set_string_var": "afternoon", "i18n": true, "target_var": { "u_val": "sm_period" } },
           "else": {
             "if": { "and": [ { "math": [ "u_sm_hour >= 17" ] }, { "math": [ "u_sm_hour < 21" ] } ] },
-            "then": { "set_string_var": "evening", "target_var": { "u_val": "sm_period" } },
-            "else": { "set_string_var": "night", "target_var": { "u_val": "sm_period" } }
+            "then": { "set_string_var": "evening", "i18n": true, "target_var": { "u_val": "sm_period" } },
+            "else": { "set_string_var": "night", "i18n": true, "target_var": { "u_val": "sm_period" } }
           }
         }
       },
       {
         "set_string_var": "Day <u_val:sm_today>, <u_val:sm_period>: <u_val:sm_line>",
+        "i18n": true,
         "target_var": { "u_val": "sm_entry" },
         "parse_tags": true
       },
@@ -116,7 +117,7 @@
     },
     "effect": [
       { "math": [ "u_sm_last_rescue = time('now')" ] },
-      { "set_string_var": "<global_val:sm_rescuer> <sm_j_ev_rescued>", "target_var": { "u_val": "sm_line" }, "parse_tags": true },
+      { "set_string_var": "<global_val:sm_rescuer> <sm_j_ev_rescued>", "i18n": true, "target_var": { "u_val": "sm_line" }, "parse_tags": true },
       { "run_eocs": "EOC_SM_JOURNAL_ADD_LINE" }
     ]
   },
@@ -133,7 +134,7 @@
       {
         "if": { "math": [ "has_var(u_sm_journal_text)" ] },
         "then": [
-          { "set_string_var": "<u_val:sm_journal_text>\n[The writing stops here.]", "target_var": { "u_val": "sm_journal_text" }, "parse_tags": true },
+          { "set_string_var": "<u_val:sm_journal_text>\n[The writing stops here.]", "i18n": true, "target_var": { "u_val": "sm_journal_text" }, "parse_tags": true },
           { "run_eocs": "EOC_SM_JOURNAL_SYNC_ITEM" }
         ]
       },
@@ -148,6 +149,7 @@
     "effect": [
       {
         "set_string_var": "<sm_j_ev_death_a> <global_val:sm_dead_name>.  <sm_j_ev_death_b>",
+        "i18n": true,
         "target_var": { "u_val": "sm_line" },
         "parse_tags": true
       },

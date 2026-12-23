@@ -33,9 +33,10 @@
           { "math": [ "u_sm_gap_to = u_sm_today - 1" ] },
           {
             "if": { "math": [ "u_sm_gap_from == u_sm_gap_to" ] },
-            "then": { "set_string_var": "(Day <u_val:sm_gap_from>: the page is blank.)\n", "target_var": { "u_val": "sm_gap" }, "parse_tags": true },
+            "then": { "set_string_var": "(Day <u_val:sm_gap_from>: the page is blank.)\n", "i18n": true, "target_var": { "u_val": "sm_gap" }, "parse_tags": true },
             "else": {
               "set_string_var": "(Days <u_val:sm_gap_from>-<u_val:sm_gap_to>: the pages are blank.)\n",
+              "i18n": true,
               "target_var": { "u_val": "sm_gap" },
               "parse_tags": true
             }
@@ -92,6 +93,7 @@
       },
       {
         "set_string_var": "<u_val:sm_gap>Day <u_val:sm_today>: <u_val:sm_p_sleep> <u_val:sm_p_food> <u_val:sm_p_water> <u_val:sm_p_mood><u_val:sm_p_needs>",
+        "i18n": true,
         "target_var": { "u_val": "sm_entry" },
         "parse_tags": true
       },

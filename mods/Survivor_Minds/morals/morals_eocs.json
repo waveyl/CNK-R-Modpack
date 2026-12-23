@@ -69,6 +69,7 @@
             { "message": "<u_name>: \"<sm_m_helpless_kind>\"", "type": "bad" },
             {
               "set_string_var": "Watched <global_val:sm_player_name> kill someone who wasn't fighting back.  <sm_m_journal_helpless>",
+              "i18n": true,
               "target_var": { "u_val": "sm_line" },
               "parse_tags": true
             },
@@ -84,6 +85,7 @@
               { "message": "<u_name>: \"<sm_m_helpless_uneasy>\"", "type": "bad" },
               {
                 "set_string_var": "<global_val:sm_player_name> killed someone today who wasn't fighting back.  <sm_m_journal_uneasy>",
+                "i18n": true,
                 "target_var": { "u_val": "sm_line" },
                 "parse_tags": true
               },
@@ -174,6 +176,7 @@
           { "message": "<u_name>: \"<sm_m_cannibal_disgust>\"", "type": "bad" },
           {
             "set_string_var": "Saw <global_val:sm_player_name> eat human flesh.  <sm_m_journal_cannibal>",
+            "i18n": true,
             "target_var": { "u_val": "sm_line" },
             "parse_tags": true
           },
@@ -199,7 +202,7 @@
             "else": [ { "math": [ "u_sm_disapproval -= 2" ] }, { "math": [ "sm_trust_change = 1" ] } ]
           },
           { "run_eocs": "EOC_SM_CHANGE_TRUST", "alpha_talker": "avatar", "beta_talker": "u" },
-          { "set_string_var": "<global_val:sm_player_name> shared their food with me.  <sm_m_journal_shared>", "target_var": { "u_val": "sm_line" }, "parse_tags": true },
+          { "set_string_var": "<global_val:sm_player_name> shared their food with me.  <sm_m_journal_shared>", "i18n": true, "target_var": { "u_val": "sm_line" }, "parse_tags": true },
           { "run_eocs": "EOC_SM_JOURNAL_ADD_LINE" }
         ]
       },
@@ -223,7 +226,7 @@
         "if": { "math": [ "u_sm_disapproval >= 10" ] },
         "then": [
           { "message": "<u_name>: \"<sm_m_leaving>\"", "type": "bad" },
-          { "set_string_var": "I left <global_val:sm_player_name> today.  <sm_m_journal_left>", "target_var": { "u_val": "sm_line" }, "parse_tags": true },
+          { "set_string_var": "I left <global_val:sm_player_name> today.  <sm_m_journal_left>", "i18n": true, "target_var": { "u_val": "sm_line" }, "parse_tags": true },
           { "run_eocs": "EOC_SM_JOURNAL_ADD_LINE" },
           { "math": [ "u_sm_disapproval = 5" ] },
           { "math": [ "u_sm_warned = 0" ] },

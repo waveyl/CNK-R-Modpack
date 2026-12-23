@@ -40,11 +40,13 @@
             "if": { "math": [ "sm_seen == 1" ] },
             "then": {
               "set_string_var": "Just the one: the <global_val:sm_worst_name>, about <global_val:sm_steps> steps <global_val:sm_dir>.",
+              "i18n": true,
               "target_var": { "global_val": "sm_danger_text" },
               "parse_tags": true
             },
             "else": {
               "set_string_var": "I count <global_val:sm_seen> hostiles.  Nastiest is the <global_val:sm_worst_name>, about <global_val:sm_steps> steps <global_val:sm_dir>.",
+              "i18n": true,
               "target_var": { "global_val": "sm_danger_text" },
               "parse_tags": true
             }
