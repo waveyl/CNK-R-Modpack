@@ -1,0 +1,230 @@
+[
+  {
+    "type": "map_extra_collection",
+    "id": "br1_extras",
+    "//": "Level 1's map extras: about 1 garage square in 5 gets one (chance is 1 in X). Only the filler garage squares (br1_garage) can get them, never the named places. Each one only adds things (furniture, items, fields, monsters) or swaps floor or light tiles through transforms, so it never lays walls or floor over a room the garage already placed. Furniture goes on the driving lanes (rows 6-11 and 18-23), clear of the parking bays' cars.",
+    "chance": 5,
+    "extras": [
+      [ "br1_mx_dead_lights", 20 ],
+      [ "br1_mx_fuel_spill", 12 ],
+      [ "br1_mx_hound_trail", 14 ],
+      [ "br1_mx_runner_pack", 10 ],
+      [ "br1_mx_barricade", 12 ],
+      [ "br1_mx_cart_pileup", 12 ],
+      [ "br1_mx_chalk_marks", 20 ]
+    ]
+  },
+  {
+    "type": "region_settings_map_extras",
+    "id": "backrooms_level_1",
+    "extras": [ "br1_extras" ]
+  },
+  {
+    "type": "map_extra",
+    "id": "br1_mx_dead_lights",
+    "name": "Dead lights",
+    "description": "Every light on this stretch of the deck has gone out.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br1_mx_dead_lights" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "L",
+    "color": "dark_gray",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br1_mx_fuel_spill",
+    "name": "Fuel spill",
+    "description": "Gasoline has pooled on the concrete here.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br1_mx_fuel_spill" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "~",
+    "color": "yellow",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br1_mx_hound_trail",
+    "name": "Hound trail",
+    "description": "A smeared trail of blood, as if something was dragged off.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br1_mx_hound_trail" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "%",
+    "color": "red",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br1_mx_runner_pack",
+    "name": "Lost pack",
+    "description": "Someone dropped a pack here and didn't come back for it.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br1_mx_runner_pack" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "[",
+    "color": "light_green",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br1_mx_barricade",
+    "name": "Barricade",
+    "description": "Someone blocked the lane here, then left.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br1_mx_barricade" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "#",
+    "color": "brown",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br1_mx_cart_pileup",
+    "name": "Cart pile-up",
+    "description": "A tangle of abandoned shopping carts.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br1_mx_cart_pileup" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "&",
+    "color": "light_gray",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br1_mx_chalk_marks",
+    "name": "Chalk marks",
+    "description": "Someone has written on the pillars here.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br1_mx_chalk_marks" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "'",
+    "color": "white",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "ter_furn_transform",
+    "id": "br1_light_dies",
+    "//": "A working ceiling light goes dark. Anything else is left alone.",
+    "terrain": [ { "result": "t_br1_dead_light", "valid_terrain": [ "t_strconc_floor_olight" ] } ]
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_mx_dead_lights",
+    "//": "Every light of the garage's grid (rows 8 and 20) goes dark; now and then a Smiler has come to the dark.",
+    "object": {
+      "place_ter_furn_transforms": [
+        { "transform": "br1_light_dies", "x": 0, "y": 8 },
+        { "transform": "br1_light_dies", "x": 6, "y": 8 },
+        { "transform": "br1_light_dies", "x": 12, "y": 8 },
+        { "transform": "br1_light_dies", "x": 18, "y": 8 },
+        { "transform": "br1_light_dies", "x": 3, "y": 20 },
+        { "transform": "br1_light_dies", "x": 9, "y": 20 },
+        { "transform": "br1_light_dies", "x": 15, "y": 20 },
+        { "transform": "br1_light_dies", "x": 21, "y": 20 }
+      ],
+      "place_monster": [ { "monster": "mon_br_smiler", "x": [ 2, 21 ], "y": [ 6, 11 ], "chance": 20 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_mx_fuel_spill",
+    "//": "Puddles of gasoline across a lane, a dented gas can beside them. It burns if fire gets to it.",
+    "object": {
+      "place_nested": [ { "chunks": [ "br1_mx_fuel_spill_core" ], "x": [ 1, 17 ], "y": 6 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_mx_fuel_spill_core",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "place_liquids": [ { "liquid": "gasoline", "x": [ 0, 5 ], "y": [ 0, 5 ], "amount": [ 200, 800 ], "repeat": [ 4, 7 ] } ],
+      "place_item": [ { "item": "jerrycan", "x": [ 0, 5 ], "y": [ 0, 5 ], "chance": 60 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_mx_hound_trail",
+    "//": "A blood trail down a lane, sometimes ending at what's left of someone; now and then a Hound is still around.",
+    "object": {
+      "place_fields": [ { "field": "fd_blood", "intensity": 1, "x": [ 0, 23 ], "y": [ 7, 10 ], "repeat": [ 10, 18 ] } ],
+      "place_item": [ { "item": "corpse_bloody", "x": [ 2, 21 ], "y": [ 7, 10 ], "chance": 50 } ],
+      "place_monster": [ { "monster": "mon_br_hound", "x": [ 2, 21 ], "y": [ 18, 23 ], "chance": 15 } ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "br1_mx_runner_pack",
+    "subtype": "collection",
+    "//": "A runner's dropped pack: the bag itself, a few tokens, and what they carried for the trip.",
+    "entries": [
+      { "item": "backpack" },
+      { "group": "br_tally_pouch", "prob": 70 },
+      { "item": "bandages", "count": [ 1, 3 ], "prob": 50 },
+      { "group": "almond_water_sealed", "prob": 60 },
+      { "item": "can_food", "count": [ 1, 2 ], "prob": 40 },
+      { "item": "flashlight", "charges": [ 0, 300 ], "prob": 30 },
+      { "item": "br1_note_lost", "prob": 25 }
+    ]
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_mx_runner_pack",
+    "object": {
+      "place_items": [
+        { "item": "br1_mx_runner_pack", "x": [ 2, 21 ], "y": [ 6, 11 ], "chance": 100 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_mx_barricade",
+    "//": "A line of road barricades and sandbags across one of the driving lanes, with a gap to squeeze through.",
+    "object": {
+      "place_nested": [
+        { "chunks": [ [ "br1_mx_barricade_line", 1 ], [ "br1_mx_barricade_line_gap", 1 ] ], "x": [ 2, 20 ], "y": 6 },
+        { "chunks": [ [ "null", 1 ], [ "br1_mx_barricade_line_gap", 1 ] ], "x": [ 2, 20 ], "y": 18 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_mx_barricade_line",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rows": [ "B     ", "s     ", "      ", "s     ", "B     ", "s     " ],
+      "furniture": { "B": "f_barricade_road", "s": "f_sandbag_half" }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_mx_barricade_line_gap",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rows": [ " s    ", " B    ", " s    ", "      ", " s    ", " B    " ],
+      "furniture": { "B": "f_barricade_road", "s": "f_sandbag_half" },
+      "place_item": [ { "item": "corpse_bloody", "x": 3, "y": [ 0, 5 ], "chance": 20 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_mx_cart_pileup",
+    "object": { "place_nested": [ { "chunks": [ "br1_mx_cart_pileup_core" ], "x": [ 1, 17 ], "y": 6 } ] }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_mx_cart_pileup_core",
+    "//": "Three or four shopping carts jammed together in a lane, a few with groceries left in them.",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "place_vehicles": [
+        { "vehicle": "shopping_cart", "x": 1, "y": 1, "chance": 100, "rotation": 90 },
+        { "vehicle": "shopping_cart", "x": 3, "y": 1, "chance": 100, "rotation": 0 },
+        { "vehicle": "shopping_cart", "x": 2, "y": 4, "chance": 100, "rotation": 270 },
+        { "vehicle": "shopping_cart", "x": 4, "y": 4, "chance": 50, "rotation": 180 }
+      ],
+      "place_items": [ { "item": "br1_groceries", "x": [ 0, 5 ], "y": [ 0, 5 ], "chance": 60, "repeat": [ 1, 3 ] } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_mx_chalk_marks",
+    "//": "Two to five scrawls about the square, on pillars, walls or floor.",
+    "object": { "place_graffiti": [ { "snippet": "br1_graffiti", "x": [ 0, 23 ], "y": [ 0, 23 ], "repeat": [ 2, 5 ] } ] }
+  }
+]

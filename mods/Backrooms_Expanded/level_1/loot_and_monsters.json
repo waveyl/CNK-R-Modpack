@@ -1,0 +1,51 @@
+[
+  {
+    "type": "item_group",
+    "id": "br1_garage_loot",
+    "//": "General Level 1 loot: tools and scrap are common, food and drink are rare. Water scarcity is deliberate (see playbook 1.5).",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "br_cat_hardware", "count": [ 3, 6 ], "prob": 25 },
+      { "group": "br_cat_tools", "count": [ 3, 6 ], "prob": 20 },
+      { "group": "br_cat_car", "count": [ 3, 6 ], "prob": 20 },
+      { "group": "br_cat_power", "count": [ 3, 6 ], "prob": 10 },
+      { "group": "br_cat_light", "count": [ 3, 6 ], "prob": 10 },
+      { "group": "br_cat_snacks", "count": [ 3, 6 ], "prob": 3 },
+      { "group": "cannedfood", "count": [ 3, 6 ], "prob": 3 },
+      { "item": "br1_note_lost", "prob": 2 },
+      { "item": "br1_note_generator", "prob": 1 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "br1_booth_loot",
+    "//": "The attendant booth: the one place on Level 1 where snacks and drinks are likely.",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "br_cat_snacks", "count": [ 3, 6 ], "prob": 70 },
+      { "group": "br_cat_power", "count": [ 3, 6 ], "prob": 15 },
+      { "group": "br_cat_light", "count": [ 3, 6 ], "prob": 15 },
+      { "group": "almond_water_sealed", "count": [ 1, 2 ], "prob": 5 }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_BR1_GARAGE",
+    "//": "Quieter than Level 0: mostly vermin, some zombies (rats cut back 2026-11-19: they were the most common spawn and slowed Level 1 down), and Level 1's own entities (entities.json). Nothing here grabs; entity packs are 3 at most. Cockroaches follow vanilla timing (day 45+); Wretches appear after day 30.",
+    "monsters": [
+      { "monster": "mon_sewer_rat", "weight": 15, "pack_size": [ 1, 3 ] },
+      { "group": "GROUP_ZOMBIE", "weight": 18, "pack_size": [ 1, 2 ] },
+      { "monster": "mon_zombie_crawler", "weight": 10 },
+      { "monster": "mon_large_cockroach", "weight": 10, "starts": "45 days", "pack_size": [ 1, 3 ] },
+      { "monster": "mon_br_hound", "weight": 10, "pack_size": [ 2, 3 ] },
+      { "monster": "mon_br_smiler", "weight": 8 },
+      { "monster": "mon_br_deathmoth", "weight": 6, "pack_size": [ 2, 3 ] },
+      { "monster": "mon_br_wretch", "weight": 5, "starts": "30 days" },
+      { "monster": "mon_br_faceling", "weight": 5, "pack_size": [ 1, 2 ] },
+      { "monster": "mon_br_skin_stealer", "weight": 3, "starts": "20 days" },
+      { "monster": "mon_br_partygoer", "weight": 1, "starts": "40 days" },
+      { "monster": "mon_zombie_technician", "weight": 3 },
+      { "monster": "mon_blob_sewer", "weight": 3 }
+    ]
+  }
+]

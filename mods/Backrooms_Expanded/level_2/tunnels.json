@@ -1,0 +1,192 @@
+[
+  {
+    "type": "terrain",
+    "id": "t_br2_pipe_wall",
+    "copy-from": "t_wall_metal",
+    "name": "pipe-choked wall",
+    "description": "A wall you can barely see for the pipes bolted across it: copper, iron, lagged in crumbling insulation, some cold, some too hot to touch.  They rattle now and then, as if something is moving through them.",
+    "looks_like": "t_wall_metal"
+  },
+  {
+    "type": "terrain",
+    "id": "t_br2_light",
+    "copy-from": "t_strconc_floor_olight",
+    "name": "metal floor, caged bulb",
+    "description": "Metal decking under a single bulb in a wire cage.  It gives a dim, orange light and buzzes when the pipes knock.",
+    "color": "yellow",
+    "light_emitted": 60,
+    "looks_like": "t_metal_floor"
+  },
+  {
+    "type": "palette",
+    "id": "br2_tunnel_palette",
+    "//": "Level 2's walls, floor, lights and doors. A mapgen's own terrain entries win over these.",
+    "terrain": { "#": "t_br2_pipe_wall", ".": "t_metal_floor", "L": "t_br2_light", "D": "t_door_metal_c" }
+  },
+  {
+    "type": "overmap_location",
+    "id": "br2_tunnels",
+    "terrains": [ "br2_tunnels" ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "br2_tunnels",
+    "name": "maintenance tunnels",
+    "sym": "#",
+    "looks_like": "sewer",
+    "color": "brown",
+    "see_cost": "full_high",
+    "//": "Class 3 spawn density: about 1.8 monsters per tunnel square on average (Level 1's garage: about 0.9).",
+    "spawns": { "group": "GROUP_BR2_TUNNELS", "population": [ 2, 6 ], "chance": 45 },
+    "extras": "br2_extras",
+    "flags": [ "NO_ROTATE" ]
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "br2_tunnels",
+    "//": "A grid maze of 3-wide corridors between pipe walls. The centre cross (rows and columns 11-13) is always open, so neighbouring squares always connect; the other corridor lines (3-5 and 19-21) open in random 8-tile pieces, which leaves loops and dead ends that carry across square edges.",
+    "object": {
+      "fill_ter": "t_metal_floor",
+      "rows": [
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "........................",
+        "........................",
+        "........................",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########",
+        "###########...##########"
+      ],
+      "palettes": [ "br2_tunnel_palette" ],
+      "place_nested": [
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_h", 55 ] ], "x": 0, "y": 3 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_h", 55 ] ], "x": 8, "y": 3 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_h", 55 ] ], "x": 16, "y": 3 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_h", 55 ] ], "x": 0, "y": 19 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_h", 55 ] ], "x": 8, "y": 19 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_h", 55 ] ], "x": 16, "y": 19 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_v", 55 ] ], "x": 3, "y": 0 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_v", 55 ] ], "x": 3, "y": 8 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_v", 55 ] ], "x": 3, "y": 16 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_v", 55 ] ], "x": 19, "y": 0 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_v", 55 ] ], "x": 19, "y": 8 },
+        { "chunks": [ [ "null", 45 ], [ "br2_seg_v", 55 ] ], "x": 19, "y": 16 },
+        { "chunks": [ [ "null", 85 ], [ "br2_feature_vent", 15 ] ], "x": [ 11, 13 ], "y": [ 0, 23 ] },
+        { "chunks": [ [ "null", 85 ], [ "br2_feature_vent", 15 ] ], "x": [ 0, 23 ], "y": [ 11, 13 ] },
+        { "chunks": [ [ "null", 75 ], [ "br2_feature_drip", 25 ] ], "x": [ 0, 23 ], "y": [ 11, 13 ] },
+        { "chunks": [ [ "null", 65 ], [ "br2_feature_junk", 35 ] ], "x": [ 0, 23 ], "y": [ 11, 13 ] },
+        { "chunks": [ [ "null", 70 ], [ "br2_feature_graffiti", 30 ] ], "x": [ 0, 23 ], "y": [ 11, 13 ] },
+        { "chunks": [ [ "null", 94 ], [ "br2_feature_lunchbox", 6 ] ], "x": [ 0, 23 ], "y": [ 11, 13 ] },
+        { "chunks": [ [ "null", 65 ], [ "br2_feature_junk", 35 ] ], "x": [ 11, 13 ], "y": [ 0, 23 ] },
+        { "chunks": [ [ "null", 60 ], [ "br2_feature_light", 40 ] ], "x": 12, "y": 12 },
+        { "chunks": [ [ "null", 85 ], [ "br2_feature_light", 15 ] ], "x": 4, "y": 12 },
+        { "chunks": [ [ "null", 85 ], [ "br2_feature_light", 15 ] ], "x": 20, "y": 12 },
+        { "chunks": [ [ "null", 85 ], [ "br2_feature_light", 15 ] ], "x": 12, "y": 4 },
+        { "chunks": [ [ "null", 85 ], [ "br2_feature_light", 15 ] ], "x": 12, "y": 20 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br2_seg_h",
+    "//": "An 8-tile piece of 3-wide east-west corridor.",
+    "object": {
+      "mapgensize": [ 8, 8 ],
+      "rows": [
+        "........",
+        "........",
+        "........",
+        "        ",
+        "        ",
+        "        ",
+        "        ",
+        "        "
+      ],
+      "terrain": { ".": "t_metal_floor" },
+      "flags": [ "ERASE_FURNITURE_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br2_seg_v",
+    "//": "An 8-tile piece of 3-wide north-south corridor.",
+    "object": {
+      "mapgensize": [ 8, 8 ],
+      "rows": [
+        "...     ",
+        "...     ",
+        "...     ",
+        "...     ",
+        "...     ",
+        "...     ",
+        "...     ",
+        "...     "
+      ],
+      "terrain": { ".": "t_metal_floor" },
+      "flags": [ "ERASE_FURNITURE_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br2_feature_light",
+    "//": "A caged ceiling light. Placed after the junk piles, so it may land on their items: ALLOW_TERRAIN_UNDER_OTHER_DATA keeps them without a mapgen error.",
+    "object": {
+      "mapgensize": [ 1, 1 ],
+      "place_terrain": [ { "ter": "t_br2_light", "x": 0, "y": 0 } ],
+      "place_monster": [ { "monster": "mon_br_deathmoth", "x": 0, "y": 0, "chance": 10 } ],
+      "flags": [ "ERASE_FURNITURE_BEFORE_PLACING_TERRAIN", "ALLOW_TERRAIN_UNDER_OTHER_DATA" ]
+    }
+  },
+  {
+    "type": "emit",
+    "id": "emit_br2_steam",
+    "//": "A steady bleed of hot air from a leaking steam joint: a few tiles around it run 10-20 C hotter than the tunnel.",
+    "field": "fd_hot_air3",
+    "intensity": 1,
+    "qty": 40
+  },
+  {
+    "type": "furniture",
+    "id": "f_br2_steam_vent",
+    "name": "leaking steam joint",
+    "description": "A pipe joint that has given up: it hisses steam in a thin, scalding plume, and the air around it is thick enough to drink.  The metal is far too hot to touch.",
+    "symbol": "~",
+    "color": "white",
+    "looks_like": "f_vent_pipe",
+    "move_cost_mod": 2,
+    "required_str": -1,
+    "flags": [ "TRANSPARENT", "NOITEM" ],
+    "emissions": [ "emit_br2_steam" ]
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br2_feature_vent",
+    "object": { "mapgensize": [ 1, 1 ], "place_furniture": [ { "furn": "f_br2_steam_vent", "x": 0, "y": 0 } ] }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br2_feature_drip",
+    "//": "Condensation drips into a pool on the decking: never runs dry, boil it first. Reuses Level 1's drip pool.",
+    "object": {
+      "mapgensize": [ 1, 1 ],
+      "place_terrain": [ { "ter": "t_br1_drip_pool", "x": 0, "y": 0 } ],
+      "flags": [ "ERASE_FURNITURE_BEFORE_PLACING_TERRAIN" ]
+    }
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "type": "overmap_location",
+    "id": "br1_garage",
+    "terrains": [ "br1_garage" ]
+  },
+  {
+    "type": "overmap_terrain",
+    "abstract": "br1_deck_square",
+    "//": "What every Level 1 square shares: shown as a garage, can't be seen through, never rotated. Hidden places keep the name 'parking deck' so the map doesn't give them away. No spawns: each square adds its own.",
+    "name": "parking deck",
+    "sym": ".",
+    "looks_like": "s_garage",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [ "NO_ROTATE" ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "br1_garage",
+    "copy-from": "br1_deck_square",
+    "spawns": { "group": "GROUP_BR1_GARAGE", "population": [ 1, 6 ], "chance": 25 },
+    "extras": "br1_extras"
+  }
+]

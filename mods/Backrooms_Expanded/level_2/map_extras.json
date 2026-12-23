@@ -1,0 +1,216 @@
+[
+  {
+    "type": "map_extra_collection",
+    "id": "br2_extras",
+    "//": "Level 2's map extras: about 1 tunnel square in 5 gets one (chance is 1 in X). Only the filler tunnel squares (br2_tunnels) can get them, never the named places. Everything lands on the tunnel cross (x 11-13 or y 11-13), which is always open floor, and only adds things or swaps floor and light tiles through transforms.",
+    "chance": 5,
+    "extras": [
+      [ "br2_mx_steam_leak", 16 ],
+      [ "br2_mx_cave_in", 12 ],
+      [ "br2_mx_toolbox", 12 ],
+      [ "br2_mx_dead_worker", 12 ],
+      [ "br2_mx_rat_nest", 12 ],
+      [ "br2_mx_flooded_dip", 14 ],
+      [ "br2_mx_dead_lights", 16 ]
+    ]
+  },
+  {
+    "type": "region_settings_map_extras",
+    "id": "backrooms_level_2",
+    "extras": [ "br2_extras" ]
+  },
+  {
+    "type": "terrain",
+    "id": "t_br2_light_dead",
+    "copy-from": "t_metal_floor",
+    "name": "metal floor, dead bulb",
+    "description": "Metal decking under a caged bulb that has burned out.  The glass is black inside.",
+    "looks_like": "t_metal_floor"
+  },
+  {
+    "type": "map_extra",
+    "id": "br2_mx_steam_leak",
+    "name": "Steam leak",
+    "description": "Burst joints are venting scalding steam into the tunnel.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br2_mx_steam_leak" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "~",
+    "color": "white",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br2_mx_cave_in",
+    "name": "Cave-in",
+    "description": "Part of the tunnel ceiling has come down.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br2_mx_cave_in" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "^",
+    "color": "brown",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br2_mx_toolbox",
+    "name": "Dropped tools",
+    "description": "A worker's tools, left where they fell.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br2_mx_toolbox" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "(",
+    "color": "light_blue",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br2_mx_dead_worker",
+    "name": "Dead worker",
+    "description": "A tunnel worker who didn't make it out.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br2_mx_dead_worker" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "%",
+    "color": "red",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br2_mx_rat_nest",
+    "name": "Rat nest",
+    "description": "Rats have nested in the scraps here.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br2_mx_rat_nest" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "r",
+    "color": "brown",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br2_mx_flooded_dip",
+    "name": "Flooded dip",
+    "description": "Water has pooled in a low stretch of the tunnel.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br2_mx_flooded_dip" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "~",
+    "color": "light_blue",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "map_extra",
+    "id": "br2_mx_dead_lights",
+    "name": "Dead lights",
+    "description": "The tunnel lights are out here.",
+    "generator": { "generator_method": "update_mapgen", "generator_id": "br2_mx_dead_lights" },
+    "min_max_zlevel": [ -3, 3 ],
+    "sym": "L",
+    "color": "dark_gray",
+    "autonote_visibility": "same_tile"
+  },
+  {
+    "type": "ter_furn_transform",
+    "id": "br2_light_dies",
+    "terrain": [ { "result": "t_br2_light_dead", "valid_terrain": [ "t_br2_light" ] } ]
+  },
+  {
+    "type": "ter_furn_transform",
+    "id": "br2_floor_floods",
+    "//": "Plain tunnel decking goes under shallow water. Lights, walls and furniture are left alone.",
+    "terrain": [ { "result": "t_water_sh", "valid_terrain": [ "t_metal_floor" ] } ]
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br2_mx_steam_leak",
+    "//": "Two or three joints along the cross's edges give way at once; the air around them is scalding.",
+    "object": {
+      "place_furniture": [ { "furn": "f_br2_steam_vent", "x": [ 0, 9 ], "y": 11 }, { "furn": "f_br2_steam_vent", "x": [ 15, 23 ], "y": 13 } ],
+      "place_nested": [ { "chunks": [ [ "null", 1 ], [ "br2_feature_vent", 2 ] ], "x": 11, "y": [ 0, 9 ] } ],
+      "place_fields": [
+        { "field": "fd_hot_air3", "intensity": 1, "x": [ 0, 23 ], "y": [ 11, 13 ], "repeat": [ 4, 8 ] },
+        { "field": "fd_hot_air3", "intensity": 1, "x": [ 11, 13 ], "y": [ 0, 23 ], "repeat": [ 2, 5 ] }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br2_mx_cave_in",
+    "//": "Rubble from a fallen section of ceiling spills over one arm of the cross. It's slow to climb over but never fully blocks the way.",
+    "object": {
+      "place_furniture": [
+        { "furn": "f_rubble_rock", "x": [ 2, 9 ], "y": 11 },
+        { "furn": "f_rubble_rock", "x": [ 2, 9 ], "y": 11 },
+        { "furn": "f_rubble_rock", "x": [ 2, 9 ], "y": 13 },
+        { "furn": "f_rubble_rock", "x": [ 2, 9 ], "y": 13 },
+        { "furn": "f_rubble_rock", "x": [ 3, 8 ], "y": 12 }
+      ],
+      "place_items": [ { "item": "br2_tunnel_loot", "x": [ 2, 9 ], "y": [ 11, 13 ], "chance": 40 } ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "br2_mx_toolbox",
+    "subtype": "collection",
+    "//": "A worker's dropped tools.",
+    "entries": [
+      { "item": "toolbox_empty", "prob": 70 },
+      { "item": "wrench", "prob": 80 },
+      { "item": "hammer", "prob": 60 },
+      { "item": "duct_tape", "charges": [ 50, 200 ], "prob": 50 },
+      { "item": "flashlight", "charges": [ 0, 300 ], "prob": 40 },
+      { "group": "br_tally_pouch", "prob": 30 }
+    ]
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br2_mx_toolbox",
+    "object": { "place_items": [ { "item": "br2_mx_toolbox", "x": [ 11, 13 ], "y": [ 2, 21 ], "chance": 100 } ] }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br2_mx_dead_worker",
+    "//": "A worker's body on the cross with a note, blood around it. Sometimes what killed them is still close.",
+    "object": {
+      "place_nested": [ { "chunks": [ "br2_mx_dead_worker_core" ], "x": [ 2, 19 ], "y": 11 } ],
+      "place_monster": [ { "group": "GROUP_BR2_TUNNELS", "x": [ 11, 13 ], "y": [ 0, 6 ], "chance": 25 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br2_mx_dead_worker_core",
+    "object": {
+      "mapgensize": [ 3, 3 ],
+      "place_item": [ { "item": "br2_note_tunnel", "x": 1, "y": 1, "chance": 100 } ],
+      "place_items": [ { "item": "corpse_bloody", "x": 1, "y": 1, "chance": 100 } ],
+      "place_fields": [ { "field": "fd_blood", "intensity": 1, "x": [ 0, 2 ], "y": [ 0, 2 ], "repeat": [ 2, 4 ] } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br2_mx_rat_nest",
+    "//": "A heap of scraps on the cross with a few sewer rats living in it.",
+    "object": {
+      "place_items": [ { "item": "br2_tunnel_loot", "x": [ 11, 13 ], "y": [ 15, 21 ], "chance": 80, "repeat": [ 1, 2 ] } ],
+      "place_monster": [ { "monster": "mon_sewer_rat", "x": [ 11, 13 ], "y": [ 15, 21 ], "pack_size": [ 3, 6 ], "chance": 100 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br2_mx_flooded_dip",
+    "//": "A stretch of one arm sits under shallow water.",
+    "object": {
+      "place_ter_furn_transforms": [ { "transform": "br2_floor_floods", "x": [ 14, 23 ], "y": [ 11, 13 ], "repeat": [ 18, 26 ] } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br2_mx_dead_lights",
+    "//": "Every caged bulb on the square's light spots is dead; now and then a Smiler has come to the dark.",
+    "object": {
+      "place_ter_furn_transforms": [
+        { "transform": "br2_light_dies", "x": 12, "y": 12 },
+        { "transform": "br2_light_dies", "x": 4, "y": 12 },
+        { "transform": "br2_light_dies", "x": 20, "y": 12 },
+        { "transform": "br2_light_dies", "x": 12, "y": 4 },
+        { "transform": "br2_light_dies", "x": 12, "y": 20 }
+      ],
+      "place_monster": [ { "monster": "mon_br_smiler", "x": [ 11, 13 ], "y": [ 2, 21 ], "chance": 20 } ]
+    }
+  }
+]

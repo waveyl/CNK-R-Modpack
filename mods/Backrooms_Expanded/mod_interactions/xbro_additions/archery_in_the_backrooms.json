@@ -1,0 +1,90 @@
+[
+  {
+    "type": "item_group",
+    "id": "NC_BR1_ARCHER_carry",
+    "copy-from": "NC_BR1_ARCHER_carry",
+    "subtype": "collection",
+    "//": "Loaded only with Additions: the Breakroom's archers carry a few barbed and whistling arrows besides their plain ones.",
+    "extend": {
+      "entries": [ { "item": "xa_arrow_barbed", "charges": [ 4, 8 ], "prob": 60 }, { "item": "xa_arrow_whistler", "charges": [ 2, 4 ], "prob": 40 } ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_ARCHER_worn",
+    "copy-from": "NC_BR1_ARCHER_worn",
+    "subtype": "collection",
+    "//": "Loaded only with Additions: some Breakroom archers wear an arm guard or a shooting glove.",
+    "extend": { "items": [ { "item": "xa_arm_guard", "prob": 50 }, { "item": "xa_finger_tab", "prob": 35 } ] }
+  },
+  {
+    "type": "item_group",
+    "id": "br1_exchange_curios",
+    "copy-from": "br1_exchange_curios",
+    "subtype": "collection",
+    "//": "Loaded only with Additions: the oddities stall has one kind of special archery stock per restock (one entry: the gear stall is already at its 12 kinds).",
+    "extend": {
+      "entries": [
+        {
+          "distribution": [
+            { "item": "xa_arrow_barbed", "count": [ 6, 10 ], "prob": 30 },
+            { "item": "xa_arrow_whistler", "count": [ 4, 8 ], "prob": 20 },
+            { "item": "xa_bolt_barbed", "count": [ 6, 10 ], "prob": 20 },
+            { "item": "xa_string_silencer", "count": [ 1, 2 ], "prob": 10 },
+            { "item": "xa_cocking_stirrup", "prob": 8 },
+            { "item": "xa_arm_guard", "count": [ 1, 2 ], "prob": 12 }
+          ],
+          "prob": 60
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "br2_worker_stores",
+    "copy-from": "br2_worker_stores",
+    "subtype": "distribution",
+    "//": "Loaded only with Additions: handy tunnel crews with gunpowder and bitter seeds make their own poison and explosive bolts.",
+    "extend": { "entries": [ { "item": "xa_bolt_poison", "count": [ 3, 6 ], "prob": 4 }, { "item": "xa_bolt_blast", "count": [ 1, 3 ], "prob": 2 } ] }
+  },
+  {
+    "type": "item_group",
+    "id": "backrooms_weaponslocker",
+    "copy-from": "backrooms_weaponslocker",
+    "subtype": "distribution",
+    "//": "Loaded only with Additions: a Backrooms weapons locker sometimes holds a bow or crossbow mod or a piece of archer's gear.",
+    "extend": {
+      "entries": [
+        { "item": "xa_bowstring_synthetic", "prob": 3 },
+        { "item": "xa_limb_dampeners", "prob": 2 },
+        { "item": "xa_cocking_crank", "prob": 2 },
+        { "item": "xa_hip_quiver", "prob": 2 },
+        { "item": "xa_bolt_case", "prob": 2 }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "br1_exchange_rare_find",
+    "copy-from": "br1_exchange_rare_find",
+    "subtype": "distribution",
+    "//": "Loaded only with Additions: the oddities trader's rare find is very occasionally one of the end-game archery weapons (about 1 restock in 100).",
+    "extend": { "items": [ { "group": "xa_legend_bow_cache", "prob": 1 } ] }
+  },
+  {
+    "type": "shopkeeper_whitelist",
+    "id": "br1_buys_curios",
+    "copy-from": "br1_buys_curios",
+    "//": "Loaded only with Additions: the oddities stall buys back the archery stock it sells.",
+    "extend": {
+      "entries": [
+        { "item": "xa_arrow_barbed" },
+        { "item": "xa_arrow_whistler" },
+        { "item": "xa_bolt_barbed" },
+        { "item": "xa_string_silencer" },
+        { "item": "xa_cocking_stirrup" },
+        { "item": "xa_arm_guard" }
+      ]
+    }
+  }
+]

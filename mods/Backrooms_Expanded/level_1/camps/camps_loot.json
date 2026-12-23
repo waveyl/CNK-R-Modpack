@@ -1,0 +1,126 @@
+[
+  {
+    "type": "item_group",
+    "id": "br1_camp_food",
+    "subtype": "distribution",
+    "//": "What lost people hoard from booths and vending machines.",
+    "items": [
+      { "item": "granola", "prob": 20 },
+      { "item": "crackers", "prob": 20 },
+      { "item": "chips", "prob": 15 },
+      { "item": "candy", "prob": 10 },
+      { "item": "candy2", "prob": 10 },
+      { "item": "protein_bar_evac", "prob": 15 },
+      { "item": "protein_bar_peanut", "prob": 10 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "br1_camp_stores",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "br1_camp_food", "count": [ 3, 6 ], "prob": 40 },
+      { "group": "br_cat_medical", "count": [ 3, 6 ], "prob": 15 },
+      { "group": "br_cat_tools", "count": [ 3, 6 ], "prob": 10 },
+      { "group": "br_cat_hardware", "count": [ 3, 6 ], "prob": 10 },
+      { "group": "br_cat_power", "count": [ 3, 6 ], "prob": 10 },
+      { "group": "br_cat_light", "count": [ 3, 6 ], "prob": 10 },
+      { "group": "almond_water_sealed", "count": [ 1, 2 ], "prob": 3 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "br1_camp_lockers",
+    "subtype": "distribution",
+    "items": [
+      { "item": "jumpsuit", "prob": 20 },
+      { "item": "hat_hard", "prob": 10 },
+      { "item": "tool_belt", "prob": 10 },
+      { "item": "flashlight", "prob": 15 },
+      { "item": "canteen", "prob": 10 },
+      { "item": "permanent_marker", "prob": 15 },
+      { "item": "cig", "prob": 10 },
+      { "item": "survivormap", "prob": 10 },
+      { "item": "br1_note_lost", "prob": 8 },
+      { "item": "br1_note_generator", "prob": 4 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "br1_breakroom_larder",
+    "subtype": "distribution",
+    "//": "The Breakroom's own dry food, on the kitchen counters: ready to eat, so NPCs with needs can eat it (they can't cook or open cans). Placed by the Breakroom layouts and topped up when a runner gets home (br1_breakroom_restock).",
+    "items": [
+      { "item": "crackers", "prob": 20 },
+      { "item": "granola", "prob": 20 },
+      { "item": "pretzels", "prob": 10 },
+      { "item": "jerky", "prob": 10 },
+      { "item": "dry_fruit", "prob": 10 },
+      { "item": "peanutbutter", "prob": 5 },
+      { "item": "protein_bar_evac", "prob": 15 },
+      { "item": "protein_bar_peanut", "prob": 10 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "br1_breakroom_fridge",
+    "subtype": "distribution",
+    "//": "Drinks in the Breakroom fridge.",
+    "entries": [
+      { "item": "almond_water", "container-item": "bottle_almond_water", "prob": 50 },
+      { "item": "water_clean", "container-item": "bottle_plastic", "prob": 50 }
+    ]
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_breakroom_restock",
+    "//": "Run when a runner gets home (EOC_BR1_RUNNER_TICK): a fresh batch for the larder counters and fridge, owned by the Breakroom. Same spots in every Breakroom layout, old and new. The game can't count what's left, so it adds a fixed batch, sized to be eaten between runs.",
+    "object": {
+      "place_items": [
+        { "item": "br1_breakroom_larder", "x": 3, "y": 10, "chance": 100, "repeat": [ 2, 3 ] },
+        { "item": "br1_breakroom_larder", "x": 4, "y": 10, "chance": 100, "repeat": [ 2, 3 ] },
+        { "item": "br1_breakroom_fridge", "x": 6, "y": 10, "chance": 100, "repeat": [ 3, 4 ] }
+      ],
+      "faction_owner": [ { "id": "br_breakroom", "x": [ 3, 6 ], "y": [ 10, 10 ] } ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "br1_breakroom_depot",
+    "subtype": "distribution",
+    "//": "The Breakroom's supply depot (racks r and crates Y in both layouts): what the runners bring home.",
+    "entries": [
+      { "group": "br1_breakroom_larder", "prob": 30 },
+      { "group": "almond_water_sealed", "prob": 20 },
+      { "group": "br_cat_medical", "prob": 15 },
+      { "group": "br_cat_tools", "prob": 10 },
+      { "group": "br_cat_light", "prob": 10 },
+      { "group": "br_cat_power", "prob": 10 },
+      { "group": "br_cat_hardware", "prob": 5 }
+    ]
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_depot_restock_checkpoint",
+    "//": "A runner home: a batch onto the Checkpoint yard depot (racks and crates on row 16), owned by the Breakroom.",
+    "object": {
+      "place_items": [
+        { "item": "br1_breakroom_depot", "x": [ 10, 13 ], "y": 16, "chance": 100, "repeat": [ 3, 5 ] },
+        { "item": "br1_breakroom_depot", "x": [ 15, 17 ], "y": 16, "chance": 100, "repeat": [ 3, 5 ] }
+      ],
+      "faction_owner": [ { "id": "br_breakroom", "x": [ 10, 17 ], "y": [ 16, 16 ] } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "br1_depot_restock_bunker",
+    "//": "A runner home: a batch onto the Bunker workshop depot (racks on row 13), owned by the Breakroom.",
+    "object": {
+      "place_items": [
+        { "item": "br1_breakroom_depot", "x": [ 4, 5 ], "y": 13, "chance": 100, "repeat": [ 3, 5 ] },
+        { "item": "br1_breakroom_depot", "x": [ 9, 10 ], "y": 13, "chance": 100, "repeat": [ 3, 5 ] }
+      ],
+      "faction_owner": [ { "id": "br_breakroom", "x": [ 4, 10 ], "y": [ 13, 13 ] } ]
+    }
+  }
+]
