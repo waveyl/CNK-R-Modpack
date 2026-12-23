@@ -203,13 +203,6 @@
     "stage": 0
   },
   {
-    "key": "cf0b4e98a4e48067f8f9424fbeb64915",
-    "original": "A Stranger in the Shelter",
-    "translation": "避难所里的陌生人",
-    "context": "Mod Survivor_Minds · 1 处\nscenario · sm_gabriel_shelter · mods/Survivor_Minds/gabriel/gabriel_scenario.json#/0/name\nScenario name for female\nhttps://github.com/waveyl/CNK-R-Modpack/blob/b2c7d8635b50b1de26380e982541454fee8eedcd/mods/Survivor_Minds/gabriel/gabriel_scenario.json",
-    "stage": 0
-  },
-  {
     "key": "c8e011badee7ff9c62d1747d3318057c",
     "original": "A battered notebook with a cracked spine.  Someone has been writing in it every morning: the date, how they slept, whether they ate.  Activate it to read.",
     "translation": "一本破旧的笔记本，书脊都裂开了。有人每天早晨都在上面写日记，记下当天的日期、睡得好不好、吃没吃东西。激活即可阅读。",
@@ -2289,10 +2282,10 @@
     "stage": 0
   },
   {
-    "key": "dd84f6354b890776d1cef2ef0c7aa81e",
-    "original": "You made it through the initial panic and finally reached a government evac shelter.  Someone's already inside.  A man in a blue scarf is sizing you up.  Looks like you'll both have to decide whether to trust each other.",
-    "translation": "你躲过了最初的混乱，终于来到了一座政府设立的紧急避难所。里面已经有人了。一个围着蓝色围巾的男人正打量着你。看来，你们都得决定是否应该相信对方。",
-    "context": "Mod Survivor_Minds · 1 处\nscenario · sm_gabriel_shelter · mods/Survivor_Minds/gabriel/gabriel_scenario.json#/0/description\nDescription of scenario 'A Stranger in the Shelter' for female\nhttps://github.com/waveyl/CNK-R-Modpack/blob/b2c7d8635b50b1de26380e982541454fee8eedcd/mods/Survivor_Minds/gabriel/gabriel_scenario.json",
+    "key": "9c3cf7ecbe4e16822e202c01252ef418",
+    "original": "You made it through the initial panic and finally reached a government evac shelter.  Someone's already inside.  A man in a blue scarf is sizing you up.  Looks like you'll both have to decide whether to trust each other.\n\nGabriel replaces the random starting NPC.  Talk to him to recruit him.",
+    "translation": "你躲过了最初的混乱，终于来到了一座政府设立的紧急避难所。里面已经有人了。一个围着蓝色围巾的男人正打量着你。看来，你们都得决定是否应该相信对方。\n\n加布里埃尔会替代随机初始 NPC。你可以通过对话招募他。",
+    "context": "Mod Survivor_Minds · 1 处\nscenario · sm_gabriel_shelter · mods/Survivor_Minds/gabriel/gabriel_scenario.json#/0/description\nDescription of scenario '[Survivor Minds] Gabriel' for female\nhttps://github.com/waveyl/CNK-R-Modpack/blob/5abf9d738e4484888b68c36663439182a18d2b98/mods/Survivor_Minds/gabriel/gabriel_scenario.json",
     "stage": 0
   },
   {
@@ -2300,6 +2293,13 @@
     "original": "[Radio] <u_name>: \"Heads up!  <global_val:sm_danger_text>\"",
     "translation": "[无线电] <u_name>：“当心！<global_val:sm_danger_text>”",
     "context": "Mod Survivor_Minds · 2 处\neffect_on_condition · EOC_SM_DANGER_ANNOUNCE · mods/Survivor_Minds/gossip/danger_eocs.json#/7/effect/4/else/then/0/then/message\nMessage in 'then' statement in 'then' statement in 'else' statement in EoC 'EOC_SM_DANGER_ANNOUNCE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/danger_eocs.json\neffect_on_condition · EOC_SM_DANGER_ANNOUNCE · mods/Survivor_Minds/gossip/danger_eocs.json#/7/effect/4/else/then/0/else/message\nMessage in 'else' statement in 'then' statement in 'else' statement in EoC 'EOC_SM_DANGER_ANNOUNCE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/abb69e0c088ced185f2853594b8e823f342cf4d2/mods/Survivor_Minds/gossip/danger_eocs.json",
+    "stage": 0
+  },
+  {
+    "key": "c479392c49f045ef4c5fa3c844b4039d",
+    "original": "[Survivor Minds] Gabriel",
+    "translation": "【幸存者心声】加布里埃尔",
+    "context": "Mod Survivor_Minds · 1 处\nscenario · sm_gabriel_shelter · mods/Survivor_Minds/gabriel/gabriel_scenario.json#/0/name\nScenario name for female\nhttps://github.com/waveyl/CNK-R-Modpack/blob/5abf9d738e4484888b68c36663439182a18d2b98/mods/Survivor_Minds/gabriel/gabriel_scenario.json",
     "stage": 0
   },
   {
