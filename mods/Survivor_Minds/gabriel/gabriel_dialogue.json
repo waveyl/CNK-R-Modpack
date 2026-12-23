@@ -11,7 +11,14 @@
     ],
     "responses": [
       { "text": "Who are you?", "topic": "TALK_SM_GABRIEL_WHO" },
-      { "text": "Nice morningstar.", "topic": "TALK_SM_GABRIEL_WEAPON" },
+      {
+        "truefalsetext": {
+          "condition": { "npc_has_class": "NC_SM_GABRIEL_SPEAR" },
+          "true": "Nice spear.",
+          "false": "Nice morningstar."
+        },
+        "topic": "TALK_SM_GABRIEL_WEAPON"
+      },
       { "text": "What do you make of the dead walking around?", "topic": "TALK_SM_GABRIEL_ZOMBIES" },
       { "text": "Want to team up?", "topic": "TALK_SM_GABRIEL_TEAM" },
       { "text": "See you around.", "topic": "TALK_SM_GABRIEL_BYE" }
@@ -35,7 +42,11 @@
   {
     "type": "talk_topic",
     "id": "TALK_SM_GABRIEL_WEAPON",
-    "dynamic_line": "Indeed.\nSwords are for people who want to look cool.\nMorningstar is for people who want to win.\nAlso it's spiky.  XD",
+    "dynamic_line": {
+      "npc_has_class": "NC_SM_GABRIEL_SPEAR",
+      "yes": "Thanks.\nI can reach them.\nThey can't reach me.\nSeems fair.  XD",
+      "no": "Indeed.\nSwords are for people who want to look cool.\nMorningstar is for people who want to win.\nAlso it's spiky.  XD"
+    },
     "responses": [
       { "text": "And the hatchet on your belt?", "topic": "TALK_SM_GABRIEL_WEAPON_2" },
       { "text": "Let's talk about something else.", "topic": "TALK_SM_GABRIEL_MEET" }
