@@ -1,0 +1,82 @@
+[
+  {
+    "type": "recipe",
+    "abstract": "xa_archery_mod_recipe",
+    "//": "Archery expansion phase 2: bow and crossbow mods.",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_WEAPON",
+    "subcategory": "CSC_WEAPON_MODS",
+    "skill_used": "fabrication",
+    "time": "30 m",
+    "autolearn": true
+  },
+  {
+    "type": "recipe",
+    "result": "xa_bowstring_synthetic",
+    "copy-from": "xa_archery_mod_recipe",
+    "difficulty": 3,
+    "skills_required": [ "archery", 2 ],
+    "time": "45 m",
+    "proficiencies": [ { "proficiency": "prof_bowyery" } ],
+    "qualities": [ { "id": "CUT", "level": 2 } ],
+    "components": [ [ [ "nylon", 2 ] ], [ [ "string_36", 2 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_string_silencer",
+    "copy-from": "xa_archery_mod_recipe",
+    "difficulty": 2,
+    "qualities": [ { "id": "CUT", "level": 2 } ],
+    "components": [ [ [ "plastic_chunk", 2 ] ], [ [ "string_36", 1 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_limb_dampeners",
+    "copy-from": "xa_archery_mod_recipe",
+    "difficulty": 3,
+    "skills_required": [ "archery", 1 ],
+    "qualities": [ { "id": "CUT", "level": 2 }, { "id": "SAW_M", "level": 1 } ],
+    "components": [ [ [ "plastic_chunk", 2 ] ], [ [ "scrap_aluminum", 2 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_draw_adjuster",
+    "copy-from": "xa_archery_mod_recipe",
+    "difficulty": 5,
+    "skill_used": "mechanics",
+    "skills_required": [ [ "archery", 2 ], [ "fabrication", 3 ] ],
+    "time": "1 h",
+    "proficiencies": [ { "proficiency": "prof_bowyery" } ],
+    "qualities": [ { "id": "SAW_M", "level": 1 }, { "id": "SCREW_FINE", "level": 1 } ],
+    "components": [ [ [ "scrap_aluminum", 3 ] ], [ [ "bearing", 2 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_cocking_crank",
+    "copy-from": "xa_archery_mod_recipe",
+    "difficulty": 4,
+    "skill_used": "mechanics",
+    "skills_required": [ "fabrication", 2 ],
+    "time": "1 h",
+    "qualities": [ { "id": "SAW_M", "level": 1 }, { "id": "WRENCH", "level": 1 } ],
+    "components": [ [ [ "pipe", 1 ] ], [ [ "chain", 1 ], [ "rope_6", 1 ] ], [ [ "spring", 1 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_cocking_stirrup",
+    "copy-from": "xa_archery_mod_recipe",
+    "difficulty": 2,
+    "qualities": [ { "id": "HAMMER", "level": 1 } ],
+    "components": [ [ [ "scrap", 3 ] ], [ [ "rope_6", 1 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_bolt_magazine",
+    "copy-from": "xa_archery_mod_recipe",
+    "difficulty": 4,
+    "skills_required": [ "archery", 2 ],
+    "time": "1 h 30 m",
+    "qualities": [ { "id": "SAW_W", "level": 1 }, { "id": "CHISEL_WOOD", "level": 1 } ],
+    "components": [ [ [ "2x4", 2 ] ], [ [ "nail", 6 ] ] ]
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "id": "xa_arm_guard",
+    "//": "Archery expansion phase 3: worn on the bow arm; steadier shots only while a bow (archery skill) is in hand.",
+    "name": { "str": "archer's arm guard" },
+    "description": "A stiff leather bracer laced over the forearm of the bow arm, so the string slaps leather instead of skin and you stop flinching from it.  Your bow shots are steadier while you wear it.  It turns a little of a bite or a blade, too.",
+    "weight": "150 g",
+    "volume": "250 ml",
+    "price": "30 USD",
+    "price_postapoc": "4 USD",
+    "material": [ "leather" ],
+    "symbol": "[",
+    "color": "brown",
+    "looks_like": "armguard_hard",
+    "material_thickness": 2,
+    "flags": [ "OVERSIZE", "BELTED" ],
+    "armor": [ { "encumbrance": 1, "coverage": 70, "covers": [ "arm_l" ], "specifically_covers": [ "arm_lower_l" ] } ],
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": { "u_has_wielded_with_skill": "archery" },
+        "values": [ { "value": "WEAPON_DISPERSION", "add": -40 } ]
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "id": "xa_finger_tab",
+    "//": "Archery expansion phase 3: worn on the draw hand; a cleaner release and quicker aim only while a bow is in hand.",
+    "name": { "str": "shooting glove" },
+    "description": "A three-fingered leather glove for the drawing hand, smooth on the inside where the string rolls off.  The release is cleaner, so your bow shots are steadier and you settle your aim faster.  Too thin to be much use as a glove for anything else.",
+    "weight": "40 g",
+    "volume": "100 ml",
+    "price": "20 USD",
+    "price_postapoc": "3 USD",
+    "material": [ "leather" ],
+    "symbol": "[",
+    "color": "brown",
+    "looks_like": "gloves_fingerless",
+    "material_thickness": 1,
+    "flags": [ "OVERSIZE" ],
+    "armor": [ { "encumbrance": 2, "coverage": 40, "covers": [ "hand_r" ] } ],
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": { "u_has_wielded_with_skill": "archery" },
+        "values": [ { "value": "WEAPON_DISPERSION", "add": -30 }, { "value": "AIMING_SPEED", "multiply": 0.15 } ]
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "id": "xa_hip_quiver",
+    "copy-from": "quiver",
+    "//": "Archery expansion phase 3: a hip quiver that draws over twice as fast as the vanilla leather quiver and nocks the next arrow faster while a bow is in hand.",
+    "name": { "str": "quick-draw hip quiver" },
+    "description": "A short, open-mouthed leather quiver that rides low on the hip with the arrows leaning forward, fletching up, right where your hand falls.  You can pull and nock an arrow much faster than from a back quiver.  It holds 20 arrows.",
+    "price": "70 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "quiver",
+    "pocket_data": [ { "ammo_restriction": { "arrow": 20 }, "moves": 8 } ],
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": { "u_has_wielded_with_skill": "archery" },
+        "values": [ { "value": "RELOADING_SPEED", "multiply": -0.25 } ]
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "ARMOR", "ARTIFACT" ],
+    "id": "xa_bolt_case",
+    "copy-from": "quiver",
+    "//": "Archery expansion phase 3: a hip case of bolts; quick to draw from, and a crossbow (bolt ammo) reloads faster while worn.",
+    "name": { "str": "crossbow bolt case" },
+    "description": "A stiff leather case on the hip with 20 bolts held point-down in a foam block, each one standing ready to be pulled straight onto the rail.  Reloading a crossbow from it is noticeably faster.",
+    "price": "60 USD",
+    "price_postapoc": "10 USD",
+    "looks_like": "quiver",
+    "pocket_data": [ { "ammo_restriction": { "bolt": 20 }, "moves": 8 } ],
+    "passive_effects": [
+      {
+        "has": "WORN",
+        "condition": { "u_has_wielded_with_ammotype": "bolt" },
+        "values": [ { "value": "RELOADING_SPEED", "multiply": -0.2 } ]
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "abstract": "xa_archery_gear_recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_ARMOR",
+    "subcategory": "CSC_ARMOR_ARMS",
+    "skill_used": "tailor",
+    "difficulty": 2,
+    "time": "1 h",
+    "autolearn": true,
+    "proficiencies": [ { "proficiency": "prof_leatherworking_basic" } ],
+    "using": [ [ "tailoring_leather_small", 2 ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_arm_guard",
+    "copy-from": "xa_archery_gear_recipe",
+    "components": [ [ [ "leather", 3 ] ], [ [ "string_36", 2 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_finger_tab",
+    "copy-from": "xa_archery_gear_recipe",
+    "subcategory": "CSC_ARMOR_HANDS",
+    "time": "45 m",
+    "components": [ [ [ "leather", 2 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_hip_quiver",
+    "copy-from": "xa_archery_gear_recipe",
+    "subcategory": "CSC_ARMOR_STORAGE",
+    "difficulty": 3,
+    "time": "2 h",
+    "skills_required": [ "archery", 1 ],
+    "components": [ [ [ "leather", 6 ] ], [ [ "leather_belt", 1 ], [ "string_36", 4 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "xa_bolt_case",
+    "copy-from": "xa_archery_gear_recipe",
+    "subcategory": "CSC_ARMOR_STORAGE",
+    "difficulty": 3,
+    "time": "2 h",
+    "skills_required": [ "archery", 1 ],
+    "components": [ [ [ "leather", 6 ] ], [ [ "leather_belt", 1 ], [ "string_36", 4 ] ], [ [ "plastic_chunk", 2 ], [ "rag", 4 ] ] ]
+  },
+  {
+    "type": "item_group",
+    "id": "camping_archery",
+    "copy-from": "camping_archery",
+    "subtype": "collection",
+    "//": "Archery expansion phase 3: archer's gear turns up with other archery things in camping and sporting stores.",
+    "extend": {
+      "entries": [
+        { "item": "xa_arm_guard", "prob": 15 },
+        { "item": "xa_finger_tab", "prob": 15 },
+        { "item": "xa_hip_quiver", "prob": 8 },
+        { "item": "xa_bolt_case", "prob": 8 }
+      ]
+    }
+  }
+]

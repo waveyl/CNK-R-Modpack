@@ -1,0 +1,14 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "xbro_additions",
+    "name": "Additions",
+    "authors": [ "Xbro10" ],
+    "maintainers": [ "Xbro10" ],
+    "//": "Keep the counts in the description current: one line per kind of thing the mod adds (Items, Recipes, Structures, Monsters...).",
+    "description": "Additions to the regular world, no Backrooms needed.  On by default in new worlds.\nItems: 32 (Flamero-Mado spear, Specter shock lance, a schematic for each, 13 arrows and bolts, 7 bow and crossbow mods, 4 pieces of archer's gear, the Vigil, Heron and Hailstorm and their notebooks)\nRecipes: 28",
+    "category": "items",
+    "dependencies": [ "dda" ],
+    "version": "0.1.0"
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "type": "mod_tileset",
+    "//": "Additions archery expansion: arrows and bolts, original art for this mod drawn by tools/backrooms_expanded/draw_xa_arrows.ps1 in UndeadPeople style.",
+    "compatibility": [ "UltimateCataclysm", "UNDEAD_PEOPLE_BASE" ],
+    "tiles-new": [
+      {
+        "file": "gfx/xa_arrows.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": "xa_arrow_barbed", "fg": 0, "rotates": false },
+          { "id": "xa_arrow_ap", "fg": 1, "rotates": false },
+          { "id": "xa_arrow_blast", "fg": 2, "rotates": false },
+          { "id": "xa_arrow_poison", "fg": 3, "rotates": false },
+          { "id": "xa_arrow_whistler", "fg": 4, "rotates": false },
+          { "id": "xa_bolt_barbed", "fg": 5, "rotates": false },
+          { "id": "xa_bolt_ap", "fg": 6, "rotates": false },
+          { "id": "xa_bolt_blast", "fg": 7, "rotates": false },
+          { "id": "xa_bolt_poison", "fg": 8, "rotates": false },
+          { "id": "xa_bolt_whistler", "fg": 9, "rotates": false },
+          { "id": "xa_bolt_blunt", "fg": 10, "rotates": false },
+          { "id": "xa_bolt_flammable", "fg": 11, "rotates": false },
+          { "id": "xa_bolt_flaming", "fg": 12, "rotates": false }
+        ]
+      }
+    ]
+  }
+]

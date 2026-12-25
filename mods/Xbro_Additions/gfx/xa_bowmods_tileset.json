@@ -1,0 +1,25 @@
+[
+  {
+    "type": "mod_tileset",
+    "//": "Additions archery expansion: bow and crossbow mods, original art for this mod drawn by tools/backrooms_expanded/draw_xa_bowmods.ps1 in UndeadPeople style.",
+    "compatibility": [ "UltimateCataclysm", "UNDEAD_PEOPLE_BASE" ],
+    "tiles-new": [
+      {
+        "file": "gfx/xa_bowmods.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": "xa_bowstring_synthetic", "fg": 0, "rotates": false },
+          { "id": "xa_string_silencer", "fg": 1, "rotates": false },
+          { "id": "xa_limb_dampeners", "fg": 2, "rotates": false },
+          { "id": "xa_draw_adjuster", "fg": 3, "rotates": false },
+          { "id": "xa_cocking_crank", "fg": 4, "rotates": false },
+          { "id": "xa_cocking_stirrup", "fg": 5, "rotates": false },
+          { "id": "xa_bolt_magazine", "fg": 6, "rotates": false }
+        ]
+      }
+    ]
+  }
+]

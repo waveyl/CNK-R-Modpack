@@ -1,0 +1,27 @@
+[
+  {
+    "type": "mod_tileset",
+    "//": "Backrooms Expanded weapons on the ground (the Flamero-Mado spear, unlit and lit, and its schematic), original art for this mod (CC-BY-SA 3.0) drawn by tools/backrooms_expanded/draw_br_weapons.ps1 in UndeadPeople style. One mod_tileset per file: the game reports the other entries of a multi-entry file as unread data. The held sprites are in br_held_tileset.json (UltiCa) and br_held_udp_tileset.json (UndeadPeople).",
+    "compatibility": [ "UltimateCataclysm", "UNDEAD_PEOPLE_BASE" ],
+    "tiles-new": [
+      {
+        "file": "gfx/br_weapons.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": "br_flamero_mado_off", "fg": 0, "rotates": false },
+          {
+            "id": "br_flamero_mado_on",
+            "//": "Animated: eight frames of swaying flame, 4/60 s each, about half a second a loop (tiles 1, 3-9 of the sheet).",
+            "fg": [ { "weight": 4, "sprite": 1 }, { "weight": 4, "sprite": 3 }, { "weight": 4, "sprite": 4 }, { "weight": 4, "sprite": 5 }, { "weight": 4, "sprite": 6 }, { "weight": 4, "sprite": 7 }, { "weight": 4, "sprite": 8 }, { "weight": 4, "sprite": 9 } ],
+            "animated": true,
+            "rotates": false
+          },
+          { "id": "br_flamero_schematic", "fg": 2, "rotates": false }
+        ]
+      }
+    ]
+  }
+]

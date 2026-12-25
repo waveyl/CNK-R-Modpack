@@ -1,0 +1,216 @@
+[
+  {
+    "type": "ammo_effect",
+    "id": "XA_BARBED",
+    "//": "Archery expansion: a barbed head tears the wound open, so whatever it hits bleeds (monsters that bleed, and people).",
+    "on_hit_effects": [ { "effect": "bleed", "duration": "5 minutes", "intensity": 5 } ]
+  },
+  {
+    "type": "ammo_effect",
+    "id": "XA_POISON_TIP",
+    "//": "Archery expansion: a tip smeared with plant poison; living targets are badly poisoned for a few minutes.",
+    "on_hit_effects": [ { "effect": "badpoison", "duration": "4 minutes", "intensity": 1 } ]
+  },
+  {
+    "type": "ammo_effect",
+    "id": "XA_ARROW_BLAST",
+    "//": "Archery expansion: a small black-powder charge behind the head. About half a pipe bomb.",
+    "explosion": { "power": 120, "distance_factor": 0.6 }
+  },
+  {
+    "type": "ammo_effect",
+    "id": "XA_WHISTLE",
+    "//": "Archery expansion: a hollow head that shrieks as it flies and where it lands, pulling the dead toward the spot.",
+    "eoc": [ "XA_WHISTLER_LANDS" ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "XA_WHISTLER_LANDS",
+    "effect": [
+      {
+        "u_make_sound": "a shrill, rising whistle!",
+        "volume": 40,
+        "type": "alert",
+        "target_var": { "context_val": "targeted_location" }
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_arrow_barbed",
+    "copy-from": "arrow_metal",
+    "name": { "str": "barbed arrow" },
+    "description": "An aluminum arrow with a wicked barbed steel head.  It tears a wound that won't stop bleeding, but the barbs usually snap off when you pull it out.",
+    "price_postapoc": "1 USD",
+    "damage": { "damage_type": "stab", "armor_penetration": 1, "constant_damage_multiplier": 1.6 },
+    "melee_damage": { "bash": 3, "cut": 4 },
+    "recovery_chance": 25,
+    "effects": [ "XA_BARBED" ],
+    "looks_like": "arrow_metal"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_arrow_ap",
+    "copy-from": "arrow_metal_bodkin",
+    "name": { "str": "armor-piercing arrow" },
+    "description": "An aluminum arrow with a narrow, hardened steel bodkin, ground to a needle point.  It doesn't hit any harder, but it goes through armor and plate that would stop an ordinary arrow.",
+    "price_postapoc": "1 USD",
+    "damage": { "damage_type": "stab", "armor_penetration": 12, "constant_damage_multiplier": 1.1 },
+    "looks_like": "arrow_metal_bodkin"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_arrow_blast",
+    "copy-from": "arrow_metal",
+    "name": { "str": "explosive arrow" },
+    "description": "An aluminum arrow with a stubby black-powder charge taped behind the head.  It goes off where it hits, and there is nothing left to recover.  Don't shoot it at anything close.",
+    "weight": "70 g",
+    "price_postapoc": "4 USD",
+    "damage": { "damage_type": "stab", "constant_damage_multiplier": 0.8 },
+    "dispersion": 200,
+    "recovery_chance": 0,
+    "effects": [ "XA_ARROW_BLAST" ],
+    "looks_like": "arrow_metal"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_arrow_poison",
+    "copy-from": "arrow_metal",
+    "name": { "str": "poison arrow" },
+    "description": "An aluminum broadhead arrow whose head is smeared with a dark, sticky paste of poisonous seeds.  Whatever it wounds will sicken and weaken; the dead don't care.",
+    "price_postapoc": "1 USD 50 cent",
+    "recovery_chance": 60,
+    "effects": [ "XA_POISON_TIP" ],
+    "looks_like": "arrow_metal"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_arrow_whistler",
+    "copy-from": "arrow_metal",
+    "name": { "str": "whistling arrow" },
+    "description": "An aluminum arrow with a hollow, holed steel head that shrieks as it flies and where it lands.  Shoot it far away and the dead will go to see what made the noise.",
+    "price_postapoc": "1 USD",
+    "damage": { "damage_type": "stab", "constant_damage_multiplier": 0.6 },
+    "recovery_chance": 90,
+    "effects": [ "XA_WHISTLE" ],
+    "looks_like": "arrow_metal"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_bolt_barbed",
+    "copy-from": "bolt_steel",
+    "name": { "str": "barbed bolt" },
+    "description": "An aluminum crossbow bolt with a wicked barbed steel head.  It tears a wound that won't stop bleeding, but the barbs usually snap off when you pull it out.",
+    "price_postapoc": "1 USD",
+    "damage": { "damage_type": "stab", "armor_penetration": 1, "constant_damage_multiplier": 1.6 },
+    "recovery_chance": 25,
+    "effects": [ "XA_BARBED" ],
+    "looks_like": "bolt_steel"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_bolt_ap",
+    "copy-from": "bolt_steel_bodkin",
+    "name": { "str": "armor-piercing bolt" },
+    "description": "An aluminum crossbow bolt with a narrow, hardened steel bodkin, ground to a needle point.  It goes through armor and plate that would stop an ordinary bolt.",
+    "price_postapoc": "1 USD",
+    "damage": { "damage_type": "stab", "armor_penetration": 14, "constant_damage_multiplier": 1.1 },
+    "looks_like": "bolt_steel_bodkin"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_bolt_blast",
+    "copy-from": "bolt_steel",
+    "name": { "str": "explosive bolt" },
+    "description": "An aluminum crossbow bolt with a stubby black-powder charge taped behind the head.  It goes off where it hits, and there is nothing left to recover.  Don't shoot it at anything close.",
+    "weight": "65 g",
+    "price_postapoc": "4 USD",
+    "damage": { "damage_type": "stab", "constant_damage_multiplier": 0.8 },
+    "dispersion": 150,
+    "recovery_chance": 0,
+    "effects": [ "XA_ARROW_BLAST" ],
+    "looks_like": "bolt_steel"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_bolt_poison",
+    "copy-from": "bolt_steel",
+    "name": { "str": "poison bolt" },
+    "description": "An aluminum broadhead crossbow bolt whose head is smeared with a dark, sticky paste of poisonous seeds.  Whatever it wounds will sicken and weaken; the dead don't care.",
+    "price_postapoc": "1 USD 50 cent",
+    "recovery_chance": 60,
+    "effects": [ "XA_POISON_TIP" ],
+    "looks_like": "bolt_steel"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_bolt_whistler",
+    "copy-from": "bolt_steel",
+    "name": { "str": "whistling bolt" },
+    "description": "An aluminum crossbow bolt with a hollow, holed steel head that shrieks as it flies and where it lands.  Shoot it far away and the dead will go to see what made the noise.",
+    "price_postapoc": "1 USD",
+    "damage": { "damage_type": "stab", "constant_damage_multiplier": 0.6 },
+    "recovery_chance": 90,
+    "effects": [ "XA_WHISTLE" ],
+    "looks_like": "bolt_steel"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_bolt_blunt",
+    "copy-from": "bolt_wood_bodkin",
+    "name": { "str": "wooden rubber blunt bolt" },
+    "description": "A fletched wooden crossbow bolt with a blunt rubber tip.  It knocks the wind out of things instead of killing them, and can stun weaker enemies.",
+    "price_postapoc": "2 cent",
+    "critical_multiplier": 1,
+    "damage": { "damage_type": "stab", "constant_damage_multiplier": 0.2 },
+    "relative": { "dispersion": 60 },
+    "material": [ { "type": "wood", "portion": 81 }, { "type": "rubber", "portion": 19 } ],
+    "effects": [ "BEANBAG" ],
+    "looks_like": "arrow_plastic"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_bolt_flammable",
+    "copy-from": "flamable_arrow",
+    "name": { "str": "flammable bolt" },
+    "description": "This crossbow bolt has a rag soaked in a flammable liquid wrapped around the shaft near the head.  You need to light it before shooting.",
+    "ammo_type": "bolt",
+    "longest_side": "300 mm",
+    "weight": "65 g",
+    "volume": "90 ml",
+    "use_action": {
+      "type": "transform",
+      "menu_text": "Light bolt",
+      "msg": "You light the bolt.",
+      "need_fire": 1,
+      "target": "xa_bolt_flaming",
+      "target_timer": "20 seconds"
+    },
+    "looks_like": "flamable_arrow"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "xa_bolt_flaming",
+    "copy-from": "xa_bolt_flammable",
+    "name": { "str": "flaming bolt" },
+    "description": "This crossbow bolt has a flaming rag wrapped around the shaft near the head.  You should shoot it soon before it burns through the rag and fuel.",
+    "effects": [ "IGNITE" ],
+    "extend": { "flags": [ "TRADER_AVOID", "SPAWN_ACTIVE" ] },
+    "revert_to": "bolt_wood_bodkin",
+    "use_action": { "type": "transform", "menu_text": "Extinguish bolt", "target": "xa_bolt_flammable" },
+    "looks_like": "arrow_flamming"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "type": "mod_tileset",
+    "//": "Additions archery expansion: end-game weapons Vigil, Heron and Hailstorm and their notebooks (ground sprites; held sprites fall back to the compound bow, recurve and repeating crossbow through looks_like), original art for this mod drawn by tools/backrooms_expanded/draw_xa_legends.ps1.",
+    "compatibility": [ "UltimateCataclysm", "UNDEAD_PEOPLE_BASE" ],
+    "tiles-new": [
+      {
+        "file": "gfx/xa_legends.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          { "id": "xa_vigil", "fg": 0, "rotates": false },
+          { "id": "xa_heron", "fg": 1, "rotates": false },
+          { "id": "xa_hailstorm", "fg": 2, "rotates": false },
+          { "id": "xa_legend_bow_schematics", "fg": 3, "rotates": false }
+        ]
+      }
+    ]
+  }
+]
