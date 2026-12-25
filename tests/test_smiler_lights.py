@@ -1,9 +1,18 @@
 import json
+import os
 import tempfile
 import unittest
+import zipfile
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
+from ci.compatibility import refresh_lights
 from modzh import smiler_lights as lights
+from modzh.build import build
+from modzh.catalog import match
+from modzh.extract import scan
 from modzh.files import Error, encode
 
 
@@ -52,7 +61,7 @@ class SmilerLightsTest(unittest.TestCase):
         (folder / "objects.json").write_bytes(encode(objects))
 
     def refresh(self):
-        return lights.refresh(self.root, self.data)
+        return lights.refresh(self.root, self.data, write=True)[1]
 
     def sources(self):
         return json.loads(self.target.read_bytes())[0]["//"]["sources"]
@@ -170,3 +179,41 @@ class SmilerLightsTest(unittest.TestCase):
         with self.assertRaisesRegex(Error, "原有"):
             self.refresh()
         self.assertEqual(self.target.read_bytes(), b"[]")
+
+    def test_numeric_edits_follow_game_precedence(self):
+        self.items.extend(
+            [
+                item("direct", "lamp_on", light=350, proportional={"light": 2}),
+                item("scaled", "lamp_on", proportional={"light": 0.5}, relative={"light": 100}),
+            ]
+        )
+        self.core.write_bytes(encode(self.items))
+        self.refresh()
+        self.assertEqual(self.sources()["dda/direct"], 350)
+        self.assertEqual(self.sources()["dda/scaled"], 350)
+
+    def test_ci_stages_same_filters_for_checks_and_release_snapshot(self):
+        self.refresh()
+        baseline = self.target.read_bytes()
+        self.core.write_bytes(encode([*self.items, item("new_lamp", light=450)]))
+        folder = self.root / "dist/compatibility"
+        summary = self.root / "summary.md"
+        with (
+            patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(summary)),
+            redirect_stdout(StringIO()) as log,
+        ):
+            current = refresh_lights(self.root, self.root, folder)
+            self.assertEqual(self.target.read_bytes(), baseline)
+            self.assertEqual((folder / self.target.name).read_bytes(), current)
+            self.assertIn("dda/new_lamp", summary.read_text(encoding="utf-8"))
+            refresh_lights(self.root, self.root, folder, for_release=True)
+            self.assertEqual(self.target.read_bytes(), current)
+            self.core.write_bytes(b"[{")
+            with self.assertRaisesRegex(Error, "tools.json"):
+                refresh_lights(self.root, self.root, folder, for_release=True)
+            self.assertEqual(self.target.read_bytes(), current)
+        self.assertIn("::error::笑魇强光清单生成失败", log.getvalue())
+        build(self.root, [match(scan(self.mod), {})], pack=True)
+        for name in ("translations.zip", "CNK-R-Modpack.zip"):
+            with zipfile.ZipFile(self.root / "dist" / name) as archive:
+                self.assertEqual(archive.read(lights.SOURCE), current)

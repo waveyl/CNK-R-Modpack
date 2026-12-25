@@ -34,16 +34,24 @@ def _folders(root, data):
         ensure_plain(info)
         if not info.is_file():
             raise Error(f"{info} 缺少 Mod 定义")
-        for obj in _objects(info):
-            if obj.get("type") != "MOD_INFO":
-                continue
-            name = obj["id"]
+        entries = [
+            obj for obj in _objects(info) if isinstance(obj, dict) and obj.get("type") == "MOD_INFO"
+        ]
+        if not entries:
+            raise Error(f"{info} 缺少 MOD_INFO")
+        for obj in entries:
+            name = obj.get("id")
+            requires = obj.get("dependencies", [])
+            if not isinstance(name, str) or not name or not isinstance(obj.get("path", ""), str):
+                raise Error(f"{info} 的 Mod ID 或 path 无效")
+            if not isinstance(requires, list) or not all(isinstance(x, str) for x in requires):
+                raise Error(f"{info} 的 {name} 依赖列表无效")
             if name == "dda" and folder.parent == builtin:
                 continue  # data/mods/dda points to data/json
             base = folder / obj.get("path", "")
             if not base.is_dir() or not base.resolve().is_relative_to(folder.resolve()):
                 raise Error(f"{info} 的 {name} 数据目录无效 {base}")
-            yield name, obj.get("dependencies", []), base
+            yield name, requires, base
 
 
 def _load(root, data):
@@ -76,23 +84,28 @@ def _load(root, data):
 
 def _brightness(obj, base, label):
     """None distinguishes a missing field from an explicit switch to light = 0."""
-    value = obj.get("light", base)
-    if "light" in obj and (type(value) is not int or value < 0):
-        raise Error(f"{label} 的 light 必须是非负整数")
+    # generic_factory.h optional() short-circuits after the first match.
+    if "light" in obj:
+        if type(obj["light"]) is not int or obj["light"] < 0:
+            raise Error(f"{label} 的 light 必须是非负整数")
+        return obj["light"]
     for field in ("proportional", "relative"):
         edits = obj.get(field, {})
         if not isinstance(edits, dict) or "light" not in edits:
             continue
         amount = edits["light"]
         if field == "relative" and type(amount) is int:
-            value = (value or 0) + amount
-        elif field == "proportional" and type(amount) in (int, float) and amount > 0:
-            value = int((value or 0) * amount)
+            value = (base or 0) + amount
+        elif (
+            field == "proportional" and type(amount) in (int, float) and amount > 0 and amount != 1
+        ):
+            value = int((base or 0) * amount)
         else:
             raise Error(f"{label} 的 {field}.light 无效")
         if value < 0:
             raise Error(f"{label} 的 light 不能为负数")
-    return value
+        return value
+    return base
 
 
 def _resolve(definitions, deps):
@@ -126,6 +139,8 @@ def _resolve(definitions, deps):
         value = None
         if "copy-from" in obj:
             parent = obj["copy-from"]
+            if not isinstance(parent, str) or not parent:
+                raise Error(f"{label} 的 copy-from 必须是物品 ID")
             for source in layers(layer):
                 if (source, parent) == (layer, item):
                     continue  # a same-ID override inherits from a lower layer
@@ -168,9 +183,14 @@ def _validate_lamps(definitions, values):
             actions = [actions]
         if not any(isinstance(a, dict) and a.get("target") == on for a in actions):
             raise Error(f"{base_path} 的 {off} 无法切换到 {on}")
-        if obj.get("revert_to") != off or "SPAWN_ACTIVE" not in obj.get("flags", []):
+        flags = obj.get("flags")
+        if (
+            not isinstance(flags, list)
+            or obj.get("revert_to") != off
+            or "SPAWN_ACTIVE" not in flags
+        ):
             raise Error(f"{path} 的 {on} 缺少开启状态或关闭目标 {off}")
-        if on == UV and ("UV_LIGHT" not in obj["flags"] or "UV_LIGHT" in base.get("flags", [])):
+        if on == UV and ("UV_LIGHT" not in flags or "UV_LIGHT" in base.get("flags", [])):
             raise Error(f"{path} 应当仅在 {UV} 开启时带有 UV_LIGHT")
     return values[("dda",), FLASHLIGHT]
 
@@ -294,11 +314,17 @@ def generate(root: Path, data: Path, previous: bytes | None):
     return _render(values, sources, manifest), changes
 
 
-def refresh(root: Path, data: Path):
+def refresh(root: Path, data: Path, *, write: bool, artifact: Path | None = None):
     path = root / SOURCE
     ensure_plain(path)
     previous = path.read_bytes() if path.is_file() else None
+    if previous is None and artifact is not None:
+        raise Error(f"{SOURCE} 缺少仓库基准，无法检查强光清单是否异常缩减")
     result, changes = generate(root, data, previous)
-    if result != previous:
-        atomic_write(path, result)
-    return changes
+    changed = result != previous
+    if changed:
+        if artifact is not None:
+            atomic_write(artifact, result)
+        if write:
+            atomic_write(path, result)
+    return result, changes, changed
