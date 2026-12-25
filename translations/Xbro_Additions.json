@@ -1,0 +1,758 @@
+[
+  {
+    "key": "dfc9a0c48d950d8b49141b5933bfa5c8",
+    "original": "A brutal steel repeating crossbow with a cranked lever and a top hopper of five bolts.  Each pull of the lever cocks a heavy prod and drops the next bolt, and every bolt hits as hard as a compound crossbow's.  It weighs as much as a small child and refilling the hopper takes a while.",
+    "translation": "这把钢制连弩够凶悍，装着一根弯柄压杆，顶上的箭匣能装 5 支弩矢。每扳一下压杆，就能拉开劲道十足的弩臂，下一支弩矢也随之落入箭槽。每一发的威力都抵得上现代复合弩。这家伙跟个小孩一样重，重新装满箭匣也得费点工夫。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_hailstorm · mods/Xbro_Additions/items/archery_legends.json#/2/description\nDescription of gun 'Hailstorm'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "7ea58e5d2b3ccb8ff7c81b856dd7a576",
+    "original": "A bundle of grease-stained notebooks from a custom bow shop: full plans for three of the owner's finest pieces, a compound bow with a tritium sight, a horn-and-sinew recurve and a lever-action heavy crossbow, with every measurement and tolerance.  The last page just says \"don't sell the Heron\".",
+    "translation": "一捆沾满油污的手记，出自一家定制弓铺。带氚光瞄具的复合弓、用兽角和筋腱制成的反曲弓，还有杠杆式重弩，都是店主的得意之作。三件作品的全套图样都在这里，每一处尺寸和公差都标得清清楚楚。最后一页只写了一句：“别把「苍鹭」卖了。”",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_legend_bow_schematics · mods/Xbro_Additions/items/archery_legends.json#/3/description\nDescription of book 'master bowyer's notebooks'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "028ef444cd2130d080e3e5ea123b4d0a",
+    "original": "A fletched wooden crossbow bolt with a blunt rubber tip.  It knocks the wind out of things instead of killing them, and can stun weaker enemies.",
+    "translation": "一支带尾羽的木制弩矢，装着橡胶钝头。挨上一发，命倒是还在，就是半天喘不上气来。弱一点的敌人还可能被打晕。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_blunt · mods/Xbro_Additions/items/archery_arrows.json#/15/description\nDescription of ammunition 'wooden rubber blunt bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "06aed87ae568611e185b8d678a7ab0bc",
+    "original": "A geared winch that hooks onto the stock and draws the string back for you.  Anyone can cock a heavy crossbow with it, but winding it takes twice as long.  Fits in the new cocking slot of crossbows.",
+    "translation": "一套挂在弩托上的齿轮绞盘，能帮你把弦拉回来。有了它，谁都能给重弩上弦，只是摇绞盘得花上两倍的时间。装在弩上新增的上弦槽位里。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/description\nDescription of gun mod 'crossbow cocking crank'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "fd7063c44bf8aeb4a975751b853dca4c",
+    "original": "A long steel spear with a blackened, finned head.  A narrow fuel tank runs inside the shaft, feeding a ring of tiny jets behind the blade, and a brass valve sits under your forward hand.  Fill it with kerosene or gasoline and open the valve to wreathe the head in flame.  Unlit, it is still a fine spear.",
+    "translation": "一杆钢制长矛，乌黑的矛头上带着鳍片。矛杆里藏着一只细长的油箱，给矛刃后面一圈细小的喷嘴供油。握住矛杆时，前手掌心下正好是个黄铜阀门。灌上煤油或汽油，拧开阀门，火焰便会裹住矛头。即便不点火，这也是杆好矛。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_off · mods/Xbro_Additions/items/flamero_mado.json#/0/description\nDescription of tool 'Flamero-Mado spear (unlit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "00dfb8096adef64381f42bb0fd7aad5c",
+    "original": "A long steel spear with its head wrapped in hissing flame.  Every thrust burns as well as pierces, and now and then the flame leaps across and sets what you hit alight.  Use it to close the valve and put it out.",
+    "translation": "一杆钢制长矛，矛头裹着嘶嘶作响的火焰。每一刺都会留下刺伤和灼伤，偶尔还会有火苗蹿出去，点着你刺中的东西。使用这杆矛即可关上阀门，把火熄掉。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_on · mods/Xbro_Additions/items/flamero_mado.json#/1/description\nDescription of tool 'Flamero-Mado spear (lit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "5fe967aade1c643ee10dc46a24d8b799",
+    "original": "A long, slim recurve of laminated horn, sinew and some dark wood you can't name, its tips swept back like a heron's neck.  It is the hardest-hitting bow you've ever held that isn't a greatbow, and the most unforgiving: in anything but expert hands, the arrows go everywhere but where you look.",
+    "translation": "一张修长的反曲弓，由兽角、筋腱和一种你叫不上名的深色木材层层胶合而成。两端的弓梢向后弯去，活像苍鹭的长颈。在你用过的弓里，除去巨弓，数这张劲道最大，也数它最挑人。要是没练到家，这箭哪儿都能射到，就是射不到你瞄的地方。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_heron · mods/Xbro_Additions/items/archery_legends.json#/1/description\nDescription of gun 'Heron'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "4349625aace7878abe169ad0f29b56d8",
+    "original": "A low-stretch bowstring braided from modern synthetic fibers.  It puts more of the draw into the arrow: a little more punch and a little more reach.  Fits in the new bowstring slot of any bow.",
+    "translation": "一根用现代合成纤维编成的弓弦，不易拉伸。开弓时使的力能更多地传到箭上，射程和威力都略有提升。能装进任何一张弓新增的弓弦槽位。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bowstring_synthetic · mods/Xbro_Additions/items/archery_mods.json#/0/description\nDescription of gun mod 'synthetic bowstring'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "efbf068df06fd56fee345797a76361d2",
+    "original": "A matte-black compound bow with a built-in sight: five tiny pins that glow green on their own, lit by tritium vials that will outlast you.  You can see them in pitch dark, and so, faintly, can everything else.  The cams are tuned to a heavy draw.  Someone engraved one word on the riser: VIGIL.",
+    "translation": "一张哑黑色的复合弓，瞄具就装在弓身上。五根小小的瞄针靠着氚管自行发出绿光，那几支氚管怕是比你还长命。伸手不见五指时你也看得见它们，别的东西也能隐约看见。偏心轮调到了高磅数，开弓颇费力气。有人在弓把上刻了一个词——VIGIL。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/description\nDescription of gun 'Vigil'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "78365d4901b7916e6068a0989574ce83",
+    "original": "A set of let-off cams for a compound bow.  It lowers the peak draw weight so a weaker archer can hold it at full draw, at the cost of a little punch.  Fits in the cams slot of compound bows.",
+    "translation": "一套复合弓用的省力偏心轮，能降低开弓时所需的最大拉力。力气小些的射手也能稳稳保持满弓，代价是射出的箭少了点劲道。装在复合弓的偏心轮槽位里。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_draw_adjuster · mods/Xbro_Additions/items/archery_mods.json#/3/description\nDescription of gun mod 'draw-weight adjuster'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "4f6dd1b480fd333e65f0d6142c0d691d",
+    "original": "A short, open-mouthed leather quiver that rides low on the hip with the arrows leaning forward, fletching up, right where your hand falls.  You can pull and nock an arrow much faster than from a back quiver.  It holds 20 arrows.",
+    "translation": "一只敞口的短皮箭筒，低低地挂在胯侧。箭身前倾，箭羽朝上，手一垂就能够着。用它取箭搭弦，比从背后的箭筒里取箭快得多。能装 20 支箭。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_hip_quiver · mods/Xbro_Additions/items/archery_gear.json#/2/description\nDescription of armor 'quick-draw hip quiver'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_gear.json",
+    "stage": 0
+  },
+  {
+    "key": "171efe56bfd18aad746df3d45e1b6b7c",
+    "original": "A stiff leather bracer laced over the forearm of the bow arm, so the string slaps leather instead of skin and you stop flinching from it.  Your bow shots are steadier while you wear it.  It turns a little of a bite or a blade, too.",
+    "translation": "一只硬皮护臂，用带子系在持弓一侧的前臂上。弓弦抽在皮革上，伤不着皮肉，你也就不会下意识地往回缩了。戴着它射箭更稳，挨咬或挨刀时也能挡上一点。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arm_guard · mods/Xbro_Additions/items/archery_gear.json#/0/description\nDescription of armor 'archer's arm guard'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_gear.json",
+    "stage": 0
+  },
+  {
+    "key": "61179cb7f3c69922a145294a24b6c31e",
+    "original": "A stiff leather case on the hip with 20 bolts held point-down in a foam block, each one standing ready to be pulled straight onto the rail.  Reloading a crossbow from it is noticeably faster.",
+    "translation": "一只挂在胯侧的硬皮盒。盒里的泡沫块上插着 20 支弩矢，箭头朝下，随手抽出一支就能搭上箭槽。用它给弩装填，明显快了不少。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_case · mods/Xbro_Additions/items/archery_gear.json#/3/description\nDescription of armor 'crossbow bolt case'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_gear.json",
+    "stage": 0
+  },
+  {
+    "key": "888572d7a7ced1654e1ce19500414969",
+    "original": "A tall wooden hopper for a repeating crossbow.  It holds twice as many bolts as the one it came with, but it makes the crossbow top-heavy.",
+    "translation": "一只给连弩用的高筒木制箭匣，能装下的弩矢是原装箭匣的两倍，不过装上它，弩就有些头重脚轻了。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/description\nDescription of gun mod 'extended bolt magazine'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "7b765323dfd5212f1b8a682ca4c0fc35",
+    "original": "A thick wad of wiring diagrams in a static bag, stamped PROTOTYPE \"SPECTER\" - CROWD CONTROL - DO NOT DUPLICATE.  The coils, the capacitor bank and the two electrodes are drawn in loving detail; someone has written \"why is it a SPEAR\" in the margin.",
+    "translation": "防静电袋里装着厚厚一沓接线图，图上盖着“「幽灵」原型——人群控制——严禁复制”的戳记。线圈、电容器组和两根电极都画得细致入微，看得出画图的人颇费了一番心思。有人在页边写了句：“怎么偏偏是根矛？”",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_schematic · mods/Xbro_Additions/items/shock_lance.json#/3/description\nDescription of book 'Specter schematic'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "4d018a2bf5c0eebc5b1517847ad2996b",
+    "original": "A three-fingered leather glove for the drawing hand, smooth on the inside where the string rolls off.  The release is cleaner, so your bow shots are steadier and you settle your aim faster.  Too thin to be much use as a glove for anything else.",
+    "translation": "一只戴在拉弦手上的三指皮手套，手指内侧与弓弦接触的地方很光滑，松手时弓弦能顺势滑脱。撒放更利落，射箭也就更稳，瞄准更快。这手套太薄，干别的活儿可派不上什么用场。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_finger_tab · mods/Xbro_Additions/items/archery_gear.json#/1/description\nDescription of armor 'shooting glove'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_gear.json",
+    "stage": 0
+  },
+  {
+    "key": "cac9589c392aaa37c9119588bb8be040",
+    "original": "A wide steel foot stirrup and a rope cocking aid.  Put your foot in, pull, and the string is back on the latch far faster than by hand.  Fits in the new cocking slot of crossbows.",
+    "translation": "一只宽大的钢制脚蹬，配有一根上弦绳。脚踩进去，用力一拉，弩弦就挂上了弦扣，比徒手上弦快得多。装在弩上新增的上弦槽位里。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/description\nDescription of gun mod 'quick-load stirrup'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "d8d446ff6fcb768ad56a2db044945c4c",
+    "original": "Additions",
+    "translation": "Xbro的内容扩展",
+    "context": "Mod Xbro_Additions · 1 处\nMOD_INFO · xbro_additions · mods/Xbro_Additions/modinfo.json#/0/name\nMOD name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "dcee4ffd7a87637ac759a42d1f54770a",
+    "original": "Additions to the regular world, no Backrooms needed.  On by default in new worlds.\nItems: 32 (Flamero-Mado spear, Specter shock lance, a schematic for each, 13 arrows and bolts, 7 bow and crossbow mods, 4 pieces of archer's gear, the Vigil, Heron and Hailstorm and their notebooks)\nRecipes: 28",
+    "translation": "为常规世界增添新内容，无需启用《后室》。新建世界时默认启用。\n物品共 32 件（Flamero-Mado 长矛、「幽灵」电击长矛及各自的图纸，13 种箭和弩矢，7 种弓弩改件，4 件弓手装备，以及「守夜」「苍鹭」「冰雹」和记载这三件武器的手记）\n配方共 28 个",
+    "context": "Mod Xbro_Additions · 1 处\nMOD_INFO · xbro_additions · mods/Xbro_Additions/modinfo.json#/0/description\nDescription of MOD 'Additions'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "b2ae501dd9fb143358dc054d31e527fc",
+    "original": "An aluminum arrow with a hollow, holed steel head that shrieks as it flies and where it lands.  Shoot it far away and the dead will go to see what made the noise.",
+    "translation": "一支铝箭，装着开了孔的中空钢箭头，飞行和落地时都会发出刺耳的啸声。往远处射上一箭，活死人就会循声过去瞧个究竟。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_whistler · mods/Xbro_Additions/items/archery_arrows.json#/9/description\nDescription of ammunition 'whistling arrow'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "a112bc1e3df6bc63f5b59ecac0b6f128",
+    "original": "An aluminum arrow with a narrow, hardened steel bodkin, ground to a needle point.  It doesn't hit any harder, but it goes through armor and plate that would stop an ordinary arrow.",
+    "translation": "一支铝箭，细长的锥形箭头用淬硬的钢制成，尖端磨得像针一样。它的劲道和普通箭一样，却能穿透普通箭射不穿的护甲和钢板。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_ap · mods/Xbro_Additions/items/archery_arrows.json#/6/description\nDescription of ammunition 'armor-piercing arrow'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "29d517b7169cb67bc163534c71887b1d",
+    "original": "An aluminum arrow with a stubby black-powder charge taped behind the head.  It goes off where it hits, and there is nothing left to recover.  Don't shoot it at anything close.",
+    "translation": "一支铝箭，箭头后面用胶带绑着一小截黑火药包。射中哪儿就在哪儿炸开，什么也回收不了。别拿它射近处的东西。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_blast · mods/Xbro_Additions/items/archery_arrows.json#/7/description\nDescription of ammunition 'explosive arrow'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "4abe2b260f324f861985999a2fce3a2d",
+    "original": "An aluminum arrow with a wicked barbed steel head.  It tears a wound that won't stop bleeding, but the barbs usually snap off when you pull it out.",
+    "translation": "一支铝箭，钢箭头上带着锋利的倒钩。一箭下去，撕开的伤口血流不止，不过拔箭时倒钩多半也会折断。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_barbed · mods/Xbro_Additions/items/archery_arrows.json#/5/description\nDescription of ammunition 'barbed arrow'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "fe55ded104d26ec46f16d05574ba98b7",
+    "original": "An aluminum broadhead arrow whose head is smeared with a dark, sticky paste of poisonous seeds.  Whatever it wounds will sicken and weaken; the dead don't care.",
+    "translation": "一支铝制宽头箭，箭头上抹着一层黏稠的深色膏状物，是用有毒的种子捣成的。被它射伤就会浑身难受，使不上力。活死人可不吃这套。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_poison · mods/Xbro_Additions/items/archery_arrows.json#/8/description\nDescription of ammunition 'poison arrow'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "18d546630d7d29daa2931bcf7f5da353",
+    "original": "An aluminum broadhead crossbow bolt whose head is smeared with a dark, sticky paste of poisonous seeds.  Whatever it wounds will sicken and weaken; the dead don't care.",
+    "translation": "一支铝制宽头弩矢，箭头上抹着一层黏稠的深色膏状物，是用有毒的种子捣成的。被它射伤就会浑身难受，使不上力。活死人可不吃这套。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_poison · mods/Xbro_Additions/items/archery_arrows.json#/13/description\nDescription of ammunition 'poison bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "b408ec533c72a62be69f54ca5c878adb",
+    "original": "An aluminum crossbow bolt with a hollow, holed steel head that shrieks as it flies and where it lands.  Shoot it far away and the dead will go to see what made the noise.",
+    "translation": "一支铝制弩矢，装着开了孔的中空钢箭头，飞行和落地时都会发出刺耳的啸声。往远处射上一支，活死人就会循声过去瞧个究竟。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_whistler · mods/Xbro_Additions/items/archery_arrows.json#/14/description\nDescription of ammunition 'whistling bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "08bb16b69ee006a88d19f1c1328743dd",
+    "original": "An aluminum crossbow bolt with a narrow, hardened steel bodkin, ground to a needle point.  It goes through armor and plate that would stop an ordinary bolt.",
+    "translation": "一支铝制弩矢，细长的锥形箭头用淬硬的钢制成，尖端磨得像针一样。它能穿透普通弩矢射不穿的护甲和钢板。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_ap · mods/Xbro_Additions/items/archery_arrows.json#/11/description\nDescription of ammunition 'armor-piercing bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "5c89200ee537df0fb5bd694eda466982",
+    "original": "An aluminum crossbow bolt with a stubby black-powder charge taped behind the head.  It goes off where it hits, and there is nothing left to recover.  Don't shoot it at anything close.",
+    "translation": "一支铝制弩矢，箭头后面用胶带绑着一小截黑火药包。射中哪儿就在哪儿炸开，什么也回收不了。别拿它射近处的东西。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_blast · mods/Xbro_Additions/items/archery_arrows.json#/12/description\nDescription of ammunition 'explosive bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "6430776c2f682637a6f32338aa9727b1",
+    "original": "An aluminum crossbow bolt with a wicked barbed steel head.  It tears a wound that won't stop bleeding, but the barbs usually snap off when you pull it out.",
+    "translation": "一支铝制弩矢，钢箭头上带着锋利的倒钩。一箭下去，撕开的伤口血流不止，不过拔箭时倒钩多半也会折断。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_barbed · mods/Xbro_Additions/items/archery_arrows.json#/10/description\nDescription of ammunition 'barbed bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "6653ca58e89e8381b917e41fb0db7f96",
+    "original": "Dense rubber whiskers and limb pads that soak up the twang of the string.  Quieter than a plain dampening kit, and the bow or crossbow shoots a touch steadier.",
+    "translation": "一簇簇密实的橡胶须和几块弓臂衬垫，能吸收弓弦弹回时的嗡鸣。比普通的弓箭减震器更安静，还能让弓弩射得稍稳些。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/description\nDescription of gun mod 'string silencer set'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "5b4580a4277cfd81be241e3843016379",
+    "original": "Extinguish bolt",
+    "translation": "熄灭弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_flaming · mods/Xbro_Additions/items/archery_arrows.json#/17/use_action/menu_text\n'menu_text' action message of item 'flaming bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "cf7377ea027f67e4057d48d5e60a20aa",
+    "original": "Flame leaps from the spearhead and catches!",
+    "translation": "火苗从矛头蹿出，点着了目标！",
+    "context": "Mod Xbro_Additions · 1 处\neffect_on_condition · EOC_br_flamero_ignite · mods/Xbro_Additions/items/flamero_mado.json#/3/effect/1/message\nMessage in EoC 'EOC_br_flamero_ignite'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "0922c2dacd2a614bfa496def1c9c4713",
+    "original": "Flamero-Mado schematic",
+    "translation": "Flamero-Mado 图纸",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_schematic · mods/Xbro_Additions/items/flamero_mado.json#/4/name/str\nBook name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "6752e383cb0810f95581fbadb2d99d00",
+    "original": "Flamero-Mado spear (lit)",
+    "translation": "Flamero-Mado 长矛（点燃）",
+    "context": "Mod Xbro_Additions · 2 处\n复数原文 · Flamero-Mado spears (lit)\nITEM · br_flamero_mado_on · mods/Xbro_Additions/items/flamero_mado.json#/1/name/str\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json\nITEM · br_flamero_mado_on · mods/Xbro_Additions/items/flamero_mado.json#/1/name/str_pl\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "db8f092e7b912585bd48cd93962588c5",
+    "original": "Flamero-Mado spear (unlit)",
+    "translation": "Flamero-Mado 长矛（未点燃）",
+    "context": "Mod Xbro_Additions · 2 处\n复数原文 · Flamero-Mado spears (unlit)\nITEM · br_flamero_mado_off · mods/Xbro_Additions/items/flamero_mado.json#/0/name/str\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json\nITEM · br_flamero_mado_off · mods/Xbro_Additions/items/flamero_mado.json#/0/name/str_pl\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "8c9c0725d9120c630a9ee91822381634",
+    "original": "Hailstorm",
+    "translation": "冰雹",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_hailstorm · mods/Xbro_Additions/items/archery_legends.json#/2/name/str\nGun name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "2dde8f4a54402c26b1d3d3d0a24a0de3",
+    "original": "Heron",
+    "translation": "苍鹭",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_heron · mods/Xbro_Additions/items/archery_legends.json#/1/name/str\nGun name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "6ee60501094878a069cde14a95ebff0e",
+    "original": "Light bolt",
+    "translation": "点燃弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_flammable · mods/Xbro_Additions/items/archery_arrows.json#/16/use_action/menu_text\n'menu_text' action message of item 'flammable bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "d030b166602a630cfd78b3d6c5c4b7bd",
+    "original": "Light the head",
+    "translation": "点燃矛头",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_off · mods/Xbro_Additions/items/flamero_mado.json#/0/use_action/menu_text\n'menu_text' action message of item 'Flamero-Mado spear (unlit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "2f95a0f7f03dd4fd79087c53b7df1e73",
+    "original": "Oil-stained blueprints folded into a plastic sleeve: a spear shaft hollowed for a fuel tank, a valve, a pilot light and a ring of jets behind the head.  The margins are full of crossed-out pressures and a note in red pen: \"NOT FOR INDOOR USE.\"",
+    "translation": "几张沾着油污的蓝图，折好塞在塑料套里。图上画着为安放油箱而掏空的矛杆、阀门、辅助点火器，还有矛头后面一圈喷嘴。页边满是划掉的压力数值，旁边还留着一行红字——“严禁在室内使用。”",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_schematic · mods/Xbro_Additions/items/flamero_mado.json#/4/description\nDescription of book 'Flamero-Mado schematic'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "eb3f024a9ffe477d3f8fc0af7a45d470",
+    "original": "Put it out",
+    "translation": "熄火",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_on · mods/Xbro_Additions/items/flamero_mado.json#/1/use_action/menu_text\n'menu_text' action message of item 'Flamero-Mado spear (lit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "886e0066c8910b6350cc020f70f5cdf9",
+    "original": "Specter (off)",
+    "translation": "幽灵（关闭）",
+    "context": "Mod Xbro_Additions · 2 处\n复数原文 · Specters (off)\nITEM · xa_shock_lance_off · mods/Xbro_Additions/items/shock_lance.json#/0/name/str\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json\nITEM · xa_shock_lance_off · mods/Xbro_Additions/items/shock_lance.json#/0/name/str_pl\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "171f0096cf48b114ec881ed28c22cd5e",
+    "original": "Specter (on)",
+    "translation": "幽灵（开启）",
+    "context": "Mod Xbro_Additions · 2 处\n复数原文 · Specters (on)\nITEM · xa_shock_lance_on · mods/Xbro_Additions/items/shock_lance.json#/1/name/str\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json\nITEM · xa_shock_lance_on · mods/Xbro_Additions/items/shock_lance.json#/1/name/str_pl\nTool name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "ff1a2d64447a54ad65567bac1329f8d7",
+    "original": "Specter schematic",
+    "translation": "「幽灵」图纸",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_schematic · mods/Xbro_Additions/items/shock_lance.json#/3/name/str\nBook name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "b77ccd49594aef5a964bf4cc50d9b9d2",
+    "original": "Switch off",
+    "translation": "关闭",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_on · mods/Xbro_Additions/items/shock_lance.json#/1/use_action/menu_text\n'menu_text' action message of item 'Specter (on)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "65fced2985ea554c41ced131b0d8cefc",
+    "original": "Switch on",
+    "translation": "开启",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_off · mods/Xbro_Additions/items/shock_lance.json#/0/use_action/menu_text\n'menu_text' action message of item 'Specter (off)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "9a091e074b6c0650f97bd2d0e403387d",
+    "original": "The Specter, switched on: blue current crawls between the electrodes and lashes out from its head in forked arcs.  Every thrust shocks as well as pierces, and now and then the jolt locks up whatever you hit.  Use it to switch it off.",
+    "translation": "「幽灵」已经开启。蓝色电流在两根电极间游走，从矛头猛地迸出一道道分叉的电弧。矛尖每刺入一次，目标就会挨上一记电击，有时还会被电得浑身僵直。再次使用即可关闭。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_on · mods/Xbro_Additions/items/shock_lance.json#/1/description\nDescription of tool 'Specter (on)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "ea3d9c1b82ded188c92713d2b4f5421f",
+    "original": "The Specter: a long steel shock lance with a slim point flanked by two short copper electrodes.  Copper coils ring the pale enamelled shaft, a battery pack with a little green light sits under your rear hand, and white ceramic insulators guard the grip from the business end.  Switch it on and the head crackles with current that leaps into whatever you stab.  Switched off, it is still a fine spear.",
+    "translation": "「幽灵」是一杆钢制电击长矛，细长的矛尖两侧各有一根短短的铜电极。矛杆涂着浅色瓷漆，外面绕着铜线圈。后手握着的地方装有一组电池，上面有一盏小绿灯。白瓷绝缘子把握柄和带电的矛头隔开。拨动开关，矛头便会噼啪作响。一刺中目标，电流就会窜进它体内。关上电源，这也依然是杆好矛。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_off · mods/Xbro_Additions/items/shock_lance.json#/0/description\nDescription of tool 'Specter (off)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "51ffd229fb92bae621de49e20f45b935",
+    "original": "The battery is dead.",
+    "translation": "电池没电了。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_off · mods/Xbro_Additions/items/shock_lance.json#/0/use_action/need_charges_msg\n'need_charges_msg' action message of item 'Specter (off)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "1f2a6243548f0411b7a8a21fd233e413",
+    "original": "The jolt locks it up!",
+    "translation": "这一击把它电僵了！",
+    "context": "Mod Xbro_Additions · 1 处\nSPELL · xa_shock_lance_stun · mods/Xbro_Additions/items/shock_lance.json#/2/message\nMessage of spell 'Specter jolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "beec1cc2c59edc03b1c965ecb5ac386b",
+    "original": "This crossbow bolt has a flaming rag wrapped around the shaft near the head.  You should shoot it soon before it burns through the rag and fuel.",
+    "translation": "这支弩矢的箭杆前端缠着一块正在燃烧的破布。趁布和燃料还没烧光，赶紧把它射出去吧。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_flaming · mods/Xbro_Additions/items/archery_arrows.json#/17/description\nDescription of ammunition 'flaming bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "f7836492bbfa6374cecb50c56529159f",
+    "original": "This crossbow bolt has a rag soaked in a flammable liquid wrapped around the shaft near the head.  You need to light it before shooting.",
+    "translation": "这支弩矢的箭杆前端缠着一块浸透了易燃液体的破布。射出去之前得先点燃它。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_flammable · mods/Xbro_Additions/items/archery_arrows.json#/16/description\nDescription of ammunition 'flammable bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "c08f75d1d70bf068013b32f60fe96a5b",
+    "original": "Vigil",
+    "translation": "守夜",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/name/str\nGun name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "1dd32d82ff0bab30cd2d8b9d28733715",
+    "original": "Weighted rubber dampeners that clamp onto a bow's limbs.  They kill the shudder after the shot, so the bow holds steady and makes less noise.  Fits in the new limbs slot of any bow.",
+    "translation": "几块夹在弓臂上的橡胶减震器，里面加了配重。它们能消除放箭后的颤动，让弓身更稳，动静也更小。能装进任何一张弓新增的弓臂槽位。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_limb_dampeners · mods/Xbro_Additions/items/archery_mods.json#/2/description\nDescription of gun mod 'limb dampeners'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "554509a5964d29a36d1a1e2a147571e4",
+    "original": "You close the valve and the flame gutters out.",
+    "translation": "你拧上阀门，火苗摇晃了几下，熄灭了。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_on · mods/Xbro_Additions/items/flamero_mado.json#/1/use_action/effect_on_conditions/0/effect/0/u_message\nPlayer message in use action of item 'Flamero-Mado spear (lit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "27a3b349ea6b4d5d1e8bc14bdc8737b7",
+    "original": "You light the bolt.",
+    "translation": "你点燃了弩矢。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_flammable · mods/Xbro_Additions/items/archery_arrows.json#/16/use_action/msg\n'msg' action message of item 'flammable bolt'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "2cabfff72b941b0422cdb73469e70dca",
+    "original": "You open the valve, but nothing catches.  The tank is empty, or it's too wet here.",
+    "translation": "你拧开阀门，却没能点着火。要么是油箱空了，要么是这里太湿了。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_off · mods/Xbro_Additions/items/flamero_mado.json#/0/use_action/effect_on_conditions/0/false_effect/0/u_message\nPlayer message in false effect in use action of item 'Flamero-Mado spear (unlit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "e2bcbbf5fa29b890a66d16b4d3644292",
+    "original": "You open the valve.  With a soft whump, flame wraps the spearhead.",
+    "translation": "你拧开阀门。只听噗的一声轻响，火焰裹住了矛头。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_off · mods/Xbro_Additions/items/flamero_mado.json#/0/use_action/effect_on_conditions/0/effect/1/u_message\nPlayer message in use action of item 'Flamero-Mado spear (unlit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "c23b9401538494f5cf23bfb44406956d",
+    "original": "You thumb the switch and the crackle dies away.",
+    "translation": "你用拇指拨了下开关，噼啪声渐渐消失了。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_on · mods/Xbro_Additions/items/shock_lance.json#/1/use_action/msg\n'msg' action message of item 'Specter (on)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "ec442ce88a31ae10e1806f4a3ab11e45",
+    "original": "You thumb the switch.  The coils whine and blue sparks snap between the electrodes.",
+    "translation": "你用拇指拨了下开关。线圈嗡鸣起来，两根电极间噼啪地跳着蓝色火花。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_shock_lance_off · mods/Xbro_Additions/items/shock_lance.json#/0/use_action/msg\n'msg' action message of item 'Specter (off)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/shock_lance.json",
+    "stage": 0
+  },
+  {
+    "key": "af819e93e04198edde4b51d39a5eec98",
+    "original": "Your Flamero-Mado spear hisses and crackles.",
+    "translation": "你的 Flamero-Mado 长矛嘶嘶作响，间或噼啪几声。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_on · mods/Xbro_Additions/items/flamero_mado.json#/1/tick_action/effect_on_conditions/0/effect/variables/sound_message/str\nValue of variable 'sound_message' in use action of item 'Flamero-Mado spear (lit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "0271822d1f5163d3104bcbb972e4cf93",
+    "original": "a shrill, rising whistle!",
+    "translation": "一声越来越高的尖锐哨响！",
+    "context": "Mod Xbro_Additions · 1 处\neffect_on_condition · XA_WHISTLER_LANDS · mods/Xbro_Additions/items/archery_arrows.json#/4/effect/0/u_make_sound\nPlayer makes sound in EoC 'XA_WHISTLER_LANDS'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "8eb0ca8c724cfa85b9e62511933b7401",
+    "original": "a whump of igniting fuel.",
+    "translation": "燃料点着时的一声闷响。",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · br_flamero_mado_off · mods/Xbro_Additions/items/flamero_mado.json#/0/use_action/effect_on_conditions/0/effect/2/u_make_sound\nPlayer makes sound in use action of item 'Flamero-Mado spear (unlit)'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/flamero_mado.json",
+    "stage": 0
+  },
+  {
+    "key": "1a8a54807a3e321d82095c73b917c398",
+    "original": "archer's arm guard",
+    "translation": "弓手护臂",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arm_guard · mods/Xbro_Additions/items/archery_gear.json#/0/name/str\nArmor name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_gear.json",
+    "stage": 0
+  },
+  {
+    "key": "456063e5994dcfd2d97e838f5d391780",
+    "original": "armor-piercing arrow",
+    "translation": "穿甲箭",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_ap · mods/Xbro_Additions/items/archery_arrows.json#/6/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "ed9392a394a11f6de4cdb87dde712c62",
+    "original": "armor-piercing bolt",
+    "translation": "穿甲弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_ap · mods/Xbro_Additions/items/archery_arrows.json#/11/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "dcb933391c0533ad85faa42955e4ee6b",
+    "original": "arrow rest",
+    "translation": "arrow rest",
+    "context": "Mod Xbro_Additions · 2 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_heron · mods/Xbro_Additions/items/archery_legends.json#/1/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "84e2855a47f76f392f2d5de742b0186d",
+    "original": "barbed arrow",
+    "translation": "倒钩箭",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_barbed · mods/Xbro_Additions/items/archery_arrows.json#/5/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "fe45b0362d528fedf803103383ceb4fc",
+    "original": "barbed bolt",
+    "translation": "倒钩弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_barbed · mods/Xbro_Additions/items/archery_arrows.json#/10/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "fc9f54b02b54bde32021b2e77efe66df",
+    "original": "bow",
+    "translation": "bow",
+    "context": "Mod Xbro_Additions · 4 处\nctxt = gun_type_type\nITEM · xa_bowstring_synthetic · mods/Xbro_Additions/items/archery_mods.json#/0/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_limb_dampeners · mods/Xbro_Additions/items/archery_mods.json#/2/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_draw_adjuster · mods/Xbro_Additions/items/archery_mods.json#/3/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "1a7487e58c51f9bd0ad1a6a48a1c9972",
+    "original": "bowstring",
+    "translation": "bowstring",
+    "context": "Mod Xbro_Additions · 3 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_heron · mods/Xbro_Additions/items/archery_legends.json#/1/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_bowstring_synthetic · mods/Xbro_Additions/items/archery_mods.json#/0/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "43a6b57db59bf4ff79259b9362c677d6",
+    "original": "cams",
+    "translation": "cams",
+    "context": "Mod Xbro_Additions · 2 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/valid_mod_locations/6/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_draw_adjuster · mods/Xbro_Additions/items/archery_mods.json#/3/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "ea453077f6b6c4386c870d2ffd76ea60",
+    "original": "cocking",
+    "translation": "cocking",
+    "context": "Mod Xbro_Additions · 2 处\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "59e4b84e1bc833a5be9940d27d363993",
+    "original": "compcrossbow",
+    "translation": "compcrossbow",
+    "context": "Mod Xbro_Additions · 4 处\nctxt = gun_type_type\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/mod_targets/3\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/mod_targets/2\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/mod_targets/2\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/mod_targets/2\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "2868ec5305b35bda5fed1c5f872f9878",
+    "original": "compositecrossbow",
+    "translation": "compositecrossbow",
+    "context": "Mod Xbro_Additions · 4 处\nctxt = gun_type_type\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/mod_targets/2\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/mod_targets/1\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/mod_targets/1\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/mod_targets/1\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "e3ee20b1552a83831e81b316a75e4498",
+    "original": "crossbow",
+    "translation": "crossbow",
+    "context": "Mod Xbro_Additions · 4 处\nctxt = gun_type_type\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/mod_targets/1\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "cccd57e70dfd7a043883e59977f17368",
+    "original": "crossbow bolt case",
+    "translation": "弩矢盒",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_case · mods/Xbro_Additions/items/archery_gear.json#/3/name/str\nArmor name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_gear.json",
+    "stage": 0
+  },
+  {
+    "key": "13b76014c1fff848180a9aea7de889c2",
+    "original": "crossbow cocking crank",
+    "translation": "弩用上弦绞盘",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/name/str\nGun mod name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "c96a37bf35687f321708f014204f8d9d",
+    "original": "dampening",
+    "translation": "dampening",
+    "context": "Mod Xbro_Additions · 4 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_heron · mods/Xbro_Additions/items/archery_legends.json#/1/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_hailstorm · mods/Xbro_Additions/items/archery_legends.json#/2/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "3f5c6bc46f54f9b52ce3c859f99bb6fe",
+    "original": "draw-weight adjuster",
+    "translation": "拉力调节器",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_draw_adjuster · mods/Xbro_Additions/items/archery_mods.json#/3/name/str\nGun mod name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "9576be709986e23cd72aafbc374e008b",
+    "original": "explosive arrow",
+    "translation": "爆炸箭",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_blast · mods/Xbro_Additions/items/archery_arrows.json#/7/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "66b30a6e7ea5bae13460f2240e036f2b",
+    "original": "explosive bolt",
+    "translation": "爆炸弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_blast · mods/Xbro_Additions/items/archery_arrows.json#/12/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "a06490e13fd4fc656c38a2043c1d6da3",
+    "original": "extended bolt magazine",
+    "translation": "扩容箭匣",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/name/str\nGun mod name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "68c0f153e553107476b498c4bde55e3e",
+    "original": "flaming bolt",
+    "translation": "燃烧弩矢（点燃）",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_flaming · mods/Xbro_Additions/items/archery_arrows.json#/17/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "6ecb985ed0a7d0cf0eaa11fdc87ae9ac",
+    "original": "flammable bolt",
+    "translation": "燃烧弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_flammable · mods/Xbro_Additions/items/archery_arrows.json#/16/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "49284d9627a789522de7c4796893db4a",
+    "original": "hand_crossbow",
+    "translation": "hand_crossbow",
+    "context": "Mod Xbro_Additions · 4 处\nctxt = gun_type_type\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/mod_targets/5\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/mod_targets/4\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/mod_targets/4\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/mod_targets/4\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "724ba594491c3d148fae068a3daebac5",
+    "original": "huge_crossbow",
+    "translation": "huge_crossbow",
+    "context": "Mod Xbro_Additions · 4 处\nctxt = gun_type_type\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/mod_targets/4\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/mod_targets/3\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/mod_targets/3\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/mod_targets/3\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "c569ef390cd57fd6b6e4c4a88012876b",
+    "original": "limb dampeners",
+    "translation": "弓臂减震器",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_limb_dampeners · mods/Xbro_Additions/items/archery_mods.json#/2/name/str_sp\nGun mod name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "8db8ebd9499664a8ddd2fbbc07b882c2",
+    "original": "limbs",
+    "translation": "limbs",
+    "context": "Mod Xbro_Additions · 3 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/valid_mod_locations/5/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_heron · mods/Xbro_Additions/items/archery_legends.json#/1/valid_mod_locations/5/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_limb_dampeners · mods/Xbro_Additions/items/archery_mods.json#/2/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "4014e2d4452343d72a1937d002e8b5bc",
+    "original": "magazine",
+    "translation": "magazine",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "c2d7b40fe915a9fb005ce5e62ef56d9a",
+    "original": "master bowyer's notebooks",
+    "translation": "制弓大师的手记",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_legend_bow_schematics · mods/Xbro_Additions/items/archery_legends.json#/3/name/str_sp\nBook name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "6675092214cac5e0dc0e7eafbcb4ebdb",
+    "original": "pistol",
+    "translation": "pistol",
+    "context": "Mod Xbro_Additions · 4 处\nctxt = gun_type_type\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/mod_targets/7\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/mod_targets/6\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/mod_targets/6\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/mod_targets/6\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "47b59370fd711a2389be2fe45b14cc88",
+    "original": "poison arrow",
+    "translation": "毒箭",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_poison · mods/Xbro_Additions/items/archery_arrows.json#/8/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "d7e23fd795b1aa020d18771d54b3b48e",
+    "original": "poison bolt",
+    "translation": "毒弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_poison · mods/Xbro_Additions/items/archery_arrows.json#/13/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "820cd308c60edbb3f45d765a108816bb",
+    "original": "quick-draw hip quiver",
+    "translation": "快拔式腰挂箭筒",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_hip_quiver · mods/Xbro_Additions/items/archery_gear.json#/2/name/str\nArmor name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_gear.json",
+    "stage": 0
+  },
+  {
+    "key": "e7da88826bbe326cade2c5a4718f3c7c",
+    "original": "quick-load stirrup",
+    "translation": "快速上弦脚蹬",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/name/str\nGun mod name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "70036b7bb753dee338a8a6baa67e2103",
+    "original": "rail",
+    "translation": "rail",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_hailstorm · mods/Xbro_Additions/items/archery_legends.json#/2/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "0c2bfba3996255278655068d78091eca",
+    "original": "rep_crossbow",
+    "translation": "rep_crossbow",
+    "context": "Mod Xbro_Additions · 4 处\nctxt = gun_type_type\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/mod_targets/6\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_crank · mods/Xbro_Additions/items/archery_mods.json#/4/mod_targets/5\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_cocking_stirrup · mods/Xbro_Additions/items/archery_mods.json#/5/mod_targets/5\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json\nITEM · xa_bolt_magazine · mods/Xbro_Additions/items/archery_mods.json#/6/mod_targets/5\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "5a5aaf98a8384219bb2df7c15b6c5108",
+    "original": "shooting glove",
+    "translation": "射箭手套",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_finger_tab · mods/Xbro_Additions/items/archery_gear.json#/1/name/str\nArmor name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_gear.json",
+    "stage": 0
+  },
+  {
+    "key": "5abe8656c7d84730e58f272deca225d4",
+    "original": "sights",
+    "translation": "sights",
+    "context": "Mod Xbro_Additions · 2 处\nITEM · xa_heron · mods/Xbro_Additions/items/archery_legends.json#/1/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_hailstorm · mods/Xbro_Additions/items/archery_legends.json#/2/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "09eb6448f873a4efb839bbc17b08b325",
+    "original": "sling",
+    "translation": "sling",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_hailstorm · mods/Xbro_Additions/items/archery_legends.json#/2/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "9a1e272e1338412081943932dd51b699",
+    "original": "stabilizer",
+    "translation": "stabilizer",
+    "context": "Mod Xbro_Additions · 2 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json\nITEM · xa_heron · mods/Xbro_Additions/items/archery_legends.json#/1/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "c54c9342b9013370a51b94be07e32224",
+    "original": "string silencer set",
+    "translation": "弓弦消音套件",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_string_silencer · mods/Xbro_Additions/items/archery_mods.json#/1/name/str\nGun mod name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "6069357ed560886621fce16babdc0a66",
+    "original": "synthetic bowstring",
+    "translation": "合成弓弦",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bowstring_synthetic · mods/Xbro_Additions/items/archery_mods.json#/0/name/str\nGun mod name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_mods.json",
+    "stage": 0
+  },
+  {
+    "key": "20eb6413f4d1a6a6c44cb374a375782c",
+    "original": "underbarrel",
+    "translation": "underbarrel",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_vigil · mods/Xbro_Additions/items/archery_legends.json#/0/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_legends.json",
+    "stage": 0
+  },
+  {
+    "key": "33f0b1fb70392e5d798bc87957b237cf",
+    "original": "whistling arrow",
+    "translation": "响箭",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_arrow_whistler · mods/Xbro_Additions/items/archery_arrows.json#/9/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "a201dc69a56959682b9e5faa9ab896a9",
+    "original": "whistling bolt",
+    "translation": "啸鸣弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_whistler · mods/Xbro_Additions/items/archery_arrows.json#/14/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  },
+  {
+    "key": "e50c3b850474605f626adc5ebebdd396",
+    "original": "wooden rubber blunt bolt",
+    "translation": "木制橡胶钝头弩矢",
+    "context": "Mod Xbro_Additions · 1 处\nITEM · xa_bolt_blunt · mods/Xbro_Additions/items/archery_arrows.json#/15/name/str\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e20ade947ea39a0b8b34f7233167b5d9feff6891/mods/Xbro_Additions/items/archery_arrows.json",
+    "stage": 0
+  }
+]

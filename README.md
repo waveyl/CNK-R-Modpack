@@ -20,6 +20,7 @@
 | 武道绝学·重生 | [Martial-Mastery-Reborn](mods/Martial-Mastery-Reborn/) | `perk_melee_system_northen_raider` | 游戏本体 |
 | 幸存者心声 | [Survivor_Minds](mods/Survivor_Minds/) | `survivor_minds` | 游戏本体 |
 | 后室扩展 | [Backrooms_Expanded](mods/Backrooms_Expanded/) | `backrooms_expanded` | 游戏自带的「后室」 |
+| Xbro的内容扩展 | [Xbro_Additions](mods/Xbro_Additions/) | `xbro_additions` | 游戏本体 |
 
 多个版本的奥术可能共用游戏 ID `Arcana`，请只安装其中一个。
 
@@ -32,6 +33,8 @@
 **后室扩展**　「后室」会替换常规世界地图，建议单独建世界。搭配「幸存者心声」时，沿途可见粉笔标记，还能在失守的营地找到遇难者日记。
 
 手电筒、工作灯等强光源能灼伤笑魇，范围取决于光源种类和遮挡。手持开启的紫外线手电筒时，10 格内看得见的笑魇会受到双倍灼伤。
+
+**Xbro的内容扩展**　简介中的“默认启用”仅适用于作者的游戏分支。搭配「幸存者心声」时，长矛手加布里埃尔会携带未点燃的 Flamero-Mado 长矛。搭配「后室扩展」时，可以在后室找到弓弩装备和两种长矛。
 
 ### 上游仓库
 
