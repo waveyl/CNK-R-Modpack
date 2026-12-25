@@ -45,6 +45,8 @@ jobs:
         with:
           name: cdda-linux-${{ env.VERSION }}
           path: .cache/kit
+      - name: Refresh Smiler lights for the selected experimental version
+        run: uv run --locked python ci/compatibility.py refresh-lights
       - name: Download ParaTranz export
         run: uv run --locked modzh pull
         env:

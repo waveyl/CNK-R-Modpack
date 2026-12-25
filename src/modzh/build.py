@@ -9,7 +9,7 @@ from pathlib import Path
 from stream_zip import ZIP_32, ZIP_64, ZipError, ZipOverflowError, stream_zip
 from zlib_ng import zlib_ng
 
-from . import CDDA_REVISION, CDDA_TAG
+from . import CDDA_REVISION, CDDA_TAG, smiler_lights
 from .catalog import Catalog, usable
 from .extract import pointer, render
 from .files import Error, atomic_write, encode, output
@@ -116,6 +116,9 @@ def build(
         snapshot = root / "translations" / f"{name}.json"
         if snapshot.is_file():
             snapshots[f"translations/{name}.json"] = snapshot.read_bytes()
+        # Unpacking the snapshot at the tag must reproduce version-specific inputs too.
+        if pack and smiler_lights.SOURCE in localized:
+            snapshots[smiler_lights.SOURCE] = localized[smiler_lights.SOURCE]
         print(
             f"{name}  {report['translated']}/{report['total']}  "
             f"{report['coverage']:.1%}  单复数待审 {len(report['plural_reviews'])}  "

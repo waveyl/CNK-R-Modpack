@@ -47,8 +47,8 @@
     "fear_triggers": [ "BRIGHT_LIGHT", "HURT", "FIRE" ],
     "death_function": { "corpse_type": "NO_CORPSE", "message": "The %s fades back into the dark.  The grin goes last." },
     "death_drops": "br_smiler_drops",
-    "//": "Weakness: BURNS_IN_LIGHT (fork C++): a flashlight, lamp or fire on it burns it every turn, about a quarter of its health. Level 0's ceiling lights are too dim to burn it.",
-    "flags": [ "SEES", "HEARS", "NIGHT_INVISIBILITY", "AVOIDS_LIGHT", "BURNS_IN_LIGHT", "NO_BREATHE", "PATH_AVOID_DANGER" ]
+    "//": "CNK-R handles this Smiler's burns in smiler_light.json. Omit BURNS_IN_LIGHT here to avoid a second hit in the author's fork.",
+    "flags": [ "SEES", "HEARS", "NIGHT_INVISIBILITY", "AVOIDS_LIGHT", "NO_BREATHE", "PATH_AVOID_DANGER" ]
   },
   {
     "type": "MONSTER",
