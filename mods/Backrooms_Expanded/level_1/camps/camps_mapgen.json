@@ -1,0 +1,636 @@
+[
+  {
+    "type": "palette",
+    "id": "br1_camp_palette",
+    "terrain": {
+      ".": [ "t_thconc_floor" ],
+      "!": [ "t_strconc_floor_olight" ],
+      "#": [ "t_br1_pipe_wall" ],
+      "+": [ "t_door_metal_c" ],
+      "V": [ "t_thconc_floor" ],
+      "K": [ "t_thconc_floor" ],
+      "h": [ "t_thconc_floor" ],
+      "t": [ "t_thconc_floor" ],
+      "F": [ "t_thconc_floor" ],
+      "c": [ "t_thconc_floor" ],
+      "S": [ "t_thconc_floor" ],
+      "R": [ "t_thconc_floor" ],
+      "B": [ "t_thconc_floor" ],
+      "L": [ "t_thconc_floor" ],
+      "X": [ "t_thconc_floor" ],
+      "=": [ "t_thconc_floor" ],
+      "n": [ "t_thconc_floor" ],
+      "N": [ "t_thconc_floor" ],
+      "1": [ "t_thconc_floor" ],
+      "2": [ "t_thconc_floor" ],
+      "T": [ "t_br1_tap" ],
+      "w": [ "t_br1_drip_pool" ],
+      "o": [ "t_window_bars" ],
+      "|": [ "t_chainfence" ],
+      "G": [ "t_chaingate_c" ],
+      "^": [ "t_fence_barbed" ],
+      "W": [ "t_thconc_floor" ],
+      "k": [ "t_thconc_floor" ],
+      "D": [ "t_thconc_floor" ],
+      "r": [ "t_thconc_floor" ],
+      "Y": [ "t_thconc_floor" ]
+    },
+    "furniture": {
+      "V": "f_vending_o",
+      "K": "f_bulletin",
+      "h": "f_chair",
+      "t": "f_table",
+      "F": "f_brazier",
+      "c": "f_counter",
+      "S": "f_sink",
+      "R": "f_fridge",
+      "B": "f_makeshift_bed",
+      "L": "f_locker",
+      "X": "f_crate_c",
+      "=": "f_sandbag_half",
+      "W": "f_sandbag_wall",
+      "k": "f_workbench",
+      "r": "f_rack",
+      "Y": "f_crate_c"
+    },
+    "items": {
+      "X": { "item": "br1_camp_stores", "chance": 60 },
+      "L": { "item": "br1_camp_lockers", "chance": 50 },
+      "c": { "item": "br1_camp_food", "chance": 25 },
+      "t": { "item": "br1_camp_food", "chance": 10 }
+    },
+    "nested": { "n": { "chunks": [ [ "br1_squatter_npc", 50 ], [ "null", 50 ] ] }, "N": { "chunks": [ "br1_squatter_npc" ] } }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_squatter_npc",
+    "//": "One random lost survivor. Used by the 'n' (50%) and 'N' (always) camp symbols.",
+    "object": { "mapgensize": [ 1, 1 ], "place_npcs": [ { "class": "BR1_squatter", "x": 0, "y": 0 } ] }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "br1_breakroom",
+    "//": "The hub camp: a walled breakroom built into the garage, in one of two layouts (A: Checkpoint, a lit fenced yard; B: Bunker, an airlock and a sandbag line). Garage keeps going around it; cars are cleared from the whole square.",
+    "object": {
+      "predecessor_mapgen": "br1_garage",
+      "remove_vehicles": [ { "x": [ 0, 23 ], "y": [ 0, 23 ] } ],
+      "faction_owner": [ { "id": "br_breakroom", "x": [ 2, 21 ], "y": [ 1, 19 ] } ],
+      "place_nested": [ { "chunks": [ [ "br1_breakroom_checkpoint", 1 ], [ "br1_breakroom_bunker", 1 ] ], "x": 0, "y": 0 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_top",
+    "//": "The top half both Breakroom layouts share: the breakroom (Foreman at '1'), bunks, camp stores (Cartographer at '2'), the larder and fridge, the runners, and the medic (16,14 is in both layouts' infirmary). Placed by both layouts at 0,0. Nested mapgen is square, so the bottom half is spaces (leave what's there).",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "  ####################  ",
+        "  #VVV.K....#BB.L..BB#  ",
+        "  #....!....#...!....#  ",
+        "  #.ht..ht..+...n....#  ",
+        "  #.........#BB.L..BB#  ",
+        "  #....F....##########  ",
+        "  #.ht..ht..+......XX#  ",
+        "  #....1....#..2...XX#  ",
+        "  #.ht..ht..#T..!..XX#  ",
+        "  #ccTR...n.#LLL...XX#  ",
+        "  #####..#########+###  ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "items": {
+        "X": { "item": "br1_camp_stores", "chance": 100, "repeat": [ 1, 2 ] },
+        "L": { "item": "br1_camp_lockers", "chance": 90 }
+      },
+      "place_items": [
+        { "item": "br1_breakroom_larder", "x": 3, "y": 10, "chance": 100, "repeat": [ 5, 6 ] },
+        { "item": "br1_breakroom_larder", "x": 4, "y": 10, "chance": 100, "repeat": [ 5, 6 ] },
+        { "item": "br1_breakroom_fridge", "x": 6, "y": 10, "chance": 100, "repeat": [ 8, 10 ] }
+      ],
+      "place_npcs": [
+        { "class": "BR1_foreman", "x": 7, "y": 8 },
+        { "class": "BR1_cartographer", "x": 15, "y": 8 },
+        { "class": "BR1_runner_jonah", "x": 4, "y": 5, "unique_id": "BR1_runner_jonah" },
+        { "class": "BR1_runner_rosa", "x": 9, "y": 5, "unique_id": "BR1_runner_rosa" },
+        { "class": "BR1_medic", "x": 16, "y": 14, "unique_id": "BR1_medic" }
+      ],
+      "place_furniture": [ { "furn": "f_br1_supply_locker", "x": 16, "y": 10 } ],
+      "place_nested": [
+        {
+          "//": "Variety (walls, doors, NPC spots, the brazier, larder, fridge, supply locker and lights never move): the bunk room (as drawn, beds in rows, or a corner with a card table) and the mess (six small tables, three long ones, or a mending bench and spare beds).",
+          "chunks": [ [ "null", 10 ], [ "br1_breakroom_bunks_rows", 10 ], [ "br1_breakroom_bunks_corner", 10 ] ],
+          "x": 0,
+          "y": 0
+        },
+        { "chunks": [ [ "null", 10 ], [ "br1_breakroom_mess_long", 10 ], [ "br1_breakroom_mess_mending", 10 ] ], "x": 0, "y": 0 }
+      ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_checkpoint",
+    "//": "Layout A, Checkpoint. Top: br1_breakroom_top. New wing: guard room with the runner board and lockers, infirmary. Front: barred windows either side of the door, a lit chain-link yard with sandbag nests, and a gate off to the side so visitors cross the light. Spaces leave the garage underneath.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "  #.D.......#B......B#  ",
+        "  #L...!....+...!....#  ",
+        "  #Lh.....h.#B..S...B#  ",
+        "  ###o#+#o############  ",
+        "  |..!....YrrY.rrY!..|  ",
+        "  |=................=|  ",
+        "  |==.....!..!.....==|  ",
+        "  |||||||||||||G||||||  ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "items": {
+        "L": { "item": "br1_camp_lockers", "chance": 90 },
+        "r": { "item": "br1_breakroom_depot", "chance": 100, "repeat": [ 2, 3 ] },
+        "Y": { "item": "br1_breakroom_depot", "chance": 100, "repeat": [ 2, 3 ] }
+      },
+      "place_nested": [
+        { "chunks": [ "br1_breakroom_top" ], "x": 0, "y": 0 },
+        {
+          "//": "The infirmary's dressing: as drawn, a ward, or triage (Ruth's spot, the sink and both ways in stay).",
+          "chunks": [ [ "null", 10 ], [ "br1_breakroom_infirmary_ward", 10 ], [ "br1_breakroom_infirmary_triage", 10 ] ],
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "place_npcs": [
+        { "class": "BR1_gate_guard", "x": 4, "y": 14 },
+        { "class": "BR1_breakroom_archer", "x": 4, "y": 17 },
+        { "class": "BR1_breakroom_archer", "x": 19, "y": 17 }
+      ],
+      "place_furniture": [ { "furn": "f_br1_runner_board", "x": 4, "y": 12 } ],
+      "place_signs": [ { "x": 16, "y": 20, "signage": "BREAKROOM.  NO WEAPONS DRAWN INSIDE.  TAKE A NUMBER." } ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_bunker",
+    "//": "Layout B, Bunker. Top: br1_breakroom_top. New wing: workshop, extra bunks. Front: an airlock (runner board, guard post, barred side windows) between two doors, then a sandbag wall and barbed wire with one gap, so everything comes in single file. Spaces leave the garage underneath.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "  #kk..!..kk#BB..!.BB#  ",
+        "  #.rr...rr.#........#  ",
+        "  #XX.....XX#BB....BB#  ",
+        "  ######+#############  ",
+        "     #D...h#            ",
+        "     o..!..o            ",
+        "  =  ###+###  =         ",
+        "  ===WWW.WWW===         ",
+        "  ^^^^^^.^^^^^^         ",
+        "        .               ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "items": {
+        "X": { "item": "br1_camp_stores", "chance": 100, "repeat": [ 1, 2 ] },
+        "r": { "item": "br1_breakroom_depot", "chance": 100, "repeat": [ 2, 3 ] }
+      },
+      "place_nested": [
+        { "chunks": [ "br1_breakroom_top" ], "x": 0, "y": 0 },
+        {
+          "//": "The bunk wing's dressing: as drawn, a sick bay, or crowded (Ruth's spot, the light and the way in stay).",
+          "chunks": [ [ "null", 10 ], [ "br1_breakroom_bunkwing_sickbay", 10 ], [ "br1_breakroom_bunkwing_crowded", 10 ] ],
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "place_npcs": [
+        { "class": "BR1_gate_guard", "x": 10, "y": 16 },
+        { "class": "BR1_breakroom_archer", "x": 3, "y": 18 },
+        { "class": "BR1_breakroom_archer", "x": 13, "y": 18 }
+      ],
+      "place_furniture": [ { "furn": "f_br1_runner_board", "x": 6, "y": 16 } ],
+      "place_signs": [ { "x": 9, "y": 21, "signage": "BREAKROOM.  NO WEAPONS DRAWN INSIDE.  TAKE A NUMBER." } ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "br1_squatter_camp",
+    "object": {
+      "predecessor_mapgen": "br1_garage",
+      "remove_vehicles": [ { "x": [ 4, 19 ], "y": [ 6, 17 ] } ],
+      "faction_owner": [ { "id": "br_lost", "x": [ 6, 17 ], "y": [ 8, 14 ] } ],
+      "place_nested": [
+        {
+          "//": "One of three camp layouts, all with the same sandbag ring, gap, people, drip pool and loot spots.",
+          "chunks": [ [ "br1_squatter_camp_core", 10 ], [ "br1_squatter_camp_core_b", 10 ], [ "br1_squatter_camp_core_c", 10 ] ],
+          "x": 6,
+          "y": 8
+        },
+        { "//": "Survivor Minds hooks: CAMP and WATER (south, to the drip pool) by the gap in the sandbags, CAMP again below the camp.", "chunks": [ "br_sm_mark_camp" ], "x": 10, "y": 7 },
+        { "chunks": [ "br_sm_mark_water_s" ], "x": 13, "y": 7 },
+        { "chunks": [ "br_sm_mark_camp" ], "x": [ 8, 15 ], "y": 19 }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_squatter_camp_core",
+    "//": "Sandbag ring with bedrolls, a brazier and a stash. Two survivors always, two more 50% each.",
+    "object": {
+      "mapgensize": [ 12, 12 ],
+      "rows": [
+        "=====..=====",
+        "=B.B....X.X=",
+        "=..........=",
+        "=B..N.F..t.=",
+        "=.w....n.h.=",
+        "=B.B.n..N.c=",
+        "============",
+        "            ",
+        "            ",
+        "            ",
+        "            ",
+        "            "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_bunks_rows",
+    "//": "Breakroom bunk room, variant: beds in rows along both walls with a locker at each end. The light, the squatter spot (16,4) and the doorway stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "             B.B.B.BL   ",
+        "                        ",
+        "                        ",
+        "             B.B.B.BL   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_bunks_corner",
+    "//": "Breakroom bunk room, variant: beds pushed together west and east, lockers and a card table in the north-east corner, a crate by the wall. The light, the squatter spot (16,4) and the doorway stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "             BBLL.thh   ",
+        "                        ",
+        "                        ",
+        "             BB..BB.X   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_mess_long",
+    "//": "Breakroom mess, variant: three long tables instead of six small ones. The brazier, the Foreman's and runners' spots, the larder and the doorways stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "   .httth...            ",
+        "                        ",
+        "                        ",
+        "   .httth...            ",
+        "                        ",
+        "   .httth...            ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_mess_mending",
+    "//": "Breakroom mess, variant: a mending bench in the north-west corner and two spare beds in the south-west where tables stood. The brazier, the Foreman's and runners' spots, the larder and the doorways stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "   k...ht...            ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "   BB..ht...            ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_infirmary_ward",
+    "//": "Checkpoint infirmary, variant: a ward of five beds, a locker and Ruth's desk. Ruth's spot and sink (16,14), the light and both ways in stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "             B.B.B..B   ",
+        "                        ",
+        "             BL. .thB   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_infirmary_triage",
+    "//": "Checkpoint infirmary, variant: triage, a table and chair by the west door, lockers of supplies, beds at the east end. Ruth's spot and sink (16,14), the light and both ways in stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "             LL....BB   ",
+        "                        ",
+        "             th. .B.B   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_bunkwing_sickbay",
+    "//": "Bunker bunk wing, variant: a sick bay, beds spaced out, a table and a locker. Ruth's spot (16,14), the light and the way in from the stores (18,12) stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "             B.B. .BB   ",
+        "             ......t.   ",
+        "             B.B ..LB   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_breakroom_bunkwing_crowded",
+    "//": "Bunker bunk wing, variant: crowded, every wall lined with beds and a crate at each end. Ruth's spot (16,14), the light and the way in from the stores (18,12) stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "             BBB. .BB   ",
+        "             X......X   ",
+        "             BBB ..BB   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_squatter_camp_core_b",
+    "//": "Squatter camp, layout B: five bedrolls, four in a row along the north wall, stash crates in the north-east corner, the drip pool in the south-west. Same sandbag ring and gap, same people (two always, two 50%) and loot spots.",
+    "object": {
+      "mapgensize": [ 12, 12 ],
+      "rows": [
+        "=====..=====",
+        "=BBBB.....X=",
+        "=..N......X=",
+        "=.....F..n.=",
+        "=w.n....N.t=",
+        "=B....c..h.=",
+        "============",
+        "            ",
+        "            ",
+        "            ",
+        "            ",
+        "            "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_squatter_camp_core_c",
+    "//": "Squatter camp, layout C: a sandbag screen splits the sleeping side (west, with the drip pool) from the stash side (east). Same ring and gap, same people (two always, two 50%) and loot spots.",
+    "object": {
+      "mapgensize": [ 12, 12 ],
+      "rows": [
+        "=====..=====",
+        "=B.B=..=X.c=",
+        "=...=..=..N=",
+        "=B.n...F..t=",
+        "=.w.N..n.h.=",
+        "=B.B.....X.=",
+        "============",
+        "            ",
+        "            ",
+        "            ",
+        "            ",
+        "            "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  }
+]

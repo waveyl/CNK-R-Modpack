@@ -1,0 +1,184 @@
+[
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_FOREMAN",
+    "dynamic_line": {
+      "math": [ "u_br1_met_foreman == 1" ],
+      "yes": "Still breathing.  Good.  What do you need?",
+      "no": "Another one.  Sit down before you fall down.  I'm Dot.  People here call me the Foreman, because somebody has to be.  Ask what you want to ask; everybody has the same questions."
+    },
+    "responses": [
+      {
+        "text": "You wanted to see me?",
+        "//": "Only when a standing reward (3 or 6 jobs) is waiting: EOC_BR1_STANDING_UP marks it due, Dot hands it over here.",
+        "condition": { "or": [ { "math": [ "u_br1_key_due == 1" ] }, { "math": [ "u_br1_map_due == 1" ] } ] },
+        "effect": { "run_eocs": "EOC_BR1_STANDING_REWARDS" },
+        "topic": "TALK_BR1_FOREMAN"
+      },
+      { "text": "Where am I?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_WHERE" },
+      { "text": "How do I get back?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_BACK" },
+      { "text": "What's dangerous down here?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_DANGER" },
+      { "text": "Where do I find food and water?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_FOOD" },
+      { "text": "What's with the stairwells?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_STAIRS" },
+      { "text": "Who else is down here?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_PEOPLE" },
+      {
+        "text": "Anything that'd help a newcomer?",
+        "condition": { "not": { "math": [ "u_br1_got_almond_gift == 1" ] } },
+        "effect": [
+          { "math": [ "u_br1_met_foreman = 1" ] },
+          { "math": [ "u_br1_got_almond_gift = 1" ] },
+          { "u_spawn_item": "almond_water", "container": "bottle_almond_water" }
+        ],
+        "topic": "TALK_BR1_FOREMAN_GIFT"
+      },
+      { "text": "Where do I stand with you lot?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_STANDING" },
+      { "text": "Where are the runners?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_RUNNERS" },
+      { "text": "Need a hand with anything?", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_BR1_FOREMAN_WORK" },
+      { "text": "About that job…", "condition": { "or": [ { "u_has_mission": "MISSION_BR1_FUEL_RUN" }, { "u_has_mission": "MISSION_BR1_PEST_CONTROL" }, { "u_has_mission": "MISSION_BR1_HOUND_DEN" }, { "u_has_mission": "MISSION_BR1_OVERRUN_ROSTER" }, { "u_has_mission": "MISSION_BR1_FIND_RUNNER" } ] }, "topic": "TALK_BR1_HANDIN_DOT" },
+      { "text": "I'll be going.", "effect": { "math": [ "u_br1_met_foreman = 1" ] }, "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_FOREMAN_GIFT",
+    "dynamic_line": "Here.  Almond water.  Don't ask me why it's down here or who bottles it; nobody knows.  It feeds you, it waters you, and it quiets your head when this place gets too loud.  First one's free.  Don't waste it on a scratch.",
+    "responses": [ { "text": "Something else.", "topic": "TALK_BR1_FOREMAN" }, { "text": "Thanks.  I'll be going.", "topic": "TALK_DONE" } ]
+  },
+  {
+    "id": [
+      "TALK_BR1_FOREMAN_WHERE",
+      "TALK_BR1_FOREMAN_BACK",
+      "TALK_BR1_FOREMAN_DANGER",
+      "TALK_BR1_FOREMAN_FOOD",
+      "TALK_BR1_FOREMAN_STAIRS",
+      "TALK_BR1_FOREMAN_PEOPLE"
+    ],
+    "type": "talk_topic",
+    "responses": [ { "text": "Something else.", "topic": "TALK_BR1_FOREMAN" }, { "text": "Thanks.  I'll be going.", "topic": "TALK_DONE" } ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_FOREMAN_WHERE",
+    "dynamic_line": "A parking garage.  That's the honest answer.  Concrete, pillars, bay lines, the lights on a timer nobody set.  The yellow rooms you came from, the people who were here before us called that Level Zero.  This is Level One.  It doesn't end.  Mile Marker has walked three days in one direction and found more of the same."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_FOREMAN_BACK",
+    "dynamic_line": "You don't, mostly.  The wall you fell through goes solid behind you.  Everyone checks.  Everyone hits it.  What's left is the lifts.  There are lobbies out there with elevators that still run, and once in a long while, people say, the doors open on yellow carpet.  Ride enough and maybe they open for you.  Keep your people close when you ride; whoever's near you goes with you."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_FOREMAN_DANGER",
+    "dynamic_line": "Rats, mostly.  Lots of them, and they're braver in the dark.  Now and then one of the dead wanders in from wherever the dead come from.  Later on, roaches the size of your boot.  The real killer is the dark itself: lights die, and you'll walk into something you should've seen.  Carry a light, carry a spare, and never sleep where you can't see the door."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_FOREMAN_FOOD",
+    "dynamic_line": "There isn't much.  The attendant booths are your best bet: snacks, drinks, sometimes something real.  Vending machines, if you've got a pry bar and patience.  Cars have glove boxes; most were emptied by the time we got here, but not all.  Water you can get here; we rigged the taps through a filter, so drink up.  Out there, look for pipes that leak into a pool: it never runs dry, but boil it.  Don't drink the puddles, I don't care how thirsty you are."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_FOREMAN_STAIRS",
+    "dynamic_line": "They lie.  The signs say P1, P2, EXIT.  The doors are sealed, or they open on another landing that goes nowhere.  We lost two people trying to go down a stairwell that kept going down.  If you find one that actually leads somewhere, you tell Mile Marker before you tell anyone else."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_FOREMAN_PEOPLE",
+    "dynamic_line": "Us, in here.  Mile Marker in the stores room, keeping the maps.  Out there, a few camps of folks who fell through and dug in behind sandbags.  Most are scared, not mean.  Treat them decent and they'll do the same.  If one of them wants to follow you, that's their business; just don't get them killed."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_CARTOGRAPHER",
+    "dynamic_line": {
+      "math": [ "u_br1_met_cartographer == 1" ],
+      "yes": "Back again.  Seen anything I should write down?",
+      "no": "Mind the paper, it's the only paper I've got.  Marcus.  Mile Marker, if you ask Dot.  I map the parts of this place that hold still."
+    },
+    "responses": [
+      { "text": "What do you do here?", "effect": { "math": [ "u_br1_met_cartographer = 1" ] }, "topic": "TALK_BR1_CARTOGRAPHER_JOB" },
+      {
+        "text": "Is there anything past this garage?",
+        "effect": { "math": [ "u_br1_met_cartographer = 1" ] },
+        "topic": "TALK_BR1_CARTOGRAPHER_BEYOND"
+      },
+      {
+        "text": "Can you show me where the other camps are?",
+        "condition": { "not": { "math": [ "u_br1_got_camp_map == 1" ] } },
+        "effect": [
+          { "math": [ "u_br1_met_cartographer = 1" ] },
+          { "math": [ "u_br1_got_camp_map = 1" ] },
+          {
+            "u_location_variable": { "context_val": "br1_camp_hint" },
+            "target_params": { "om_terrain": "br1_squatter_camp", "reveal_radius": 1, "z": 0 }
+          }
+        ],
+        "topic": "TALK_BR1_CARTOGRAPHER_MAP"
+      },
+      { "text": "Got any work for me?", "effect": { "math": [ "u_br1_met_cartographer = 1" ] }, "topic": "TALK_BR1_CARTOGRAPHER_WORK" },
+      { "text": "About that job…", "condition": { "or": [ { "u_has_mission": "MISSION_BR1_SUPPLY_DROP" }, { "u_has_mission": "MISSION_BR1_RIDE_LIFTS" } ] }, "topic": "TALK_BR1_HANDIN_MARCUS" },
+      { "text": "I'll be going.", "effect": { "math": [ "u_br1_met_cartographer = 1" ] }, "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": [ "TALK_BR1_CARTOGRAPHER_JOB", "TALK_BR1_CARTOGRAPHER_BEYOND", "TALK_BR1_CARTOGRAPHER_MAP" ],
+    "type": "talk_topic",
+    "responses": [ { "text": "Something else.", "topic": "TALK_BR1_CARTOGRAPHER" }, { "text": "Thanks.  I'll be going.", "topic": "TALK_DONE" } ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_CARTOGRAPHER_JOB",
+    "dynamic_line": "I walk, I count pillars, I write it down.  Every six bays there's a pillar line, every twenty-four steps the pattern repeats, and every so often it doesn't, and that's where the interesting things are.  The alcoves where people land, the booths, the camps, the lobbies.  Places hold still.  People don't.  So I keep the maps and they keep me fed."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_CARTOGRAPHER_BEYOND",
+    "//": "What the Cartographer knows about the other levels. Add a sentence when a level is added to the mod (Level 2: the open stairwells in level_2/travel.json, the service ladder back).",
+    "dynamic_line": "Everyone asks.  Here's what I've got.  Somebody before us numbered the levels, so there are more numbers.  One thing I know for sure: some of the stairwells on this deck still go down, maybe one in four.  Below is a maze of maintenance tunnels, hot pipes and steam, and water in the low parts.  The stairs come down behind you, so the only way back up is a service ladder, if you can find one.  Past that it's talk: a hotel hallway that never ends, a room where the lights are warm.  If you find a way further, come back and tell me, and I'll put your name on the map."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_CARTOGRAPHER_MAP",
+    "dynamic_line": "Here.  Nearest camp I know of, give or take.  They move their sandbags, but not far.  Go easy on them; they jump at shadows."
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_SQUATTER",
+    "dynamic_line": "<br1_squatter_greet>",
+    "responses": [
+      { "text": "How did you end up down here?", "topic": "TALK_BR1_SQUATTER_STORY" },
+      { "text": "Let's talk about something else.", "topic": "TALK_STRANGER_NEUTRAL" },
+      { "text": "Take care.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_SQUATTER_STORY",
+    "dynamic_line": "<br1_squatter_story>",
+    "responses": [
+      { "text": "Let's talk about something else.", "topic": "TALK_STRANGER_NEUTRAL" },
+      { "text": "Take care.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "snippet",
+    "category": "<br1_squatter_greet>",
+    "text": [
+      "Easy.  Easy.  You're real, right?  Okay.  Okay.",
+      "Keep your voice down.  The rats come when you talk too loud.",
+      "You came from the yellow rooms too, didn't you?  You've got that look.",
+      "If you're here for the food, there isn't any.  If you're here to talk, sit.",
+      "Don't touch the sandbags.  Took us a week to drag those."
+    ]
+  },
+  {
+    "type": "snippet",
+    "category": "<br1_squatter_story>",
+    "text": [
+      "I was running from the dead.  Ducked into a mall, the lights went yellow, and then I was in a room I'd never seen.  Walked for days.  Leaned on a wall to rest and fell straight through it.",
+      "I don't know.  I closed my eyes in a stairwell during the evacuation.  When I opened them the stairs went the wrong way.  I've been down here since.",
+      "My car broke down at the edge of town.  I walked into the parking garage to find help.  The exit ramp just… kept going.  I never found the street again.",
+      "There was a crowd, and a door, and then carpet.  So much carpet.  Somebody here told me I was lucky I found a soft wall at all.",
+      "I followed a man who said he knew the way out.  He walked through the concrete and I followed.  I never saw him again on this side."
+    ]
+  }
+]

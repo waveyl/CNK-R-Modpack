@@ -1,0 +1,232 @@
+[
+  {
+    "type": "npc",
+    "id": "BR1_foreman",
+    "//": "Breakroom hub. Gives the Level 1 rundown. Stays put (GUARD).",
+    "name_unique": "Dot Kowalczyk",
+    "gender": "female",
+    "name_suffix": "the Foreman",
+    "class": "NC_BR1_FOREMAN",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_BR1_FOREMAN",
+    "faction": "br_breakroom"
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_FOREMAN",
+    "name": { "str": "Foreman" },
+    "job_description": "I keep the Breakroom running.",
+    "common": false,
+    "worn_override": "NC_BR1_FOREMAN_worn",
+    "traits": [ { "group": "Appearance_demographics" }, { "trait": "BR1_BREAKROOM_MEMBER" } ],
+    "bonus_str": { "rng": [ 0, 2 ] },
+    "bonus_per": { "rng": [ 1, 3 ] },
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -2 } ] } },
+      { "skill": "fabrication", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "mechanics", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "melee", "bonus": { "rng": [ 1, 3 ] } },
+      { "skill": "bashing", "bonus": { "rng": [ 1, 3 ] } }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_FOREMAN_worn",
+    "subtype": "collection",
+    "items": [ "jumpsuit", "hat_hard", "tool_belt", "socks", "boots_steel", "gloves_work" ]
+  },
+  {
+    "type": "npc",
+    "id": "BR1_cartographer",
+    "//": "Breakroom hub. Maps Level 1 and talks about what lies beyond. Stays put (GUARD).",
+    "name_unique": "Marcus Reyes",
+    "gender": "male",
+    "name_suffix": "Mile Marker",
+    "class": "NC_BR1_CARTOGRAPHER",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_BR1_CARTOGRAPHER",
+    "faction": "br_breakroom"
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_CARTOGRAPHER",
+    "name": { "str": "Cartographer" },
+    "job_description": "I map the parts of this place that hold still.",
+    "common": false,
+    "worn_override": "NC_BR1_CARTOGRAPHER_worn",
+    "traits": [ { "group": "Appearance_demographics" }, { "trait": "BR1_BREAKROOM_MEMBER" } ],
+    "bonus_per": { "rng": [ 2, 4 ] },
+    "bonus_int": { "rng": [ 1, 3 ] },
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -2 } ] } },
+      { "skill": "survival", "bonus": { "rng": [ 2, 5 ] } },
+      { "skill": "speech", "bonus": { "rng": [ 1, 3 ] } }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_CARTOGRAPHER_worn",
+    "subtype": "collection",
+    "items": [ "jeans", "tshirt", "jacket_windbreaker", "socks", "sneakers", "backpack" ]
+  },
+  {
+    "type": "npc",
+    "id": "BR1_squatter",
+    "//": "Random lost survivor in Level 1 camps. Ordinary NPC: can be talked to, traded with and recruited.",
+    "class": "NC_BR1_SQUATTER",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_BR1_SQUATTER",
+    "faction": "br_lost"
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_SQUATTER",
+    "name": { "str": "Lost Survivor" },
+    "job_description": "I fell through a wall.  I'm trying to stay alive until I find the way out.",
+    "common": false,
+    "traits": [ { "group": "BG_survival_story_EVACUEE" }, { "group": "NPC_starting_traits" }, { "group": "Appearance_demographics" } ],
+    "bonus_aggression": { "rng": [ 0, 2 ] },
+    "bonus_bravery": { "rng": [ 0, 3 ] },
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -3 } ] } },
+      { "skill": "survival", "bonus": { "rng": [ 0, 2 ] } },
+      { "skill": "melee", "bonus": { "rng": [ 0, 2 ] } }
+    ]
+  },
+  {
+    "type": "npc",
+    "id": "BR1_gate_guard",
+    "//": "Breakroom door guard (both Breakroom layouts). Stays at the post (GUARD, on shift all day).",
+    "class": "NC_BR1_GATE_GUARD",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_BR1_GATE_GUARD",
+    "faction": "br_breakroom"
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_GATE_GUARD",
+    "name": { "str": "Door Guard" },
+    "job_description": "I watch the door.  Things come out of the dark, and I'm the first one they meet.",
+    "common": false,
+    "worn_override": "NC_BR1_GATE_GUARD_worn",
+    "weapon_override": "NC_BR1_GATE_GUARD_weapon",
+    "traits": [ { "group": "Appearance_demographics" }, { "trait": "BR1_BREAKROOM_MEMBER" }, { "trait": "RETURN_TO_START_POS" } ],
+    "bonus_str": { "rng": [ 1, 3 ] },
+    "bonus_per": { "rng": [ 0, 2 ] },
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -2 } ] } },
+      { "skill": "melee", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "bashing", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "stabbing", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "dodge", "bonus": { "rng": [ 1, 2 ] } }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_GATE_GUARD_worn",
+    "subtype": "collection",
+    "items": [ "jeans", "tshirt", "jacket_flannel", "socks", "boots", "gloves_work", "hat_hard", "spearsling" ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_GATE_GUARD_weapon",
+    "subtype": "distribution",
+    "//": "A steel spear: it reaches two tiles and stabs through chain-link, so a guard behind the fence can hit a zombie on the other side.",
+    "items": [ [ "spear_steel", 100 ] ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_GATE_GUARD",
+    "dynamic_line": [
+      "Hands where I can see them till you're through the door.  Nothing personal.  Things out there wear faces.",
+      "You're letting the dark in.  In or out, pick one.",
+      "Looking for Jonah or Rosa?  Board's by the door.  Dot chalks up who's going out and when.",
+      "Quiet shift.  I hate quiet shifts."
+    ],
+    "responses": [
+      { "text": "Seen anything out there?", "topic": "TALK_BR1_GATE_GUARD_NEWS" },
+      { "text": "Just passing through.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_GATE_GUARD_NEWS",
+    "dynamic_line": [
+      "Something stood at the edge of the light for an hour last night.  Grinning.  Didn't come closer.  The light's the only reason it didn't.",
+      "Hounds came sniffing round the sandbags two nights back.  They don't like the light either, but they're braver about it.",
+      "Nothing.  Which means it's out there somewhere else, being something to somebody else."
+    ],
+    "responses": [ { "text": "Thanks.", "topic": "TALK_BR1_GATE_GUARD" } ]
+  },
+  {
+    "type": "npc",
+    "id": "BR1_breakroom_archer",
+    "//": "Breakroom archer: watches the front from behind the sandbags (both layouts). Stays at the post (GUARD).",
+    "class": "NC_BR1_ARCHER",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_BR1_ARCHER",
+    "faction": "br_breakroom"
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_ARCHER",
+    "name": { "str": "Archer" },
+    "job_description": "I watch the approach with a bow.  Bows are quiet, and down here quiet keeps you alive.",
+    "common": false,
+    "worn_override": "NC_BR1_ARCHER_worn",
+    "weapon_override": "NC_BR1_ARCHER_weapon",
+    "carry_override": "NC_BR1_ARCHER_carry",
+    "traits": [ { "group": "Appearance_demographics" }, { "trait": "BR1_BREAKROOM_MEMBER" }, { "trait": "RETURN_TO_START_POS" } ],
+    "//": "Every bow they carry needs Strength 9 and NPC Strength rolls 4-12, so +5 makes it 9-17: always enough to draw it. Stabbing and melee bonuses meet the combat knife's needs (stabbing 2, melee 1).",
+    "bonus_str": { "constant": 5 },
+    "bonus_dex": { "rng": [ 1, 3 ] },
+    "bonus_per": { "rng": [ 1, 3 ] },
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -2 } ] } },
+      { "skill": "archery", "bonus": { "rng": [ 3, 5 ] } },
+      { "skill": "stabbing", "bonus": { "rng": [ 1, 2 ] } },
+      { "skill": "melee", "bonus": { "rng": [ 1, 2 ] } },
+      { "skill": "gun", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "dodge", "bonus": { "rng": [ 1, 2 ] } }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_ARCHER_worn",
+    "subtype": "collection",
+    "items": [ "pants_cargo", "tshirt", "jacket_flannel", "socks", "boots", "gloves_work", "quiver", "bow_sling", "sheath" ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_ARCHER_weapon",
+    "subtype": "distribution",
+    "items": [ [ "recurbow", 50 ], [ "compbow", 30 ], [ "longbow", 20 ] ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_ARCHER_carry",
+    "subtype": "collection",
+    "entries": [
+      { "item": "arrow_wood", "charges": [ 20, 30 ] },
+      { "item": "arrow_metal", "charges": [ 5, 10 ] },
+      { "item": "knife_combat" },
+      { "item": "flashlight", "charges": [ 50, 100 ] }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_ARCHER",
+    "dynamic_line": [
+      "Keep to the light when you cross the yard.  I can't shoot what I can't see.",
+      "Twenty arrows and a good bow.  Guns bring everything in the garage.  This doesn't.",
+      "Something stood at the fence last night.  Didn't come in.  I kept an arrow on it till it went.",
+      "The runners bring the depot back to life every time they come home.  We'd be eating wallpaper otherwise."
+    ],
+    "responses": [ { "text": "Stay sharp.", "topic": "TALK_DONE" } ]
+  }
+]

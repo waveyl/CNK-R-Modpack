@@ -1,0 +1,139 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR_NOCLIP_TO_L1",
+    "//": "Examining a rippling wall on Level 0.",
+    "condition": { "u_query": "The wall ripples like cloth in a draft.  Step through it?", "default": false },
+    "effect": [ { "run_eocs": "EOC_BR_GO_L1" } ],
+    "false_effect": [ { "u_message": "You step back.  The wall goes still." } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR_GO_L1",
+    "//": "Level 0 -> Level 1. You land under where you were. If no arrival alcove is close, one forms around you. Followers within 20 tiles come along. Every move after the dimension change stays inside the loaded map, so followers are never left behind.",
+    "effect": [
+      {
+        "u_travel_to_dimension": "backrooms_level_1",
+        "npc_travel_radius": 20,
+        "npc_travel_filter": "follower",
+        "fail_message": "You press against the wall.  It's just a wall.",
+        "success_message": "You fall through the wall and land hard on cold, damp concrete."
+      },
+      {
+        "//": "Level 1 only has floor at ground level (z 0); every other level is solid rock. Drop to ground level first, straight down or up, which stays inside the loaded map.",
+        "u_location_variable": { "global_val": "br_ground_point" },
+        "z_adjust": 0,
+        "z_override": true
+      },
+      { "u_teleport": { "global_val": "br_ground_point" }, "force_safe": true },
+      { "u_location_variable": { "global_val": "br1_arrival_point" } },
+      {
+        "//": "Find the nearest sealed concrete (old or new alcoves alike) and land on the tile just inside it (south of it). Only build a new alcove if none is within 30 tiles.",
+        "u_location_variable": { "global_val": "br1_arrival_point" },
+        "furniture": "f_br1_thin_wall",
+        "target_max_radius": 30,
+        "y_adjust": 1,
+        "false_eocs": [ "EOC_BR1_BUILD_ARRIVAL" ]
+      },
+      { "u_teleport": { "global_val": "br1_arrival_point" }, "force_safe": true },
+      { "u_run_npc_eocs": [ "EOC_BR_FOLLOWER_TO_L1_ARRIVAL" ], "local": true },
+      { "run_eocs": "EOC_BR1_PLACE_BREAKROOM" },
+      { "run_eocs": "EOC_BR_CLASS_CARD" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR1_PLACE_BREAKROOM",
+    "//": "Once per world, on the first trip into Level 1: turn a garage square 4-10 squares away into the Breakroom hub. 4+ keeps it outside the loaded area, so it is generated fresh with its NPCs. It is not marked on the map: players find it by exploring (NOTES-backrooms.md section 8). Only the Breakroom Hire start, where you already live there, reveals it.",
+    "condition": { "not": { "math": [ "br1_breakroom_placed == 1" ] } },
+    "effect": [
+      { "math": [ "br1_breakroom_placed = 1" ] },
+      {
+        "u_location_variable": { "global_val": "br1_breakroom_point" },
+        "target_params": {
+          "om_terrain": "br1_breakroom",
+          "om_terrain_replace": "br1_garage",
+          "random": true,
+          "search_range": 10,
+          "min_distance": 4,
+          "z": 0
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR1_BUILD_ARRIVAL",
+    "//": "No arrival alcove nearby: build one in the map square you landed in, then point at its landing tile.",
+    "effect": [
+      { "u_location_variable": { "global_val": "br_stamp_point" } },
+      { "mapgen_update": "br1_arrival_stamp", "target_var": { "global_val": "br_stamp_point" } },
+      {
+        "u_location_variable": { "global_val": "br1_arrival_point" },
+        "furniture": "f_br1_thin_wall",
+        "target_max_radius": 30,
+        "y_adjust": 1
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR_FOLLOWER_TO_L1_ARRIVAL",
+    "//": "Run on each NPC in the reality bubble: followers join the player at the arrival point. force_safe puts each one on the nearest free tile instead of on top of someone.",
+    "condition": "u_following",
+    "effect": [ { "u_teleport": { "global_val": "br1_arrival_point" }, "force_safe": true } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR_NOCLIP_TO_L0",
+    "//": "Examining the sealed concrete on Level 1. The wall you fell through is one way: the only road back to Level 0 is a rare elevator ride (EOC_BR1_ELEVATOR_WAY_OUT). EOC_BR_GO_L0 is kept for that.",
+    "effect": [ { "u_message": "You push against the new concrete, then hit it.  It's solid.  Whatever let you through has closed behind you.", "type": "bad" } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR_GO_L0",
+    "//": "Level 1 -> Level 0. You come out under where you were (not where you went in). If no thin-walled room is close, one forms around you.",
+    "effect": [
+      {
+        "u_travel_to_dimension": "default",
+        "npc_travel_radius": 20,
+        "npc_travel_filter": "follower",
+        "fail_message": "You press against the concrete.  It's just concrete.",
+        "success_message": "You stumble out onto damp yellow carpet.  The hum of the lights is almost welcome."
+      },
+      { "u_location_variable": { "global_val": "br0_exit_point" } },
+      {
+        "//": "Find the nearest rippling wall (including the room you came in through, or rooms from before this version) and land on the tile just inside it (north of it). Only build a new room if none is within 30 tiles.",
+        "u_location_variable": { "global_val": "br0_exit_point" },
+        "furniture": "f_br_thin_wall",
+        "target_max_radius": 30,
+        "y_adjust": -1,
+        "false_eocs": [ "EOC_BR0_BUILD_EXIT" ]
+      },
+      { "u_teleport": { "global_val": "br0_exit_point" }, "force_safe": true },
+      { "u_run_npc_eocs": [ "EOC_BR_FOLLOWER_TO_L0_EXIT" ], "local": true },
+      { "run_eocs": "EOC_BR_CLASS_CARD" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR0_BUILD_EXIT",
+    "//": "No thin-walled room nearby: build one in the Level 0 map square you came out in, then point at its landing tile.",
+    "effect": [
+      { "u_location_variable": { "global_val": "br_stamp_point" } },
+      { "mapgen_update": "br0_exit_stamp", "target_var": { "global_val": "br_stamp_point" } },
+      {
+        "u_location_variable": { "global_val": "br0_exit_point" },
+        "furniture": "f_br_thin_wall",
+        "target_max_radius": 30,
+        "y_adjust": -1
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_BR_FOLLOWER_TO_L0_EXIT",
+    "condition": "u_following",
+    "effect": [ { "u_teleport": { "global_val": "br0_exit_point" }, "force_safe": true } ]
+  }
+]

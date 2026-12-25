@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
+from modzh import smiler_lights
 from modzh.build import PACKAGE
 from modzh.files import Error, mod_dirs, source_files
 from modzh.game import load_order, metadata, stage
@@ -190,9 +191,37 @@ def run_world(runtime, files, mods, tests, prefix):
             print("::endgroup::", flush=True)
 
 
+def refresh_lights(root, runtime, folder, *, for_release=False):
+    """Create a version-specific input. Only release staging updates its checkout."""
+    target = root / smiler_lights.SOURCE
+    try:
+        generated, changes, changed = smiler_lights.refresh(
+            root, runtime / "data", write=for_release, artifact=folder / target.name
+        )
+    except (Error, OSError) as exc:
+        message = str(exc).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::error::笑魇强光清单生成失败，已保留旧文件。{message}")
+        raise
+    count = len(json.loads(generated)[0]["//"]["sources"])
+    message = f"笑魇强光清单共 {count} 项，"
+    if changed:
+        message += f"已按所选版本更新。见运行产物 {target.name}"
+    else:
+        message += "与仓库一致"
+    print(message)
+    for change in changes:
+        print(f"  {change}")
+    if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        with Path(summary).open("a", encoding="utf-8") as out:
+            print(f"### {message}\n", file=out)
+            for change in changes:
+                print(f"- `{change}`", file=out)
+    return generated
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("variant", choices=("original", "chinese"))
+    parser.add_argument("variant", choices=("original", "chinese", "refresh-lights"))
     parser.add_argument("--mod", default="", help="只检查这个 MOD_INFO id 及其依赖")
     args = parser.parse_args()
     root = Path.cwd()
@@ -200,12 +229,18 @@ def main():
     folder.mkdir(exist_ok=True, parents=True)
     version = os.environ["VERSION"]
     revision = os.environ["REVISION"]
-    files = package(root, args.variant)
+    selected = args.mod.strip()
     records = []
     with tempfile.TemporaryDirectory() as tmp:
         runtime = Path(tmp)
         unpack(root / ".cache/kit", runtime, version, revision)
-        for label, mods, tests in cases(files, args.mod.strip()):
+        if args.variant == "refresh-lights":
+            refresh_lights(root, runtime, folder, for_release=True)
+            return
+        files = package(root, args.variant)
+        if args.variant == "original" and selected in ("", smiler_lights.MOD):
+            files[smiler_lights.SOURCE] = refresh_lights(root, runtime, folder)
+        for label, mods, tests in cases(files, selected):
             record = {"case": label, "mods": mods, "tests": tests, "passed": False}
             try:
                 record["text_style_warnings"] = run_world(

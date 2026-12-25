@@ -19,6 +19,7 @@
 | 奥术：诡秘万古（Standing-Storm 版） | [Arcana-Standing-Storm](mods/Arcana-Standing-Storm/) | `Arcana` | 游戏本体 |
 | 武道绝学·重生 | [Martial-Mastery-Reborn](mods/Martial-Mastery-Reborn/) | `perk_melee_system_northen_raider` | 游戏本体 |
 | 幸存者心声 | [Survivor_Minds](mods/Survivor_Minds/) | `survivor_minds` | 游戏本体 |
+| 后室扩展 | [Backrooms_Expanded](mods/Backrooms_Expanded/) | `backrooms_expanded` | 游戏自带的「后室」 |
 
 多个版本的奥术可能共用游戏 ID `Arcana`，请只安装其中一个。
 
@@ -27,6 +28,10 @@
 **【幸存者心声】加布里埃尔**　选择这个开局场景时，加布里埃尔会替代避难所里的随机初始 NPC。你可以通过对话招募他。
 
 若在作者分支启用 NPC 自主行为，幸存者还可能在晨间日记里写到自己的孤独或恐惧。
+
+**后室扩展**　「后室」会替换常规世界地图，建议单独建世界。搭配「幸存者心声」时，沿途可见粉笔标记，还能在失守的营地找到遇难者日记。
+
+手电筒、工作灯等强光源能灼伤笑魇，范围取决于光源种类和遮挡。手持开启的紫外线手电筒时，10 格内看得见的笑魇会受到双倍灼伤。
 
 ### 上游仓库
 

@@ -1,0 +1,152 @@
+[
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_feature_puddles",
+    "//": "Spaces leave the floor underneath untouched, so bay lines show through.",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "      ", " ~~   ", " ~~~~ ", "  ~~~ ", "   ~  ", "      " ],
+      "palettes": [ "br1_garage_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_feature_puddles",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "  ~   ", " ~~~  ", "  ~~  ", "    ~ ", "   ~~~", "    ~ " ],
+      "palettes": [ "br1_garage_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_feature_pipe_leak",
+    "//": "A free-standing run of pipes dripping into puddles below. 'w' is a drip pool: unlimited water (needs boiling) that NPCs will drink from.",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "      ", " #### ", " ~w ~ ", "  ~~  ", "      ", "      " ],
+      "palettes": [ "br1_garage_palette" ],
+      "terrain": { "w": "t_br1_drip_pool" },
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_feature_junk",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "      ", " XX   ", " X*X  ", "  X   ", "      ", "      " ],
+      "palettes": [ "br1_garage_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_feature_junk",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "      ", "  r   ", "  *   ", "  r   ", "      ", "      " ],
+      "palettes": [ "br1_garage_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_feature_working_light",
+    "//": "A pool of light that is guaranteed to work. Landmarks matter in a place this uniform.",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rows": [ "      ", "      ", "  !!  ", "  !!  ", "      ", "      " ],
+      "palettes": [ "br1_garage_palette" ],
+      "place_monster": [ { "monster": "mon_br_deathmoth", "x": [ 1, 4 ], "y": [ 1, 4 ], "chance": 15, "pack_size": [ 1, 2 ] } ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_feature_vending",
+    "//": "Two stocked vending machines under a working light: 'v' snacks, 'u' drinks. Cash card, crowbar or brute force.",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "      ", " vu   ", " !!   ", "      ", "      ", "      " ],
+      "palettes": [ "br1_garage_palette" ],
+      "terrain": { "v": "t_thconc_floor", "u": "t_thconc_floor" },
+      "furniture": { "v": "f_vending_c", "u": "f_vending_c" },
+      "items": {
+        "v": { "item": "br_cat_snacks", "chance": 100, "repeat": [ 3, 6 ] },
+        "u": [ { "item": "default_vending_machine", "chance": 100 }, { "item": "almond_water_sealed", "chance": 10 } ]
+      },
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_feature_vending",
+    "//": "Variant: a single drinks machine.",
+    "object": {
+      "mapgensize": [ 6, 6 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "      ", " u    ", " !    ", "      ", "      ", "      " ],
+      "palettes": [ "br1_garage_palette" ],
+      "terrain": { "u": "t_thconc_floor" },
+      "furniture": { "u": "f_vending_c" },
+      "items": { "u": [ { "item": "default_vending_machine", "chance": 100 }, { "item": "almond_water_sealed", "chance": 10 } ] },
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_room_maintenance",
+    "object": {
+      "mapgensize": [ 8, 8 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "########", "#ll...r#", "#.....r#", "#.....*#", "#..W...#", "#..L...#", "#ll....#", "###D####" ],
+      "palettes": [ "br1_garage_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_room_electrical",
+    "object": {
+      "mapgensize": [ 8, 8 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "########", "#EE..EE#", "#......#", "#..~~..#", "#..~~..D", "#..L...#", "#EE.rEE#", "########" ],
+      "palettes": [ "br1_garage_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_room_booth",
+    "//": "The attendant booth: the best place on Level 1 to find food or drink.",
+    "object": {
+      "mapgensize": [ 8, 8 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "        ", " ###### ", " #cc..# ", " #.b..# ", " #.!..D ", " ###### ", "        ", "        " ],
+      "palettes": [ "br1_garage_palette" ],
+      "place_items": [ { "item": "br1_booth_loot", "x": [ 2, 3 ], "y": 2, "chance": 60 } ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_room_stairwell",
+    "//": "A stairwell with no stairs: the shaft has been filled with concrete.",
+    "object": {
+      "mapgensize": [ 8, 8 ],
+      "rotation": [ 0, 3 ],
+      "rows": [ "########", "#S.....#", "#......#", "#..PP..#", "#..PP..#", "#...L..#", "#......#", "####D###" ],
+      "palettes": [ "br1_garage_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  }
+]

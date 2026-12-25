@@ -1,0 +1,415 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CNKR_BR_NEARBY_LIGHTS",
+    "//": {
+      "generator": "modzh.smiler_lights",
+      "sources": {
+        "VOICEROID_mod/voiro_stick_on_seika": 300,
+        "aftershock_exoplanet/exo_flashlight_high": 500,
+        "backrooms_expanded/br_lightstick_bundle_lit": 900,
+        "backrooms_expanded/br_work_lamp_on": 700,
+        "crazy_cataclysm/battletorch_lit": 310,
+        "dda/diving_flashlight_small_hipower_on": 450,
+        "dda/diving_flashlight_variable_on_hi": 500,
+        "dda/flashlight_on": 300,
+        "dda/heavy_flashlight_on": 650,
+        "dda/helmet_eod_on": 350,
+        "dda/nomad_rig_on": 500,
+        "dda/shocktonfa_on": 450,
+        "dda/sigflare_lit": 720,
+        "dda/wearable_big_light_on": 650,
+        "dda/wearable_light_on": 300,
+        "dda/wizard_cane_on": 300,
+        "magiclysm/pocket_sun": 700,
+        "xedra_evolved/goblin_fruit_blind_flash": 650,
+        "xedra_evolved/magic_light": 300
+      }
+    },
+    "effect": [
+      {
+        "u_run_npc_eocs": [
+          "EOC_CNKR_BR_NPC_LIGHT"
+        ],
+        "local": true,
+        "npc_range": 11
+      },
+      {
+        "if": {
+          "math": [
+            "u_cnkr_br_burn == 0"
+          ]
+        },
+        "then": {
+          "u_map_run_item_eocs": "all",
+          "max_radius": 11,
+          "search_data": [
+            {
+              "id": [
+                "flashlight_on",
+                "helmet_eod_on",
+                "wearable_light_on",
+                "wizard_cane_on"
+              ],
+              "condition": {
+                "math": [
+                  "distance('u', 'npc') <= 5"
+                ]
+              }
+            },
+            {
+              "id": [
+                "voiro_stick_on_seika"
+              ],
+              "condition": {
+                "and": [
+                  {
+                    "math": [
+                      "distance('u', 'npc') <= 5"
+                    ]
+                  },
+                  {
+                    "mod_is_loaded": "VOICEROID_mod"
+                  }
+                ]
+              }
+            },
+            {
+              "id": [
+                "battletorch_lit"
+              ],
+              "condition": {
+                "and": [
+                  {
+                    "math": [
+                      "distance('u', 'npc') <= 5"
+                    ]
+                  },
+                  {
+                    "mod_is_loaded": "crazy_cataclysm"
+                  }
+                ]
+              }
+            },
+            {
+              "id": [
+                "magic_light"
+              ],
+              "condition": {
+                "and": [
+                  {
+                    "math": [
+                      "distance('u', 'npc') <= 5"
+                    ]
+                  },
+                  {
+                    "mod_is_loaded": "xedra_evolved"
+                  },
+                  {
+                    "not": {
+                      "mod_is_loaded": "magiclysm"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": [
+                "diving_flashlight_small_hipower_on",
+                "shocktonfa_on"
+              ],
+              "condition": {
+                "math": [
+                  "distance('u', 'npc') <= 6"
+                ]
+              }
+            },
+            {
+              "id": [
+                "diving_flashlight_variable_on_hi",
+                "nomad_rig_on"
+              ],
+              "condition": {
+                "math": [
+                  "distance('u', 'npc') <= 7"
+                ]
+              }
+            },
+            {
+              "id": [
+                "exo_flashlight_high"
+              ],
+              "condition": {
+                "and": [
+                  {
+                    "math": [
+                      "distance('u', 'npc') <= 7"
+                    ]
+                  },
+                  {
+                    "mod_is_loaded": "aftershock_exoplanet"
+                  }
+                ]
+              }
+            },
+            {
+              "id": [
+                "br_work_lamp_on",
+                "heavy_flashlight_on",
+                "sigflare_lit",
+                "wearable_big_light_on"
+              ],
+              "condition": {
+                "math": [
+                  "distance('u', 'npc') <= 9"
+                ]
+              }
+            },
+            {
+              "id": [
+                "pocket_sun"
+              ],
+              "condition": {
+                "and": [
+                  {
+                    "math": [
+                      "distance('u', 'npc') <= 9"
+                    ]
+                  },
+                  {
+                    "mod_is_loaded": "magiclysm"
+                  }
+                ]
+              }
+            },
+            {
+              "id": [
+                "goblin_fruit_blind_flash"
+              ],
+              "condition": {
+                "and": [
+                  {
+                    "math": [
+                      "distance('u', 'npc') <= 9"
+                    ]
+                  },
+                  {
+                    "mod_is_loaded": "xedra_evolved"
+                  }
+                ]
+              }
+            },
+            {
+              "id": [
+                "br_lightstick_bundle_lit"
+              ],
+              "condition": {
+                "math": [
+                  "distance('u', 'npc') <= 11"
+                ]
+              }
+            }
+          ],
+          "true_eocs": [
+            "EOC_CNKR_BR_CHECK_LIGHT"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CNKR_BR_EQUIPPED_LIGHTS",
+    "condition": {
+      "math": [
+        "u_cnkr_br_dist <= 11"
+      ]
+    },
+    "effect": [
+      {
+        "u_run_inv_eocs": "all",
+        "search_data": [
+          {
+            "id": [
+              "flashlight_on",
+              "helmet_eod_on",
+              "wearable_light_on",
+              "wizard_cane_on"
+            ],
+            "condition": {
+              "math": [
+                "u_cnkr_br_dist <= 5"
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "voiro_stick_on_seika"
+            ],
+            "condition": {
+              "and": [
+                {
+                  "math": [
+                    "u_cnkr_br_dist <= 5"
+                  ]
+                },
+                {
+                  "mod_is_loaded": "VOICEROID_mod"
+                }
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "battletorch_lit"
+            ],
+            "condition": {
+              "and": [
+                {
+                  "math": [
+                    "u_cnkr_br_dist <= 5"
+                  ]
+                },
+                {
+                  "mod_is_loaded": "crazy_cataclysm"
+                }
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "magic_light"
+            ],
+            "condition": {
+              "and": [
+                {
+                  "math": [
+                    "u_cnkr_br_dist <= 5"
+                  ]
+                },
+                {
+                  "mod_is_loaded": "xedra_evolved"
+                },
+                {
+                  "not": {
+                    "mod_is_loaded": "magiclysm"
+                  }
+                }
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "diving_flashlight_small_hipower_on",
+              "shocktonfa_on"
+            ],
+            "condition": {
+              "math": [
+                "u_cnkr_br_dist <= 6"
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "diving_flashlight_variable_on_hi",
+              "nomad_rig_on"
+            ],
+            "condition": {
+              "math": [
+                "u_cnkr_br_dist <= 7"
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "exo_flashlight_high"
+            ],
+            "condition": {
+              "and": [
+                {
+                  "math": [
+                    "u_cnkr_br_dist <= 7"
+                  ]
+                },
+                {
+                  "mod_is_loaded": "aftershock_exoplanet"
+                }
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "br_work_lamp_on",
+              "heavy_flashlight_on",
+              "sigflare_lit",
+              "wearable_big_light_on"
+            ],
+            "condition": {
+              "math": [
+                "u_cnkr_br_dist <= 9"
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "pocket_sun"
+            ],
+            "condition": {
+              "and": [
+                {
+                  "math": [
+                    "u_cnkr_br_dist <= 9"
+                  ]
+                },
+                {
+                  "mod_is_loaded": "magiclysm"
+                }
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "goblin_fruit_blind_flash"
+            ],
+            "condition": {
+              "and": [
+                {
+                  "math": [
+                    "u_cnkr_br_dist <= 9"
+                  ]
+                },
+                {
+                  "mod_is_loaded": "xedra_evolved"
+                }
+              ]
+            },
+            "held_only": true
+          },
+          {
+            "id": [
+              "br_lightstick_bundle_lit"
+            ],
+            "condition": {
+              "math": [
+                "u_cnkr_br_dist <= 11"
+              ]
+            },
+            "held_only": true
+          }
+        ],
+        "true_eocs": [
+          "EOC_CNKR_BR_CHECK_LIGHT"
+        ]
+      }
+    ]
+  }
+]

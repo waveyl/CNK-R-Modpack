@@ -1,0 +1,748 @@
+[
+  {
+    "type": "faction",
+    "id": "br1_exchange",
+    "name": "The Exchange",
+    "likes_u": 5,
+    "respects_u": 0,
+    "known_by_u": false,
+    "size": 8,
+    "power": 15,
+    "fac_food_supply": [ [ 0, { "calories": 57600, "vitamins": {  } } ] ],
+    "wealth": 3000,
+    "currency": "br_tally_token",
+    "price_rules": [
+      { "item": "almond_water", "price": 2500 },
+      { "item": "bottle_almond_water", "price": 50 },
+      { "category": "food", "premium": 1.5 },
+      { "category": "drugs", "premium": 1.3 }
+    ],
+    "relations": {
+      "br1_exchange": {
+        "kill on sight": false,
+        "watch your back": true,
+        "share my stuff": true,
+        "guard your stuff": true,
+        "lets you in": true,
+        "defends your space": true,
+        "knows your voice": true
+      },
+      "br1_exchange_supplies": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_gear": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_curios": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br_breakroom": {
+        "kill on sight": false,
+        "watch your back": true,
+        "share my stuff": false,
+        "guard your stuff": false,
+        "lets you in": true,
+        "defends your space": false,
+        "knows your voice": true
+      },
+      "br_lost": {
+        "kill on sight": false,
+        "watch your back": false,
+        "share my stuff": false,
+        "guard your stuff": false,
+        "lets you in": true,
+        "defends your space": false,
+        "knows your voice": false
+      }
+    },
+    "description": "Traders who decided the Backrooms needed a market more than it needed another camp.  They hold a fenced corner of Level 1 they call the Exchange, buy whatever survivors drag in and sell it on, and value almond water above everything."
+  },
+  {
+    "type": "faction",
+    "id": "br1_exchange_supplies",
+    "//": "One Exchange stall (food, water and medicine). Each trader has their own faction so their loot zones and stock stay at their own booth: shopkeepers restock into, and trade from, their faction's zones within 6 tiles, and the stalls are only 4-5 tiles apart. Trusts the Exchange and the other stalls fully.",
+    "name": "Exchange: Supplies Stall",
+    "likes_u": 5,
+    "respects_u": 0,
+    "known_by_u": false,
+    "size": 1,
+    "power": 5,
+    "fac_food_supply": [ [ 0, { "calories": 19200, "vitamins": {  } } ] ],
+    "wealth": 3000,
+    "currency": "br_tally_token",
+    "price_rules": [ { "item": "almond_water", "price": 2500 }, { "item": "bottle_almond_water", "price": 50 } ],
+    "relations": {
+      "br1_exchange": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_supplies": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_gear": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_curios": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br_breakroom": { "kill on sight": false, "watch your back": true, "share my stuff": false, "guard your stuff": false, "lets you in": true, "defends your space": false, "knows your voice": true },
+      "br_lost": { "kill on sight": false, "watch your back": false, "share my stuff": false, "guard your stuff": false, "lets you in": true, "defends your space": false, "knows your voice": false }
+    },
+    "description": "A stall at the Exchange selling food, water and medicine."
+  },
+  {
+    "type": "faction",
+    "id": "br1_exchange_gear",
+    "//": "One Exchange stall (batteries, lights and tools). Each trader has their own faction so their loot zones and stock stay at their own booth: shopkeepers restock into, and trade from, their faction's zones within 6 tiles, and the stalls are only 4-5 tiles apart. Trusts the Exchange and the other stalls fully.",
+    "name": "Exchange: Gear Stall",
+    "likes_u": 5,
+    "respects_u": 0,
+    "known_by_u": false,
+    "size": 1,
+    "power": 5,
+    "fac_food_supply": [ [ 0, { "calories": 19200, "vitamins": {  } } ] ],
+    "wealth": 3000,
+    "currency": "br_tally_token",
+    "price_rules": [ { "item": "almond_water", "price": 2500 }, { "item": "bottle_almond_water", "price": 50 } ],
+    "relations": {
+      "br1_exchange": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_supplies": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_gear": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_curios": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br_breakroom": { "kill on sight": false, "watch your back": true, "share my stuff": false, "guard your stuff": false, "lets you in": true, "defends your space": false, "knows your voice": true },
+      "br_lost": { "kill on sight": false, "watch your back": false, "share my stuff": false, "guard your stuff": false, "lets you in": true, "defends your space": false, "knows your voice": false }
+    },
+    "description": "A stall at the Exchange selling batteries, lights and tools."
+  },
+  {
+    "type": "faction",
+    "id": "br1_exchange_curios",
+    "//": "One Exchange stall (maps, guides and notes). Each trader has their own faction so their loot zones and stock stay at their own booth: shopkeepers restock into, and trade from, their faction's zones within 6 tiles, and the stalls are only 4-5 tiles apart. Trusts the Exchange and the other stalls fully.",
+    "name": "Exchange: Oddities Stall",
+    "likes_u": 5,
+    "respects_u": 0,
+    "known_by_u": false,
+    "size": 1,
+    "power": 5,
+    "fac_food_supply": [ [ 0, { "calories": 19200, "vitamins": {  } } ] ],
+    "wealth": 3000,
+    "currency": "br_tally_token",
+    "price_rules": [ { "item": "almond_water", "price": 2500 }, { "item": "bottle_almond_water", "price": 50 } ],
+    "relations": {
+      "br1_exchange": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_supplies": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_gear": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br1_exchange_curios": { "kill on sight": false, "watch your back": true, "share my stuff": true, "guard your stuff": true, "lets you in": true, "defends your space": true, "knows your voice": true },
+      "br_breakroom": { "kill on sight": false, "watch your back": true, "share my stuff": false, "guard your stuff": false, "lets you in": true, "defends your space": false, "knows your voice": true },
+      "br_lost": { "kill on sight": false, "watch your back": false, "share my stuff": false, "guard your stuff": false, "lets you in": true, "defends your space": false, "knows your voice": false }
+    },
+    "description": "A stall at the Exchange selling maps, guides and notes."
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "br1_exchange",
+    "copy-from": "br1_deck_square",
+    "//": "The Exchange: a fenced market in the garage (level_1/exchange.json).",
+    "name": "the Exchange",
+    "sym": "$",
+    "color": "yellow",
+    "flags": [ "NO_ROTATE", "SOURCE_PEOPLE", "SOURCE_FOOD" ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "br1_exchange",
+    "//": "One or two markets per Level 1 map, placed like the squatter camps (BACKROOMS_L1).",
+    "overmaps": [ { "point": [ 0, 0, 0 ], "overmap": "br1_exchange" } ],
+    "locations": [ "br1_garage" ],
+    "city_distance": [ 0, -1 ],
+    "city_sizes": [ 0, -1 ],
+    "occurrences": [ 1, 2 ],
+    "flags": [ "BACKROOMS_L1", "EXTRADIMENSIONAL" ]
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "br1_exchange",
+    "//": "Three trader booths behind counters (empty crates behind each trader: the restock fills the stall with that trader's stock only), a locked storeroom, a lit aisle with a rest corner, all inside a chain-link fence with one gate and a guard. Garage keeps going around it.",
+    "object": {
+      "predecessor_mapgen": "br1_garage",
+      "remove_vehicles": [ { "x": [ 0, 23 ], "y": [ 0, 13 ] } ],
+      "faction_owner": [ { "id": "br1_exchange", "x": [ 2, 21 ], "y": [ 1, 10 ] } ],
+      "place_nested": [ { "chunks": [ "br1_exchange_core" ], "x": 0, "y": 0 } ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_exchange_core",
+    "//": "Booths at x 3-6, 8-11, 13-16 (traders at y 3), storeroom at x 18-20 behind a locked door, aisle and rest corner below, gate at (10,10). Spaces leave the garage underneath.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "  ####################  ",
+        "  #QQQQ#QQQQ#QQQQ#XXX#  ",
+        "  #.!..#..!.#.!..#k..#  ",
+        "  #qqqq#qqqq#qqqq##+##  ",
+        "  |..................|  ",
+        "  |..!.....!.....!...|  ",
+        "  |..................|  ",
+        "  |.tht......tht.....|  ",
+        "  |..................|  ",
+        "  ||||||||G|||||||||||  ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "//": "Q and q are the stall crates and counters: like the palette's X and c, but with no random camp loot, so a stall shows only its trader's stock. The storeroom keeps X.",
+      "terrain": { "Q": "t_thconc_floor", "q": "t_thconc_floor" },
+      "furniture": { "Q": "f_crate_c", "q": "f_counter" },
+      "place_terrain": [ { "ter": "t_door_metal_locked", "x": 19, "y": 4 } ],
+      "place_npcs": [
+        { "class": "BR1_trader_supplies", "x": 5, "y": 3 },
+        { "class": "BR1_trader_gear", "x": 9, "y": 3 },
+        { "class": "BR1_trader_curios", "x": 15, "y": 3 },
+        { "class": "BR1_exchange_guard", "x": 11, "y": 9 },
+        { "class": "BR1_exchange_guard", "x": 4, "y": 9 },
+        { "class": "BR1_exchange_guard", "x": 18, "y": 9 }
+      ],
+      "place_zones": [
+        { "type": "LOOT_UNSORTED", "faction": "br1_exchange_supplies", "x": [ 3, 6 ], "y": 2 },
+        { "type": "LOOT_UNSORTED", "faction": "br1_exchange_supplies", "x": [ 3, 6 ], "y": 4 },
+        { "type": "LOOT_UNSORTED", "faction": "br1_exchange_gear", "x": [ 8, 11 ], "y": 2 },
+        { "type": "LOOT_UNSORTED", "faction": "br1_exchange_gear", "x": [ 8, 11 ], "y": 4 },
+        { "type": "LOOT_UNSORTED", "faction": "br1_exchange_curios", "x": [ 13, 16 ], "y": 2 },
+        { "type": "LOOT_UNSORTED", "faction": "br1_exchange_curios", "x": [ 13, 16 ], "y": 4 }
+      ],
+      "place_nested": [
+        {
+          "//": "Variety (the fence, gate, stalls, their crates, counters and loot zones, the traders, the guards' posts, the locked door and the lights never move): the storeroom (crates and a workbench, racks, or packed tight), the aisle (two tables, a rest corner, or queue rails) and wear (clean, a market day, or after trouble).",
+          "chunks": [ [ "null", 10 ], [ "br1_exchange_store_racks", 10 ], [ "br1_exchange_store_packed", 10 ] ],
+          "x": 0,
+          "y": 0
+        },
+        { "chunks": [ [ "null", 10 ], [ "br1_exchange_aisle_rest", 10 ], [ "br1_exchange_aisle_queue", 10 ] ], "x": 0, "y": 0 },
+        { "chunks": [ [ "null", 10 ], [ "br1_exchange_wear_market", 10 ], [ "br1_exchange_wear_trouble", 10 ] ], "x": 0, "y": 0 }
+      ],
+      "place_signs": [
+        { "x": 12, "y": 11, "signage": "THE EXCHANGE.  FAIR TRADES.  NO FIGHTING INSIDE THE WIRE.  WE BUY ALMOND WATER." },
+        { "x": 6, "y": 5, "signage": "SUPPLIES.  FOOD - WATER - MEDICINE.  WE BUY THE SAME.  NO SCRAP." },
+        { "x": 11, "y": 5, "signage": "GEAR.  BATTERIES - LIGHTS - TOOLS - TAPE - ROPE.  WE BUY TOOLS AND PARTS." },
+        { "x": 16, "y": 5, "signage": "ODDITIES.  MAPS - ROAD MAPS - NOTES - ONE RARE FIND EVERY FEW DAYS.  WE BUY STORIES." }
+      ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "br1_exchange_supplies",
+    "subtype": "collection",
+    "//": "Stock of the supplies trader: a few kinds of food, water and medicine in deep piles. Restocks every 3 days.",
+    "entries": [
+      { "item": "br_tally_token", "count": [ 30, 50 ] },
+      { "group": "almond_water_sealed", "count": [ 6, 10 ] },
+      { "item": "can_beans", "count": [ 4, 8 ] },
+      { "item": "granola", "count": [ 4, 8 ] },
+      { "item": "crackers", "count": [ 3, 6 ] },
+      { "item": "bandages", "count": [ 6, 10 ] },
+      { "item": "aspirin", "count": [ 2, 4 ] },
+      { "item": "disinfectant", "count": [ 2, 4 ] },
+      { "item": "pur_tablets", "count": [ 2, 4 ] },
+      { "item": "br_moth_jelly", "count": [ 2, 4 ], "prob": 50 },
+      { "item": "br_royal_ration", "count": [ 1, 2 ], "prob": 35 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "br1_exchange_gear",
+    "subtype": "collection",
+    "//": "Stock of the gear trader: batteries and lights above all, then tape, rope and a few real tools.",
+    "entries": [
+      { "item": "br_tally_token", "count": [ 30, 50 ] },
+      { "item": "light_battery_cell", "charges": 16, "count": [ 6, 10 ] },
+      { "item": "flashlight", "charges": 16, "count": [ 2, 4 ] },
+      { "item": "glowstick", "charges": 1400, "count": [ 3, 6 ] },
+      { "item": "lighter", "charges": 100, "count": [ 3, 5 ] },
+      { "item": "duct_tape", "count": [ 3, 5 ] },
+      { "item": "rope_30", "count": [ 2, 3 ] },
+      { "item": "hammer" },
+      { "item": "screwdriver" },
+      { "item": "crowbar", "prob": 60 },
+      { "item": "wrench", "prob": 50 },
+      { "item": "br_firesalt", "charges": 50, "count": [ 2, 4 ] },
+      {
+        "distribution": [
+          { "item": "br_lightstick_bundle", "count": [ 2, 3 ], "prob": 50 },
+          { "item": "br_work_lamp", "prob": 30 },
+          { "item": "br_uv_torch", "prob": 20 }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "br1_exchange_curios",
+    "subtype": "collection",
+    "//": "Stock of the oddities trader: maps, guides and notes, plus one rare find that changes with each restock.",
+    "entries": [
+      { "item": "br_tally_token", "count": [ 20, 40 ] },
+      { "item": "survivormap", "count": [ 2, 3 ] },
+      { "item": "roadmap", "count": [ 1, 2 ] },
+      { "item": "br1_note_generator", "count": [ 1, 2 ] },
+      { "item": "permanent_marker", "count": [ 2, 3 ] },
+      { "group": "br1_exchange_rare_find" }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "br1_exchange_rare_find",
+    "subtype": "distribution",
+    "//": "The oddities trader's one rare item per restock.",
+    "items": [
+      { "item": "two_way_radio", "prob": 25 },
+      { "item": "binoculars", "prob": 25 },
+      { "item": "heavy_flashlight", "charges": 16, "prob": 25 },
+      { "item": "handflare", "charges": 300, "count": [ 3, 4 ], "prob": 25 }
+    ]
+  },
+  {
+    "type": "shopkeeper_whitelist",
+    "id": "br1_buys_supplies",
+    "//": "What the supplies trader buys: food, drink, medicine, and the cans and bottles they come in.",
+    "message": "<npcname> only deals in food, water and medicine.",
+    "entries": [ { "item": "br_tally_token" }, { "category": "food" }, { "category": "drugs" }, { "category": "container" }, { "item": "pur_tablets" } ]
+  },
+  {
+    "type": "shopkeeper_whitelist",
+    "id": "br1_buys_gear",
+    "//": "What the gear trader buys: tools, parts, lights, batteries and car bits, plus almond water.",
+    "message": "<npcname> only deals in tools, lights and batteries.",
+    "entries": [
+      { "item": "br_tally_token" },
+      { "category": "tools" },
+      { "category": "spare_parts" },
+      { "category": "tool_magazine" },
+      { "group": "br_cat_tools" },
+      { "group": "br_cat_hardware" },
+      { "group": "br_cat_light" },
+      { "group": "br_cat_power" },
+      { "group": "br_cat_car" },
+      { "item": "rope_30" },
+      { "item": "br_firesalt" },
+      { "item": "br_lightstick_bundle" },
+      { "item": "br_work_lamp" },
+      { "item": "br_uv_torch" },
+      { "item": "bottle_almond_water" },
+      { "item": "almond_water" }
+    ]
+  },
+  {
+    "type": "shopkeeper_whitelist",
+    "id": "br1_buys_curios",
+    "//": "What the oddities trader buys: books, maps, notes and odd finds, plus almond water.",
+    "message": "<npcname> only buys maps, books, notes and oddities.",
+    "entries": [
+      { "item": "br_tally_token" },
+      { "category": "books" },
+      { "category": "maps" },
+      { "group": "br1_exchange_curios" },
+      { "group": "br1_exchange_rare_find" },
+      { "item": "br_hound_fang" },
+      { "item": "br_smiler_teeth" },
+      { "item": "br_redeemer_insulator" },
+      { "item": "br_red_balloon" },
+      { "item": "bottle_almond_water" },
+      { "item": "almond_water" }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_TRADER_SUPPLIES",
+    "name": { "str": "Supplies Trader" },
+    "job_description": "Food, water, bandages.  The things that keep you alive till tomorrow.",
+    "common": false,
+    "worn_override": "NC_BR1_CIVILIAN_worn",
+    "traits": [ { "group": "Appearance_demographics" } ],
+    "bonus_int": { "rng": [ 0, 2 ] },
+    "shopkeeper_item_group": [ { "group": "br1_exchange_supplies", "rigid": true } ],
+    "//": "Sells only the stall stock, never their own gear (sells_belongings). Their trade (food, medicine) sells a little under the Exchange price and they pay full price for it; they buy nothing else.",
+    "sells_belongings": false,
+    "shopkeeper_whitelist": "br1_buys_supplies",
+    "shopkeeper_blacklist": "br_never_buys",
+    "shopkeeper_price_rules": [
+      { "category": "food", "premium": 1.5, "markup": 0.8 },
+      { "category": "drugs", "premium": 1.3, "markup": 0.8 },
+      { "item": "almond_water", "price": 2500 },
+      { "item": "br_royal_ration", "price": 4000 }
+    ],
+    "restock_interval": "3 days",
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -2 } ] } },
+      { "skill": "speech", "bonus": { "rng": [ 3, 5 ] } }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_TRADER_GEAR",
+    "name": { "str": "Gear Trader" },
+    "job_description": "Tools, wire, batteries, anything with a use.  If it's heavy and it works, I'll take it.",
+    "common": false,
+    "worn_override": "NC_BR1_FOREMAN_worn",
+    "traits": [ { "group": "Appearance_demographics" } ],
+    "bonus_str": { "rng": [ 0, 2 ] },
+    "shopkeeper_item_group": [ { "group": "br1_exchange_gear", "rigid": true } ],
+    "//": "Sells only the stall stock, never their own gear. Pays a quarter extra for what they sell, and sells it a little cheaper than that.",
+    "sells_belongings": false,
+    "shopkeeper_whitelist": "br1_buys_gear",
+    "shopkeeper_blacklist": "br_never_buys",
+    "shopkeeper_price_rules": [ { "group": "br1_exchange_gear", "premium": 1.25, "markup": 0.8 } ],
+    "restock_interval": "3 days",
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -2 } ] } },
+      { "skill": "speech", "bonus": { "rng": [ 2, 4 ] } },
+      { "skill": "mechanics", "bonus": { "rng": [ 2, 4 ] } }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_TRADER_CURIOS",
+    "name": { "str": "Oddities Trader" },
+    "job_description": "Maps, notes, things people found and didn't understand.  I buy stories.  Some of them are true.",
+    "common": false,
+    "worn_override": "NC_BR1_CIVILIAN_worn",
+    "traits": [ { "group": "Appearance_demographics" } ],
+    "bonus_per": { "rng": [ 0, 2 ] },
+    "shopkeeper_item_group": [ { "group": "br1_exchange_curios", "rigid": true } ],
+    "//": "Sells only the stall stock, never their own gear. Pays a quarter extra for maps, guides and notes.",
+    "sells_belongings": false,
+    "shopkeeper_whitelist": "br1_buys_curios",
+    "shopkeeper_blacklist": "br_never_buys",
+    "shopkeeper_price_rules": [
+      { "group": "br1_exchange_curios", "premium": 1.25, "markup": 0.8 },
+      { "item": "br_hound_fang", "premium": 1.5 },
+      { "item": "br_smiler_teeth", "premium": 1.5 },
+      { "item": "br_redeemer_insulator", "premium": 1.5 }
+    ],
+    "restock_interval": "4 days",
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -2 } ] } },
+      { "skill": "speech", "bonus": { "rng": [ 3, 6 ] } }
+    ]
+  },
+  {
+    "type": "npc",
+    "id": "BR1_trader_supplies",
+    "//": "Exchange trader (food, water, medicine). Stays in the booth (SHOPKEEP).",
+    "class": "NC_BR1_TRADER_SUPPLIES",
+    "attitude": 0,
+    "mission": "SHOPKEEP",
+    "chat": "TALK_BR1_TRADER",
+    "faction": "br1_exchange_supplies"
+  },
+  {
+    "type": "npc",
+    "id": "BR1_trader_gear",
+    "//": "Exchange trader (tools, hardware, lights, batteries).",
+    "class": "NC_BR1_TRADER_GEAR",
+    "attitude": 0,
+    "mission": "SHOPKEEP",
+    "chat": "TALK_BR1_TRADER",
+    "faction": "br1_exchange_gear"
+  },
+  {
+    "type": "npc",
+    "id": "BR1_trader_curios",
+    "//": "Exchange trader (maps, notes, guides, oddities).",
+    "class": "NC_BR1_TRADER_CURIOS",
+    "attitude": 0,
+    "mission": "SHOPKEEP",
+    "chat": "TALK_BR1_TRADER",
+    "faction": "br1_exchange_curios"
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_BR1_EXCHANGE_GUARD",
+    "name": { "str": "Exchange Guard" },
+    "job_description": "I keep the peace inside the wire.  The traders pay well for it, and I earn it.",
+    "common": false,
+    "//": "The Exchange pays for real protection: body armour, a helmet, a melee weapon in hand (with a spear strap and a scabbard, so drawing the Glock stows it instead of dropping it, reported 2026-11-30) and a loaded Glock as a sidearm, and the skills to use them. +3 Strength; nothing they carry needs more than the base roll.",
+    "worn_override": "NC_BR1_EXCHANGE_GUARD_worn",
+    "weapon_override": "NC_BR1_EXCHANGE_GUARD_weapon",
+    "carry_override": "NC_BR1_EXCHANGE_GUARD_carry",
+    "traits": [ { "group": "Appearance_demographics" }, { "trait": "RETURN_TO_START_POS" } ],
+    "bonus_str": { "constant": 3 },
+    "bonus_dex": { "rng": [ 1, 2 ] },
+    "bonus_per": { "rng": [ 0, 2 ] },
+    "skills": [
+      { "skill": "ALL", "level": { "sum": [ { "dice": [ 3, 2 ] }, { "constant": -2 } ] } },
+      { "skill": "melee", "bonus": { "rng": [ 4, 5 ] } },
+      { "skill": "cutting", "bonus": { "rng": [ 4, 5 ] } },
+      { "skill": "stabbing", "bonus": { "rng": [ 4, 5 ] } },
+      { "skill": "bashing", "bonus": { "rng": [ 3, 4 ] } },
+      { "skill": "dodge", "bonus": { "rng": [ 3, 4 ] } },
+      { "skill": "gun", "bonus": { "rng": [ 2, 3 ] } },
+      { "skill": "pistol", "bonus": { "rng": [ 3, 4 ] } }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_EXCHANGE_GUARD_worn",
+    "subtype": "collection",
+    "items": [ "pants_army", "tshirt", "jacket_army", "kevlar", "socks", "boots_combat", "gloves_tactical", "helmet_army", "holster", "spearsling", "scabbard" ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_EXCHANGE_GUARD_weapon",
+    "subtype": "distribution",
+    "items": [ [ "spear_steel", 70 ], [ "machete", 30 ] ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_BR1_EXCHANGE_GUARD_carry",
+    "subtype": "collection",
+    "entries": [
+      { "item": "glock_19", "contents-group": "br1_runner_glockmag" },
+      { "group": "br1_runner_glockmag" },
+      { "item": "bandages", "count": 3 },
+      { "item": "flashlight", "charges": [ 50, 100 ] }
+    ]
+  },
+  {
+    "type": "npc",
+    "id": "BR1_exchange_guard",
+    "//": "Exchange guards: one by the gate, two in the back corners of the aisle (NC_BR1_EXCHANGE_GUARD).",
+    "class": "NC_BR1_EXCHANGE_GUARD",
+    "attitude": 0,
+    "mission": "GUARD",
+    "chat": "TALK_BR1_EXCHANGE_GUARD",
+    "faction": "br1_exchange"
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_TRADER",
+    "dynamic_line": [
+      "Welcome to the Exchange.  Look all you like; touch and you've bought it.",
+      "Got almond water?  Then we're friends.  Got anything else, we can still talk.",
+      "Prices are fair.  Fair down here, anyway.",
+      "Buying, selling, or just enjoying the light?  It's the brightest corner on the level, I'll give you that."
+    ],
+    "responses": [
+      { "text": "Let's trade.", "effect": "start_trade", "topic": "TALK_BR1_TRADER" },
+      { "text": "What do you sell?", "topic": "TALK_BR1_TRADER_SELLS" },
+      { "text": "What is this place?", "topic": "TALK_BR1_EXCHANGE_ABOUT" },
+      { "text": "Heard anything worth knowing?", "topic": "TALK_BR1_EXCHANGE_NEWS" },
+      { "text": "Just looking.  Bye.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_TRADER_SELLS",
+    "//": "Each trader names their trade: what's on the stall, what they buy, and that their own kit isn't for sale.",
+    "dynamic_line": {
+      "npc_has_class": "NC_BR1_TRADER_SUPPLIES",
+      "yes": "Food, water, medicine.  Almond water by the case, beans, granola, crackers, bandages, aspirin, disinfectant, purifying tablets.  Everything on the stall, nothing on me.  I'll buy the same off you, and I pay well for it, but I don't want your scrap.",
+      "no": {
+        "npc_has_class": "NC_BR1_TRADER_GEAR",
+        "yes": "Batteries first, lights second.  Cells, flashlights, glowsticks, lighters, duct tape, rope, and a few real tools when the runners find them.  The stall's for sale; my own kit isn't.  Bring me tools, parts and batteries and I'll pay a quarter over the odds.",
+        "no": "Maps, road maps, notes.  Things that tell you where you are, which down here is worth more than food.  And one odd find every few days, whatever turned up.  Bring me books, maps, scraps of paper with writing on: I buy stories.  Everything else, try my neighbours."
+      }
+    },
+    "responses": [ { "text": "Let's trade.", "effect": "start_trade", "topic": "TALK_BR1_TRADER" }, { "text": "Thanks.", "topic": "TALK_BR1_TRADER" } ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_EXCHANGE_ABOUT",
+    "dynamic_line": "The Exchange.  People fall in here with their pockets full and no idea what anything's worth.  We fix that.  You bring what you found, we give you what you need, and nobody gets stabbed over a can of beans.  We pay in tallies: brass tokens, punched right here, and every stall and crew down here takes them.  Five buy a bottle of almond water.  We'll still take the water itself, mind: it never goes off, and everyone needs it.",
+    "responses": [ { "text": "Got it.", "topic": "TALK_BR1_TRADER" } ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_EXCHANGE_NEWS",
+    "dynamic_line": [
+      "The Breakroom people trade with us when they can spare a runner.  Decent folk.  Bad hagglers.",
+      "Somebody swore a stairwell near the far ramps goes down instead of up.  Came back two days later smelling of hot pipes and wouldn't say more.",
+      "Lights are dying faster near the old lobbies.  Buy batteries while I've got them.",
+      "A squatter tried to pay me in wallpaper last week.  Peeled it off a wall on Level 0, he said.  I took it.  It's still damp.",
+      "Hounds have been sniffing round the fence at night.  The guard says it's fine.  The guard says that a lot.",
+      "If a lift opens on a dark lobby, don't get out.  That's free advice.  The rest costs."
+    ],
+    "responses": [ { "text": "Thanks.", "topic": "TALK_BR1_TRADER" } ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_BR1_EXCHANGE_GUARD",
+    "dynamic_line": [
+      "Weapons stay put away inside the wire.  Trade's that way.",
+      "No fights, no theft, no running.  Break one and you're out, and the Hounds can have you.",
+      "The gate's open till something tries to come through it."
+    ],
+    "responses": [ { "text": "Understood.", "topic": "TALK_DONE" } ]
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_exchange_store_racks",
+    "//": "Exchange storeroom, variant: shelving instead of crates, a locker and one crate. The locked door (19,4) and the tile inside it stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                  rrr   ",
+        "                  L X   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "items": { "r": { "item": "br1_camp_stores", "chance": 70 } },
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_exchange_store_packed",
+    "//": "Exchange storeroom, variant: packed tight, crates stacked where the workbench stood, a rack and a locker. The locked door (19,4) and the tile inside it stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                  XXr   ",
+        "                  X L   ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "items": { "r": { "item": "br1_camp_stores", "chance": 70 } },
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_exchange_aisle_rest",
+    "//": "Exchange aisle, variant: the west tables became a rest corner (bedrolls round a cold brazier) and two dead vending machines stand in the east corner. Guards' posts (4,9) (11,9) (18,9), the way in from the gate and the lights stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "   B..B            VV   ",
+        "   ..F.                 ",
+        "   B B                  ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_exchange_aisle_queue",
+    "//": "Exchange aisle, variant: sandbag rails either side of the way in from the gate keep a queue, one table moved up beside them and empty crates in the west corner. Guards' posts (4,9) (11,9) (18,9), the gate lane (x 9-11) and the lights stay.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "   YY   =   =  tht      ",
+        "    ... =   =...        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "palettes": [ "br1_camp_palette" ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_exchange_wear_market",
+    "//": "Exchange wear, variant: a busy market day, empty cans, bottles and old papers dropped along the aisle. Items only.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "place_item": [
+      { "item": "can_drink", "x": [ 3, 20 ], "y": [ 5, 9 ], "chance": 70, "repeat": [ 2, 4 ] },
+      { "item": "bottle_plastic", "x": [ 3, 20 ], "y": [ 5, 9 ], "chance": 60, "repeat": [ 1, 3 ] },
+      { "item": "newest_newspaper", "x": [ 3, 20 ], "y": [ 5, 9 ], "chance": 50, "repeat": [ 1, 2 ] }
+    ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "br1_exchange_wear_trouble",
+    "//": "Exchange wear, variant: after trouble, old blood by the gate and a warning chalked on the fence. Fields and graffiti only.",
+    "object": {
+      "mapgensize": [ 24, 24 ],
+      "place_fields": [
+      { "field": "fd_blood", "x": 9, "y": 9, "intensity": 1 },
+      { "field": "fd_blood", "x": 10, "y": 8, "intensity": 1 },
+      { "field": "fd_blood", "x": 12, "y": 9, "intensity": 1 }
+    ],
+      "place_graffiti": [ { "text": "NO TALLY, NO TRADE.  NO TRADE, NO TROUBLE.", "x": 2, "y": 7 } ]
+    }
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CNKR_BR_LIGHT_TICK",
+    "recurrence": 1,
+    "condition": "u_is_avatar",
+    "effect": [
+      { "u_run_monster_eocs": [ "EOC_CNKR_BR_SMILER" ], "mtype_ids": [ "mon_br_smiler" ], "monster_range": 60 }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CNKR_BR_SMILER",
+    "//": "Each Smiler gets one synchronous pass. A UV hit supersedes all ordinary light sources. Remove scratch state before dealing damage.",
+    "effect": [
+      { "u_location_variable": { "context_val": "cnkr_br_target" } },
+      { "math": [ "u_cnkr_br_burn = 0" ] },
+      { "run_eocs": "EOC_CNKR_BR_HOLDER", "alpha_talker": "avatar", "beta_talker": "u" },
+      { "if": { "math": [ "u_cnkr_br_burn < 2" ] }, "then": { "run_eocs": "EOC_CNKR_BR_NEARBY_LIGHTS" } },
+      { "math": [ "_cnkr_br_hit = u_cnkr_br_burn" ] },
+      { "u_lose_var": "cnkr_br_burn" },
+      {
+        "if": { "math": [ "_cnkr_br_hit > 0" ] },
+        "then": {
+          "u_deal_damage": "pure",
+          "amount": { "math": [ "_cnkr_br_hit * floor(u_hp_max('torso') * (20 + rand(10)) / 100)" ] }
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CNKR_BR_NPC_LIGHT",
+    "//": "The NPC iterator passes only alpha and the context. Restore the Smiler as beta for the holder's visibility check.",
+    "effect": [ { "run_eocs": "EOC_CNKR_BR_HOLDER", "beta_loc": { "context_val": "cnkr_br_target" } } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CNKR_BR_HOLDER",
+    "condition": { "and": [ "npc_is_monster", { "math": [ "n_cnkr_br_burn < 2" ] } ] },
+    "effect": [
+      {
+        "if": {
+          "and": [
+            { "u_has_wielded_with_flag": "UV_LIGHT" },
+            { "math": [ "distance('u', 'npc') <= 10" ] },
+            "u_see_npc"
+          ]
+        },
+        "then": { "math": [ "n_cnkr_br_burn = 2" ] },
+        "else": {
+          "if": { "math": [ "n_cnkr_br_burn == 0" ] },
+          "then": [
+            { "math": [ "u_cnkr_br_dist = distance('u', 'npc')" ] },
+            { "run_eocs": "EOC_CNKR_BR_EQUIPPED_LIGHTS" },
+            { "u_lose_var": "cnkr_br_dist" }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CNKR_BR_CHECK_LIGHT",
+    "//": "Beta is a matching item on the ground or equipped by a character. Use the source's actual position, independent of character vision.",
+    "effect": [
+      { "npc_location_variable": { "context_val": "cnkr_br_light" } },
+      {
+        "if": { "line_of_sight": 60, "loc_1": { "context_val": "cnkr_br_light" }, "loc_2": { "context_val": "cnkr_br_target" } },
+        "then": { "run_eocs": "EOC_CNKR_BR_LIT", "alpha_loc": { "context_val": "cnkr_br_target" } }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_CNKR_BR_LIT",
+    "condition": "u_is_monster",
+    "effect": [ { "math": [ "u_cnkr_br_burn = max(1, u_cnkr_br_burn)" ] } ]
+  }
+]

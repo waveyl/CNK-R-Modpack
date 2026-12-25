@@ -1,0 +1,23 @@
+[
+  {
+    "type": "mod_tileset",
+    "//": "Level 1's own terrain, original art for this mod (CC-BY-SA 3.0) drawn by tools/backrooms_expanded/draw_br1_tiles.ps1 in UndeadPeople style. 0-2: the collapsed ramp's broken slab (t_br1_broken_ramp), three variants picked at random.",
+    "compatibility": [ "UltimateCataclysm", "UNDEAD_PEOPLE_BASE" ],
+    "tiles-new": [
+      {
+        "file": "gfx/br1_tiles.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          {
+            "id": "t_br1_broken_ramp",
+            "fg": [ { "weight": 2, "sprite": 0 }, { "weight": 1, "sprite": 1 }, { "weight": 2, "sprite": 2 } ],
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  }
+]
