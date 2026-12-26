@@ -85,7 +85,7 @@
  {
   "key": "f4a8facb603fb2c4fbcdcff7d4252225",
   "original": "%s settles into a gentle stance.",
-  "translation": "%s 摆出了一个中正安舒的姿态。",
+  "translation": "%s 摆出了一个中正安舒的架势。",
   "context": "ID: style_meiling\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_meiling\n",
   "stage": 5
  },
@@ -112,7 +112,7 @@
  {
   "key": "77ff36c2a0755a1d77bdbf81a2d3e8eb",
   "original": "<color_dark_gray>[𝚔]</color> Transformate",
-  "translation": "<color_dark_gray>[𝚔]</color> 转化体",
+  "translation": "<color_dark_gray>[𝚔]</color> 转化器",
   "context": "ID: nitori_transformate\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_nitori.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→nitori_transformate\n",
   "stage": 3
  },
@@ -126,7 +126,7 @@
  {
   "key": "ece48a50fbc7fc7ad0c38a08f7e1da7f",
   "original": "<color_green>Disease:</color> Scarlet plague",
-  "translation": "<color_green>疾病</color>猩红疫",
+  "translation": "<color_green>疾病：</color>猩红疫",
   "context": "ID: yamame_disease_scarletplague\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_yamame.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→yamame_disease_scarletplague\n",
   "stage": 3
  },
@@ -175,21 +175,21 @@
  {
   "key": "c2f39cde7abf88b67b6eda2af54fe90b",
   "original": "<color_light_gray>Attack repeatedly in front of you.  Requires a compatible weapon.</color>",
-  "translation": "<color_light_gray>连续攻击前方的敌人。需要单手武器。</color>",
+  "translation": "<color_light_gray>连续攻击前方的敌人。需持有适用的武器。</color>",
   "context": "ID: kokoro_quick_attack\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_quick_attack\n",
   "stage": 3
  },
  {
   "key": "ec8b7770aefc3425428728a6e726db7f",
   "original": "<color_light_gray>Infuse your weapon with spiritual energy and sweep in front of you, dealing damage and pulling enemies towards your position.  Requires a 2h weapon.</color>",
-  "translation": "<color_light_gray>向你的武器注入灵力并横扫前方，造成伤害并将敌人推开。需要双手武器。</color>",
+  "translation": "<color_light_gray>将灵力注入武器，横扫前方，对敌人造成伤害并将其拉向自己。需要双手武器。</color>",
   "context": "ID: kokoro_backsweep\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_backsweep\n",
   "stage": 3
  },
  {
   "key": "5b002661355af09ebbb66846f7262ba4",
   "original": "<color_light_gray>Release the emotion of your current mask around you <color_light_red>(reduces instability)</color>.  \n<color_yellow>Warning:</color> This affects friendly and hostile targets alike.</color>",
-  "translation": "<color_light_gray>释放环绕在你身边的当前面具的感情<color_light_red>（降低不稳定度）</color>。\n<color_yellow>警告：</color>这会同时影响队友和敌人。</color>",
+  "translation": "<color_light_gray>向四周释放当前面具所承载的情感<color_light_red>（降低不稳定度）</color>。\n<color_yellow>警告：</color>此效果不分敌我。</color>",
   "context": "ID: kokoro_unleash_emotion\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_unleash_emotion\n",
   "stage": 3
  },
@@ -210,7 +210,7 @@
  {
   "key": "bebb5758f04f88226fb5a53d4699a9d1",
   "original": "<color_light_gray>Temporarely equip your Roaring Fox mask to quickly jump towards an enemy, dealing damage after landing.</color>",
-  "translation": "<color_light_gray>暂时戴上吼怒的妖狐面，快速跳向敌人，造成伤害后着陆。</color>",
+  "translation": "<color_light_gray>暂时戴上吼怒的妖狐面，迅速跃向敌人，落地后造成伤害。</color>",
   "context": "ID: dash_kokoro2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_dashes.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→dash_kokoro2\n",
   "stage": 3
  },
@@ -266,28 +266,28 @@
  {
   "key": "8625a40a4afff8ba3cac064f7b5e3694",
   "original": "<color_pink>Wavelength manipulation</color> (Insight)",
-  "translation": "<color_pink>波长操纵</color> （洞察）",
+  "translation": "<color_pink>波长操纵</color>（洞察）",
   "context": "ID: udonge_waveinsight\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_udonge.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→udonge_waveinsight\n",
   "stage": 3
  },
  {
   "key": "29839a4417952f82b65b1db909d139b2",
   "original": "<color_pink>Wavelength manipulation</color> (Mental fortitude)",
-  "translation": "<color_pink>波长操纵</color> (坚定)",
+  "translation": "<color_pink>波长操纵</color>（坚定）",
   "context": "ID: udonge_wavemfortitude\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_udonge.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→udonge_wavemfortitude\n",
   "stage": 3
  },
  {
   "key": "d8beccdf44428986ca5c20f908cffceb",
   "original": "<color_pink>Wavelength manipulation</color> (Perception)",
-  "translation": "<color_pink>波长操纵</color> (感知)",
+  "translation": "<color_pink>波长操纵</color>（感知）",
   "context": "ID: udonge_waveperception\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_udonge.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→udonge_waveperception\n",
   "stage": 3
  },
  {
   "key": "434a4bb0957521f914c291bdb1dbf1ca",
   "original": "<color_pink>Wavelength manipulation</color> (Stealth)",
-  "translation": "<color_pink>波长操纵</color> (隐形)",
+  "translation": "<color_pink>波长操纵</color>（隐形）",
   "context": "ID: udonge_wavestealth\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_udonge.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→udonge_wavestealth\n",
   "stage": 3
  },
@@ -308,21 +308,21 @@
  {
   "key": "b961e74b4ba4a8e35007a08d8083b310",
   "original": "<color_white>Mask:</color> Boost",
-  "translation": "<color_white>面具:</color> 增强",
+  "translation": "<color_white>面具：</color>增强",
   "context": "ID: kokoro_mask_boost\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_mask_boost\n",
   "stage": 3
  },
  {
   "key": "403e7ee927e62debe6f8ce59de106c45",
   "original": "<color_white>Mask:</color> Swap",
-  "translation": "<color_white>面具:</color> 切换",
+  "translation": "<color_white>面具：</color>切换",
   "context": "ID: kokoro_mask_swap\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_mask_swap\n",
   "stage": 3
  },
  {
   "key": "cb1bccffe0ede184745d49446694e761",
   "original": "<color_white>Mask:</color> Unequip",
-  "translation": "<color_white>面具：</color>解除",
+  "translation": "<color_white>面具：</color>摘下",
   "context": "ID: kokoro_mask_neutral\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_mask_neutral\n",
   "stage": 3
  },
@@ -357,7 +357,7 @@
  {
   "key": "fae7be49f816d85283d4ce1da5a20e14",
   "original": "<color_yellow>Hell Wave Cannon</color> <color_yellow>(uncontrollable)</color>",
-  "translation": "<color_yellow>地狱波动炮</color> <color_yellow>(不可控)</color>",
+  "translation": "<color_yellow>地狱波动炮</color><color_yellow>（不可控）</color>",
   "context": "ID: utsuho_hellcannon2_unc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_hellcannon2_unc\n",
   "stage": 3
  },
@@ -611,7 +611,7 @@
  {
   "key": "12fdd3e9a4a6d115925482f41d01d3ff",
   "original": "<npcname> knees and immediately kicks %s back",
-  "translation": "<npcname>使出一记膝撞，随后立即反踢向%s。",
+  "translation": "<npcname> 使出一记膝撞，紧接着一脚踢退了 %s。",
   "context": "ID: tec_mokou_kick2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_mokou_kick2\n",
   "stage": 3
  },
@@ -697,7 +697,7 @@
  {
   "key": "eab95f8ae157dbba193e2ee1bc9dd9ed",
   "original": "<npcname> rises their weapon and then forcefully hits %s",
-  "translation": "<npcname> 高举武器，然后猛地劈向 %s！",
+  "translation": "<npcname> 高举武器，重重地劈中了 %s。",
   "context": "ID: tec_youmu_downward_slash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_youmu_downward_slash\n",
   "stage": 3
  },
@@ -710,7 +710,7 @@
  {
   "key": "0e6f8e03e658a59f3e86612007218c37",
   "original": "<npcname> slashes upwards at %s",
-  "translation": "<npcname> 向上猛砍 %s",
+  "translation": "<npcname> 朝 %s 向上挥斩。",
   "context": "ID: tec_youmu_high_slash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_youmu_high_slash\n",
   "stage": 3
  },
@@ -946,7 +946,7 @@
  {
   "key": "de420767631fecf4934d18caabfac653",
   "original": "A black ribbon tied in a bow, used as substitute for a tie.",
-  "translation": "一条系成蝴蝶结的黑色丝带，用来代替领结。",
+  "translation": "一条系成蝴蝶结的黑色丝带，用来代替领带。",
   "stage": 3
  },
  {
@@ -958,7 +958,7 @@
  {
   "key": "666614346b84c225aba4d8df11afabdc",
   "original": "A black, long-sleeved business suit that covers the torso and arms, in reality this is the official Lunar Defense Corps trainee uniform.  A Lunarian insignia is visible on the pockets.",
-  "translation": "一件黑色的长袖工作服，能够覆盖躯干和手臂。事实上这是月球防卫部队的训练服。口袋上可以看到一个月球标记。",
+  "translation": "一件黑色长袖西装外套，包住躯干和双臂。实际是月球防卫队配发给学员的制服。口袋上缀有月之民的徽记。",
   "stage": 3
  },
  {
@@ -1012,7 +1012,7 @@
  {
   "key": "8ad79a573b7d6541349de1cfe751acf1",
   "original": "A cotton skirt with frills at the end that goes just above the knees.  There's a special mapple-leaf design at the front right side.",
-  "translation": "一条末端有褶皱的棉质裙子，刚好到膝盖以上。  前面右侧有一个特殊的蓝宝石叶子设计。",
+  "translation": "一条棉质短裙，裙摆缀着褶边，长度刚好在膝盖上方。右前方饰有独特的枫叶图案。",
   "stage": 3
  },
  {
@@ -1024,7 +1024,7 @@
  {
   "key": "a2b1888fe740d169027b15f53fa2d0fc",
   "original": "A customized holster worn on the leg for holding any small gun. Activate to holster/draw a gun.",
-  "translation": "一个穿在腿上的定制枪套，可容纳任何小型枪支。激活枪套/拔枪。",
+  "translation": "一只绑在腿上的定制枪套，可容纳各种小型枪械。激活以拔插。",
   "stage": 3
  },
  {
@@ -1099,7 +1099,7 @@
  {
   "key": "1d4ee6f59c702ee3c987cf521547ccfd",
   "original": "A golden ear clip.  It feels cold to the touch, and features deep engravings which look different when comparing them to each other.  Maybe these are the equivalent of dogtags?",
-  "translation": "一个金色的耳夹，触感很冷，每对耳夹上都有互不相同的深刻印，也许相当于狗牌？",
+  "translation": "一个金色的耳夹，触感很冷，上面的刻纹很深，图案各不相同，也许相当于狗牌？",
   "stage": 3
  },
  {
@@ -1224,7 +1224,7 @@
  {
   "key": "fdab22be60abc8a90ea88a5fca5271fc",
   "original": "A long katana, made from some special metal and forged by youkai.  The hilt is decorated with cherry blossom petals.  The things that it cannot cut are close to none.",
-  "translation": "妖梦所配的长刀，由妖怪用特殊金属锻造，刀柄上有樱花图案。据说能斩断一切事物。\n——“这把剑所斩不断的东西——几乎不存在！”",
+  "translation": "一把修长的武士刀，由妖怪用某种特殊金属锻造而成，刀柄上饰有樱花花瓣。这把刀斩不断的东西……几乎不存在！",
   "stage": 3
  },
  {
@@ -1275,7 +1275,7 @@
  {
   "key": "e1b7920d38226f06d59d412aaa01c4b3",
   "original": "A naginata, made from spiritual energy.  You can summon it at will.",
-  "translation": "一把灵力形成的薙刀。你能在随意召唤它。",
+  "translation": "一把由灵力凝成的薙刀。你随时都能召唤它。",
   "stage": 3
  },
  {
@@ -1319,7 +1319,7 @@
  {
   "key": "6ceaa5ab965a09c5bd5b1c9544bdc849",
   "original": "A pair of comfortable, louse white trousers worn beneath the dress but over other undergarments.  As important as your hat.",
-  "translation": "一条舒适的，令人不快的白色裤子，穿在裙子下面，但穿在其他内衣的外面。和你的帽子一样重要。",
+  "translation": "一条舒适宽松的白色灯笼裤，穿在内衣外、裙子下。和帽子一样重要。",
   "stage": 3
  },
  {
@@ -1406,7 +1406,7 @@
  {
   "key": "ff36648c1999581f0a1e8228053ab20b",
   "original": "A possessed corpse of your average (un)friendly zombie, now inhabited by a vengeful spirit.",
-  "translation": "一具你的普通（不）友好丧尸的被凭依的尸体，现在寄宿着怨灵。",
+  "translation": "一具普通的丧尸尸体。它原本（不）算友好，现在寄宿着怨灵。",
   "context": "ID: mon_vengeful_posessed\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json\n类型为 MONSTER\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→MONSTER→mon_vengeful_posessed\n",
   "stage": 3
  },
@@ -1425,7 +1425,7 @@
  {
   "key": "865988925404a9dd39963062573be659",
   "original": "A rapidly spinning wind shield protecting you from enemy attacks.",
-  "translation": "一个快速旋转的挡风板，保护你免受敌人的攻击。",
+  "translation": "一道飞速旋转、为你抵挡敌人攻击的风盾。",
   "context": "ID: aura_windsickle\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_windsickle\n",
   "stage": 3
  },
@@ -1500,13 +1500,13 @@
  {
   "key": "26f29ae82ba5753cd2b9dd90939ae690",
   "original": "A seemingly plain knife compared to her silver ones.  This one has a single edge, no hilt, and a drop point.  It's sharper and made from a different material though.",
-  "translation": "一把与她的银制飞刀相比看起来平平无奇的飞刀。单边开刃，没有握柄，刀尖为水滴形。然而这把刀由不同材料混制而成，更加锋利。",
+  "translation": "一把与她的银制飞刀相比看起来平平无奇的飞刀。单边开刃，没有握柄，刀尖为水滴形。然而这把刀由不同材料制成，更加锋利。",
   "stage": 5
  },
  {
   "key": "51f214b054b4a0bfcc9ba493a42b07de",
   "original": "A set of ribbons made of special paper, decorated with red lines and outlined red.  They serve both as hair ornaments and as magical protective against fire.",
-  "translation": "一条由特殊的纸制成的白色丝带，画由红色线条和红色纸边。可以作为发饰穿戴，具有神奇的御火效果。",
+  "translation": "一组用特制纸张做成的发带，绘有红纹，边缘也描了红。既能装点头发，又有御火的法力。",
   "stage": 3
  },
  {
@@ -1519,7 +1519,7 @@
  {
   "key": "58e974f17080c7f8e9a4770b8ae62aab",
   "original": "A sheet of Lunarian leather.  Where do they get their hides?.",
-  "translation": "一块月兔皮革——那些兔子从哪弄来这些皮的?",
+  "translation": "一块月之民的皮革。他们从哪儿弄来的这些皮？",
   "stage": 3
  },
  {
@@ -1543,7 +1543,7 @@
  {
   "key": "b00255d044b72a7b9e7eeeb7027b5104",
   "original": "A small black, sleeves protective vest worn over your clothing.",
-  "translation": "穿在衣服外面的一件有袖子的黑色小背心。",
+  "translation": "一件穿在衣服外面的小号黑色防护背心。",
   "stage": 3
  },
  {
@@ -1573,7 +1573,7 @@
  {
   "key": "1e25ceb128251c8a59bdae99133b6b78",
   "original": "A small eclipsed sun, hovering around you.",
-  "translation": "一轮黯淡的小型太阳，围着你转动。",
+  "translation": "一轮被遮住的小太阳，悬浮在你身旁。",
   "context": "ID: mon_utsuho_minisun\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json\n类型为 MONSTER\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→MONSTER→mon_utsuho_minisun\n",
   "stage": 3
  },
@@ -1666,13 +1666,13 @@
  {
   "key": "11508457a929d445b7c8bb6fbf7c606e",
   "original": "A standard issue LDC pistol with burst-fire capability.  This belongs to an intermediate tier between old human weapons adapted with Lunarian technology and Lunarian tech proper weaponized, as noted by the very wide trumpet-like muzzle and (artificial) bunny ears on top of it.  For that reason, it's mostly incompatible with human tools and modifications.  It's powered by the spiritual energy of the user.",
-  "translation": "一支月球防卫部队的制式手枪，具备全自动模式。款式介于旧的人类武器和月都技术武器化成果之间，体现在枪上非常宽的喇叭形枪口和上面的(人造的)兔耳上。因此这把枪很大程度上不兼容人类工具和改装配件。它由使用者的魔力供能。",
+  "translation": "月球防卫队的制式手枪，可三连发。它的设计介于用月都技术改造的人类旧式武器和纯粹的月都武器之间，从格外宽大的喇叭形枪口和枪顶那对人造兔耳就能看出这一点。因此，它与人类的工具和改装件大多不兼容。由使用者的灵力供能。",
   "stage": 3
  },
  {
   "key": "ed9e761293887ffe49acf615a2d65984",
   "original": "A standard issue bolt-action LDC rifle with an integrated bayonet.  The design is based on an old human weapon, fabricated by and upgraded with Lunarian technology.  For that reason, it's mostly compatible with human tools and modifications.  It's powered by the spiritual energy of the user.",
-  "translation": "一支月球防卫部队的制式栓动步枪，附带刺刀。款式源自人类的老式武器，采用了月都技术来制造和改进升级，因此这把枪能兼容一部分人类工具和改装配件。它由使用者的魔力供能。",
+  "translation": "月球防卫队的制式栓动步枪，配有一体式刺刀。它以人类的老式武器为原型，采用月都技术制造和改良，因此大多数人类的工具和改装件都能通用。由使用者的灵力供能。",
   "stage": 3
  },
  {
@@ -1717,13 +1717,13 @@
  {
   "key": "e949404a6fa06e54ac92edbe1153b8f7",
   "original": "A very elegant Chinese style dress.  More comfy than usual to wear, it's split into two pieces to increase the comfort for the user even more.  Different from the usual style, sleeves are not present, so it's just basically a jacket by itself.  It still displays Chinese motiffs though, such as knots instead of buttons, and the embroidery.",
-  "translation": "一件非常优雅的中国风格的连衣裙。比平时穿着更舒适，它分为两件式，以增加用户的舒适度。与平常的风格不同，没有袖子，所以只是一件基本的夹克。但它仍然展示了中国的特色，比如用结代替纽扣，以及刺绣。",
+  "translation": "这身雅致的旗袍分作上下两件，穿着更自在。上衣省去了袖子，款式近似一件短褂，盘扣和刺绣仍保留着中式韵味。",
   "stage": 3
  },
  {
   "key": "359aee6c11481235107aaa44d774153e",
   "original": "A very elegant Chinese style dress.  More comfy than usual to wear, it's split into two pieces to increase the comfort for the user even more.  This is the lower part, shaped like a long skirt with a peekaboo slit.",
-  "translation": "一件非常优雅的中国风格的连衣裙。比平时穿着更舒适，它分为两件式，以增加用户的舒适度。这是下半部分，像一条有一个开叉的设计的长裙。",
+  "translation": "这身雅致的旗袍分作上下两件，穿着更自在。下装是条开衩长裙，走动时隐约露出腿来。",
   "stage": 3
  },
  {
@@ -1772,13 +1772,13 @@
  {
   "key": "93633e1490d03cc17bdc430ae5b62efa",
   "original": "A white button-up shirt with short, puffy sleeves.  There's black laces at the sleeves and another crossing it in the middle.",
-  "translation": "一件白色短袖衬衫，袖子蓬松。袖口有黑色花边装饰，中间还有一条黑色十字花边点缀。",
+  "translation": "一件白色短袖衬衫。袖子蓬蓬的，袖口镶着黑色花边，衣身中间也横缀着一道。",
   "stage": 3
  },
  {
   "key": "76fbbf07ed67f4846f7542b825a02ba1",
   "original": "A white button-up shirt with short, puffy sleeves.  There's black laces at the sleeves and another crossing it in the middle.  The collars and the left side of the button line have a a special mapple-leaf design.",
-  "translation": "一件白色的纽扣衬衫，袖子短且蓬松。袖边上有黑色的花边，花边中又穿插着其他花纹。领口和扣线左侧有一个特殊的枫叶设计。",
+  "translation": "一件白色短袖衬衫。袖子蓬蓬的，袖口镶着黑色花边，衣身中间也横缀着一道。衣领和门襟左侧饰有独特的枫叶图案。",
   "stage": 3
  },
  {
@@ -1790,7 +1790,7 @@
  {
   "key": "3cb895e43f63213734ac16b42c6599fe",
   "original": "A white shirt that ends as an apron covering the lower body, featuring a mysterious heavenly pattern and a rainbow shard design from an unknown, heavenly material.",
-  "translation": "一件白色连衣裙，由上半身的衬衫和下半身的围裙组成，裙上设计了绘有来自天界的奇妙图案和艳丽的天界彩虹碎片。",
+  "translation": "一件白衬衫，下摆延伸成了遮住下身的围裙。衣上饰有神秘的天界纹样，还有用某种不知名的天界材料制成的彩虹碎片图案。",
   "stage": 3
  },
  {
@@ -1808,7 +1808,7 @@
  {
   "key": "48ba659272c034c90998fbab12b6def3",
   "original": "A white, short sleeved puffy shirt with black frills.  This one's modified to make room for the red eye of Yatagarasu",
-  "translation": "一件带有黑色褶边的白色短袖蓬松衬衫。为了给八咫乌的赤之目腾出地方而经过修改。",
+  "translation": "一件蓬松的白色短袖衬衫，缀着黑色褶边。为了给八咫乌的赤之目腾地方，特意改过。",
   "stage": 3
  },
  {
@@ -1857,7 +1857,7 @@
  {
   "key": "9aa1700f7e34c883b16b4743ac9e9971",
   "original": "Activate some of your qi reserves to enhance your melee attacks.  Deactivates if you wield any item.  Reduces mana regen while active.",
-  "translation": "使用你储备的部分气，以增强近战攻击。手持任何物品时将自动取消状态。使用期间，魔力的回复速度会减缓。",
+  "translation": "调动体内的一部分气，增强近战攻击。效果持续期间，灵力恢复速度降低。手持任何物品都会解除此效果。",
   "context": "ID: meiling_tigerrelease\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_meiling.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→meiling_tigerrelease\n",
   "stage": 3
  },
@@ -2033,7 +2033,7 @@
  {
   "key": "257092c7898e158d2d6c81534f2fd913",
   "original": "An elegant Chinese style dress, showing the characteristic sideways seam going from the collar to the end of the right side, plus an intrincate embroided design across the surface.  This one's shorter than usual, barely covering below the knees.",
-  "translation": "一件优雅的中式连衣裙，展示了从领子到右侧底端特征性侧缝，再加上整个表面的精美刺绣设计。这一件比正常的要短，几乎只能遮住膝盖以下。",
+  "translation": "一件雅致的旗袍。斜襟从领口一路延伸到右侧下摆，衣身绣满精细的花纹。这件比寻常的短些，下摆刚过膝盖。",
   "stage": 3
  },
  {
@@ -2045,7 +2045,7 @@
  {
   "key": "a7dc76ae5c94ac9a5b8d478dd9ef2ebf",
   "original": "An open gap in space.",
-  "translation": "空间中的一道隙间。",
+  "translation": "一道敞开的隙间。",
   "context": "ID: t_wall_hole\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_terrain.json\n类型为 terrain\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→terrain→t_wall_hole\n",
   "stage": 3
  },
@@ -2065,7 +2065,7 @@
  {
   "key": "1e88c6a1e1593a70604896c7ec49c167",
   "original": "Another uneventful day: holding the gates, doing repeats, not napping… The Mistress called you, very unusual for her to be awake at daytime.  She asked to lock down everything and go track the head maid for \"security reasons\".  You complied, almost caught up, really just at the boundary of your vision, when she… vanished?  Seems that you lost yourself too, you can't recall the last time humans walked without qi.",
-  "translation": "又是平淡无奇的一日：看门、重复传话、不能打瞌睡…大小姐在叫你过去了，对大小姐来说在白天还醒着是很不寻常的。出于“安全考虑”，她让你把所有东西都锁好，然后找女仆长领班。你照做了，就差一点就赶上了，但她出现在视线边缘时，她就那样…消失了？随后你也迷失了自我，现在你已经想不起来，上一次人类没有气还能走是什么时候了。",
+  "translation": "又是平静的一天。守门、练功、没打瞌睡……大小姐叫你过去。她白天居然醒着，倒是稀奇。她说「为了安全起见」，要你把各处都锁好，再去追上女仆长。你照办了。远远看见女仆长的身影，眼看就要追上，她却……消失了？看来连你也迷路了。上次看见身上没有气还能走动的人，是什么时候了？",
   "context": "ID: hong_meiling\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→hong_meiling\n",
   "stage": 3
  },
@@ -2091,7 +2091,7 @@
  {
   "key": "56037bc5e19637287012d2ad4cf493e2",
   "original": "At first, you thought it was some sort of prank or plot coming from her, to get you involved in the next incident.  Curiosity caused you to go check for yourself, and just when you crossed the second Barrier, you realized something was wrong.  It's just you now.",
-  "translation": "起初，你以为这是她为了让你参与下一次异变的的恶作剧或阴谋。你在好奇心的驱使下检查了自己。而正当穿过第二重结界的时候，你感觉情况有点不对——现在只剩你了。",
+  "translation": "起初，你以为这是她的恶作剧，或是为了把你卷进下一场异变而设的圈套。好奇之下，你决定亲自去看个究竟。可刚穿过第二重结界，你就察觉到不对劲了。现在只剩你一个人了。",
   "context": "ID: kasen_ibaraki\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→kasen_ibaraki\n",
   "stage": 3
  },
@@ -2140,7 +2140,7 @@
  {
   "key": "ef70fd69bbe9ccf937abf26504914c7a",
   "original": "Attack repeatedly in front of you.  Requires a compatible weapon.",
-  "translation": "连续攻击前方的敌人。需要单手武器。",
+  "translation": "连续攻击前方的敌人。需持有适用的武器。",
   "context": "ID: kokoro_quick_attack2_stab\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_quick_attack2_stab\n",
   "stage": 3
  },
@@ -2234,16 +2234,16 @@
  {
   "key": "c1a3e8419f89e81ecf88943f03a3eefd",
   "original": "Bad Eye Irritation",
-  "translation": "Bad Eye Irritation",
+  "translation": "眼部刺激（重度）",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "1682bdf58df0b00aeb117222787dcdda",
   "original": "Bad Smoke Inhalation",
-  "translation": "Bad Smoke Inhalation",
+  "translation": "吸入烟雾（重度）",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "faf9ba70da1de28d26f37a25cd0ff18a",
@@ -2311,16 +2311,16 @@
  {
   "key": "01ce2e662b080f7511e491cd726305b1",
   "original": "Bat form",
-  "translation": "Bat form",
+  "translation": "蝙蝠形态",
   "context": "ID: WINGS_TOUHOU_VAMPIRE_bat_mode\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→WINGS_TOUHOU_VAMPIRE_bat_mode\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "d80ce864a0e31d561387c4f928743bf1",
   "original": "Bat form (flight)",
-  "translation": "Bat form (flight)",
+  "translation": "蝙蝠形态（飞翔）",
   "context": "ID: flight_vampire_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→flight_vampire_effect\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "28fc02329933090781fc24f1f5457dbc",
@@ -2346,16 +2346,16 @@
  {
   "key": "e66469af717b82d8b220b55e2e88d2ec",
   "original": "Befriend beast",
-  "translation": "引导动物的能力",
+  "translation": "结交野兽",
   "context": "ID: kasen_charm\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kasen_charm\n",
   "stage": 3
  },
  {
   "key": "125f17dd72368fb91688463af0c02a6d",
   "original": "Bigu (accelerated)",
-  "translation": "Bigu (accelerated)",
+  "translation": "辟谷（加速）",
   "context": "ID: kasen_calorieburn\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kasen_calorieburn\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "9c822df42513413c5ab9b10961403a84",
@@ -2637,7 +2637,7 @@
  {
   "key": "52b8498f31f5a4536840c8c714948310",
   "original": "Burn your wounds, dealing a small amount of damage upfront, and <color_light_green>healing</color> a larger amount over time.",
-  "translation": "灼烧你的伤口，会对自身造成少量伤害，之后随时间<color_light_green>恢复</color>大量生命。",
+  "translation": "灼烧伤口，先对自己造成少量伤害，随后逐渐<color_light_green>恢复</color>更多的生命值。",
   "context": "ID: mokou_cauterize\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_mokou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→mokou_cauterize\n",
   "stage": 3
  },
@@ -2719,7 +2719,7 @@
  {
   "key": "18d3ffdd79d690b9eb2ac868d21274c3",
   "original": "Call forth any of your pets at the location, but for a moment.  They're so eager to help you, they intersect each other through the portal, so they show up at random.",
-  "translation": "暂时在当前位置召唤出你四只动物朋友中的其一。 它们非常渴望帮助你，甚至于争着通过传送术式——这使得他们会随机出现。",
+  "translation": "在指定位置短暂召来一只宠物。它们个个都抢着来帮你，一股脑儿往传送门里挤，谁先挤出来可就说不准了。",
   "context": "ID: kasen_summon_pet\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kasen_summon_pet\n",
   "stage": 3
  },
@@ -2733,14 +2733,14 @@
  {
   "key": "23bc925f3462863f6601c24f18573bfe",
   "original": "Call upon a <color_dark_gray>keystone</color> crashing down.  \nDeals bonus damage to the main target.  Must be outside to cast.",
-  "translation": "召唤<color_dark_gray>要石</color>向下方坠击，对落点的敌人造成额外伤害。\n必须在户外施放。",
+  "translation": "召唤<color_dark_gray>要石</color>从天而降，对主要目标造成额外伤害。\n必须在户外施放。",
   "context": "ID: tenko_keystonecrash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_keystonecrash\n",
   "stage": 3
  },
  {
   "key": "ae23a0eb2fbf2afdcc5bb810a48c44f5",
   "original": "Call upon a <color_dark_gray>keystone</color> crashing down.  Deals bonus damage to the main target.",
-  "translation": "召唤<color_dark_gray>要石</color>向下方坠击，对落点的敌人造成额外伤害。",
+  "translation": "召唤<color_dark_gray>要石</color>从天而降，对主要目标造成额外伤害。",
   "context": "ID: tenko_keystonecrash2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_keystonecrash2\n",
   "stage": 3
  },
@@ -2896,7 +2896,7 @@
  {
   "key": "d1cd9db22bdf44c8d91f8a315f5950dc",
   "original": "Celestial Delinquent",
-  "translation": "落魄天人",
+  "translation": "不良天人",
   "context": "ID: tenshi_hinanawi\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→tenshi_hinanawi\n",
   "stage": 3
  },
@@ -2938,21 +2938,21 @@
  {
   "key": "7e8248acdbc1f1f46290f8de5a31a3c6",
   "original": "Celestial grace (debuff)",
-  "translation": "天人优雅（debuff）",
+  "translation": "天人风姿（减益）",
   "context": "ID: style_celestial_brawling_iku\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_celestial_brawling_iku\n",
   "stage": 3
  },
  {
   "key": "a82fc998bda888f8f27d0d2740a2e8a2",
   "original": "Celestial stance (Fallen)",
-  "translation": "天人步法（落魄）",
+  "translation": "天人架势（落魄）",
   "context": "ID: style_celestial_brawling_tenko\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_celestial_brawling_tenko\n",
   "stage": 3
  },
  {
   "key": "4b06f7838c6e9ac7b9e50b30d91506e0",
   "original": "Celestial stance (Oarfish)",
-  "translation": "天人步法（龙宫）",
+  "translation": "天人架势（龙宫）",
   "context": "ID: style_celestial_brawling_iku\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_celestial_brawling_iku\n",
   "stage": 3
  },
@@ -2966,14 +2966,14 @@
  {
   "key": "5f886ff25ae244b4db1de706b52fea26",
   "original": "Channel for a short time, blasting the target location with a circle of <color_red>h</color><color_magenta>ell</color><color_red>fire</color>, dealing damage after a delay and heavily burning them over time.  \nConsumes <color_magenta>2</color> <color_pink>s</color><color_magenta>oulshards</color>.",
-  "translation": "引导一小段时间，在目标位置爆发出一轮<color_red>地</color><color_magenta>狱</color><color_red>炎</color>，一段延迟后造成伤害并随着时间的推移造成严重烧伤。\n消耗<color_magenta>2个</color><color_pink>灵</color><color_magenta>魂碎片</color>。",
+  "translation": "短暂引导后，在目标位置燃起一圈<color_red>地</color><color_magenta>狱</color><color_red>炎</color>。片刻后造成伤害，并持续造成严重灼伤。\n消耗 <color_magenta>2</color> 个<color_pink>灵</color><color_magenta>魂碎片</color>。",
   "context": "ID: kaenbyou_blazingwheel\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_blazingwheel\n",
   "stage": 3
  },
  {
   "key": "af0f4110783626e592a7cefe2f2a99f6",
   "original": "Channel for a short time, blasting the target location with a circle of <color_red>h</color><color_magenta>ell</color><color_red>fire</color>, instantly dealing damage and heavily burning them over time.",
-  "translation": "引导一小段时间，在目标位置爆发出一轮<color_red>地</color><color_magenta>狱</color><color_red>炎</color>，立即造成伤害并随着时间的推移造成严重烧伤。",
+  "translation": "短暂引导后，在目标位置燃起一圈<color_red>地</color><color_magenta>狱</color><color_red>炎</color>，立即造成伤害，并持续造成严重灼伤。",
   "context": "ID: kaenbyou_blazingwheel2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_blazingwheel2\n",
   "stage": 3
  },
@@ -3012,15 +3012,15 @@
  {
   "key": "4a621fa1100b8d07b387faaf7dab7461",
   "original": "Clumps of human egg cells.  While extremely lurid, these can be used for substitutes in certain dark Taoist techniques.",
-  "translation": "人类的卵细胞团块，尽管相当令人毛骨悚然，但可以用来替代某些黑暗道术。",
+  "translation": "一团人类卵细胞。看着实在瘆人，施展某些邪门道术时却可以用来充当替代品。",
   "stage": 3
  },
  {
   "key": "cd7542dbb699fb8183f5e8a9cbaebefd",
   "original": "Combat stance",
-  "translation": "Combat stance",
+  "translation": "战斗姿态",
   "context": "ID: MOKOU_STANCE\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→MOKOU_STANCE\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "bea126713c3160b0e53fc4831738a237",
@@ -3083,21 +3083,21 @@
  {
   "key": "68574fbfc1e8c858ce8e0842bf92ba04",
   "original": "Consume 1 soulshard",
-  "translation": "消耗1个灵魂碎片",
+  "translation": "消耗 1 个灵魂碎片",
   "context": "ID: kaenbyou_consume_soulshard\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_consume_soulshard\n",
   "stage": 3
  },
  {
   "key": "e6e2ad42b3663e4e54d7c11fedb41b69",
   "original": "Consume 2 soulshards",
-  "translation": "消耗2个灵魂碎片",
+  "translation": "消耗 2 个灵魂碎片",
   "context": "ID: kaenbyou_consume_soulshard_2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_consume_soulshard_2\n",
   "stage": 3
  },
  {
   "key": "5067d22cf4df7fecb9b077f2ce44af9a",
   "original": "Consume 8 soulshard",
-  "translation": "消耗8个灵魂碎片",
+  "translation": "消耗 8 个灵魂碎片",
   "context": "ID: kaenbyou_consume_soulshard_8\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_consume_soulshard_8\n",
   "stage": 3
  },
@@ -3216,7 +3216,7 @@
  {
   "key": "030d7526c4b7407d7cc3023ed1a1e37f",
   "original": "Convert scrap and chunks of human metal into kappascrap.",
-  "translation": "将人类的金属废料或块转化为河童废料。",
+  "translation": "把人类制造的金属废料或金属块转化为河童废料。",
   "context": "ID: nitori_transformate_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→nitori_transformate_eoc\n",
   "stage": 3
  },
@@ -3306,7 +3306,7 @@
  {
   "key": "814c5c123989e3eb9869b47742848966",
   "original": "Create a pillar of fire at the location, to burn your enemies and ignite the terrain.",
-  "translation": "在目标地点生成一道火柱，点燃敌人和地形。",
+  "translation": "在目标地点升起一道火柱，灼烧敌人，点燃地面。",
   "context": "ID: mokou_fujiyamakazan\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_mokou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→mokou_fujiyamakazan\n",
   "stage": 3
  },
@@ -3357,7 +3357,7 @@
  {
   "key": "c79cc75a9f90b25d8885dd0b91299a0c",
   "original": "Create black sun",
-  "translation": "微光黑阳",
+  "translation": "创造黑阳",
   "context": "ID: utsuho_blacksun2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_blacksun2\n",
   "stage": 3
  },
@@ -3370,7 +3370,7 @@
  {
   "key": "3d449308fdd5d626e24850ef8061c414",
   "original": "Create black sun <color_yellow>(uncontrollable)</color>",
-  "translation": "微光黑阳 <color_yellow>(不可控)</color>",
+  "translation": "创造黑阳<color_yellow>（不可控）</color>",
   "context": "ID: utsuho_blacksun2_unc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_blacksun2_unc\n",
   "stage": 3
  },
@@ -3384,7 +3384,7 @@
  {
   "key": "caa007b26a5e8cae9b9807aab5df3327",
   "original": "Create talons of fire to slash in front of you.  \n<color_yellow>Warning:</color> The fire ignites flammables.",
-  "translation": "生成一道火焰之爪对前方进行挥砍。\n<color_yellow>注意:</color>会点可燃物。",
+  "translation": "凝出火焰之爪，向前方挥击。\n<color_yellow>注意：</color>火焰会点燃可燃物。",
   "context": "ID: mokou_talons\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_mokou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→mokou_talons\n",
   "stage": 3
  },
@@ -3498,7 +3498,7 @@
  {
   "key": "e872c7b17c704abd3e841462b3b62b8b",
   "original": "Cut the air, materializing a barrier that protects you from high speed proyectiles for a short time.  \nRequires a sword.",
-  "translation": "斩击空气，实体化出一道屏障，在短时间内保护你免受高速投掷物的伤害。\n需要一把剑。",
+  "translation": "斩开空气，形成一道屏障，短时间内抵挡高速飞来的投射物。\n需要一把剑。",
   "context": "ID: youmu_reflectionslash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_reflectionslash\n",
   "stage": 3
  },
@@ -3891,7 +3891,7 @@
  {
   "key": "4e1a7c5a6b5ffb2df94f69d86a15bc37",
   "original": "Damned's rope",
-  "translation": "诅咒之绳",
+  "translation": "罪人的绳索",
   "context": "ID: yamame_damnedrope\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_yamame.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→yamame_damnedrope\n",
   "stage": 3
  },
@@ -3961,14 +3961,14 @@
  {
   "key": "49230b6de0f72e6d7477da3ea2af19ba",
   "original": "Dark energies engulf your victim, quickly healing their wounds!",
-  "translation": "黑暗能量包裹着你的目标，迅速地治愈了其伤口！",
+  "translation": "黑暗能量包裹着你的祭品，迅速地治愈了其伤口！",
   "context": "ID: seiga_corpsecursed_kill_monster_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_corpsecursed_kill_monster_eoc\n",
   "stage": 3
  },
  {
   "key": "7b20079f07e21558dcb65c69b147ab5b",
   "original": "Dark energies engulf your victims, quickly healing their wounds!",
-  "translation": "黑暗能量包裹着你的受害者，迅速地将其伤口治愈！",
+  "translation": "黑暗能量包裹着你的祭品，迅速地治愈了其伤口！",
   "context": "ID: seiga_corpsecursed_kill_monster_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_corpsecursed_kill_monster_eoc\n",
   "stage": 3
  },
@@ -4015,7 +4015,7 @@
  {
   "key": "3b28b51641c7aaa7fca0053733912afa",
   "original": "Dash (elegant)",
-  "translation": "猛冲（潇洒）",
+  "translation": "冲刺（潇洒）",
   "context": "ID: dash_sakuya\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_dashes.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→dash_sakuya\n",
   "stage": 3
  },
@@ -4055,7 +4055,7 @@
  {
   "key": "81a129759cfed93b669d497c2ba51bbc",
   "original": "Dash towards a point, causing damage to the target.  You're invulnerable during the dash.",
-  "translation": "冲刺到指定位置，并对敌人造成伤害，在过程中你不会受到攻击。",
+  "translation": "冲向指定位置，对目标造成伤害。冲刺期间，你不会受到伤害。",
   "context": "ID: dash_utsuho\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_dashes.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→dash_utsuho\n",
   "stage": 3
  },
@@ -4082,7 +4082,7 @@
  {
   "key": "0f0a1130e1a19a30fa8eeee1cdd74b9a",
   "original": "Deadline day (speed)",
-  "translation": "当日截稿 (加速)",
+  "translation": "当日截稿（加速）",
   "context": "ID: aya_mspeed\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aya_mspeed\n",
   "stage": 3
  },
@@ -4123,7 +4123,7 @@
  {
   "key": "1e92df7232d9af8c454490aa6b55f179",
   "original": "Deploy a Kappa tech turret MK III.IV at the location.  Costs 20 kappascrap.",
-  "translation": "部署河童科技炮塔 MK III.IV在当前位置。消耗20河童废料。",
+  "translation": "在指定位置部署河童科技炮塔 MK III.IV。消耗 20 份河童废料。",
   "context": "ID: nitori_transformate_build_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→nitori_transformate_build_eoc\n",
   "stage": 3
  },
@@ -4217,7 +4217,7 @@
  {
   "key": "12a3e874c9aa1dbe98c728d370664ec1",
   "original": "Direct your attacks towards maximizing the effectiveness of your attacks.  Muscle memory with swords that can cut anything reduces the efficacy of blunt and piercing damage.",
-  "translation": "集中你的攻势，最大化攻击效果。使用能斩断一切的剑所锻炼出的肌肉记忆，会降低钝击和刺击伤害的效果。",
+  "translation": "出招时，力求让每一击都发挥最大的威力。你用惯了无物不斩的剑，留下的肌肉记忆反而削弱了钝击和刺击的威力。",
   "context": "ID: style_youmu\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_youmu\n",
   "stage": 3
  },
@@ -4238,7 +4238,7 @@
  {
   "key": "ab523d0aefd29fc530411e1849a68dd0",
   "original": "Disbelief aspect (summon)",
-  "translation": "不信之象 (召唤)",
+  "translation": "不信之象（召唤）",
   "context": "ID: udonge_disbeliefaspect_spawn\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_udonge.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→udonge_disbeliefaspect_spawn\n",
   "stage": 3
  },
@@ -4367,7 +4367,7 @@
  {
   "key": "599688c5695d8c06cf10a9a630092235",
   "original": "Dismiss Sword",
-  "translation": "召回剑",
+  "translation": "收起剑",
   "stage": 3
  },
  {
@@ -4494,7 +4494,7 @@
  {
   "key": "ca4356feb6a4605d4752b763ba8e2336",
   "original": "Double wheel (summon)",
-  "translation": "二重的苦轮",
+  "translation": "二重的苦轮（召唤）",
   "context": "ID: youmu_doublewheel2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_doublewheel2\n",
   "stage": 3
  },
@@ -4542,14 +4542,14 @@
  {
   "key": "5b006bbec7127367c9e4841a44861b09",
   "original": "Draft blast (push)",
-  "translation": "草稿爆风 (推开)",
+  "translation": "草稿爆风（推开）",
   "context": "ID: aya_draftblast3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_aya.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→aya_draftblast3\n",
   "stage": 3
  },
  {
   "key": "e94b14655454d16f8bd6ea719328dacb",
   "original": "Draft blast (stun)",
-  "translation": "草稿暴风（眩晕）",
+  "translation": "草稿爆风（眩晕）",
   "context": "ID: aya_draftblast2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_aya.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→aya_draftblast2\n",
   "stage": 3
  },
@@ -4583,21 +4583,21 @@
  {
   "key": "29f58df00dbaf9a20f878f8241b73e26",
   "original": "Drill strike (kick)",
-  "translation": "深红电钻",
+  "translation": "螺旋踢",
   "context": "ID: tec_kasen_drillkick\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_kasen_drillkick\n",
   "stage": 3
  },
  {
   "key": "d6eafe3ced0999f741b88fb26279f64b",
   "original": "Drill strike (kick) (dmg) (tec)",
-  "translation": "深红电钻",
+  "translation": "螺旋踢",
   "context": "ID: kasen_drillkick\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kasen_drillkick\n",
   "stage": 3
  },
  {
   "key": "788befa56289fdbf4ddf8feb51fb8788",
   "original": "Drive the Sword of Hisou into the ground to trigger a miniature earthquake around you, dealing a small amount of damage, downing enemies, and leaving a rocky field that slows enemies down",
-  "translation": "驱使绯想之剑打入地面，在你周围产生微型地震，击倒敌人并造成少量伤害，并在周围留下一片减缓速度敌人速度的碎石地带。",
+  "translation": "将绯想之剑刺入地面，在周围引发小规模地震，击倒敌人并造成少量伤害。留下的碎石会拖慢敌人的脚步。",
   "context": "ID: tenko_earthquake\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_earthquake\n",
   "stage": 3
  },
@@ -4657,7 +4657,7 @@
  {
   "key": "1623297a70055ca32aeda835c31e02c1",
   "original": "Earth stomp",
-  "translation": "一击震乾坤",
+  "translation": "震地踏",
   "context": "ID: tec_tenko_stomp\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_tenko_stomp\n",
   "stage": 3
  },
@@ -4670,7 +4670,7 @@
  {
   "key": "9bbee5f043d22f2e8f54582472529cb6",
   "original": "Earth stomp (tec)",
-  "translation": "一击震乾坤",
+  "translation": "震地踏（技术）",
   "context": "ID: tenko_stomp\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_stomp\n",
   "stage": 3
  },
@@ -4684,7 +4684,7 @@
  {
   "key": "62ddc87f0c8874264d04b757f8679729",
   "original": "Earthquake signs",
-  "translation": "震相",
+  "translation": "六震-相-",
   "context": "ID: tenko_earthquake\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_earthquake\n",
   "stage": 3
  },
@@ -4753,7 +4753,7 @@
  {
   "key": "b1f8bea0dcbb2faa867af15d3b44e7cf",
   "original": "Emotionless and expressive Menreiki",
-  "translation": "能面且感情丰富的面灵气",
+  "translation": "能面脸且感情丰富的面灵气",
   "context": "ID: PROF_KOKORO\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→PROF_KOKORO\n",
   "stage": 3
  },
@@ -4793,7 +4793,7 @@
  {
   "key": "cd20113bae4c2bf2fdee16b70ba4eb9c",
   "original": "Engulf yourself in flames, damaging any nearby creature over time.  The initial burst deals a small amount of damage, triggering your <color_light_green>healing factor</color> for a short time.",
-  "translation": "点燃自己，随时间推移对附近的任何敌人不断造成伤害。最初的爆发造成少量伤害，并短暂触发<color_light_green>恢复效果</color> 。",
+  "translation": "点燃自身，持续灼伤附近的所有生物。火焰刚迸发时会造成少量伤害，并短暂激活你的<color_light_green>自愈能力</color>。",
   "context": "ID: mokou_combustion\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_mokou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→mokou_combustion\n",
   "stage": 3
  },
@@ -4818,14 +4818,14 @@
  {
   "key": "7c23a067230f2732149d9f47fd995068",
   "original": "Entanglement",
-  "translation": "灵力纠缠",
+  "translation": "纠缠",
   "context": "ID: reisen_entanglement\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_reisen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→reisen_entanglement\n",
   "stage": 3
  },
  {
   "key": "f758a6e69e75418953517ac647040d65",
   "original": "Enter a meditative state, burning calories over time to increase your spiritual energy regeneration.  Getting hit while in this state deactivates the effect.",
-  "translation": "进入冥想状态，随着时间消耗卡路里以加速灵力回复。在该状态下受到攻击会中止此效果。",
+  "translation": "进入冥想，持续消耗卡路里，加快灵力恢复。被击中时，冥想就会中断。",
   "context": "ID: kasen_calorieburn\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kasen_calorieburn\n",
   "stage": 3
  },
@@ -4895,7 +4895,7 @@
  {
   "key": "601ea4d03530d516d807dafd98d18381",
   "original": "Extendo aaarm",
-  "translation": "延伸机械臂",
+  "translation": "延展手臂",
   "context": "ID: nitori_extendo_arm\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_nitori.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→nitori_extendo_arm\n",
   "stage": 3
  },
@@ -5122,7 +5122,7 @@
  {
   "key": "59e18adeef565e48857787046021e2f5",
   "original": "Fill your legs with qi and stomp the ground.  The reaction enables you to kick from a distance, pushing along any enemy in the way with you.",
-  "translation": "使气充盈于腿部，踢向远处的敌人。该技能允许你在移动中迫退路径中的敌人。",
+  "translation": "将气灌注双腿，猛踏地面，借力飞踢远处的目标，把沿途的敌人也一并推向前方。",
   "context": "ID: dash_meiling2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_dashes.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→dash_meiling2\n",
   "stage": 3
  },
@@ -5251,7 +5251,7 @@
  {
   "key": "4ebf808ae9b2d6250e7c9b0f99430535",
   "original": "Fission aura",
-  "translation": "裂变气质",
+  "translation": "裂变光环",
   "context": "ID: utsuho_fissionaura\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_fissionaura\n",
   "stage": 3
  },
@@ -5298,7 +5298,7 @@
  {
   "key": "c277bc331bdc1e28690ea52b41801f0f",
   "original": "Fission dive (invulnerability)",
-  "translation": "裂变猛冲 (invulnerability)",
+  "translation": "裂变猛冲（无敌）",
   "context": "ID: dash_utsuho2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_dashes.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→dash_utsuho2\n",
   "stage": 3
  },
@@ -5319,7 +5319,7 @@
  {
   "key": "76b3600561b0723b1634aeac8e29d2f9",
   "original": "Flesh",
-  "translation": "血肉",
+  "translation": "肉",
   "context": "ID: flesh\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_materials.json\n类型为 material\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→material→flesh\n",
   "stage": 3
  },
@@ -5366,7 +5366,7 @@
  {
   "key": "9b282cdd7548cf71c837b3c58c656840",
   "original": "Focus on the qi of the target, applying a curse to drain it and transform into <color_light_green>healing</color> for yourself.",
-  "translation": "集中对方体内真气，加以引导，并用于 <color_light_green>疗愈</color> 自身。",
+  "translation": "凝神感应目标体内的气，施咒汲取，用来<color_light_green>疗愈</color>自身。",
   "context": "ID: seiga_chidrain\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→seiga_chidrain\n",
   "stage": 3
  },
@@ -5386,7 +5386,7 @@
  {
   "key": "eccf301fdb9b4de3e3285064b7c4d2b6",
   "original": "Focus your <color_light_cyan>ability</color> to superpose your self around the surrounding space, allowing you to ignore incoming attacks.  Lasts for <color_light_blue>3</color> hits.  Casting while active refreshes the effect.  Cannot be used alongside <color_pink>Wavelength manipulation</color>.",
-  "translation": "集中你的 <color_light_cyan>能力</color>，使身形于四周叠加，进而能够抵御袭来的攻击。躲避 <color_light_blue>3</color> 次打击。在效果持续期间释放可重制持续时间。无法与<color_pink>波长操纵</color>同时使用。",
+  "translation": "集中<color_light_cyan>能力</color>，让自己的身影在周围空间重叠。无视即将来袭的 <color_light_blue>3</color> 次攻击。效果持续期间再次施放可刷新效果。无法与<color_pink>波长操纵</color>同时使用。",
   "context": "ID: udonge_barrierwave\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_udonge.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→udonge_barrierwave\n",
   "stage": 3
  },
@@ -5412,7 +5412,7 @@
  {
   "key": "6c45e4c1d06d87ce8e46a0db49aa0125",
   "original": "Focus your qi on yourself or a friendly target, <color_light_green>healing</color> over time.",
-  "translation": "聚精会神，引气于友,稍渐 <color_light_green>疗愈</color> 。",
+  "translation": "将气凝聚在自己或友方目标身上，逐渐<color_light_green>疗愈</color>伤势。",
   "context": "ID: meiling_qiheal\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_meiling.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→meiling_qiheal\n",
   "stage": 3
  },
@@ -5445,7 +5445,7 @@
  {
   "key": "065ce595a7e8f3d4fcf7a7ca94d86560",
   "original": "Forcefully take away the life essence of the target.  If the target is a human or close enough, it also <color_light_green>heals</color> and <color_light_red>feeds</color> you as if you drank their blood.",
-  "translation": "强制带走目标的生命精华。如果目标是人类或足够靠近，还会因为吸收了血液而获得<color_light_green></color>治疗并<color_light_red>饱腹</color>。",
+  "translation": "强行夺取目标的生命精华。若目标是人类或与人类足够相近的生物，你还会像饮过血一样<color_light_green>恢复生命值</color>并<color_light_red>填饱肚子</color>。",
   "context": "ID: remilia_darkdrain\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_remi.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→remilia_darkdrain\n",
   "stage": 3
  },
@@ -5599,7 +5599,7 @@
  {
   "key": "f0dbe20eae5ac83f49286efebbcd45e2",
   "original": "Frenzied (curse)",
-  "translation": "走火入魔 （诅咒）",
+  "translation": "走火入魔（诅咒）",
   "context": "ID: seiga_frenzy\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→seiga_frenzy\n",
   "stage": 3
  },
@@ -5661,7 +5661,7 @@
  {
   "key": "618d6d01a6a5e836783646b68312bd5c",
   "original": "Fusion blade (aura)",
-  "translation": "聚变光刃 (光环)",
+  "translation": "聚变光刃（光环）",
   "context": "ID: aura_fusionblade\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_fusionblade\n",
   "stage": 3
  },
@@ -5727,14 +5727,14 @@
  {
   "key": "6a23dda5579bb02aa57b88f1f50d2d78",
   "original": "Gatekeeper of the Devil",
-  "translation": "红魔馆的门卫",
+  "translation": "恶魔的门卫",
   "context": "ID: hong_meiling\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→hong_meiling\n",
   "stage": 3
  },
  {
   "key": "8973a053ffcc670b1d8f36d907334972",
   "original": "Gather nearby earth qi to empower yourself, dealing minor damage to a targeted creature, but greatly damaging terrain.",
-  "translation": "聚集周围的气强化自身，造成对敌人少量伤害，对地形造成大量伤害。",
+  "translation": "汇聚周围的地气强化自身。对目标生物造成少量伤害，对地形造成极大破坏。",
   "context": "ID: meiling_redrelease\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_meiling.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→meiling_redrelease\n",
   "stage": 3
  },
@@ -5853,7 +5853,7 @@
  {
   "key": "cdcf9c5fa9a2d87549c322c3f7c50f65",
   "original": "Gun-wave blast",
-  "translation": "枪-波爆发",
+  "translation": "枪波冲击",
   "context": "ID: udonge_gunwaveBLAST2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_udonge.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→udonge_gunwaveBLAST2\n",
   "stage": 3
  },
@@ -5880,7 +5880,7 @@
  {
   "key": "68ec7cbe3f37275ba560e2f759c19677",
   "original": "Gun-wave blast (stun)",
-  "translation": "枪-波爆发",
+  "translation": "枪波冲击（眩晕）",
   "context": "ID: udonge_gunwaveBLAST4\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_udonge.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→udonge_gunwaveBLAST4\n",
   "stage": 3
  },
@@ -5914,7 +5914,7 @@
  {
   "key": "f0b6e924eb4153cb0083b0702b7f8ab3",
   "original": "Gyokuto ears: floppy",
-  "translation": "月兔垂耳",
+  "translation": "月兔耳朵：垂耳",
   "context": "ID: ear_gyokuto_floppy\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_appearance_ears.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→ear_gyokuto_floppy\n",
   "stage": 3
  },
@@ -5962,14 +5962,14 @@
  {
   "key": "343bf165682f160e67db18999f5e6c66",
   "original": "Hair: blue, twintails",
-  "translation": "头发：蓝，双尾",
+  "translation": "头发：蓝，双马尾",
   "context": "ID: hair_nitori\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_appearance_hair_styles.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→hair_nitori\n",
   "stage": 3
  },
  {
   "key": "175cba3f1bf0ca79704371728821ece5",
   "original": "Hair: dark brown, very long",
-  "translation": "头发：深棕，特长",
+  "translation": "头发：深棕，特长发",
   "context": "ID: hair_utsuho\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_appearance_hair_styles.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→hair_utsuho\n",
   "stage": 3
  },
@@ -5983,21 +5983,21 @@
  {
   "key": "302505be819e82a6b87b0822fb80501e",
   "original": "Hair: jacaranda, very long",
-  "translation": "头发：蓝花楹，特长",
+  "translation": "头发：蓝花楹，特长发",
   "context": "ID: hair_udongein\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_appearance_hair_styles.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→hair_udongein\n",
   "stage": 3
  },
  {
   "key": "5011aa71a4f86374b145548257682387",
   "original": "Hair: light-blue, short",
-  "translation": "头发： 浅蓝，短发",
+  "translation": "头发：浅蓝，短发",
   "context": "ID: hair_remilia\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_appearance_hair_styles.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→hair_remilia\n",
   "stage": 3
  },
  {
   "key": "f07d93b25687e18c5c59087f105b721a",
   "original": "Hair: light-blue, short with tufts",
-  "translation": "头发：浅蓝，tufts（顶部较长，余下较短）",
+  "translation": "头发：浅蓝，双环短发",
   "context": "ID: hair_seiga\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_appearance_hair_styles.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→hair_seiga\n",
   "stage": 3
  },
@@ -6039,7 +6039,7 @@
  {
   "key": "0cbb25409f061cf7bec79f9ff1b371c2",
   "original": "Hair: white, very long",
-  "translation": "头发：白，特长",
+  "translation": "头发：白，特长发",
   "context": "ID: hair_mokou\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_appearance_hair_styles.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→hair_mokou\n",
   "stage": 3
  },
@@ -6077,7 +6077,7 @@
  {
   "key": "128cd12845d0cbf48b89cff9b440f04e",
   "original": "Half-body (summon)",
-  "translation": "奇妙半身",
+  "translation": "奇妙半身（召唤）",
   "context": "ID: youmu_halfbody2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_halfbody2\n",
   "stage": 3
  },
@@ -6131,14 +6131,14 @@
  {
   "key": "f0cbd290186d062e05280abee0069394",
   "original": "Hannya mask (anger) (boost)",
-  "translation": "般若面（愤怒）（强化）",
+  "translation": "般若面（愤怒）（增强）",
   "context": "ID: kokoro_anger_effect_boost\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→kokoro_anger_effect_boost\n",
   "stage": 3
  },
  {
   "key": "2418c11d0cefadf9f468f2f5ef50843b",
   "original": "Happiness (buff)",
-  "translation": "欢喜（buff）",
+  "translation": "欢喜（增益）",
   "context": "ID: kokoro_unleash_happiness_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→kokoro_unleash_happiness_effect\n",
   "stage": 3
  },
@@ -6193,7 +6193,7 @@
  {
   "key": "64e6f7fc64e79c820d1051690f2ebf33",
   "original": "Healing…",
-  "translation": "治疗中…",
+  "translation": "治疗中……",
   "context": "ID: seiga_heal\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→seiga_heal\n",
   "stage": 3
  },
@@ -6269,7 +6269,7 @@
  {
   "key": "f32c6ff38c0e0059266a48bc33e8670a",
   "original": "Heaven crescent",
-  "translation": "天界的新月",
+  "translation": "天之新月",
   "context": "ID: tec_tenko_heaven_crescent\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_tenko_heaven_crescent\n",
   "stage": 3
  },
@@ -6385,7 +6385,7 @@
  {
   "key": "c825fa7801d2434eed34c7f4ab47c373",
   "original": "Hermit walk (speed)",
-  "translation": "仙人走 (速度)",
+  "translation": "仙人走（加速）",
   "context": "ID: seiga_mspeed\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→seiga_mspeed\n",
   "stage": 3
  },
@@ -6406,7 +6406,7 @@
  {
   "key": "4f57ccf4aca9a33b7ac7d4134d4bc0e8",
   "original": "Hilt nudge",
-  "translation": "推柄移击",
+  "translation": "剑柄击",
   "context": "ID: tec_youmu_hilt_nudge\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_youmu_hilt_nudge\n",
   "stage": 3
  },
@@ -6419,7 +6419,7 @@
  {
   "key": "9cd6db99fdc3e655eba554c9c08d290a",
   "original": "Hilt nudge (dmg) (tec)",
-  "translation": "推柄移击",
+  "translation": "剑柄击",
   "context": "ID: youmu_hilt_nudge\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_hilt_nudge\n",
   "stage": 3
  },
@@ -6433,7 +6433,7 @@
  {
   "key": "c09f0b277509c0099fbde21096fdbe43",
   "original": "Horse Ranch",
-  "translation": "牧马场",
+  "translation": "牧场",
   "context": "ID: sloc_horse_ranch\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_start_locations.json\n类型为 start_location\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→start_location→sloc_horse_ranch\n",
   "stage": 3
  },
@@ -6495,9 +6495,9 @@
  {
   "key": "067050e9191ce48eab8f162451a7a679",
   "original": "Huge Eye Irritation",
-  "translation": "Huge Eye Irritation",
+  "translation": "眼部刺激（中度）",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "c1bb19b27818343c1926119b958741b5",
@@ -6549,7 +6549,7 @@
  {
   "key": "7fb6e8b95d37032d7261fcf7798ce94f",
   "original": "Hurl a mass of unholy fire towards a target, which explodes by burning their soul, damaging any enemy nearby.",
-  "translation": "向目标投掷一团邪火，爆炸时燃烧其灵魂，并对附近的敌人造成伤害。",
+  "translation": "向目标投掷一团邪火，爆炸时灼烧其灵魂，并对附近的敌人造成伤害。",
   "context": "ID: kaenbyou_soulfire2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_soulfire2\n",
   "stage": 3
  },
@@ -6615,7 +6615,7 @@
  {
   "key": "fda60a87edf11ab8c9a29b2a4f4e8e86",
   "original": "Ignoring incoming attacks.",
-  "translation": "忽略即将到来的攻击。",
+  "translation": "你能无视袭来的攻击。",
   "context": "ID: udonge_barrierwave_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→udonge_barrierwave_effect\n",
   "stage": 3
  },
@@ -6662,7 +6662,7 @@
  {
   "key": "32f9f302c2d2db32c8db101036eb98b2",
   "original": "Immolate (hellfire)",
-  "translation": "焚祭（狱火）",
+  "translation": "焚祭（地狱炎）",
   "context": "ID: immolate_light\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→immolate_light\n",
   "stage": 3
  },
@@ -6779,14 +6779,14 @@
  {
   "key": "636b5d4ffc4bcec56421837b3985e52a",
   "original": "Infuse a nearby corpse with hellish energies, causing it to violently explode.  Deals damage proportional to the target's life in life.",
-  "translation": "朝附近的一具尸体灌注来自地狱的能量，使其剧烈爆炸。造成的伤害与目标的生命值成正比。",
+  "translation": "将地狱的力量注入附近一具尸体，引发剧烈爆炸。造成的伤害与目标生前的生命值成正比。",
   "context": "ID: kaenbyou_corpseexplosion\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_corpseexplosion\n",
   "stage": 3
  },
  {
   "key": "811444dc0a38524cf66116385900ab17",
   "original": "Infuse your weapon with spiritual energy and sweep in front of you, dealing damage and pulling enemies towards your position.",
-  "translation": "向你的武器注入灵力并横扫前方，造成伤害并将敌人推开。",
+  "translation": "将灵力注入武器，横扫前方，对敌人造成伤害并将其拉向自己。",
   "context": "ID: kokoro_backsweep2_stab\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_backsweep2_stab\n",
   "stage": 3
  },
@@ -6799,16 +6799,16 @@
  {
   "key": "c018cb3c1b3850a052121a0580f76a44",
   "original": "Inhaled Plenty of Smoke",
-  "translation": "Inhaled Plenty of Smoke",
+  "translation": "吸入烟雾（轻度）",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "c1bc902b7d5bb7dd593e942fd8496d28",
   "original": "Inhaled Some Smoke",
-  "translation": "Inhaled Some Smoke",
+  "translation": "吸入烟雾（轻微）",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "8b5aff245f5bca10e8f22bbac66d851b",
@@ -6820,28 +6820,28 @@
  {
   "key": "f0e5b1a4e35f648e633447f38de58da0",
   "original": "Insightful sword",
-  "translation": "洞察之剑",
+  "translation": "炯眼剑",
   "context": "ID: youmu_insightfulsword\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_insightfulsword\n",
   "stage": 3
  },
  {
   "key": "410c8697e1eba85688d028092c5b8200",
   "original": "Insightful sword (bash)",
-  "translation": "洞察之剑（钝击）",
+  "translation": "炯眼剑（钝击）",
   "context": "ID: youmu_insightfulsword2_bash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_insightfulsword2_bash\n",
   "stage": 3
  },
  {
   "key": "6c107ee1a7e207fc2ede5e86bc7cac69",
   "original": "Insightful sword (cut)",
-  "translation": "洞察之剑（斩击）",
+  "translation": "炯眼剑（斩击）",
   "context": "ID: youmu_insightfulsword2_cut\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_insightfulsword2_cut\n",
   "stage": 3
  },
  {
   "key": "eaa335bf6b53116e940a313f767fe6b2",
   "original": "Insightful sword (stun)",
-  "translation": "洞察之剑（眩晕）",
+  "translation": "炯眼剑（眩晕）",
   "context": "ID: youmu_insightfulsword3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_insightfulsword3\n",
   "stage": 3
  },
@@ -6883,7 +6883,7 @@
  {
   "key": "a4e8245d5c2971093d94bd1189624465",
   "original": "It is as if your hitbox was phased.",
-  "translation": "你的碰撞箱仿佛是相位的一样。",
+  "translation": "你的受击判定好像和周围错开了相位。",
   "context": "ID: reisen_pnoise\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→reisen_pnoise\n",
   "stage": 3
  },
@@ -6904,21 +6904,21 @@
  {
   "key": "53a8641a9d0f8d625e3185cbee49489f",
   "original": "It is raining.",
-  "translation": "下雨了。",
+  "translation": "正在下雨。",
   "context": "ID: iku_readweather_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→iku_readweather_eoc\n",
   "stage": 3
  },
  {
   "key": "e0ad799604008d112c087290a922ae6c",
   "original": "It is snowing.",
-  "translation": "下雪了。",
+  "translation": "正在下雪。",
   "context": "ID: iku_readweather_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→iku_readweather_eoc\n",
   "stage": 3
  },
  {
   "key": "b1d80bd9e1d997f7c686cd36eaf35d4c",
   "original": "It is sunny.",
-  "translation": "天气晴朗。",
+  "translation": "阳光明媚。",
   "context": "ID: iku_readweather_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→iku_readweather_eoc\n",
   "stage": 3
  },
@@ -6938,14 +6938,14 @@
  {
   "key": "0639228257dd331890bc19ce77d2bc61",
   "original": "It was time to retrieve a fancy new costume the Puppeteer crafted for your show next week.  On your way through the forest, a human attacked you without declaring a duel.  Given they were wearing clothes from the Outside, you defended yourself… pretty sure you didn't hit them that hard.  You're also pretty sure this isn't the Forest at all.",
-  "translation": "是时候去取回人偶师为你下周的演出而精心制作的新戏服了。在穿越森林的途中，一个没有宣战就向你发起攻击的人类出现了。鉴于他们穿着来自外界的衣物，你进行了自卫……你很确信自己并没有用力击打他们。同时，你也非常肯定，这里根本不像是森林。\n\n正当疑惑之际，一股不祥的预感涌上心头，这片林间似乎隐藏着远超乎想象的诡异。",
+  "translation": "是时候去取回人偶师为你下周的演出而精心制作的新戏服了。在穿越森林的途中，有个人类连决斗都没宣告就向你袭来。见对方穿着外界的衣服，你便出手自卫……你很确定，自己没下那么重的手。你也很确定，这里根本就不是那片森林。",
   "context": "ID: hata_no_kokoro\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→hata_no_kokoro\n",
   "stage": 3
  },
  {
   "key": "5f0bc37168398169c6782ea9f3fb6e3f",
   "original": "It was yet another uneventful day down there helping Okuu with the reactor: corpses burning, spirits floating, fusion fuel being distilled, eating lunch with your master… You craved a nap at the Shrine, so you snuck to reach your goal… and somehow got lost.  You smell death *everywhere*, which would be amazing if it wasn't that these dead are moving, they're angry, and they're not listening to what you have to say.",
-  "translation": "又是在无聊的地方度过的一天，帮助灵乌路空维护反应炉：烧尸体、怨灵漂浮、提炼聚变燃料、和你的主人一起吃午饭……你想在神社里小睡一会儿，于是偷偷摸摸地去了那里……结果迷路了，你闻到四处都是死亡的气息，如果不是这些尸体还在动、很生气的，还没法和你交流，那就更棒了。",
+  "translation": "地底又是平常的一天。你帮阿空照看反应炉。尸体在烧，怨灵在飘，聚变燃料也在照常提炼。和主人吃过午饭，你想去神社打个盹，便偷偷溜了出来……结果不知怎么就迷了路。*到处*都是死亡的气息！这原本该是件天大的好事。可这些尸体会动，脾气还不小，压根儿不听你的话。",
   "context": "ID: rin_kaenbyou\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→rin_kaenbyou\n",
   "stage": 3
  },
@@ -7081,7 +7081,7 @@
  {
   "key": "341ce0180b5ba2aab390ddf39709c0eb",
   "original": "Kasha (youkai form)",
-  "translation": "火车 (妖怪形态)",
+  "translation": "火车（妖怪形态）",
   "context": "ID: KASHA_SPECIES_active\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→KASHA_SPECIES_active\n",
   "stage": 3
  },
@@ -7108,7 +7108,7 @@
  {
   "key": "757cf6b73940f2e0f5a10968d89133dc",
   "original": "Kenjutsu (incomplete)",
-  "translation": "剑术（未完成）",
+  "translation": "剑术（未大成）",
   "context": "ID: style_youmu\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_youmu\n",
   "stage": 3
  },
@@ -7141,7 +7141,7 @@
  {
   "key": "10ace3aab686c4ba4b8e1eaa92b6093e",
   "original": "Keystone crash (keystone)",
-  "translation": "要石冲撞 (要石)",
+  "translation": "要石冲撞（要石）",
   "context": "ID: tenko_keystonecrash5\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_keystonecrash5\n",
   "stage": 3
  },
@@ -7358,7 +7358,7 @@
  {
   "key": "8eacb27bffd0d7b323fd3b96947364cb",
   "original": "LDC Field Guide",
-  "translation": "月球防卫部队指导手册",
+  "translation": "月球防卫队野外手册",
   "stage": 3
  },
  {
@@ -7441,7 +7441,7 @@
  {
   "key": "dc5579511feff232535cd0fcbc1e4e76",
   "original": "Leather boots, somewhat resistant to fire made.",
-  "translation": "由防火材料制成的皮靴。",
+  "translation": "一双皮靴，有一定的耐火性。",
   "stage": 3
  },
  {
@@ -7481,7 +7481,7 @@
  {
   "key": "4050f613d09208cb5579e5eb3eee7425",
   "original": "Light the target with <color_red>h</color><color_magenta>ell</color><color_red>fire</color>, instantly dealing a small amount of damage and much more over time.",
-  "translation": "用<color_red>地</color><color_magenta>狱</color><color_red>炎</color>点燃目标，立即造成一小部分伤害，并随时间逐渐增加更多伤害。",
+  "translation": "以<color_red>地</color><color_magenta>狱</color><color_red>炎</color>点燃目标，立即造成少量伤害，随后持续灼烧，累积造成的伤害要大得多。",
   "context": "ID: kaenbyou_immolate\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_immolate\n",
   "stage": 3
  },
@@ -7528,9 +7528,9 @@
  {
   "key": "2d68e98debebc922510e74211c99fc13",
   "original": "Little Eye Irritation",
-  "translation": "Little Eye Irritation",
+  "translation": "眼部刺激（轻微）",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "a8f9ad5083344d992bf7b0132952879e",
@@ -7567,7 +7567,7 @@
  {
   "key": "5bed8d3c1529a272e1d2d27f6178fcd5",
   "original": "Lost emotion.",
-  "translation": "失去情绪。",
+  "translation": "亡失的情感。",
   "context": "ID: kokoro_neutral_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→kokoro_neutral_effect\n",
   "stage": 3
  },
@@ -7602,14 +7602,14 @@
  {
   "key": "1776b3552d0a209b828c1707729b866f",
   "original": "Lunarian cloth",
-  "translation": "月兔布料",
+  "translation": "月之民的布料",
   "context": "ID: lunarian_cloth\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_materials.json\n类型为 material\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→material→lunarian_cloth\n",
   "stage": 3
  },
  {
   "key": "33a99d275c18e9d0692887373ae2250e",
   "original": "Lunarian leather",
-  "translation": "月兔皮革",
+  "translation": "月之民的皮革",
   "context": "ID: lunarian_leather\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_materials.json\n类型为 material\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→material→lunarian_leather\n",
   "stage": 3
  },
@@ -7630,13 +7630,13 @@
  {
   "key": "61caf4fc810120c00e69ede2e49c6f65",
   "original": "Lunatic gun (semi)",
-  "translation": "月狂之枪(半自动)",
+  "translation": "月狂之枪（半自动）",
   "stage": 3
  },
  {
   "key": "85ac02fa61648dd9acbdb6bea9c01c1c",
   "original": "Lunatic gun (shot)",
-  "translation": "月狂之枪 (射击)",
+  "translation": "月狂之枪（射击）",
   "stage": 3
  },
  {
@@ -7655,7 +7655,7 @@
  {
   "key": "5fe08c1fbb47cbbdd4b3182f4742f3be",
   "original": "Magic, mana, qi, energy, all of it can also be described as spiritual energy.  You naturally generate it over time.",
-  "translation": "法力、魔力、气、能量，所有的这些存在都可以被描述为灵力。会随时间的推移而自然而然地产生。",
+  "translation": "法力、魔力、气、能量，都可以统称为灵力。随着时间推移，你体内会自然生出灵力。",
   "context": "ID: SPIRIT_USER\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→SPIRIT_USER\n",
   "stage": 5
  },
@@ -7669,14 +7669,14 @@
  {
   "key": "cb6ff66ad6de320a19cb5363b2defb65",
   "original": "Maid's secret",
-  "translation": "女仆密技",
+  "translation": "女仆秘技",
   "context": "ID: sakuya_maidsecret\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_sakuya.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→sakuya_maidsecret\n",
   "stage": 3
  },
  {
   "key": "12182002302669d29f10cda2cc6b2181",
   "original": "Maid's secret (effect)",
-  "translation": "女仆密技",
+  "translation": "女仆秘技",
   "context": "ID: sakuya_maidsecret_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→sakuya_maidsecret_effect\n",
   "stage": 3
  },
@@ -7761,7 +7761,7 @@
  {
   "key": "6125ca375cacc21c4346081144e293d5",
   "original": "Maple fan wind",
-  "translation": "红叶扇风",
+  "translation": "枫扇风",
   "context": "ID: aya_fanwind\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_aya.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→aya_fanwind\n",
   "stage": 3
  },
@@ -7845,7 +7845,7 @@
  {
   "key": "39ab3ef1435682439770e735b27fa189",
   "original": "Mechanical punch (stun)",
-  "translation": "机械拳（击晕）",
+  "translation": "机械拳（眩晕）",
   "context": "ID: nitori_mechpunch2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_nitori.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→nitori_mechpunch2\n",
   "stage": 3
  },
@@ -7858,19 +7858,19 @@
  {
   "key": "6f2443b3bc26aff34dbca7d84bf0144a",
   "original": "Meiling's beret",
-  "translation": "美铃的软帽",
+  "translation": "美铃的贝雷帽",
   "stage": 3
  },
  {
   "key": "50fc39e79e30f04080c55821d6632bb3",
   "original": "Meiling's cheongsam (lower piece)",
-  "translation": "美玲的旗袍上衣",
+  "translation": "美铃的旗袍裙摆",
   "stage": 3
  },
  {
   "key": "3cf7182026303ed6238be8bcfa3b25c7",
   "original": "Meiling's cheongsam (upper piece)",
-  "translation": "美玲的旗袍裙摆",
+  "translation": "美铃的旗袍上衣",
   "stage": 3
  },
  {
@@ -7963,9 +7963,9 @@
  {
   "key": "676d402f28328b651c6bf500191adc97",
   "original": "Minor Eye Irritation",
-  "translation": "Minor Eye Irritation",
+  "translation": "眼部刺激（轻度）",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "96f55fbc466b01aa7cff235a9a469034",
@@ -8045,7 +8045,7 @@
  {
   "key": "7f38540346d925d51ab95ab24a9b922b",
   "original": "Move elegant and quickly towards a nearby position.",
-  "translation": "潇洒而快速地移动到附近的位置。",
+  "translation": "潇洒地一闪身，迅速移向附近的位置。",
   "context": "ID: dash_sakuya\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_dashes.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→dash_sakuya\n",
   "stage": 3
  },
@@ -8059,7 +8059,7 @@
  {
   "key": "25bcb4b2d94e091048febbcc4a7e8ad4",
   "original": "Move quickly towards a nearby position.  You can dash <color_light_blue>through targets</color>, slashing them in the process.  \nRequires a sword.",
-  "translation": "迅速朝附近位置移动。你可以冲刺<color_light_blue>穿过目标</color>，并在过程对其进行斩击。\n需要装备剑。\n——“无双，万军取首！”",
+  "translation": "迅速冲向附近的指定位置。你可以在冲刺中<color_light_blue>穿过目标</color>并将其斩伤。\n需要一把剑。",
   "context": "ID: dash_youmu\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_dashes.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→dash_youmu\n",
   "stage": 3
  },
@@ -8142,7 +8142,7 @@
  {
   "key": "5a011abb6a0a22956f6780f0df600ec3",
   "original": "Myon bullet (ammo)",
-  "translation": "半灵射弹 (弹药)",
+  "translation": "半灵射弹（弹药）",
   "stage": 3
  },
  {
@@ -8236,14 +8236,14 @@
  {
   "key": "b8f1a161af64023443cb85db5b19d753",
   "original": "No mask (neutral)",
-  "translation": "无面具（自然）",
+  "translation": "无面具（中性）",
   "context": "ID: kokoro_neutral_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→kokoro_neutral_effect\n",
   "stage": 3
  },
  {
   "key": "4d42261042d319d649fd0847038d5f42",
   "original": "Noh battle performance",
-  "translation": "能剧战斗演出",
+  "translation": "能剧演武",
   "context": "ID: style_kokoro\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_kokoro\n",
   "stage": 3
  },
@@ -8318,7 +8318,7 @@
  {
   "key": "a099c11167dfcfa1c4208634da2119db",
   "original": "Nuclear explosion (fission)",
-  "translation": "核能爆发 (裂变)",
+  "translation": "核能爆发（裂变）",
   "context": "ID: utsuho_nuke2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_nuke2\n",
   "stage": 3
  },
@@ -8391,7 +8391,7 @@
  {
   "key": "291c48e13c6fe8168d9b55ef45ae8a40",
   "original": "Nìzhuǎn qì (bio dmg)",
-  "translation": "逆转气（生化能量伤害）",
+  "translation": "逆转气（生化伤害）",
   "context": "ID: seiga_chireversal3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→seiga_chireversal3\n",
   "stage": 3
  },
@@ -8410,7 +8410,7 @@
  {
   "key": "6c25aaaa4a20b21f7f2c98830b5470a6",
   "original": "Nìzhuǎn qì (effect)",
-  "translation": "逆转",
+  "translation": "逆转气（效果）",
   "context": "ID: seiga_chireversal2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→seiga_chireversal2\n",
   "stage": 3
  },
@@ -8465,14 +8465,14 @@
  {
   "key": "d85b08fa2f12f734e8f668c96ab7f352",
   "original": "One-mask-party",
-  "translation": "单面派对",
+  "translation": "一张面具的独角戏",
   "context": "ID: style_kokoro\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_kokoro\n",
   "stage": 3
  },
  {
   "key": "8ae0d6bfa5d94391810c574d8413738a",
   "original": "One-mask-party (small weapon)",
-  "translation": "单面派对（小型武器）",
+  "translation": "一张面具的独角戏（小型武器）",
   "context": "ID: style_kokoro\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_kokoro\n",
   "stage": 3
  },
@@ -8500,7 +8500,7 @@
  {
   "key": "0fa87118e51038622869076b4e9924eb",
   "original": "Opening a path to your Senkai, you call forth Yoshika to assist you.",
-  "translation": "你开启了一条连通仙界的道路，向前召唤芳香来协助你。",
+  "translation": "你打开通往自己那方仙界的道路，唤来芳香助阵。",
   "context": "ID: seiga_yoshika_summon_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_yoshika_summon_eoc\n",
   "stage": 3
  },
@@ -8755,14 +8755,14 @@
  {
   "key": "4152def0b0cc9c7f4753884b4d178b02",
   "original": "Pillar of earthen punishment (dmg)",
-  "translation": "地罚的石柱 (伤害)",
+  "translation": "地罚的石柱（伤害）",
   "context": "ID: tenko_keystonepillar2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_keystonepillar2\n",
   "stage": 3
  },
  {
   "key": "ac4b85a906b51121bd9d8703dc6b4d06",
   "original": "Place a curse on the friendly target, increasing its movement speed and physical abilities, at cost of slowly eating their self away.",
-  "translation": "向友好目标施下诅咒，增加移动速度和身体能力，代价是会缓慢吞噬自己。",
+  "translation": "对友方目标施咒，提高其移动速度和身体能力，代价是目标的自我意识会逐渐受到侵蚀。",
   "context": "ID: seiga_frenzy\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→seiga_frenzy\n",
   "stage": 3
  },
@@ -8783,7 +8783,7 @@
  {
   "key": "2a4e09130e404ecfc2855bcb10585526",
   "original": "Point your finger to the sky, calling forth lightning to hit random enemies around you.",
-  "translation": "伸出手指指向天空，从上空向自身诱导出落雷，随机落在周围敌人的头上。",
+  "translation": "举手指天，唤来落雷，随机劈向周围的敌人。",
   "context": "ID: iku_elekiter\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_elekiter\n",
   "stage": 3
  },
@@ -8840,14 +8840,14 @@
  {
   "key": "b5e81b915c2db361b020ded3e347c125",
   "original": "Prepare your entire body in order to deal massive damage to an enemy after parrying an attack.  Will have no effect if you don't parry or evade immediately after using it.",
-  "translation": "做好全身准备，在成功招架敌人攻击后，予以其重创。若招架后未立即使用此技能，则攻击无效。",
+  "translation": "全身蓄力，准备在招架后重创对手。施放后若未能立即招架或闪避，技能将不会生效。",
   "context": "ID: meiling_mountainbreak\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_meiling.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→meiling_mountainbreak\n",
   "stage": 3
  },
  {
   "key": "48f636be8c0853a570d26c74d9bafe24",
   "original": "Prepare yourself to counter the next attack.  If successful, you will retaliate, briefly stunning the attacker.  Will have no effect if you don't parry or evade immediately after using it.  \nRequires a sword.",
-  "translation": "准备格挡下一次攻击。如果成功，你将反击并短暂地击晕对方。若在使用后未能立即招架，该技能将无效。\n需要一把剑。",
+  "translation": "准备迎击下一次攻击。成功反击时，攻击者会短暂眩晕。施放后若未能立即招架或闪避，技能将不会生效。\n需要一把剑。",
   "context": "ID: youmu_insightfulsword\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_youmu.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→youmu_insightfulsword\n",
   "stage": 3
  },
@@ -8860,7 +8860,7 @@
  {
   "key": "7371fca89ac8cc80c6bb3c91eee848b5",
   "original": "Prepare yourself to parry the next incomming attack.  Will have no effect if you don't parry or evade immediately after using it.",
-  "translation": "准备招架下一次攻击。如果成功，你将反击并短暂地击晕对方。若在使用后未能立即招架，该技能将无效。",
+  "translation": "准备招架下一次攻击。施放后若未能立即招架或闪避，技能将不会生效。",
   "context": "ID: kasen_parry\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kasen_parry\n",
   "stage": 3
  },
@@ -8895,7 +8895,7 @@
  {
   "key": "ad34a01206755218debb82170ffe7164",
   "original": "Proper stops highlight the message.  Stopping increases your parry value and attempts for an instant.",
-  "translation": "恰当的停顿能突出表演内容的重点。停止行动会增加你的格挡次数，并在一段时间内尝试反击。",
+  "translation": "适时停顿，更能突出表演的重点。停下脚步可暂时提高格挡能力，增加格挡次数。",
   "context": "ID: style_kokoro\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_kokoro\n",
   "stage": 3
  },
@@ -9068,7 +9068,7 @@
  {
   "key": "ce08e7bf888d8f208028a92881dc43da",
   "original": "Qi punch (stun)",
-  "translation": "大鹏拳（击晕）",
+  "translation": "大鹏拳（眩晕）",
   "context": "ID: meiling_qipunch2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_meiling.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→meiling_qipunch2\n",
   "stage": 3
  },
@@ -9103,7 +9103,7 @@
  {
   "key": "aaed26993b6f8529ec0e8b734f59c9c4",
   "original": "Quick attack (cut)",
-  "translation": "速击 （斩击）",
+  "translation": "速击（斩击）",
   "context": "ID: kokoro_quick_attack3_cut\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_quick_attack3_cut\n",
   "stage": 3
  },
@@ -9117,7 +9117,7 @@
  {
   "key": "4a0bbd9ca3416bc9af209d229fbbf168",
   "original": "Quick attack (stab)",
-  "translation": "速击 （刺击）",
+  "translation": "速击（刺击）",
   "context": "ID: kokoro_quick_attack2_stab\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_quick_attack2_stab\n",
   "stage": 3
  },
@@ -9130,7 +9130,7 @@
  {
   "key": "81675e2e2d2e31286837f17666e21503",
   "original": "Quickly overcharge your veil, whipping twice in front of you.",
-  "translation": "摆出架势让羽衣充满电流，对前方的敌人实施两次鞭打。",
+  "translation": "瞬间让羽衣过载，向前连抽两鞭。",
   "context": "ID: iku_waterveil\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_waterveil\n",
   "stage": 3
  },
@@ -9199,7 +9199,7 @@
  {
   "key": "545859d391a0ccb427314c4f0148f020",
   "original": "Rainbow Gatekeeper",
-  "translation": "色彩艳丽的门卫",
+  "translation": "虹色门卫",
   "context": "ID: PROF_MEILING\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→PROF_MEILING\n",
   "stage": 3
  },
@@ -9240,7 +9240,7 @@
  {
   "key": "6cc37403069613f96c9ffc99a1f68ee0",
   "original": "Rainstorm gust (push)",
-  "translation": "天狗暴风雨 (击退)",
+  "translation": "天狗暴风雨（击退）",
   "context": "ID: aya_stormgust3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_aya.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→aya_stormgust3\n",
   "stage": 3
  },
@@ -9275,14 +9275,14 @@
  {
   "key": "9ac80faff4a717997ad54647c1477215",
   "original": "Rapid whip (reverse)",
-  "translation": "疾雷鞭（反向）",
+  "translation": "疾雷鞭（反手）",
   "context": "ID: tec_iku_slap_reverse\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_iku_slap_reverse\n",
   "stage": 3
  },
  {
   "key": "de4218738895249c22b4d4b45c620230",
   "original": "Read the atmosphere",
-  "translation": "预知天气",
+  "translation": "解读空气",
   "context": "ID: iku_readweather\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_readweather\n",
   "stage": 3
  },
@@ -9315,7 +9315,7 @@
  {
   "key": "59f7b09c719488bf6602cc9c1d36188a",
   "original": "Redirected qi",
-  "translation": "重定向的气",
+  "translation": "借劲",
   "context": "ID: style_meiling\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_meiling\n",
   "stage": 3
  },
@@ -9364,7 +9364,7 @@
  {
   "key": "78afd8e18061623238614a1afb7ca3ae",
   "original": "Reflection slash (aura)",
-  "translation": "反射下界斩 (光环)",
+  "translation": "反射下界斩（光环）",
   "context": "ID: aura_reflectionslash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_reflectionslash\n",
   "stage": 5
  },
@@ -9419,7 +9419,7 @@
  {
   "key": "a6f443d7827cc40921650ccab05f1676",
   "original": "Release the damage accumulated by your <color_green>diseases</color> on the target.  \nDeals damage upfront, but consumes the stored damage.  The stored damage is slowly reduced over time.",
-  "translation": "将你累积的<color_green>疾病</color>释放到目标上。立即造成伤害，但会消耗已储存的伤害值。\n该技能受到冰烧、猩红疫和爆发性腐坏这三种持续伤害影响。储存的伤害值会随时间逐渐减少。",
+  "translation": "你散播的<color_green>疾病</color>会积蓄伤害。施放时，将这些伤害释放到目标身上。\n伤害立即生效，蓄积值随之清空。蓄积值会随时间逐渐减少。",
   "context": "ID: yamame_miasmaburst\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_yamame.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→yamame_miasmaburst\n",
   "stage": 3
  },
@@ -9438,7 +9438,7 @@
  {
   "key": "255f311e1431644b6fe4344f6924cff0",
   "original": "Release the emotion of your current mask around you (reduces instability).  Warning: this affects friendly and hostile targets alike.",
-  "translation": "释放环绕在你身边的当前面具的感情（降低不稳定度）。警告：这会同时影响队友和敌人。",
+  "translation": "向四周释放当前面具所承载的情感（降低不稳定度）。警告：此效果不分敌我。",
   "context": "ID: kokoro_unleash_emotion3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kokoro.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kokoro_unleash_emotion3\n",
   "stage": 3
  },
@@ -9595,7 +9595,7 @@
  {
   "key": "e0864cdd19264909486fe5e06eaeaec2",
   "original": "Reposition (small weapon)",
-  "translation": "重新定位（小型武器）",
+  "translation": "调整站位（小型武器）",
   "context": "ID: style_kokoro\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_kokoro\n",
   "stage": 3
  },
@@ -9635,7 +9635,7 @@
  {
   "key": "91193412e3b48fb5878d1e84345e9db6",
   "original": "Resuming your duties after lunch, you master asked you to go look for Orin, and she was indeed missing again.  You went to the surface, noticing the friendly cave spider wasn't at her usual spot, maybe both went together!  You know she likes to go nap at the Shrine, so you went… to the wrong one.  Noticing there was no mountain, nothing close.  Looking back, you saw no \"back\".  You're aware you can get lost sometimes, but this is too much even for yourself.  Now you have to find Orin, find the Tsuchigumo, and return.",
-  "translation": "吃午饭后你开始了工作，主人让你去找阿燐，果然她又失踪了。你去了地面，发现那友善的土蜘蛛不在平时的位置，也许她们两人一起走了吧！你知道她喜欢在神社打盹，于是你去了…错误的那一个。你发现这里没有山，什么也没有。回过头，你却发现找不到归路了。你知道自己有时会迷路，但这对你来说太离谱了。现在你必须找到阿燐和土蜘蛛，然后回家。",
+  "translation": "吃午饭后你开始了工作，主人让你去找阿燐，果然她又失踪了。你去了地面，发现那友善的土蜘蛛不在平时的位置，也许她们两人一起走了吧！你知道她喜欢在神社打盹，于是就去了神社……去错了。四下连座山的影子都没有。回过头，你却发现找不到归路了。你知道自己有时会迷路，但这对你来说太离谱了。现在你必须找到阿燐和土蜘蛛，然后回家。",
   "context": "ID: utsuho_reiuji\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→utsuho_reiuji\n",
   "stage": 3
  },
@@ -9683,7 +9683,7 @@
  {
   "key": "06c5cbb3bd1cdcb5eb0bd4ed4ed2fed3",
   "original": "Reverse the electric flow in the affected area.  This causes a small amount of debilitating damage to any creature that relies on electricity, and may cripple some enemies.",
-  "translation": "逆转目标区域的电流。对依赖电能的生物造成少量伤害，并眩晕部分敌人。",
+  "translation": "逆转范围内的电流，对依赖电力的生物造成少量伤害，削弱其行动能力。部分敌人甚至可能无法行动。",
   "context": "ID: iku_staticfield\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_staticfield\n",
   "stage": 3
  },
@@ -9696,7 +9696,7 @@
  {
   "key": "cdbc8b296ed07d92cb924c8062b2f767",
   "original": "Rising drill",
-  "translation": "龙跃九天",
+  "translation": "龙鱼电钻",
   "context": "ID: tec_iku_rising_drill\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_iku_rising_drill\n",
   "stage": 3
  },
@@ -9709,28 +9709,28 @@
  {
   "key": "80cfa4eee8d2460a6dd3272d0fd9fe7f",
   "original": "Rising drill (tec)",
-  "translation": "龙跃九天（技术）",
+  "translation": "龙鱼电钻（技术）",
   "context": "ID: iku_rising_drill\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_rising_drill\n",
   "stage": 3
  },
  {
   "key": "a52a79843ae1bca3f2051df89327b91c",
   "original": "Rising fang",
-  "translation": "崛起獠牙",
+  "translation": "升牙",
   "context": "ID: tec_youmu_rising_fang\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_youmu_rising_fang\n",
   "stage": 3
  },
  {
   "key": "1584d1ce07ddc1a145eec43f2bbb6457",
   "original": "Rising whip",
-  "translation": "破穹击",
+  "translation": "上挑鞭",
   "context": "ID: tec_iku_rising\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_iku_rising\n",
   "stage": 3
  },
  {
   "key": "67714b1c27c6746367fc925d189bfff3",
   "original": "Rising whip (Crit)",
-  "translation": "破穹击（暴击）",
+  "translation": "上挑鞭（暴击）",
   "context": "ID: tec_iku_rising2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_iku_rising2\n",
   "stage": 3
  },
@@ -9854,14 +9854,14 @@
  {
   "key": "861496f8edb14050cfed30bf3b827605",
   "original": "Scarlet Devil",
-  "translation": "绯红的恶魔",
+  "translation": "绯红恶魔",
   "context": "ID: remilia_scarlet\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→remilia_scarlet\n",
   "stage": 5
  },
  {
   "key": "8674feb1f3223bb081fa16dc2a278d1d",
   "original": "Scarlet Devil's \"shoe protectors\"",
-  "translation": "绯红恶魔的“鞋子保护装置”",
+  "translation": "绯红恶魔的“护鞋”",
   "stage": 3
  },
  {
@@ -9897,7 +9897,7 @@
  {
   "key": "64f8e2e8526f15bdfc53c1c086c7bab6",
   "original": "Scarlet Devil's mobcap",
-  "translation": "绯红恶魔的mobcap帽",
+  "translation": "绯红恶魔的荷叶边软帽",
   "stage": 3
  },
  {
@@ -9936,7 +9936,7 @@
  {
   "key": "c1c6a141cca0d3f7e6d3e64b0148d72e",
   "original": "Scorching divine flame",
-  "translation": "难以驾驭的神之火",
+  "translation": "炽热难驭的神之火",
   "context": "ID: YATAGARASU_VESSEL\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→YATAGARASU_VESSEL\n",
   "stage": 5
  },
@@ -10068,7 +10068,7 @@
  {
   "key": "b5bf0b8a1b737cf15fbcbb371f0c1e59",
   "original": "Send a weather missile to the upper atmosphere to make it rain.  The effect is temporary, so the weather reverts back to its previous state after the effect ends.  Must be outdoors to use.",
-  "translation": "向大气层之上发射一颗天气导弹，使天气变成了雨天。这个效果是暂时的，因此会在效果结束后变回之前的天气。必须在户外使用。",
+  "translation": "向高层大气发射一枚天气导弹，让这里下起雨来。效果结束后，天气会恢复原状。只能在户外使用。",
   "context": "ID: nitori_weathermissile\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_wip_spells.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→nitori_weathermissile\n",
   "stage": 3
  },
@@ -10160,7 +10160,7 @@
  {
   "key": "7275615977924ebc9ae9c8c68019284e",
   "original": "Shape your bandages like a snake to punch a target from the distance, and pull it towards you.",
-  "translation": "将你的绷带塑形为蛇状，击中远处的目标并将其拉向你。",
+  "translation": "将绷带化作蛇形，一拳击中远处的目标，将其拉向自己。",
   "context": "ID: kasen_biting_strike\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kasen_biting_strike\n",
   "stage": 3
  },
@@ -10302,7 +10302,7 @@
  {
   "key": "38f2c660ceaf17b0efbab633781f05ee",
   "original": "Sky of Scarlet perception",
-  "translation": "绯想天",
+  "translation": "全人类的绯想天",
   "context": "ID: tenko_scarletperception\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_scarletperception\n",
   "stage": 3
  },
@@ -10499,9 +10499,9 @@
  {
   "key": "261616190f5d26253610949e838daca2",
   "original": "Smoke Inhalation",
-  "translation": "Smoke Inhalation",
+  "translation": "吸入烟雾（中度）",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "994899e6e7c78aeafd96bf2134a0a757",
@@ -10526,14 +10526,14 @@
  {
   "key": "155871aa6b250c33df6b06e1c8df09ee",
   "original": "Snap your fingers to create a nearby black sun that produces some light.  These can duplicate <color_yellow>Hell Wave Cannon</color> after you cast it.",
-  "translation": "打个响指生成一个黑阳。在你使用<color_yellow>地狱波动炮</color>后，它们能够将其复制。",
+  "translation": "打个响指，在附近唤出一轮散发微光的黑阳。你施放<color_yellow>地狱波动炮</color>后，这些黑阳也能复制这一招。",
   "context": "ID: utsuho_blacksun2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_blacksun2\n",
   "stage": 3
  },
  {
   "key": "18dcfa31ff95df784dee2ecb0ba22251",
   "original": "Snap your fingers to create a nearby black sun that produces some light.  These can duplicate Hell Wave Cannon after you cast it.",
-  "translation": "打个响指生成一个黑阳。在你使用地狱波动炮后，它们能够将其复制。",
+  "translation": "打个响指，在附近唤出一轮散发微光的黑阳。你施放地狱波动炮后，这些黑阳也能复制这一招。",
   "context": "ID: utsuho_blacksun2_unc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_blacksun2_unc\n",
   "stage": 3
  },
@@ -10601,14 +10601,14 @@
  {
   "key": "b03aefd38faf28d4073894c8c3ca69b5",
   "original": "Soulshard to fuel",
-  "translation": "灵魂燃料",
+  "translation": "将灵魂碎片转化为燃料",
   "context": "ID: kaenbyou_soulshard_fuel\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_soulshard_fuel\n",
   "stage": 3
  },
  {
   "key": "f8bdcf8b9fffb60565bf2f85dedbca03",
   "original": "Soulshard to fuel (item)",
-  "translation": "灵魂燃料（物品）",
+  "translation": "将灵魂碎片转化为燃料（物品）",
   "context": "ID: kaenbyou_soulshard_fuel2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→kaenbyou_soulshard_fuel2\n",
   "stage": 3
  },
@@ -10669,7 +10669,7 @@
  {
   "key": "e524231cdabcba15981d08fc3b0f23c9",
   "original": "Spend electric power to restore a battery to full power.  Requires you to be holding the item.  Consumes energy proportional to the amount of restored charge.",
-  "translation": "消耗电灵力充满电池。需要手持电池。消耗的能量与充能量成正比。",
+  "translation": "消耗电能，为手中的电池充满电。消耗的能量与补充的电量成正比。",
   "context": "ID: iku_batteryrestore\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_batteryrestore\n",
   "stage": 3
  },
@@ -10682,7 +10682,7 @@
  {
   "key": "1d10e070e3f7e6e3d3bf3dc8f5c9a321",
   "original": "Sphere of non-perception (debuff)",
-  "translation": "非想天（debuff）",
+  "translation": "非想天（减益）",
   "context": "ID: style_celestial_brawling_tenko\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_celestial_brawling_tenko\n",
   "stage": 3
  },
@@ -10708,7 +10708,7 @@
  {
   "key": "0dc0f63421f7e782064b39ae88b07d3a",
   "original": "Spin attack",
-  "translation": "回旋斩",
+  "translation": "回旋击",
   "context": "ID: tec_kokoro_spin\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_kokoro_spin\n",
   "stage": 3
  },
@@ -10729,14 +10729,14 @@
  {
   "key": "6456c1406e7f4ae5c4769840db69163d",
   "original": "Spiritual energy user",
-  "translation": "精神能量使用者",
+  "translation": "灵力使用者",
   "context": "ID: SPIRIT_USER\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→SPIRIT_USER\n",
   "stage": 3
  },
  {
   "key": "2f271185ec85dfe585a2aaa78e37a263",
   "original": "Spiritual energy user (untrained)",
-  "translation": "精神能量使用者（未训练）",
+  "translation": "灵力使用者（未经训练）",
   "context": "ID: SPIRIT_UNTRAINED\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→SPIRIT_UNTRAINED\n",
   "stage": 3
  },
@@ -10784,7 +10784,7 @@
  {
   "key": "f8e96e60256ff5fd60339abd2cf37e64",
   "original": "Sprinkle special (read: cursed) water, dealing Water damage to whatever is caught on the wake.",
-  "translation": "溅射出写作特别读作诅咒的水流，对水流轨迹上的敌人造成冰冻伤害。",
+  "translation": "泼出特制的水（说白了，就是咒水），对沿途波及的一切造成水属性伤害。",
   "context": "ID: seiga_darksplash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→seiga_darksplash\n",
   "stage": 5
  },
@@ -10798,14 +10798,14 @@
  {
   "key": "47482625b53e1a4af71ef13c6c1a4fa2",
   "original": "Static field",
-  "translation": "静电场区",
+  "translation": "静电场",
   "context": "ID: iku_staticfield\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_staticfield\n",
   "stage": 3
  },
  {
   "key": "8cab1f39ec8c96e2affd7150c1002a29",
   "original": "Static field (EMP)",
-  "translation": "静电场区 (EMP)",
+  "translation": "静电场（EMP）",
   "context": "ID: iku_staticfield2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_staticfield2\n",
   "stage": 3
  },
@@ -11043,7 +11043,7 @@
  {
   "key": "2887a237483d4e870003da848996ed27",
   "original": "Subterranean geyser",
-  "translation": "核焰喷涌",
+  "translation": "地底间歇泉",
   "context": "ID: utsuho_ugeyser2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_ugeyser2\n",
   "stage": 3
  },
@@ -11076,7 +11076,7 @@
  {
   "key": "1b948f5c01a73f0d8251caf4ab969163",
   "original": "Subterranean geyser <color_yellow>(uncontrollable)</color>",
-  "translation": "核焰喷涌<color_yellow>（不可控）</color>",
+  "translation": "地底间歇泉<color_yellow>（不可控）</color>",
   "context": "ID: utsuho_ugeyser2_unc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_utsuho.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→utsuho_ugeyser2_unc\n",
   "stage": 3
  },
@@ -11226,7 +11226,7 @@
  {
   "key": "9025a0c8f1ddc06fb5e3bd683df9cb6b",
   "original": "Summon: Floating <color_dark_gray>keystone</color>",
-  "translation": "召唤: 浮空<color_dark_gray>要石</color>",
+  "translation": "召唤：浮空<color_dark_gray>要石</color>",
   "context": "ID: tenko_keystonefloating\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_keystonefloating\n",
   "stage": 3
  },
@@ -11266,7 +11266,7 @@
  {
   "key": "44d0c1dd7558f2d70cff8b228dd5b74d",
   "original": "Summon: Yoshika (summon)",
-  "translation": "召唤： 宫古芳香",
+  "translation": "召唤：宫古芳香",
   "context": "ID: seiga_yoshika_summon2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→seiga_yoshika_summon2\n",
   "stage": 3
  },
@@ -11321,7 +11321,7 @@
  {
   "key": "d9db823996abc884fb24b8552c965ed6",
   "original": "Surround yourself with wind armor, blocking some blunt and sharp damage for a short time.  Enemies that attack you are in turn slashed by the furious winds.",
-  "translation": "在自身周围缠绕出风之铠，在短时间内能抵挡伤害。当敌人接触到时会进行反击。",
+  "translation": "让疾风化作护甲环绕周身，短时间内抵挡部分钝击和斩击伤害。攻击你的敌人也会遭到狂风切割。",
   "context": "ID: aya_windsickle\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_aya.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→aya_windsickle\n",
   "stage": 3
  },
@@ -11347,7 +11347,7 @@
  {
   "key": "8e9014ddfce21beb1b3cd7da888cbdea",
   "original": "Sweep",
-  "translation": "圆心流转斩",
+  "translation": "横扫",
   "context": "ID: tec_youmu_sweep\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_youmu_sweep\n",
   "stage": 3
  },
@@ -11368,7 +11368,7 @@
  {
   "key": "7e5c1861ac0c9eacc7994affc189c1ae",
   "original": "Swipe (Wrap)",
-  "translation": "横扫（包裹）",
+  "translation": "横扫（缠绕）",
   "context": "ID: tec_kasen_swipe\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_kasen_swipe\n",
   "stage": 3
  },
@@ -11382,7 +11382,7 @@
  {
   "key": "3a048f8946603cb2d4732f72e105b705",
   "original": "Switch attack",
-  "translation": "业风神闪斩",
+  "translation": "换位击",
   "context": "ID: tec_kokoro_switch\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_kokoro_switch\n",
   "stage": 3
  },
@@ -11449,7 +11449,7 @@
  {
   "key": "8ae54ef0e9fe2b7a8fee22f6bbbdbfd7",
   "original": "Tackle",
-  "translation": "擒抱",
+  "translation": "扑撞",
   "context": "ID: tec_mokou_tackle\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_mokou_tackle\n",
   "stage": 3
  },
@@ -11476,7 +11476,7 @@
  {
   "key": "69bd48fda15a40b1e61514aad25516e8",
   "original": "Tai Chi Stance (Youkai)",
-  "translation": "太极步法（妖怪）",
+  "translation": "太极架势（妖怪）",
   "context": "ID: style_meiling\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_meiling\n",
   "stage": 3
  },
@@ -11489,14 +11489,14 @@
  {
   "key": "2fe2d32bbcf9e7ac4c091e7f8f77837b",
   "original": "Tamper with the leylines of the target, pressing key pressure points to reverse the flow of qi, dealing instant damage and incapacitating them for a short time.  This deals more damage if the target is alive.",
-  "translation": "干扰目标的视线，按压关键穴位以逆转气的流动，立即造成伤害并使其短时间内丧失行动能力。如果目标仍存活，此技能将造成更多伤害。",
+  "translation": "扰乱目标的经脉，点中要穴，使其气息逆行，立即造成伤害，并使其短时间内无法行动。对活物造成额外伤害。",
   "context": "ID: seiga_chireversal\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→seiga_chireversal\n",
   "stage": 3
  },
  {
   "key": "7f13e0ccec5cb515ed0b9f658e328f90",
   "original": "Tamper with the local timeline to summon a parallel \"you\" for a short time.",
-  "translation": "篡改本地的时间线以在召唤一个平行的“你”存在一小段时间。",
+  "translation": "改动此处的时间线，短暂召来平行时空的另一个“你”。",
   "context": "ID: sakuya_timeparadox\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_sakuya.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→sakuya_timeparadox\n",
   "stage": 3
  },
@@ -11783,7 +11783,7 @@
  {
   "key": "25af32d041d4f5e67dd052179badea6c",
   "original": "The Tiger qi goes away.",
-  "translation": "猛虎内劲消散了。",
+  "translation": "虎劲消散了。",
   "context": "ID: aura_tigerrelease\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_tigerrelease\n",
   "stage": 3
  },
@@ -11810,7 +11810,7 @@
  {
   "key": "383e01943e3a2a0b839aea8f42a3a03d",
   "original": "The crystallized fragment of a humanoid soul, ready to be used as an energy source.  Renewable?",
-  "translation": "人类灵魂的结晶碎片，可用作能量来源。可再生？",
+  "translation": "人形生物的灵魂结晶碎片，可用作能源。可再生？",
   "stage": 3
  },
  {
@@ -11836,7 +11836,7 @@
  {
   "key": "6db3d910ebde5a98c5e6ef92b286329f",
   "original": "The lowest part of the keystone that seems to enable floating.  Or not, and the entire thing just hovers.",
-  "translation": "要石最底部的部分，看上去这部分给要石提供了浮力。如果上面没东西会一直悬浮在空中。",
+  "translation": "要石的最底端。看样子，要石能浮起来就靠这个。也说不定整块要石本来就会飘。",
   "stage": 3
  },
  {
@@ -11869,7 +11869,7 @@
  {
   "key": "dc76842e6f92111a6c667130ce608b36",
   "original": "The physical manifestation of your Tiger qi.",
-  "translation": "猛虎内劲产生的物理形体。",
+  "translation": "你体内虎劲的具现。",
   "context": "ID: aura_tigerrelease\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_tigerrelease\n",
   "stage": 3
  },
@@ -11897,7 +11897,7 @@
  {
   "key": "b5e1feb1dd0903c7805a882ff92441a8",
   "original": "The safeguard you prepared activates, instantly swapping identities.",
-  "translation": "你准备的保险措施启动，使你瞬间与替身交换。",
+  "translation": "你预先布下的术式生效了。转眼间，你和替身交换了身份。",
   "context": "ID: seiga_death_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_death_eoc\n",
   "stage": 3
  },
@@ -11918,14 +11918,14 @@
  {
   "key": "df485427dd9f926c10ef423033b771a0",
   "original": "The soul of your victim erupts from its corpse!",
-  "translation": "受害者的灵魂从尸体中喷涌而出！",
+  "translation": "祭品的灵魂从尸体中喷涌而出！",
   "context": "ID: seiga_corpsecursed_kill_monster_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_corpsecursed_kill_monster_eoc\n",
   "stage": 3
  },
  {
   "key": "444a8ef0ab1aad76a00784d7c3fc6585",
   "original": "The souls of your victims erupts from their corpses!",
-  "translation": "受害者的灵魂从他们的尸体中喷涌而出！",
+  "translation": "祭品的灵魂从尸体中喷涌而出！",
   "context": "ID: seiga_corpsecursed_kill_monster_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_corpsecursed_kill_monster_eoc\n",
   "stage": 3
  },
@@ -11952,7 +11952,7 @@
  {
   "key": "36340a9addaff95ddb4aaf735aeaa41b",
   "original": "The weather is now returning to its previous state.",
-  "translation": "天气变回了之前的状态。",
+  "translation": "天气正在恢复原样。",
   "context": "ID: nitori_weathermissile_end_eoc_WIP\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_wip_spells.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→nitori_weathermissile_end_eoc_WIP\n",
   "stage": 3
  },
@@ -11987,7 +11987,7 @@
  {
   "key": "9d8516653e306c82b386d689c4fea947",
   "original": "There are flurries.",
-  "translation": "下起了飘絮般的小雪。",
+  "translation": "空中飘着小雪。",
   "context": "ID: iku_readweather_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→iku_readweather_eoc\n",
   "stage": 3
  },
@@ -12001,14 +12001,14 @@
  {
   "key": "4043a213a0596c3a719061d60ec36bac",
   "original": "There is a drizzle.",
-  "translation": "空中下起了牛毛细雨。",
+  "translation": "正下着细雨。",
   "context": "ID: iku_readweather_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→iku_readweather_eoc\n",
   "stage": 3
  },
  {
   "key": "14c08f5e352582aeb05422b066b67125",
   "original": "There is a light drizzle.",
-  "translation": "空中下起毛毛细雨。",
+  "translation": "正下着毛毛雨。",
   "context": "ID: iku_readweather_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→iku_readweather_eoc\n",
   "stage": 3
  },
@@ -12084,7 +12084,7 @@
  {
   "key": "c37c79888387dfe204dbcc4abb0a0731",
   "original": "There is no suitable corpse at the location.",
-  "translation": "当前位置没有合适的尸体。",
+  "translation": "指定位置没有合适的尸体。",
   "context": "ID: kaenbyou_corpseexplosion_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→kaenbyou_corpseexplosion_eoc\n",
   "stage": 3
  },
@@ -12098,14 +12098,14 @@
  {
   "key": "db7baa15dd66268c005b9fe190f9f6bb",
   "original": "There's no suitable wall at the location.",
-  "translation": "当前位置没有合适的墙壁。",
+  "translation": "指定位置没有合适的墙壁。",
   "context": "ID: seiga_wallwalk_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_wallwalk_eoc\n",
   "stage": 3
  },
  {
   "key": "91d12adb85af744180c47c7aaea99160",
   "original": "There's nothing to be pulled at the location.",
-  "translation": "当前位置没有能被拉过来的东西。",
+  "translation": "指定位置没有能拉过来的东西。",
   "context": "ID: nitori_extendo_arm_refund_check\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→nitori_extendo_arm_refund_check\n",
   "stage": 3
  },
@@ -12243,7 +12243,7 @@
  {
   "key": "87f4617e56e9e59912f0fadcf967d018",
   "original": "Throw Gungnir (aoe component)",
-  "translation": "投掷冈格尼尔 (aoe 部分)",
+  "translation": "投掷冈格尼尔（范围效果）",
   "context": "ID: remilia_gungnir_throw2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_remi.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→remilia_gungnir_throw2\n",
   "stage": 3
  },
@@ -12333,7 +12333,7 @@
  {
   "key": "1480e625f9777da24dbc63bd33cc5211",
   "original": "Thundercloud Stickleback (aura)",
-  "translation": "雷云棘鱼 (光环)",
+  "translation": "雷云棘鱼（光环）",
   "context": "ID: aura_stickleback\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_stickleback\n",
   "stage": 3
  },
@@ -12347,7 +12347,7 @@
  {
   "key": "aaae95ee3902ca1e0d813e4bc28ec739",
   "original": "Thundercloud Stickleback (first knockback)",
-  "translation": "雷云棘鱼 (1段击退)",
+  "translation": "雷云棘鱼 （1段击退）",
   "context": "ID: iku_stickleback2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_stickleback2\n",
   "stage": 3
  },
@@ -12360,21 +12360,21 @@
  {
   "key": "8ef3a0cb7e0010b3314c03bc0005b930",
   "original": "Thundercloud Stickleback (knockback)",
-  "translation": "雷云棘鱼 (击退)",
+  "translation": "雷云棘鱼（击退）",
   "context": "ID: stickleback_knockback\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→stickleback_knockback\n",
   "stage": 3
  },
  {
   "key": "9a6840e2cc059cd90fd38b58bf017369",
   "original": "Thundercloud Stickleback (shock)",
-  "translation": "雷云棘鱼 (电击)",
+  "translation": "雷云棘鱼（电击）",
   "context": "ID: stickleback_shock\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→stickleback_shock\n",
   "stage": 3
  },
  {
   "key": "104c15056b4c982314a81eafdfc8a030",
   "original": "Thundercloud fish shot",
-  "translation": "雷云鱼弹",
+  "translation": "雷云鱼游泳弹",
   "context": "ID: iku_thunderfish\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_thunderfish\n",
   "stage": 3
  },
@@ -12388,14 +12388,14 @@
  {
   "key": "7a557a67fb5f8f4a20f17170ddff5c84",
   "original": "Thundercloud fish shot (2nd jump)",
-  "translation": "雷云鱼弹 (2段弹跳)",
+  "translation": "雷云鱼游泳弹（第二次弹射）",
   "context": "ID: iku_thunderfish3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_thunderfish3\n",
   "stage": 3
  },
  {
   "key": "cc15438837f529a40a4acec56585a991",
   "original": "Thundercloud fish shot (3rd jump)",
-  "translation": "雷云鱼弹 (3段弹跳)",
+  "translation": "雷云鱼游泳弹（第三次弹射）",
   "context": "ID: iku_thunderfish4\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_thunderfish4\n",
   "stage": 3
  },
@@ -12415,21 +12415,21 @@
  {
   "key": "d33b807ed16642a2bb4d830191a97523",
   "original": "Thundercloud fish shot 2nd jump",
-  "translation": "雷云鱼弹 2段弹跳",
+  "translation": "雷云鱼游泳弹（第二次弹射）",
   "context": "ID: iku_thunderfish2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_thunderfish2\n",
   "stage": 3
  },
  {
   "key": "152226b6614d4d1d53131981c2b42b23",
   "original": "Thundercloud fish shot 3rd jump",
-  "translation": "雷云鱼弹 3段弹跳",
+  "translation": "雷云鱼游泳弹（第三次弹射）",
   "context": "ID: iku_thunderfish3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_thunderfish3\n",
   "stage": 3
  },
  {
   "key": "c5cf0980dca961f019f45eaeddd71a0d",
   "original": "Thundercloud fish shot 4th jump",
-  "translation": "雷云鱼弹 4段弹跳",
+  "translation": "雷云鱼游泳弹（第四次弹射）",
   "context": "ID: iku_thunderfish4\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_thunderfish4\n",
   "stage": 3
  },
@@ -12443,14 +12443,14 @@
  {
   "key": "cb1c15d563d0984f86e9b95542f0db8c",
   "original": "Tiger qi release",
-  "translation": "猛虎内劲",
+  "translation": "虎劲",
   "context": "ID: meiling_tigerrelease\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_meiling.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→meiling_tigerrelease\n",
   "stage": 3
  },
  {
   "key": "232f47fa3e1ec750325d9e23990c9974",
   "original": "Tiger qi release (aura)",
-  "translation": "猛虎内劲 (光环)",
+  "translation": "虎劲（光环）",
   "context": "ID: aura_tigerrelease\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_tigerrelease\n",
   "stage": 3
  },
@@ -12705,7 +12705,7 @@
  {
   "key": "33682613d5fd6fa493e179e754f60644",
   "original": "Trigger a collapse, causing any creature caught in the area to randomly teleport away.  \n<color_yellow>Warning:</color> this is less safe than it sounds.",
-  "translation": "触发一次坍缩，任何在区域内被捕捉的生物都会被传送至远处。\n<color_yellow>警告：</color>这个法术并不像它听起来那么安全。",
+  "translation": "引发一次坍缩，任何在区域内被捕获的生物都会被传送至远处。\n<color_yellow>警告：</color>这个法术并不像它听起来那么安全。",
   "context": "ID: reisen_uncertaintybox\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_reisen.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→reisen_uncertaintybox\n",
   "stage": 3
  },
@@ -12738,14 +12738,14 @@
  {
   "key": "8aee70dc7849e7e101d7f7b21aa021a3",
   "original": "Tsuchigumo (human form)",
-  "translation": "土蜘蛛 (人类形态)",
+  "translation": "土蜘蛛（人类形态）",
   "context": "ID: TSUCHIGUMO_SPECIES\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→TSUCHIGUMO_SPECIES\n",
   "stage": 3
  },
  {
   "key": "52bcbd04aaebd89491e7491568b88485",
   "original": "Tsuchigumo (youkai form)",
-  "translation": "土蜘蛛 (妖怪形态)",
+  "translation": "土蜘蛛（妖怪形态）",
   "context": "ID: TSUCHIGUMO_SPECIES_active\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→TSUCHIGUMO_SPECIES_active\n",
   "stage": 3
  },
@@ -12932,7 +12932,7 @@
  {
   "key": "170cf78adf1ba6b4b1aee38819a3ae5d",
   "original": "Unletting soil",
-  "translation": "不让土壤",
+  "translation": "不让土壤之剑",
   "context": "ID: tenko_unletting_soil\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→tenko_unletting_soil\n",
   "stage": 3
  },
@@ -13006,7 +13006,7 @@
  {
   "key": "4dd8fbbd19374877734fdd9f46003c7e",
   "original": "Use accumulated kappascrap to build something.",
-  "translation": "用现有的河童废料来建造一些东西。",
+  "translation": "用积攒的河童废料制造物品。",
   "context": "ID: nitori_transformate_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→nitori_transformate_eoc\n",
   "stage": 3
  },
@@ -13034,14 +13034,14 @@
  {
   "key": "888c10c78232472dfa9a12248f5c0770",
   "original": "Use your <color_light_cyan>ability</color> to read the atmosphere.",
-  "translation": "运用你的<color_light_cyan>能力</color>来预知天气。",
+  "translation": "运用你解读空气的<color_light_cyan>能力</color>。",
   "context": "ID: iku_readweather\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_readweather\n",
   "stage": 3
  },
  {
   "key": "92328f61f332cb52ae3926a64a672036",
   "original": "Use your Extendo arm v.4.2c to pull a nearby target or item.  \n<color_yellow>Warning:</color> May fail if used on unstable footing.  May fail if the target's mass is bigger than the user's.",
-  "translation": "使用你的延展臂v.4.2c拉住附近的一个目标或物品。  \n<color_yellow>注意</color>：立足点不平稳的时候可能会失败。  目标重量大于使用者时可能会失败。",
+  "translation": "用延展手臂 v.4.2c 拉动附近的目标或物品。\n<color_yellow>注意：</color>立足不稳或目标比你重时，都有可能失败。",
   "context": "ID: nitori_extendo_arm\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_nitori.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→nitori_extendo_arm\n",
   "stage": 3
  },
@@ -13097,9 +13097,9 @@
  {
   "key": "fbbca8ce955a51424ad28703658c5c37",
   "original": "Vampire shapeshifting",
-  "translation": "Vampire shapeshifting",
+  "translation": "吸血鬼变形术",
   "context": "ID: WINGS_TOUHOU_VAMPIRE\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→WINGS_TOUHOU_VAMPIRE\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "ef1b35931754d67f3caf07806844567d",
@@ -13116,7 +13116,7 @@
  {
   "key": "28417f94c3c7581e031c501c2ed259c4",
   "original": "Vampiric DRAIN",
-  "translation": "吸血鬼吸取",
+  "translation": "吸血鬼汲取",
   "context": "ID: vampiric_drain_spell\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_remi.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→vampiric_drain_spell\n",
   "stage": 3
  },
@@ -13190,7 +13190,7 @@
  {
   "key": "170d8ddb12312616976917bcb72404ed",
   "original": "Veil's like water (second whip)",
-  "translation": "羽衣若水 (2次鞭挞)",
+  "translation": "羽衣若水（第二鞭）",
   "context": "ID: iku_waterveil2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_iku.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→iku_waterveil2\n",
   "stage": 3
  },
@@ -13369,14 +13369,14 @@
  {
   "key": "9c9ca92b02561ff3b4c72a3db0e81359",
   "original": "Weapon swing",
-  "translation": "挥刀斩",
+  "translation": "挥击",
   "context": "ID: tec_kokoro_swing_2h\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_kokoro_swing_2h\n",
   "stage": 3
  },
  {
   "key": "211fa2e67bbec77b37ed1fc32a9e5b29",
   "original": "Weapon swing (fast)",
-  "translation": "挥刀斩（快速）",
+  "translation": "挥击（快速）",
   "context": "ID: tec_kokoro_swing_1h\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_kokoro_swing_1h\n",
   "stage": 3
  },
@@ -13396,7 +13396,7 @@
  {
   "key": "518e49eede87046d67ce1b4cc7732776",
   "original": "Weave a vertical, thin yet very resistant <color_light_gray>string of web</color> that can be used to descend.",
-  "translation": "编织一根<color_light_gray>竖直、细而坚韧的网</color>，可用于降落。",
+  "translation": "织出一根纤细却十分坚韧的<color_light_gray>蛛丝</color>，让它笔直垂下。你可以顺着它爬下去。",
   "context": "ID: yamame_webrappel\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_yamame.json\n类型为 SPELL\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→SPELL→yamame_webrappel\n",
   "stage": 3
  },
@@ -13474,7 +13474,7 @@
  {
   "key": "226054181032403d1ab8ae7f724c03c2",
   "original": "Wild brawling",
-  "translation": "茨歌斗术",
+  "translation": "狂野斗术",
   "context": "ID: style_kasen\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_kasen\n",
   "stage": 3
  },
@@ -13515,7 +13515,7 @@
  {
   "key": "1ac7e784fc1645461b245d7f66d07404",
   "original": "Wind sickle veiling (aura)",
-  "translation": "镰风面纱 (光环)",
+  "translation": "镰风面纱（光环）",
   "context": "ID: aura_windsickle\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_windsickle\n",
   "stage": 3
  },
@@ -13725,9 +13725,9 @@
  {
   "key": "a1d78246b3f79d6403ef41edd334f239",
   "original": "You are too mentally exhausted!  You cannot focus the wavelengths.",
-  "translation": "You are too mentally exhausted！  You cannot focus the wavelengths.",
+  "translation": "你的精神过于疲惫，无法操纵波长！",
   "context": "ID: udonge_wavestealth_start_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→udonge_wavestealth_start_eoc\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "3566860700b6b56651e36e60917742a2",
@@ -13809,7 +13809,7 @@
  {
   "key": "a1a2ee7231a9f9a59d6f3cc12e415a0c",
   "original": "You can't pull yourself without solid ground.",
-  "translation": "你无法在非固体的地面上拉动你自己。",
+  "translation": "那儿没有坚实的地面，没法把自己拉过去。",
   "context": "ID: yamame_damnedrope_self_pull_to_location_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→yamame_damnedrope_self_pull_to_location_eoc\n",
   "stage": 3
  },
@@ -13921,7 +13921,7 @@
  {
   "key": "b65a35a4e1785ed106532842a2b1b9eb",
   "original": "You dismiss your sword.",
-  "translation": "你召回了你的剑。",
+  "translation": "你收起了剑。",
   "stage": 3
  },
  {
@@ -13961,7 +13961,7 @@
  {
   "key": "c1529ed2fb369c97dd92c98e09be7dd9",
   "original": "You don't have enough human scrap to transform, or enough kappascrap to build.",
-  "translation": "你没有足够的人类废料进行转化，或是没有足够的河童废料进行建筑。",
+  "translation": "可供转化的人类金属废料不足，或是没有足够的河童废料用于制造。",
   "context": "ID: nitori_transformate_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→nitori_transformate_eoc\n",
   "stage": 3
  },
@@ -14023,7 +14023,7 @@
  {
   "key": "1747bb082e3b75d7a3fff205b0954574",
   "original": "You elbow-smash the %s.",
-  "translation": "你用一记强力的肘击猛击了 %s",
+  "translation": "你一肘猛击了 %s。",
   "context": "ID: arm_l_kasen\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_body_parts.json\n类型为 body_part\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→body_part→arm_l_kasen\n",
   "stage": 3
  },
@@ -14260,9 +14260,9 @@
  {
   "key": "86bbf7bbf089d2808c2baf09abc06c73",
   "original": "You have a pair of large raven wings.  Activating this trait allows you to spread and close your wings, enabling flight.  \nActivation cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
-  "translation": "You have a pair of large raven wings.  Activating this trait allows you to spread and close your wings, enabling flight.  \nActivation cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
+  "translation": "你有一对宽大的地狱鸦翼。激活此特性即可展开双翼，飞上天空。\n激活时消耗 <color_light_blue>111</color> 耐力，双翼展开期间持续消耗耐力。再次激活即可收起双翼。",
   "context": "ID: WINGS_TOUHOU_HELLRAVEN\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→WINGS_TOUHOU_HELLRAVEN\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "b6d87c8fb9070ba69e0097a9813cc68b",
@@ -14273,9 +14273,9 @@
  {
   "key": "316f21bbda240e7a9c8da0cd5b845662",
   "original": "You have a pair of relatively small crow wings.  Activating this trait allows you to spread and close your wings, enabling flight.  \nActivation cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
-  "translation": "You have a pair of relatively small crow wings.  Activating this trait allows you to spread and close your wings, enabling flight.  \nActivation cost: <color_light_blue>111</color> stamina.  Drains stamina while active.  Cast again to toggle.",
+  "translation": "你有一对较小的鸦翼。激活此特性即可展开双翼，飞上天空。\n激活时消耗 <color_light_blue>111</color> 耐力，双翼展开期间持续消耗耐力。再次激活即可收起双翼。",
   "context": "ID: WINGS_TOUHOU_TENGUCROW\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→WINGS_TOUHOU_TENGUCROW\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "237b78a64cf8eba497cdbab6f941649c",
@@ -14287,7 +14287,7 @@
  {
   "key": "924cda22674b1f1aab18136e7bf4f0b2",
   "original": "You have already summoned all your pets.",
-  "translation": "你已经召唤出你所有的动物朋友了。",
+  "translation": "你的宠物都已经召唤出来了。",
   "context": "ID: kasen_summon_pet_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→kasen_summon_pet_eoc\n",
   "stage": 3
  },
@@ -14357,7 +14357,7 @@
  {
   "key": "91a8f003be0f4f3ae8e01d5c4230b8e0",
   "original": "You have long, somewhat thin, rumpled Gyokuto ears.  Normal to you but unlike anything to everyone else.",
-  "translation": "你拥有受长且略显蔫皱的玉兔耳朵，对你来说稀松平常，但对其他人而言却是闻所未闻的独特存在。",
+  "translation": "你拥有瘦长且略显蔫皱的玉兔耳朵，对你来说稀松平常，但对其他人而言却是闻所未闻的独特存在。",
   "context": "ID: ear_gyokuto_rumpled\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_appearance_ears.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→ear_gyokuto_rumpled\n",
   "stage": 3
  },
@@ -14406,7 +14406,7 @@
  {
   "key": "e01c7acaf202c7d0ee237fdc63b35ba3",
   "original": "You have placed a replacement for yourself somewhere, which will immediately activate to protect you from lethal harm.",
-  "translation": "你已在某处放置了自己的替身，它将立即启动，以保护你免受致命伤害。",
+  "translation": "你已经在某处备好了替身。一旦你遭受致命伤害，它就会立即生效。",
   "context": "ID: seiga_shikaisen_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→seiga_shikaisen_effect\n",
   "stage": 3
  },
@@ -14504,7 +14504,7 @@
  {
   "key": "4f63f10feb2923a31e2f968c08298330",
   "original": "You haven't placed that exit point yet.",
-  "translation": "你尚未设置“出”点。",
+  "translation": "你尚未设置这个“出”点。",
   "context": "ID: kasen_fangshu_move_3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→kasen_fangshu_move_3\n",
   "stage": 3
  },
@@ -14551,20 +14551,20 @@
  {
   "key": "a3ab3ca7ff40ee5896220e08a3bdcd9d",
   "original": "You knock %s's weapon away",
-  "translation": "你打落了%s的的武器。",
+  "translation": "你打落了%s的武器。",
   "context": "ID: tec_kasen_disarm_unarmed\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_kasen_disarm_unarmed\n",
   "stage": 3
  },
  {
   "key": "06cb0a18c8f96e831f51167106f97870",
   "original": "You loosen your %s.",
-  "translation": "你放宽你的%s。",
+  "translation": "你把 %s 围松了些。",
   "stage": 3
  },
  {
   "key": "6dae86bf169d564667455674baa84a47",
   "original": "You lose your concentration!",
-  "translation": "你无法集中专注！",
+  "translation": "你分心了！",
   "context": "ID: sakuya_maidsecret_end_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→sakuya_maidsecret_end_eoc\n",
   "stage": 3
  },
@@ -14577,14 +14577,14 @@
  {
   "key": "fd8e8db6f8eb99ab8d49cfe55bb7a7e0",
   "original": "You make use of your ability to take a quick rest.",
-  "translation": "你使用自己的能力进行快速休息。",
+  "translation": "你使用自己的能力快速休息。",
   "context": "ID: sakuya_quickrest_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→sakuya_quickrest_effect\n",
   "stage": 3
  },
  {
   "key": "6941f5fcf8f05504708213eae2ce43f6",
   "original": "You materialize your phantom half!",
-  "translation": "你实体化了你的半灵部分！",
+  "translation": "你让半灵显出了实体！",
   "context": "ID: youmu_doublewheel_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→youmu_doublewheel_eoc\n",
   "stage": 3
  },
@@ -14675,7 +14675,7 @@
  {
   "key": "94e2330454bf942746661b355ea72289",
   "original": "You open a crack in space time, and walk through the exit point.",
-  "translation": "You open a crack in space time，and walk through the exit point.",
+  "translation": "你打开了一道时空裂缝，从“出”点走了出来。",
   "context": "ID: kasen_fangshu_move_3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→kasen_fangshu_move_3\n",
   "stage": 1
  },
@@ -14768,7 +14768,7 @@
  {
   "key": "9d45d784e9d5a82f94236b47a89c1433",
   "original": "You pull your target towards you!",
-  "translation": "你把你的目标拉向了你！",
+  "translation": "你把目标拉向自己！",
   "context": "ID: yamame_damnedrope_check_item_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→yamame_damnedrope_check_item_eoc\n",
   "stage": 3
  },
@@ -14829,7 +14829,7 @@
  {
   "key": "3e8259f15387e7bec1ee5b7849bde1a1",
   "original": "You quickly knee and then immediately kick %s back",
-  "translation": "你抬膝迅击%s，并紧接一记测踹将其踢开。",
+  "translation": "你迅速使出一记膝撞，紧接着一脚踢退了 %s。",
   "context": "ID: tec_mokou_kick2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_mokou_kick2\n",
   "stage": 3
  },
@@ -14878,7 +14878,7 @@
  {
   "key": "01610f0264028cbb8621842ddf0ef82c",
   "original": "You re-equip a random mask.",
-  "translation": "你重新戴上一个随机面具。",
+  "translation": "你又随机戴上了一张面具。",
   "context": "ID: kokoro_mask_neutral_eoc_1\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_kokoro_1.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→kokoro_mask_neutral_eoc_1\n",
   "stage": 3
  },
@@ -14927,7 +14927,7 @@
  {
   "key": "a0977bc88a3e22a926f6c7bc1dd31743",
   "original": "You release your qi, a bright, flame-like energy covers your hands.",
-  "translation": "你释放你的气，一股明亮、火焰般的能量环绕着你的手掌。",
+  "translation": "你放出内劲，明亮如火的气流缠绕着双手。",
   "context": "ID: aura_tigerrelease\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_tigerrelease\n",
   "stage": 3
  },
@@ -14955,7 +14955,7 @@
  {
   "key": "a5843f8f18958368963947e4a854eb6c",
   "original": "You rise your weapon high, and forcefully hit %s",
-  "translation": "你高举武器，然后用力击向%s",
+  "translation": "你高举武器，重重地劈中了 %s。",
   "context": "ID: tec_youmu_downward_slash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_youmu_downward_slash\n",
   "stage": 3
  },
@@ -14983,7 +14983,7 @@
  {
   "key": "8c7452e7b2f8e61f0beef3182ab7ff41",
   "original": "You settle into a gentle stance and prepare to defend yourself.",
-  "translation": "你摆出了一个中正安舒的姿态，随时准备防御。",
+  "translation": "你摆出了一个中正安舒的架势，随时准备防御。",
   "context": "ID: style_meiling\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_meiling\n",
   "stage": 5
  },
@@ -15009,7 +15009,7 @@
  {
   "key": "b4d3089027dc60cb118a8b3d0214066d",
   "original": "You slash upwards at %s",
-  "translation": "你一记上挑斩向%s。",
+  "translation": "你朝 %s 向上挥斩。",
   "context": "ID: tec_youmu_high_slash\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_youmu_high_slash\n",
   "stage": 3
  },
@@ -15064,7 +15064,7 @@
  {
   "key": "e87524a3704d379869a76ff25cc4db3d",
   "original": "You stomp the ground  releasing qi into it, knocking nearby enemies!",
-  "translation": "你踏向地面释放气，爆发向附近的敌人！",
+  "translation": "你猛一跺脚，气劲灌入地面，震退附近的敌人！",
   "context": "ID: tec_meiling_stomp\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_techniques.json\n类型为 technique\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→technique→tec_meiling_stomp\n",
   "stage": 3
  },
@@ -15240,7 +15240,7 @@
  {
   "key": "0031eb441fb11c57d2456d6b9a52abf1",
   "original": "You wear the Uba mask.  Sadness.",
-  "translation": "你戴上般若面。忧心。",
+  "translation": "你戴上了鬼婆面。忧心。",
   "context": "ID: kokoro_melancholy_effect\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→kokoro_melancholy_effect\n",
   "stage": 3
  },
@@ -15261,7 +15261,7 @@
  {
   "key": "5aa05f9e758c61fd12f5cc9a3e90a75f",
   "original": "You were preparing tea for your Mistress when the shikigami of the Gap Youkai came to deliver an urgent private message.  Your Mistress then gave you some cryptic errand at the Shrine, and to \"take care\".  You didn't understand the last part, until you didn't recognize your surroundings minutes before reaching the Shrine.",
-  "translation": "当你为大小姐准备茶水时，境界妖怪的式神前来传递一条紧急密讯。然后你的大小姐在神社给你下达了一项神秘的任务，并让你“小心”。你当时没理解最后一句话的意思，直到到达神社的前几分钟，你发现周围的事物变了。",
+  "translation": "你正为主人沏茶，隙间妖怪的式神送来了一则紧急密讯。随后，主人给你下达了一项神秘的任务，并让你「小心」。你没能理解最后一句话的意思，直到到达神社的前几分钟，你发现周围的事物变了。",
   "context": "ID: youmu_konpaku\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_professions.json\n类型为 profession\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→profession→youmu_konpaku\n",
   "stage": 3
  },
@@ -15369,7 +15369,7 @@
  {
   "key": "30e6ac0da26c744bbfdc9179e0738852",
   "original": "You're a self-proclaimed hermit, one of the Sages of Gensokyo, and [REDACTED].",
-  "translation": "你自命为仙人，是幻想乡贤者之一，并[已编辑]。",
+  "translation": "你自命为仙人，是幻想乡贤者之一，也是[已编辑]。",
   "context": "ID: PROF_KASEN\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→PROF_KASEN\n",
   "stage": 3
  },
@@ -15422,7 +15422,7 @@
  {
   "key": "5bc0db12fa673d0ef3a0d1936965ff4e",
   "original": "You're an oarfish youkai, a heavenly messenger originating from spectral oceans.",
-  "translation": "你是被称为龙宫使者的妖怪，来自妖怪之海的空中使者。",
+  "translation": "你是来自幽灵海的皇带鱼妖怪，在云间传讯。",
   "context": "ID: OARFISH_SPECIES\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→OARFISH_SPECIES\n",
   "stage": 3
  },
@@ -15450,7 +15450,7 @@
  {
   "key": "b24e6a21630e8f57c65aab49bd377978",
   "original": "You're craving blood.",
-  "translation": "你渴望血液。",
+  "translation": "你已经渴血难耐。",
   "context": "ID: bloodthirst_veryhigh\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→bloodthirst_veryhigh\n",
   "stage": 3
  },
@@ -15492,7 +15492,7 @@
  {
   "key": "f826b4584cf9e07e4ae1b802823d3126",
   "original": "You're fundamentally not human despite looking like one, and thus you're not bound by their customs and rules.  You naturally also find them appetizing.",
-  "translation": "尽管你的样子类似于人类，但你和人类完全不一样，因此你不受他们的习俗和规则的约束。自然的也会觉得它们很开胃。",
+  "translation": "你长得像人，骨子里却和人类截然不同，自然也不受人类习俗和规矩的约束。至于人类本身，你倒是觉得挺可口的。",
   "context": "ID: YOUKAI_SPECIES\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→YOUKAI_SPECIES\n",
   "stage": 3
  },
@@ -15506,7 +15506,7 @@
  {
   "key": "6cafbdb094b0bbbf817fa54c1fbf193c",
   "original": "You're invisible.",
-  "translation": "你无法被看见。",
+  "translation": "你完全隐身了。",
   "context": "ID: nitori_camouflage_fake\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→nitori_camouflage_fake\n",
   "stage": 3
  },
@@ -15541,14 +15541,14 @@
  {
   "key": "0f8389641ac94b96e8c8ce75bd976291",
   "original": "You're the Dragon Palace messenger in charge of Gensokyo, and the Hinanawi clan as of late.",
-  "translation": "你是一名龙宫使，负责处理幻想乡地区的工作，以及为比那名居家效劳。",
+  "translation": "你是龙宫使者，负责给幻想乡传信。近来还得给比那名居家传信。",
   "context": "ID: PROF_IKU\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→PROF_IKU\n",
   "stage": 3
  },
  {
   "key": "e15558f7200ed739cc9cbeed83b5aed9",
   "original": "You're the Eldest daughter of the Hinanawi clan.  Very carefree, very problematic, and very spoiled, you do what you want whenever you want.",
-  "translation": "你是比那名居家的长女，一个温室娇女，常常任意妄为且自鸣得意，只要想做一件事就会不管不顾的去做。",
+  "translation": "你是比那名居家的长女。从小被宠惯了，整天无忧无虑，想干什么就干什么，没少给人添麻烦。",
   "context": "ID: PROF_TENKO\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→PROF_TENKO\n",
   "stage": 3
  },
@@ -15576,7 +15576,7 @@
  {
   "key": "ba014606a0fb4f1c6b9e67427ac885c8",
   "original": "You're the good-natured earth spider youkai living at the Underground entrance.",
-  "translation": "你是生活在地下洞窟里的友善的土蜘蛛妖怪。",
+  "translation": "你是住在地底入口的土蜘蛛妖怪，生性友善。",
   "context": "ID: PROF_YAMAME\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→PROF_YAMAME\n",
   "stage": 3
  },
@@ -15590,14 +15590,14 @@
  {
   "key": "db05e2239ce9ee1aaf3551a88464aa11",
   "original": "You're the little sister of the Scarlet Devil.",
-  "translation": "你是蕾米莉亚大小姐的妹妹。",
+  "translation": "你是绯红恶魔的妹妹。",
   "context": "ID: PROF_FLAN\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→PROF_FLAN\n",
   "stage": 3
  },
  {
   "key": "d59f8f78a722717afa63faec704f7847",
   "original": "You're the living vessel of the Yatagarasu, an incarnation of the Sun.",
-  "translation": "你是八咫乌的化身，是太阳的使者。",
+  "translation": "你的体内寄宿着太阳的化身——八咫乌。",
   "context": "ID: YATAGARASU_VESSEL\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→YATAGARASU_VESSEL\n",
   "stage": 3
  },
@@ -15611,7 +15611,7 @@
  {
   "key": "794eb7433f4c04c9b39cb61f65dcd517",
   "original": "You're thirsty for blood.",
-  "translation": "你渴求着血液。",
+  "translation": "你渴望鲜血。",
   "context": "ID: bloodthirst_medium\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→bloodthirst_medium\n",
   "stage": 3
  },
@@ -15625,7 +15625,7 @@
  {
   "key": "49242aea4ded9595772f5743d9111950",
   "original": "You're too exhausted and the optical camouflage deactivates!",
-  "translation": "You're too exhausted and the optical camouflage deactivates！",
+  "translation": "你太累了，光学迷彩解除了！",
   "context": "ID: nitori_opticalcamouflage_oom_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→nitori_opticalcamouflage_oom_eoc\n",
   "stage": 3
  },
@@ -15639,7 +15639,7 @@
  {
   "key": "ab31446f5018328fea8d3dd1d5696a8f",
   "original": "You're very thirsty for blood.",
-  "translation": "你非常渴望血液。",
+  "translation": "你非常渴望鲜血。",
   "context": "ID: bloodthirst_high\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→bloodthirst_high\n",
   "stage": 3
  },
@@ -15680,7 +15680,7 @@
  {
   "key": "2bd351b40a91c774032c1102bc23edda",
   "original": "Your ability, weaponized.",
-  "translation": "你的能力，武器化完毕。",
+  "translation": "你的能力，武器形态。",
   "context": "ID: bio_udonge_gun\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_bionics.json\n类型为 bionic\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→bionic→bio_udonge_gun\n",
   "stage": 3
  },
@@ -15694,7 +15694,7 @@
  {
   "key": "aae771275ab6a308d17ca6381c1b7499",
   "original": "Your countless years of fighting your rival has granted you lots of fighting skills, primarily with kicking attacks and strong direct blows.",
-  "translation": "你在数不尽的岁月中与敌人不断厮杀，这让你拥有着丰富的战斗经验，尤其是踢击和猛烈的正面进攻。",
+  "translation": "你在数不尽的岁月中与宿敌不断厮杀，这让你拥有着丰富的战斗经验，尤其是踢击和猛烈的正面进攻。",
   "context": "ID: PROF_MOKOU\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/mutations/touhou_mutations.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→mutation→PROF_MOKOU\n",
   "stage": 3
  },
@@ -15715,9 +15715,9 @@
  {
   "key": "7f954e887334c58f54a59564ac1f8459",
   "original": "Your eyes are watering.",
-  "translation": "Your eyes are watering.",
+  "translation": "你的眼睛在流泪。",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": 0
  },
  {
   "key": "fd5ec26d87e85f2697c0be56e1dbcdfe",
@@ -15743,14 +15743,14 @@
  {
   "key": "c0841a6c16ece02a9755239adeb7e025",
   "original": "Your good, old and reliable personal fighting style, now in the former of a proper martial art.  It focuses in weaving blows between your hard hitting arm, and the harder hitting one.",
-  "translation": "你的好的、老的和可靠的个人战斗风格，现在成为了恰当的武术形式。专注于在坚硬的攻击臂和更坚硬的攻击臂之间编排攻击。",
+  "translation": "你那套使惯了的老招式一向靠得住，如今也成了一门正经武术。讲究的是双臂交替出招，一条胳膊出手重，另一条更重。",
   "context": "ID: style_kasen\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_kasen\n",
   "stage": 3
  },
  {
   "key": "2c1111f0c6ce185f293d5093d45792e3",
   "original": "Your half-phantom half, in full-human shape.",
-  "translation": "你的半灵部分正以完整的人形显现",
+  "translation": "你的半灵，呈完整的人形。",
   "context": "ID: mon_youmumyon\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json\n类型为 MONSTER\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→MONSTER→mon_youmumyon\n",
   "stage": 3
  },
@@ -15838,7 +15838,7 @@
  {
   "key": "3f7ccb640bd0b4737b6cbaddb5a6c066",
   "original": "Your no-nonsense positioning allows you to deal bonus damage immediately after blocking attacks.  Also, you gain extra accuracy, virtue of recognizing and reacting to movement patterns.",
-  "translation": "你不留后路的站位使你能在格挡攻击后立即造成额外伤害。同时，由于对移动模式的识别和反应，你获得额外的命中。",
+  "translation": "你的架势朴实利落，格挡后立即出手能造成额外伤害。你还善于看出对手的动作规律并及时应对，因此命中率也有所提高。",
   "context": "ID: style_meiling\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_martialarts.json\n类型为 martial_art\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→martial_art→style_meiling\n",
   "stage": 3
  },
@@ -15928,7 +15928,7 @@
  {
   "key": "a011528c11464fc16d0087c32355146c",
   "original": "Your skin feels as if bursting out!",
-  "translation": "你的皮肤仿佛要燃起来了一样！",
+  "translation": "你感觉皮肤都快要胀裂了！",
   "context": "ID: volatile_rot\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→volatile_rot\n",
   "stage": 3
  },
@@ -15942,21 +15942,21 @@
  {
   "key": "a9884c871310e8cacebc06e81717839a",
   "original": "Your unleashed vampiric essence.",
-  "translation": "你释放了吸血鬼的极意。",
+  "translation": "你释放出的吸血鬼本质。",
   "context": "ID: aura_vampiric\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects_aura.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→aura_vampiric\n",
   "stage": 3
  },
  {
   "key": "609ca271c68d13dbd2414e41173e386b",
   "original": "Your victim warps as life leaves its body, turning into a monstrosity!",
-  "translation": "随着生命渐渐离体，你的祭品扭曲变形，化身为一个怪物！",
+  "translation": "随着生命渐渐离体，你的祭品扭曲变形，化身为怪物！",
   "context": "ID: seiga_corpsecursed_kill_monster_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_corpsecursed_kill_monster_eoc\n",
   "stage": 3
  },
  {
   "key": "5cedf062a24be307d0679e6a321b0901",
   "original": "Your victims warp as life leaves their bodies, turning into monstrosities!",
-  "translation": "随着生命渐渐离体，你的祭品扭曲变形，化身为一个怪物！",
+  "translation": "随着生命渐渐离体，你的祭品扭曲变形，化身为怪物！",
   "context": "ID: seiga_corpsecursed_kill_monster_eoc\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_eocs.json\n类型为 effect_on_condition\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_on_condition→seiga_corpsecursed_kill_monster_eoc\n",
   "stage": 3
  },
@@ -16263,7 +16263,7 @@
  {
   "key": "e28df605ae08253717581d295a3430ab",
   "original": "black vest",
-  "translation": "黑色坎肩",
+  "translation": "黑色防护背心",
   "stage": 3
  },
  {
@@ -16300,7 +16300,7 @@
  {
   "key": "989077ecd7e184b259bf57f4435a78b9",
   "original": "boiled large human stomach",
-  "translation": "大号水煮人胃",
+  "translation": "水煮大型人胃",
   "stage": 3
  },
  {
@@ -16411,13 +16411,13 @@
  {
   "key": "9191fb15cb9d6803c2df5df192c8e4a8",
   "original": "cheongsam (medium)",
-  "translation": "旗袍 （中长）",
+  "translation": "旗袍（中长）",
   "stage": 3
  },
  {
   "key": "b16ef0a2737ce5c02180d1c7482e2e58",
   "original": "cheongsam (short)",
-  "translation": "旗袍 （短）",
+  "translation": "旗袍（短）",
   "stage": 3
  },
  {
@@ -16501,7 +16501,7 @@
  {
   "key": "6da22f4876a56b4b347fdec2a4216621",
   "original": "copies of LDC Field Guides",
-  "translation": "月球防卫部队指导手册",
+  "translation": "月球防卫队野外手册",
   "stage": 3
  },
  {
@@ -16520,7 +16520,7 @@
  {
   "key": "ee694d8d7d926fbe5aacf37dd9a4770d",
   "original": "corpse (prepared)",
-  "translation": "尸体 （就绪）",
+  "translation": "尸体（就绪）",
   "context": "ID: hcorpse\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_materials.json\n类型为 material\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→material→hcorpse\n",
   "stage": 3
  },
@@ -16604,14 +16604,14 @@
  {
   "key": "989b1965daef5e439fc9c8a808bb88db",
   "original": "corpse reactor \"tank\"",
-  "translation": "尸体反应“油箱”",
+  "translation": "尸体反应堆“油箱”",
   "context": "ID: tank_corpsecart2\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/vehicleparts/touhou_fueltanks.json\n类型为 vehicle_part\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→vehicle_part→tank_corpsecart2\n",
   "stage": 3
  },
  {
   "key": "55bc61db6910fa6b7adb861a2fc32c78",
   "original": "corpse reactor \"tank\" (disassembled)",
-  "translation": "尸体反应“油箱”（卸下）",
+  "translation": "尸体反应堆“油箱”（卸下）",
   "stage": 3
  },
  {
@@ -16695,7 +16695,7 @@
  {
   "key": "04b076ba935f13149e19f923cae7c022",
   "original": "dress shirt (LDC training uniform)",
-  "translation": "礼服衬衫（LDC新兵服）",
+  "translation": "衬衫（LDC训练服）",
   "stage": 3
  },
  {
@@ -16707,7 +16707,7 @@
  {
   "key": "3f512aa1cfbc60a63d48af954b2e2122",
   "original": "dress shirts (LDC training uniform)",
-  "translation": "礼服衬衫（LDC新兵服）",
+  "translation": "衬衫（LDC训练服）",
   "stage": 3
  },
  {
@@ -16749,7 +16749,7 @@
  {
   "key": "82d383c5c6ffe35349d07bc7b2940aa4",
   "original": "electronic scrap",
-  "translation": "电子废料",
+  "translation": "电子零件",
   "stage": 5
  },
  {
@@ -16798,34 +16798,34 @@
  {
   "key": "e0e2b16aa948c99fd29007be8354a2c9",
   "original": "fire-protecting ribbons",
-  "translation": "御火丝带",
+  "translation": "御火发带",
   "stage": 3
  },
  {
   "key": "4ccd68874614415a050d35029ecee805",
   "original": "fire-resist cloth",
-  "translation": "抗火布片",
+  "translation": "耐火布料",
   "context": "ID: fireresist_cotton\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_materials.json\n类型为 material\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→material→fireresist_cotton\n",
   "stage": 3
  },
  {
   "key": "1da36e047f3bc91f18f0c77ccfedf622",
   "original": "fire-resist leather",
-  "translation": "抗火皮革",
+  "translation": "耐火皮革",
   "context": "ID: fireresist_leather\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_materials.json\n类型为 material\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→material→fireresist_leather\n",
   "stage": 3
  },
  {
   "key": "10d6bf4bba1f51d314a9a44e1f8f03e7",
   "original": "fireproof cloth",
-  "translation": "抗火布料",
+  "translation": "防火布料",
   "context": "ID: fireproof_cotton\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_materials.json\n类型为 material\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→material→fireproof_cotton\n",
   "stage": 3
  },
  {
   "key": "d061d1ccba4eddecc9782bd062b8dc84",
   "original": "fireproof talismans",
-  "translation": "抗火符",
+  "translation": "防火符",
   "stage": 3
  },
  {
@@ -16887,7 +16887,7 @@
  {
   "key": "a60e1824f2bf346d661524de281a047d",
   "original": "hairband and ribbon",
-  "translation": "丝带发箍",
+  "translation": "发箍与丝带",
   "stage": 3
  },
  {
@@ -16942,7 +16942,7 @@
  {
   "key": "de97e75e5b4604526a2afaed5f5439d7",
   "original": "hole",
-  "translation": "洞",
+  "translation": "墙洞",
   "context": "ID: t_wall_hole\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_terrain.json\n类型为 terrain\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→terrain→t_wall_hole\n",
   "stage": 3
  },
@@ -17028,7 +17028,7 @@
  {
   "key": "6b4957c43612ace73cc49549c6b27107",
   "original": "kappa transformator",
-  "translation": "河童转换器",
+  "translation": "河童转化器",
   "stage": 3
  },
  {
@@ -17118,13 +17118,13 @@
  {
   "key": "9ad6f658dcb885c447b32b4ad50b9e7e",
   "original": "kneesocks (LDC training uniform)",
-  "translation": "过膝袜 （LDC新兵服）",
+  "translation": "过膝袜（LDC训练服）",
   "stage": 3
  },
  {
   "key": "4e2dbf2e84753f0bb873dc163bc62431",
   "original": "knife holster",
-  "translation": "匕首刀鞘",
+  "translation": "飞刀套",
   "stage": 3
  },
  {
@@ -17234,7 +17234,7 @@
  {
   "key": "50ca5bae9137125e72f4b5ae6b039ee4",
   "original": "lunar blazer (LDC training uniform)",
-  "translation": "月球夹克（LDC新兵服）",
+  "translation": "月球夹克（LDC训练服）",
   "stage": 3
  },
  {
@@ -17246,13 +17246,13 @@
  {
   "key": "8aa963d2b8a66d116e56a89c13da6f2a",
   "original": "lunar blazers (LDC training uniform)",
-  "translation": "月球夹克（LDC新兵服）",
+  "translation": "月球夹克（LDC训练服）",
   "stage": 3
  },
  {
   "key": "55883c1438678a54a8026a9eb8a26a14",
   "original": "lunar helmet",
-  "translation": "月球头盔",
+  "translation": "月兔头盔",
   "stage": 5
  },
  {
@@ -17264,7 +17264,7 @@
  {
   "key": "56d0e5056beed1642d54e9ddfd835dd8",
   "original": "lunar rifle",
-  "translation": "月球步枪(UPS)",
+  "translation": "月球步枪",
   "stage": 3
  },
  {
@@ -17282,7 +17282,7 @@
  {
   "key": "c9ed0f1b75d42b3075ec2b53b05509b6",
   "original": "lunar shoes (LDC training uniform)",
-  "translation": "月球袜 （LDC新兵服）",
+  "translation": "月兔皮鞋（LDC训练服）",
   "stage": 3
  },
  {
@@ -17294,7 +17294,7 @@
  {
   "key": "5b4a980414525edd3440a927a25a2109",
   "original": "lunar skirt (LDC training uniform)",
-  "translation": "月球短裙（LDC新兵服）",
+  "translation": "月球短裙（LDC训练服）",
   "stage": 3
  },
  {
@@ -17306,19 +17306,19 @@
  {
   "key": "8741bb023f3fb859a7f83afd1927f18c",
   "original": "lunar skirts (LDC training uniform)",
-  "translation": "月球短裙（LDC新兵服）",
+  "translation": "月球短裙（LDC训练服）",
   "stage": 3
  },
  {
   "key": "74f5b48c626fcc0d31d211c291403dfd",
   "original": "lunar veil (deactivated)",
-  "translation": "月之羽衣（关）",
+  "translation": "月之羽衣（已封存）",
   "stage": 3
  },
  {
   "key": "f482e0decae0b64336da7fba014b6022",
   "original": "lunar veils (deactivated)",
-  "translation": "月之羽衣（关）",
+  "translation": "月之羽衣（已封存）",
   "stage": 3
  },
  {
@@ -17355,7 +17355,7 @@
  {
   "key": "2bf7b67561762caf8f15f8e0e0bfd0fd",
   "original": "mana fuel",
-  "translation": "魔力燃料",
+  "translation": "灵力燃料",
   "stage": 3
  },
  {
@@ -17544,7 +17544,7 @@
  {
   "key": "81c2ad0e03772a22a5f28f920c2dacc6",
   "original": "performance vest",
-  "translation": "演出背心",
+  "translation": "演出上衣",
   "stage": 3
  },
  {
@@ -17658,7 +17658,7 @@
  {
   "key": "735d74c4879d4874e53052e69cab1115",
   "original": "raw human pelt",
-  "translation": "人的生毛皮",
+  "translation": "生人毛皮",
   "stage": 3
  },
  {
@@ -17676,7 +17676,7 @@
  {
   "key": "f00269e4bf1a738a1d8761c837f8221a",
   "original": "red hakama",
-  "translation": "红色袴裤",
+  "translation": "红色指贯袴",
   "stage": 3
  },
  {
@@ -17706,7 +17706,7 @@
  {
   "key": "e08183da97f92b5393e6fb99faba0dad",
   "original": "red tie (LDC training uniform)",
-  "translation": "红色领带（LDC新兵服）",
+  "translation": "红色领带（LDC训练服）",
   "stage": 3
  },
  {
@@ -17718,7 +17718,7 @@
  {
   "key": "19f52e5bc67d019b534611c16d4e5108",
   "original": "red ties (LDC training uniform)",
-  "translation": "红色领带（LDC新兵服）",
+  "translation": "红色领带（LDC训练服）",
   "stage": 3
  },
  {
@@ -17786,7 +17786,7 @@
  {
   "key": "6e14f8399873c3303b98d91d377e283f",
   "original": "s. arm",
-  "translation": "左臂",
+  "translation": "断臂",
   "context": "ID: arm_stub_r_kasen\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_body_parts.json\n类型为 body_part\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→body_part→arm_stub_r_kasen\n",
   "stage": 3
  },
@@ -17917,14 +17917,14 @@
  {
   "key": "b22bf7963d707b5a4f3fcdc7281045f5",
   "original": "silver knife",
-  "translation": "银匕首",
+  "translation": "银制飞刀",
   "context": "ID: alternate_knife\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/items/touhou_ammo_types.json\n类型为 ammunition_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→ammunition_type→alternate_knife\n",
   "stage": 3
  },
  {
   "key": "d635d8540ce4f8155cb27cb4e747120d",
   "original": "silver knives",
-  "translation": "银匕首",
+  "translation": "银制飞刀",
   "stage": 3
  },
  {
@@ -17983,20 +17983,20 @@
  {
   "key": "ee14ace71070cf11735e22b8d0e863ed",
   "original": "soul engine \"tank\"",
-  "translation": "灵魂引擎\"油箱\"",
+  "translation": "灵魂引擎“油箱”",
   "context": "ID: tank_corpsecart\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/vehicleparts/touhou_fueltanks.json\n类型为 vehicle_part\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→vehicle_part→tank_corpsecart\n",
   "stage": 3
  },
  {
   "key": "542898563b314cffc63c9df4c4bc472f",
   "original": "soul engine \"tank\" (disassembled)",
-  "translation": "灵魂引擎\"油箱\"（卸下）",
+  "translation": "灵魂引擎“油箱”（卸下）",
   "stage": 3
  },
  {
   "key": "a608c4f7bdf4eedac23dd77e10586d53",
   "original": "soul engine \"tanks\" (disassembled)",
-  "translation": "灵魂引擎\"油箱\"（卸下）",
+  "translation": "灵魂引擎“油箱”（卸下）",
   "stage": 3
  },
  {
@@ -18008,14 +18008,14 @@
  {
   "key": "628386631500c43b055fdf8b5b8f98eb",
   "original": "soul engine MK2",
-  "translation": "灵魂引擎MK2",
+  "translation": "灵魂引擎 MK2",
   "context": "ID: reactor_corpsecart3\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/vehicleparts/touhou_engines.json\n类型为 vehicle_part\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→vehicle_part→reactor_corpsecart3\n",
   "stage": 3
  },
  {
   "key": "75037af7ca1c16e4f22af7a34b80c2e6",
   "original": "soul engine MK2 (disassembled)",
-  "translation": "灵魂引擎MK2（卸下）",
+  "translation": "灵魂引擎 MK2（卸下）",
   "stage": 3
  },
  {
@@ -18027,7 +18027,7 @@
  {
   "key": "094f3c49aede96dc5e097d211176cf84",
   "original": "soul engines MK2 (disassembled)",
-  "translation": "灵魂引擎MK2（卸下）",
+  "translation": "灵魂引擎 MK2（卸下）",
   "stage": 3
  },
  {
@@ -18099,7 +18099,7 @@
  {
   "key": "8cc15c2fca7d3a4c4edc8431ee117fc5",
   "original": "stained",
-  "translation": "有污渍的",
+  "translation": "沾污",
   "context": "ID: magic_wind\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_materials.json\n类型为 material\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→material→magic_wind\n",
   "stage": 3
  },
@@ -18297,7 +18297,7 @@
  {
   "key": "8d513adc33d5a48c028934f710c8dcf0",
   "original": "wild hermit buns",
-  "translation": "茨华仙的包子头饰",
+  "translation": "茨华仙的发髻罩",
   "stage": 3
  },
  {
@@ -18315,7 +18315,7 @@
  {
   "key": "7ee046239aa8729ea6bcdf5da64df6ed",
   "original": "wild hermit shackle",
-  "translation": "茨华仙的锁链",
+  "translation": "茨华仙的镣铐",
   "stage": 3
  },
  {
@@ -18339,7 +18339,7 @@
  {
   "key": "453de6e02d70c8b15874287f27a06aac",
   "original": "wild hermit tabard",
-  "translation": "茨华仙的搭肩衫",
+  "translation": "茨华仙的罩衣",
   "stage": 3
  },
  {
@@ -18387,5 +18387,145 @@
   "translation": "☯ 东方Project职业模组 ☯",
   "context": "ID: touhou_everything\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_scenarios.json\n类型为 scenario\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→scenario→touhou_everything\n",
   "stage": 3
+ },
+ {
+  "key": "2dccbfa66f2755718485aab135352379",
+  "original": "Build something using kappascrap.",
+  "translation": "用河童废料制造物品。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/0/effect/0/names/1\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "e60820a9bfe74a5368a6fbe5921156f9",
+  "original": "Lunatic guns (semi)",
+  "translation": "月狂之枪（半自动）",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nITEM · bio_reisen_shot · mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json#/1/name/str_pl\nGun name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/26b13cf84ff165565d27393037093ae6ec124bf1/mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json",
+  "stage": 1
+ },
+ {
+  "key": "f524a5b534587cd4ea0129ce8a221bd8",
+  "original": "Lunatic guns (shot)",
+  "translation": "月狂之枪（射击）",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nITEM · bio_udonge_shot · mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json#/0/name/str_pl\nGun name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/26b13cf84ff165565d27393037093ae6ec124bf1/mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json",
+  "stage": 1
+ },
+ {
+  "key": "9a46dbcac5f4f957284ee1d1f6ae3a10",
+  "original": "Myon bullets (ammo)",
+  "translation": "半灵射弹（弹药）",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nITEM · myon_bullet_bullet · mods/Cataclysm-DDA-Touhou-Mod/items/ammo/touhou_monster_ammo.json#/3/name/str_pl\nAmmunition name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/26b13cf84ff165565d27393037093ae6ec124bf1/mods/Cataclysm-DDA-Touhou-Mod/items/ammo/touhou_monster_ammo.json",
+  "stage": 1
+ },
+ {
+  "key": "7acc111f7c156971a2fb16965f889d91",
+  "original": "Transform 1 cast iron chunk into 1 kappascrap.",
+  "translation": "铸铁块 × 1 → 河童废料 × 1",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_chunk_cast_iron_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/14/effect/0/names/0\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "6033319fef36de4fdcc8e73f02aa3cc3",
+  "original": "Transform 1 steel chunk into 1 kappascrap.",
+  "translation": "钢块 × 1 → 河童废料 × 1",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_steel_chunk_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/6/effect/0/names/0\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "260af76c104cb56c804c8c609670f27a",
+  "original": "Transform 100 cast iron scrap into 20 kappascrap.",
+  "translation": "铸铁废料 × 100 → 河童废料 × 20",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_scrap_cast_iron_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/10/effect/0/names/2\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "49c919fe11ffa850263d44ed8ad97adc",
+  "original": "Transform 100 scrap into 20 kappascrap.",
+  "translation": "金属废料 × 100 → 河童废料 × 20",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_scrap_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/2/effect/0/names/2\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "dc7f8e58516650aae34dc93e30ebd1a7",
+  "original": "Transform 20 cast iron chunks into 20 kappascrap.",
+  "translation": "铸铁块 × 20 → 河童废料 × 20",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_chunk_cast_iron_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/14/effect/0/names/2\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "9aa4155d6e4fa9db8088d9770760bf1d",
+  "original": "Transform 20 steel chunks into 20 kappascrap.",
+  "translation": "钢块 × 20 → 河童废料 × 20",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_steel_chunk_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/6/effect/0/names/2\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "eef88d808bddd4a91a6522585f8c6af9",
+  "original": "Transform 25 cast iron scrap into 5 kappascrap.",
+  "translation": "铸铁废料 × 25 → 河童废料 × 5",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_scrap_cast_iron_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/10/effect/0/names/1\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "c7abc583f991b02611d29cb523e8e915",
+  "original": "Transform 25 scrap into 5 kappascrap.",
+  "translation": "金属废料 × 25 → 河童废料 × 5",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_scrap_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/2/effect/0/names/1\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "841eb52f572ce6335d74f63f5f1538e9",
+  "original": "Transform 5 cast iron chunks into 5 kappascrap.",
+  "translation": "铸铁块 × 5 → 河童废料 × 5",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_chunk_cast_iron_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/14/effect/0/names/1\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "6eea0d11f8d0d9a28d46a25483e2b5c1",
+  "original": "Transform 5 cast iron scrap into 1 kappascrap.",
+  "translation": "铸铁废料 × 5 → 河童废料 × 1",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_scrap_cast_iron_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/10/effect/0/names/0\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "892e76d32cc0b2c1070c71a5cbd1b810",
+  "original": "Transform 5 scrap into 1 kappascrap.",
+  "translation": "金属废料 × 5 → 河童废料 × 1",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_scrap_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/2/effect/0/names/0\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "ee982b7ae3b3e9a9208ff2bf8d7147b6",
+  "original": "Transform 5 steel chunks into 5 kappascrap.",
+  "translation": "钢块 × 5 → 河童废料 × 5",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_steel_chunk_1_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/6/effect/0/names/1\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "a364a818cddd1bb3fa52f36c4d05344a",
+  "original": "Transform cast iron chunks into kappascrap.",
+  "translation": "铸铁块 → 河童废料",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_obtain_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/1/effect/0/names/3\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "8c1bedce8fe93034db596154687eb2d0",
+  "original": "Transform cast iron scrap into kappascrap.",
+  "translation": "铸铁废料 → 河童废料",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_obtain_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/1/effect/0/names/2\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "38b98e3cfb90e1d39d1e0318ecdeb692",
+  "original": "Transform scrap into kappascrap.",
+  "translation": "金属废料 → 河童废料",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_obtain_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/1/effect/0/names/0\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
+ },
+ {
+  "key": "889d3f7605a967732d538e751dd140d0",
+  "original": "Transform steel chunks into kappascrap.",
+  "translation": "钢块 → 河童废料",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_obtain_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/1/effect/0/names/1\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
+  "stage": 1
  }
 ]
