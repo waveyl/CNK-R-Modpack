@@ -201,7 +201,8 @@
     "armor": [ { "covers": [ "torso" ], "coverage": 0, "encumbrance": [ 0, 0 ] } ],
     "passive_effects": [
       { 
-        "condition": "ALWAYS", 
+        "has": "WORN",
+        "condition": { "u_has_trait": "PROF_KASEN" },
         "modified_bodyparts": [ { "gain": "arm_r_kasen" }, { "gain": "hand_r_kasen" } ]
       } 
     ],
@@ -328,7 +329,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str": "wild hermit tabard" },
-    "copy-from": "cheongsam",
+    "copy-from": "cheongsam_touhou",
     "description": "A dark red tabard, displaying plant motiffs, and decorated with a large, pink rose in the middle of the chest area.",
     "repairs_like": "dress_shirt",
     "volume": "1200 ml",
@@ -495,7 +496,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "Meiling's cheongsam (upper piece)" },
-    "copy-from": "cheongsam",
+    "copy-from": "cheongsam_touhou",
     "description": "A very elegant Chinese style dress.  More comfy than usual to wear, it's split into two pieces to increase the comfort for the user even more.  Different from the usual style, sleeves are not present, so it's just basically a jacket by itself.  It still displays Chinese motiffs though, such as knots instead of buttons, and the embroidery.",
     "repairs_like": "cheongsam",
     "volume": "1200 ml",
@@ -516,7 +517,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "name": { "str_sp": "Meiling's cheongsam (lower piece)" },
-    "copy-from": "cheongsam",
+    "copy-from": "cheongsam_touhou",
     "description": "A very elegant Chinese style dress.  More comfy than usual to wear, it's split into two pieces to increase the comfort for the user even more.  This is the lower part, shaped like a long skirt with a peekaboo slit.",
     "repairs_like": "cheongsam",
     "volume": "2000 ml",

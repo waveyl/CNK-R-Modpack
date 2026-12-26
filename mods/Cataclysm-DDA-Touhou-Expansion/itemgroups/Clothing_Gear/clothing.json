@@ -7,7 +7,7 @@
     "extend": {
       "entries": [
         { "item": "bloomers", "prob": 15 },
-        { "item": "cheongsam", "prob": 30 },
+        { "item": "cheongsam_touhou", "prob": 30 },
         { "item": "cheongsam_medium", "prob": 25 },
         { "item": "cheongsam_short", "prob": 20 },
         { "item": "socks_long", "prob": 2 },
@@ -34,7 +34,7 @@
     "id": "dress_shop",
     "type": "item_group",
     "copy-from": "dress_shop",
-    "extend": { "items": [ [ "cheongsam", 65 ], [ "cheongsam_medium", 50 ], [ "cheongsam_short", 35 ] ] }
+    "extend": { "items": [ [ "cheongsam_touhou", 65 ], [ "cheongsam_medium", 50 ], [ "cheongsam_short", 35 ] ] }
   },
   {
     "id": "dresser",
@@ -45,7 +45,7 @@
     "extend": {
       "items": [
         [ "bloomers", 35 ],
-        [ "cheongsam", 35 ],
+        [ "cheongsam_touhou", 35 ],
         [ "cheongsam_medium", 25 ],
         [ "cheongsam_short", 15 ],
         [ "socks_long", 25 ],
@@ -59,14 +59,14 @@
     "id": "dresses",
     "type": "item_group",
     "copy-from": "dresses",
-    "extend": { "items": [ [ "cheongsam", 25 ], [ "cheongsam_medium", 18 ], [ "cheongsam_short", 12 ] ] }
+    "extend": { "items": [ [ "cheongsam_touhou", 25 ], [ "cheongsam_medium", 18 ], [ "cheongsam_short", 12 ] ] }
   },
   {
     "id": "dresses_womens",
     "type": "item_group",
     "subtype": "distribution",
     "copy-from": "dresses_womens",
-    "extend": { "items": [ [ "cheongsam", 5 ], [ "cheongsam_medium", 4 ], [ "cheongsam_short", 3 ] ] }
+    "extend": { "items": [ [ "cheongsam_touhou", 5 ], [ "cheongsam_medium", 4 ], [ "cheongsam_short", 3 ] ] }
   },
   {
     "id": "female_underwear_bottom",
@@ -84,21 +84,21 @@
     "id": "lab_torso",
     "type": "item_group",
     "copy-from": "lab_torso",
-    "extend": { "items": [ [ "cheongsam", 35 ], [ "cheongsam_medium", 25 ], [ "cheongsam_short", 15 ] ] }
+    "extend": { "items": [ [ "cheongsam_touhou", 35 ], [ "cheongsam_medium", 25 ], [ "cheongsam_short", 15 ] ] }
   },
   {
     "id": "laundry",
     "type": "item_group",
     "copy-from": "laundry",
     "extend": {
-      "items": [ [ "bloomers", 15 ], [ "cheongsam", 30 ], [ "cheongsam_medium", 20 ], [ "cheongsam_short", 10 ], [ "socks_long", 2 ] ]
+      "items": [ [ "bloomers", 15 ], [ "cheongsam_touhou", 30 ], [ "cheongsam_medium", 20 ], [ "cheongsam_short", 10 ], [ "socks_long", 2 ] ]
     }
   },
   {
     "id": "pants",
     "type": "item_group",
     "copy-from": "pants",
-    "extend": { "items": [ [ "cheongsam", 35 ], [ "cheongsam_medium", 25 ], [ "cheongsam_short", 15 ] ] }
+    "extend": { "items": [ [ "cheongsam_touhou", 35 ], [ "cheongsam_medium", 25 ], [ "cheongsam_short", 15 ] ] }
   },
   {
     "id": "shoestore_accessories",
@@ -120,7 +120,7 @@
     "//": "suits/dresses, full body coverage for women.",
     "subtype": "distribution",
     "copy-from": "suits_womens",
-    "extend": { "items": [ [ "cheongsam", 25 ], [ "cheongsam_medium", 20 ], [ "cheongsam_short", 15 ] ] }
+    "extend": { "items": [ [ "cheongsam_touhou", 25 ], [ "cheongsam_medium", 20 ], [ "cheongsam_short", 15 ] ] }
   },
   {
     "id": "underwear_womens",

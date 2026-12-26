@@ -430,11 +430,11 @@
     ],
     "burn_products": [ [ "corpse_ash", 0.14 ] ],
     "fuel_data": {
-      "energy": "1521500 kJ",
+      "energy": "447500 kJ",
       "explosion_data": { "chance_hot": 20, "chance_cold": 1000, "factor": 0.2, "fiery": false, "size_factor": 0.1 }
     },
     "resist": { "bash": 0, "cut": 0, "stab": 0, "bullet": 0, "acid": 0, "biological": 0, "cold": 0, "heat": 0, "electric": 0, "soul": 0 },
     "//": "Based on hflesh + glass + hydrocarbons + diesel ",
-    "//2": "1 soulshard = 10 mL and 5 g. Combining 4 = 40 mL and 20 g, which is arbitrarily as good as 1 L of diesel (850 g, 35800 kJ), energy-wise"
+    "//2": "8 shards make one 80 mL, 40 g charge. 447500 kJ/L x 0.08 L = 35800 kJ, the energy of 1 L of diesel."
   }
 ]

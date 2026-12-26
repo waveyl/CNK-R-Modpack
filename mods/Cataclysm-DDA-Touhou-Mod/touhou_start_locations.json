@@ -1,41 +1,34 @@
 [
   {
-    "id": "sloc_cabin",
+    "id": "sloc_touhou_cabin",
     "type": "start_location",
     "name": "Cabin",
     "terrain": [ "cabin" ],
     "flags": [ "ALLOW_OUTSIDE" ]
   },
   {
-    "id": "sloc_farm_survivalist",
+    "id": "sloc_touhou_farm_survivalist",
     "type": "start_location",
     "name": "Farm",
     "terrain": [ "farm_2" ],
     "flags": [ "ALLOW_OUTSIDE" ]
   },
   {
-    "id": "sloc_hermit_shack",
+    "id": "sloc_touhou_hermit_shack",
     "type": "start_location",
     "name": "Hermit Shack",
     "terrain": [ "hunter_shack" ],
     "flags": [ "ALLOW_OUTSIDE" ]
   },
   {
-    "id": "sloc_horse_ranch",
-    "type": "start_location",
-    "name": "Horse Ranch",
-    "terrain": [ "farm_horse_stable_1" ],
-    "flags": [ "ALLOW_OUTSIDE" ]
-  },
-  {
-    "id": "sloc_cabin_lake",
+    "id": "sloc_touhou_cabin_lake",
     "type": "start_location",
     "name": "Lake Cabin",
     "terrain": [ "cabin_lake" ],
     "flags": [ "ALLOW_OUTSIDE" ]
   },
   {
-    "id": "sloc_lmoe",
+    "id": "sloc_touhou_lmoe",
     "type": "start_location",
     "name": "LMOE shelter",
     "terrain": [ "lmoe" ],

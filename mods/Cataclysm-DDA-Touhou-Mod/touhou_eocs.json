@@ -69,9 +69,18 @@
     "id": "pain_removal_eoc",
     "type": "effect_on_condition",
     "recurrence": "50 seconds",
-    "deactivate_condition": { "math": [ "u_pain()", "<=", "5" ] },
-    "effect": [ { "math": [ "u_pain()", "-=", "1" ] } ],
-    "//": "Removes 12 pain every 5 min, which is x12 times increase in pain reduction compared to the baseline"
+    "condition": {
+      "and": [
+        {
+          "u_has_any_trait": [
+            "CELESTIAL_CONSTITUTION", "GYOKUTO_CONSTITUTION", "HERMIT_CONSTITUTION", "HUMAN_CONSTITUTION", "YOUKAI_CONSTITUTION"
+          ]
+        },
+        { "math": [ "u_pain() > 5" ] }
+      ]
+    },
+    "//": "The raw pain getter includes wounds. The perceived setter applies a delta to base pain.",
+    "effect": [ { "math": [ "u_pain('type': 'perceived')", "=", "-1" ] } ]
   },
   {
     "id": "wield_weapon_dmg_eoc",

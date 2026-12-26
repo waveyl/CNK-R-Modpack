@@ -829,6 +829,7 @@
     "enchantments": [ 
       { 
         "condition": "ALWAYS", 
+        "incoming_damage_mod_post_absorbed": [ { "type": "soul", "multiply": 1 } ],
         "values": [ 
           { "value": "PAIN_PENALTY_MOD_DEX", "multiply": -0.66 },
           { "value": "PAIN_PENALTY_MOD_INT", "multiply": -0.66 },
