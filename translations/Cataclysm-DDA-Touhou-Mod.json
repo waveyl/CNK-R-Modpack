@@ -1,5 +1,12 @@
 [
  {
+  "key": "4b47663f81b5abea305c461f5036372f",
+  "original": "Use one matching Black Sun command.",
+  "translation": "消耗一次对应的「黑色的太阳」指令。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · mon_msun_hellcannon_reduce · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_utsuho_hellcannon.json#/6/description\nDescription of spell 'Hell wave cannon (minisun) (reduce EOC)'",
+  "stage": 0
+ },
+ {
   "key": "be3fad51b865873ba1915d09a3e3b1f6",
   "original": "Allows Gungnir to be summoned again after a throw.",
   "translation": "投出冈格尼尔之枪后便可再次召唤。",

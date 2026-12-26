@@ -349,8 +349,8 @@
     "extra_effects": [ { "id": "yamame_miasmaburst2", "hit_self": true } ],
     "shape": "blast",
     "damage_type": "acid",
-    "min_damage": { "math": [ "( var_miasmaburst_dmg * 0.44 )" ] },
-    "max_damage": { "math": [ "( var_miasmaburst_dmg * 0.66 )" ] },
+    "min_damage": { "math": [ "( u_yamame_miasma * 0.44 )" ] },
+    "max_damage": { "math": [ "( u_yamame_miasma * 0.66 )" ] },
     "min_range": { "math": [ "( (u_skill('speech') * 0.692 ) + (u_skill('dodge') * 0.692 ) - 1.846 )" ] },
     "max_range": 12,
     "max_level": 1,
@@ -411,7 +411,7 @@
     "extra_effects": [ { "id": "yamame_miasmarelease2" } ],
     "shape": "cone",
     "damage_type": "acid",
-    "min_damage": { "math": [ "var_miasmar_dmg" ] },
+    "min_damage": { "math": [ "( (u_skill('speech') * 3.076 ) + (u_skill('dodge') * 3.076 ) + 3.461 )" ] },
     "max_damage": 65,
     "min_range": 6,
     "max_range": 6,
@@ -422,8 +422,7 @@
     "base_casting_time": 150,
     "base_energy_cost": 66,
     "energy_source": "MANA",
-    "flags": [ "NO_LEGS", "SOMATIC" ],
-    "//": "The vars are set at yamame_opens_spellbook_eoc "
+    "flags": [ "NO_LEGS", "SOMATIC" ]
   },
   {
     "id": "yamame_miasmarelease2",
@@ -453,19 +452,19 @@
     "name": { "str": "Miasma release (dmg)" },
     "description": "Bonus dmg component of yamame_miasmarelease ",
     "spell_class": "NONE",
-    "valid_targets": [ "ally", "hostile", "self" ],
+    "valid_targets": [ "ally", "hostile" ],
     "ignored_monster_species": [ "ROBOT" ],
     "effect": "attack",
     "shape": "blast",
     "damage_type": "acid",
-    "min_damage": { "math": [ "( var_miasmar_dmg * 0.66 )" ] },
-    "max_damage": { "math": [ "( var_miasmar_dmg * 0.66 )" ] },
+    "min_damage": { "math": [ "( ( (u_skill('speech') * 3.076 ) + (u_skill('dodge') * 3.076 ) + 3.461 ) * 0.66 )" ] },
+    "max_damage": { "math": [ "( ( (u_skill('speech') * 3.076 ) + (u_skill('dodge') * 3.076 ) + 3.461 ) * 0.66 )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "SILENT" ]
+    "flags": [ "NO_HANDS", "NO_LEGS", "SILENT", "NO_PROJECTILE" ]
   },
   {
     "id": "yamame_damnedrope",
@@ -496,7 +495,7 @@
     "name": { "str": "Damned's rope (EOC)" },
     "description": "Forces the target to run the EOC to compare the weight between them and Yamame",
     "spell_class": "NONE",
-    "valid_targets": [ "ally", "hostile" ],
+    "valid_targets": [ "ally", "hostile", "ground" ],
     "effect": "effect_on_condition",
     "effect_str": "yamame_damnedrope_creature_eoc",
     "shape": "blast",
@@ -505,7 +504,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "SILENT" ]
+    "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "SILENT", "NO_PROJECTILE" ]
   },
   {
     "id": "yamame_damnedrope_pull",
@@ -513,18 +512,23 @@
     "name": { "str": "Damned's rope (pull)" },
     "description": "Pull version of yamame_damnedrope ",
     "spell_class": "NONE",
-    "valid_targets": [ "ally", "ground", "hostile", "item" ],
+    "valid_targets": [ "ally", "hostile" ],
     "effect": "directed_push",
     "shape": "blast",
-    "min_damage": { "math": [ " - var_damnedrope_range" ] },
-    "max_damage": { "math": [ " - var_damnedrope_range" ] },
+    "min_damage": { "math": [ " - yamame_rope_range()" ] },
+    "max_damage": { "math": [ " - yamame_rope_range()" ] },
     "max_level": 1,
     "difficulty": -50,
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "SILENT" ],
-    "//": "The vars are set at yamame_opens_spellbook_eoc "
+    "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "SILENT" ]
+  },
+  {
+    "id": "yamame_damnedrope_pull_items",
+    "type": "SPELL",
+    "copy-from": "yamame_damnedrope_pull",
+    "valid_targets": [ "ground", "item" ]
   },
   {
     "id": "yamame_damnedrope_self_pull",
@@ -537,8 +541,8 @@
     "effect": "dash",
     "extra_effects": [ { "id": "dash_basic_levitate" } ],
     "shape": "line",
-    "min_range": { "math": [ "var_damnedrope_range" ] },
-    "max_range": { "math": [ "var_damnedrope_range" ] },
+    "min_range": { "math": [ "yamame_rope_range()" ] },
+    "max_range": { "math": [ "yamame_rope_range()" ] },
     "max_level": 1,
     "difficulty": -50,
     "base_casting_time": 0,
@@ -631,15 +635,12 @@
     "max_damage": 1,
     "min_range": { "math": [ "6 + (u_skill('fabrication') + u_skill('tailor') - 7) * 15 / 13" ] },
     "max_range": 21,
-    "min_duration": { "math": [ "( (u_skill('fabrication') * 25384.61 ) + (u_skill('tailor') * 25384.61 ) - 147692.30 )" ] },
-    "max_duration": 360000,
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 200,
     "base_energy_cost": 100,
     "energy_source": "MANA",
-    "flags": [ "NO_LEGS", "SOMATIC" ],
-    "//": "min range 6, dur 300 - 3600 s"
+    "flags": [ "NO_LEGS", "SOMATIC" ]
   },
   {
     "id": "yamame_webrappel",
@@ -656,14 +657,11 @@
     "max_damage": 1,
     "min_range": 4,
     "max_range": 4,
-    "min_duration": { "math": [ "( (u_skill('fabrication') * 25384.61 ) + (u_skill('tailor') * 25384.61 ) - 147692.30 )" ] },
-    "max_duration": 360000,
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 100,
     "base_energy_cost": 100,
     "energy_source": "MANA",
-    "flags": [ "NO_LEGS", "SOMATIC" ],
-    "//": "Duration should always be the same as yamame_webbridge "
+    "flags": [ "NO_LEGS", "SOMATIC" ]
   }
 ]

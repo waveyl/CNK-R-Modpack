@@ -53,5 +53,11 @@
     "type": "jmath_function",
     "num_args": 0,
     "return": "min(60000, (u_skill('stabbing') + u_skill('melee')) * 3500 - 10000)"
+  },
+  {
+    "id": "yamame_rope_range",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "8 + (u_skill('fabrication') + u_skill('tailor') - 7) * 12 / 13"
   }
 ]

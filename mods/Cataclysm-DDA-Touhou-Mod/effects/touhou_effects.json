@@ -210,13 +210,9 @@
     "enchantments": [
       {
         "condition": "ALWAYS",
-        "intermittent_activation": 
-          { 
-            "effects": [ 
-              { "spell_effects": [ { "id": "yamame_disease_icypyrexia2_2" } ], "frequency": "1 s" }
-          ] 
-        },
-        "mutations": [ "YAMAME_COUNTER_MUT" ]
+        "intermittent_activation": {
+          "effects": [ { "spell_effects": [ { "id": "yamame_disease_icypyrexia2_2" } ], "frequency": "1 s" } ]
+        }
       }
     ]
   },
@@ -283,13 +279,9 @@
     "enchantments": [
       {
         "condition": "ALWAYS",
-        "intermittent_activation": 
-          { 
-            "effects": [ 
-              { "spell_effects": [ { "id": "yamame_disease_scarletplague2_2" } ], "frequency": "1 s" }
-          ] 
-        },
-        "mutations": [ "YAMAME_COUNTER_MUT" ]
+        "intermittent_activation": {
+          "effects": [ { "spell_effects": [ { "id": "yamame_disease_scarletplague2_2" } ], "frequency": "1 s" } ]
+        }
       }
     ]
   },
@@ -391,13 +383,9 @@
     "enchantments": [
       {
         "condition": "ALWAYS",
-        "intermittent_activation": 
-          { 
-            "effects": [ 
-              { "spell_effects": [ { "id": "yamame_disease_volatilerot2_2" } ], "frequency": "1 s" }
-          ] 
-        },
-        "mutations": [ "YAMAME_COUNTER_MUT" ]
+        "intermittent_activation": {
+          "effects": [ { "spell_effects": [ { "id": "yamame_disease_volatilerot2_2" } ], "frequency": "1 s" } ]
+        }
       }
     ]
   },

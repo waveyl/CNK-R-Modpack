@@ -2701,107 +2701,78 @@
     "id": "nitori_opticalcamouflage_eoc",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "var_nitoricamouflage",
-        "==",
-        "0"
-      ]
+      "math": [ "u_nitori_camouflage == 0" ]
     },
     "effect": [
-      {
-        "math": [
-          "var_nitoricamouflage",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_cycle3"
-        ]
-      }
+      { "math": [ "u_nitori_round += 1" ] },
+      { "math": [ "_nitori_round = u_nitori_round" ] },
+      { "math": [ "u_nitori_camouflage = 1" ] },
+      { "math": [ "_false_cycles = 0" ] },
+      { "run_eocs": [ "nitori_opticalcamouflage_cycle3" ] }
     ],
     "false_effect": [
-      {
-        "run_eocs": "nitori_opticalcamouflage_toggle_eoc"
-      }
-    ],
-    "//": "This EOC is a modified version of stance_ninja_taijutsu_eoc ",
-    "//2": "It adds a 'randomly fail' chance as extra step to make it more FUN"
+      { "math": [ "u_nitori_camouflage = 0" ] },
+      { "u_lose_effect": "nitori_camouflage" },
+      { "u_lose_effect": "nitori_camouflage_fake" },
+      { "u_message": "You turn the optical camouflage OFF.", "type": "mixed" }
+    ]
   },
   {
     "id": "nitori_opticalcamouflage_cycle1",
     "type": "effect_on_condition",
+    "//": "Check for failure only on normal renewals. One quarter of failures shut it down silently. The rest fake invisibility for 15 payments.",
     "condition": {
-      "math": [
-        "var_nitoricamouflage",
-        "==",
-        "1"
-      ]
+      "and": [ { "math": [ "_nitori_round == u_nitori_round" ] }, { "math": [ "u_nitori_camouflage == 1" ] } ]
     },
     "effect": [
       {
-        "run_eocs": [
-          "nitori_opticalcamouflage_cycle2"
-        ]
-      }
-    ],
-    "//IMPORTANT": "No false_effect here because the toggle is handled upstream. Adding a(ny) false effect results in duplicating the message"
-  },
-  {
-    "id": "nitori_opticalcamouflage_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "x_in_y_chance": {
-        "x": {
-          "math": [
-            "( u_val('mana_max') / 100 )"
+        "if": {
+          "and": [
+            { "math": [ "_false_cycles == 0" ] },
+            {
+              "x_in_y_chance": {
+                "x": { "math": [ "( u_val('mana_max') / 100 )" ] },
+                "y": { "math": [ "( u_val('mana_max') )" ] }
+              }
+            }
           ]
         },
-        "y": {
-          "math": [
-            "( u_val('mana_max') )"
-          ]
-        }
+        "then": [
+          {
+            "if": { "one_in_chance": 4 },
+            "then": [
+              { "math": [ "u_nitori_camouflage = 0" ] },
+              { "u_lose_effect": "nitori_camouflage" },
+              { "u_lose_effect": "nitori_camouflage_fake" }
+            ],
+            "else": [
+              { "u_lose_effect": "nitori_camouflage" },
+              { "math": [ "_false_cycles = 15" ] },
+              { "run_eocs": [ "nitori_opticalcamouflage_cycle3" ] }
+            ]
+          }
+        ],
+        "else": [ { "run_eocs": [ "nitori_opticalcamouflage_cycle3" ] } ]
       }
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_fail_check_eoc"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_cycle3"
-        ]
-      }
-    ],
-    "//": "The condition equals 1% to fail every time it's cycled, normalized to total mana (so mana modifiers do not affect the failure chance)"
+    ]
   },
   {
     "id": "nitori_opticalcamouflage_cycle3",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "2"
-      ]
+      "math": [ "u_val('mana') >= 2" ]
     },
     "effect": [
       {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "2"
-        ]
+        "math": [ "u_val('mana') -= 2" ]
       },
       {
-        "u_add_effect": "nitori_camouflage",
-        "duration": "3 s"
+        "if": { "math": [ "_false_cycles > 0" ] },
+        "then": [ { "math": [ "_false_cycles -= 1" ] }, { "u_add_effect": "nitori_camouflage_fake", "duration": "3 s" } ],
+        "else": [
+          { "u_lose_effect": "nitori_camouflage_fake" },
+          { "u_add_effect": "nitori_camouflage", "duration": "3 s" }
+        ]
       },
       {
         "run_eocs": [
@@ -2811,202 +2782,10 @@
       }
     ],
     "false_effect": [
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_oom_eoc"
-        ]
-      }
-    ],
-    "//": "This consumes 90 mana/min = ~11 min of invisibility. Regardless of the cost, this equals 500 cycles at base stats"
-  },
-  {
-    "id": "nitori_opticalcamouflage_toggle_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "math": [
-          "var_nitoricamouflage",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "nitori_camouflage"
-      },
-      {
-        "u_message": "You turn the optical camouflage OFF.",
-        "type": "mixed"
-      }
-    ]
-  },
-  {
-    "id": "nitori_opticalcamouflage_oom_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "math": [
-          "var_nitoricamouflage",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "nitori_camouflage"
-      },
-      {
-        "u_message": "You're too exhausted and the optical camouflage deactivates!",
-        "type": "mixed"
-      }
-    ]
-  },
-  {
-    "id": "nitori_opticalcamouflage_fail_check_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "one_in_chance": 4
-    },
-    "effect": [
-      {
-        "math": [
-          "var_nitoricamouflage",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "nitori_camouflage"
-      }
-    ],
-    "false_effect": [
-      {
-        "u_lose_effect": "nitori_camouflage"
-      },
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_deactivated1"
-        ]
-      }
-    ],
-    "//": "1/4 for it to deactivate without warning, 3/4 for it to run the alternate cycle"
-  },
-  {
-    "id": "nitori_opticalcamouflage_deactivated1",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_nitoricamouflage_fail_timer",
-        "<",
-        "15"
-      ]
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_deactivated2"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_nitoricamouflage_fail_timer",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_cycle1"
-        ]
-      }
-    ],
-    "//": "This limits the dummy cycle to 30 s, and returns it to the normal one, resetting the var_FAIL in the process"
-  },
-  {
-    "id": "nitori_opticalcamouflage_deactivated2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_nitoricamouflage",
-        "==",
-        "1"
-      ]
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_deactivated3"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_nitoricamouflage_fail_timer",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "nitori_camouflage_fake"
-      },
-      {
-        "run_eocs": "nitori_opticalcamouflage_toggle_eoc"
-      }
-    ]
-  },
-  {
-    "id": "nitori_opticalcamouflage_deactivated3",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "2"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "var_nitoricamouflage_fail_timer",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "2"
-        ]
-      },
-      {
-        "u_add_effect": "nitori_camouflage_fake",
-        "duration": "3 s"
-      },
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_deactivated1"
-        ],
-        "time_in_future": "2 s"
-      }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_nitoricamouflage_fail_timer",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "nitori_camouflage_fake"
-      },
-      {
-        "run_eocs": [
-          "nitori_opticalcamouflage_oom_eoc"
-        ]
-      }
+      { "math": [ "u_nitori_camouflage = 0" ] },
+      { "u_lose_effect": "nitori_camouflage" },
+      { "u_lose_effect": "nitori_camouflage_fake" },
+      { "u_message": "You're too exhausted and the optical camouflage deactivates!", "type": "mixed" }
     ]
   },
   {
@@ -4196,15 +3975,11 @@
     ],
     "false_effect": [
       {
-        "u_cast_spell": {
-          "id": "utsuho_blacksun2_unc"
-        }
-      },
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "50"
+        "if": { "math": [ "u_val('mana') >= 50" ] },
+        "then": [ { "math": [ "u_val('mana') -= 50" ] }, { "u_cast_spell": { "id": "utsuho_blacksun2_unc" } } ],
+        "else": [
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (100))" ] },
+          { "u_message": "You don't have enough mana!", "type": "bad" }
         ]
       }
     ]
@@ -4212,35 +3987,82 @@
   {
     "id": "utsuho_detectrad_eoc",
     "type": "effect_on_condition",
+    "//": "Only matching squares receive the short-lived vanilla field. The monster spell also accepts the optional monster lists.",
     "condition": {
       "u_has_worn_with_flag": "UTSUHO_ROD_FLAG"
     },
     "effect": [
       {
-        "run_eocs": [
-          "utsuho_detectrad_item_eoc"
+        "u_map_run_item_eocs": "all",
+        "search_data": [
+          { "flags": [ "LEAK_ALWAYS" ] },
+          { "flags": [ "LEAK_DAM" ] },
+          { "flags": [ "RADIOACTIVE" ] },
+          { "id": "afs_atompot" },
+          { "id": "afs_archeotech_cartridge" },
+          { "id": "afs_cRTG" },
+          { "id": "bio_radleak" },
+          { "id": "compact_ASRG_containment" },
+          { "id": "grenade_cryo" },
+          { "id": "minireactor" },
+          { "id": "banana" }
+        ],
+        "min_radius": 0,
+        "max_radius": 32,
+        "true_eocs": [
+          {
+            "id": "utsuho_detectrad_item_found",
+            "effect": [
+              { "npc_location_variable": { "context_val": "radiation" } },
+              {
+                "u_set_field": "fd_clairvoyant",
+                "radius": 0,
+                "intensity": 1,
+                "target_var": { "context_val": "radiation" }
+              }
+            ]
+          }
         ]
       },
       {
-        "run_eocs": [
-          "utsuho_detectrad_field_eoc"
-        ]
+        "u_map_run_eocs": [
+          {
+            "id": "utsuho_detectrad_found",
+            "effect": [
+              {
+                "u_set_field": "fd_clairvoyant",
+                "radius": 0,
+                "intensity": 1,
+                "target_var": { "context_val": "radiation" }
+              }
+            ]
+          }
+        ],
+        "condition": {
+          "or": [
+            { "map_field_id": "fd_nuke_gas", "loc": { "context_val": "radiation" } },
+            { "map_furniture_with_flag": "LEAK_ALWAYS", "loc": { "context_val": "radiation" } },
+            { "map_furniture_with_flag": "LEAK_DAM", "loc": { "context_val": "radiation" } },
+            { "map_furniture_with_flag": "RADIOACTIVE", "loc": { "context_val": "radiation" } },
+            { "map_furniture_id": "f_reactor_meltdown", "loc": { "context_val": "radiation" } },
+            { "map_furniture_id": "f_exodii_generator_1", "loc": { "context_val": "radiation" } },
+            { "map_furniture_id": "f_exodii_generator_2", "loc": { "context_val": "radiation" } },
+            { "map_furniture_id": "f_exodii_generator_3", "loc": { "context_val": "radiation" } },
+            { "map_furniture_id": "f_exodii_generator_4", "loc": { "context_val": "radiation" } },
+            { "map_furniture_id": "f_compact_ASRG_containment", "loc": { "context_val": "radiation" } },
+            { "map_furniture_id": "f_nuclear_fuel_cell", "loc": { "context_val": "radiation" } },
+            { "map_terrain_with_flag": "LEAK_ALWAYS", "loc": { "context_val": "radiation" } },
+            { "map_terrain_with_flag": "LEAK_DAM", "loc": { "context_val": "radiation" } },
+            { "map_terrain_with_flag": "RADIOACTIVE", "loc": { "context_val": "radiation" } },
+            { "map_terrain_id": "t_rad_platform", "loc": { "context_val": "radiation" } },
+            { "map_terrain_id": "t_missile", "loc": { "context_val": "radiation" } }
+          ]
+        },
+        "range": 32,
+        "store_coordinates_in": { "context_val": "radiation" },
+        "stop_at_first": false
       },
-      {
-        "run_eocs": [
-          "utsuho_detectrad_furn_eoc"
-        ]
-      },
-      {
-        "run_eocs": [
-          "utsuho_detectrad_monster_eoc"
-        ]
-      },
-      {
-        "run_eocs": [
-          "utsuho_detectrad_ter_eoc"
-        ]
-      }
+      { "u_cast_spell": { "id": "utsuho_detectrad2" } }
     ],
     "false_effect": [
       {
@@ -4248,532 +4070,60 @@
         "type": "mixed"
       },
       {
-        "math": [
-          "u_val('mana')",
-          "+=",
-          "rand(50)"
-        ]
-      }
-    ],
-    "//": "Works with items and monsters. Fields, furniture and terrain are only detected once each in the aoe (top left)",
-    "//2": "Additionally, the field isn't revealed through walls"
-  },
-  {
-    "id": "utsuho_detectrad_item_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_map_run_item_eocs": "all",
-        "search_data": [
-          {
-            "flags": [
-              "LEAK_ALWAYS"
-            ]
-          },
-          {
-            "flags": [
-              "LEAK_DAM"
-            ]
-          },
-          {
-            "flags": [
-              "RADIOACTIVE"
-            ]
-          },
-          {
-            "id": "afs_atompot"
-          },
-          {
-            "id": "afs_archeotech_cartridge"
-          },
-          {
-            "id": "afs_cRTG"
-          },
-          {
-            "id": "bio_radleak"
-          },
-          {
-            "id": "compact_ASRG_containment"
-          },
-          {
-            "id": "grenade_cryo"
-          },
-          {
-            "id": "minireactor"
-          },
-          {
-            "id": "banana"
-          }
-        ],
-        "loc": {
-          "global_val": "var_detectrad_item_1"
-        },
-        "min_radius": 0,
-        "max_radius": 32,
-        "true_eocs": [
-          {
-            "id": "var_detectrad_item_1_1_eoc",
-            "effect": [
-              {
-                "npc_location_variable": {
-                  "global_val": "var_detectrad_item_1_1"
-                }
-              },
-              {
-                "u_set_field": "fd_clairvoyant2",
-                "radius": 0,
-                "intensity": 1,
-                "target_var": {
-                  "global_val": "var_detectrad_item_1_1"
-                }
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "//": "Thankfully it automatically runs it for *every* item, even of the same id"
-  },
-  {
-    "id": "utsuho_detectrad_field_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_location_variable": {
-          "global_val": "var_detectrad_field_loc"
-        }
-      },
-      {
-        "u_map_run_eocs": [
-          {
-            "id": "utsuho_detectrad_field_found_eoc",
-            "effect": [
-              {
-                "u_set_field": "fd_clairvoyant2",
-                "radius": 0,
-                "intensity": 1,
-                "target_var": {
-                  "global_val": "var_detectrad_field_loc"
-                }
-              }
-            ]
-          }
-        ],
-        "condition": {
-          "or": [
-            {
-              "map_field_id": "fd_nuke_gas",
-              "loc": {
-                "global_val": "var_detectrad_field_loc"
-              }
-            }
-          ]
-        },
-        "range": 32,
-        "store_coordinates_in": {
-          "global_val": "var_detectrad_field_loc"
-        },
-        "stop_at_first": false
-      }
-    ]
-  },
-  {
-    "id": "utsuho_detectrad_furn_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_location_variable": {
-          "global_val": "var_detectrad_furn_loc"
-        }
-      },
-      {
-        "u_map_run_eocs": [
-          {
-            "id": "utsuho_detectrad_furn_found_eoc",
-            "effect": [
-              {
-                "u_set_field": "fd_clairvoyant2",
-                "radius": 0,
-                "intensity": 1,
-                "target_var": {
-                  "global_val": "var_detectrad_furn_loc"
-                }
-              }
-            ]
-          }
-        ],
-        "condition": {
-          "or": [
-            {
-              "map_furniture_with_flag": "LEAK_ALWAYS",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_with_flag": "LEAK_DAM",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_with_flag": "RADIOACTIVE",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_reactor_meltdown",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_exodii_generator_1",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_exodii_generator_2",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_exodii_generator_3",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_exodii_generator_4",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_compact_ASRG_containment",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_nuclear_fuel_cell",
-              "loc": {
-                "global_val": "var_detectrad_furn_loc"
-              }
-            }
-          ]
-        },
-        "range": 32,
-        "store_coordinates_in": {
-          "global_val": "var_detectrad_furn_loc"
-        },
-        "stop_at_first": false
-      }
-    ]
-  },
-  {
-    "id": "utsuho_detectrad_monster_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_cast_spell": {
-          "id": "utsuho_detectrad2"
-        },
-        "targeted": false
-      }
-    ]
-  },
-  {
-    "id": "utsuho_detectrad_ter_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_location_variable": {
-          "global_val": "var_detectrad_ter_loc"
-        }
-      },
-      {
-        "u_map_run_eocs": [
-          {
-            "id": "utsuho_detectrad_ter_found_eoc",
-            "effect": [
-              {
-                "u_set_field": "fd_clairvoyant2",
-                "radius": 0,
-                "intensity": 1,
-                "target_var": {
-                  "global_val": "var_detectrad_ter_loc"
-                }
-              }
-            ]
-          }
-        ],
-        "condition": {
-          "or": [
-            {
-              "map_terrain_with_flag": "LEAK_ALWAYS",
-              "loc": {
-                "global_val": "var_detectrad_ter_loc"
-              }
-            },
-            {
-              "map_terrain_with_flag": "LEAK_DAM",
-              "loc": {
-                "global_val": "var_detectrad_ter_loc"
-              }
-            },
-            {
-              "map_terrain_with_flag": "RADIOACTIVE",
-              "loc": {
-                "global_val": "var_detectrad_ter_loc"
-              }
-            },
-            {
-              "map_terrain_id": "t_rad_platform",
-              "loc": {
-                "global_val": "var_detectrad_ter_loc"
-              }
-            },
-            {
-              "map_terrain_id": "t_missile",
-              "loc": {
-                "global_val": "var_detectrad_ter_loc"
-              }
-            }
-          ]
-        },
-        "range": 32,
-        "store_coordinates_in": {
-          "global_val": "var_detectrad_ter_loc"
-        },
-        "stop_at_first": false
+        "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (rand(50)))" ]
       }
     ]
   },
   {
     "id": "utsuho_fissionaura_eoc",
     "type": "effect_on_condition",
+    "condition": { "math": [ "u_fission_active == 1" ] },
     "effect": [
       {
-        "math": [
-          "var_utsuho_fissionaura",
-          "+=",
-          "1"
-        ]
+        "math": [ "u_fission_active = 0" ]
       },
-      {
-        "run_eocs": [
-          "utsuho_fissionaura_cycle1"
-        ]
-      }
+      { "u_message": "You return the fission controllers to base operational levels.", "type": "mixed" }
     ],
-    "//": "This EOC is a modified version of udonge_waveinsight_eoc . It has an extra step that checks if Utsuho is wearing her rod, if she isn't it runs a sub-cycle with different values"
+    "false_effect": [
+      { "math": [ "u_fission_round += 1" ] },
+      { "math": [ "_fission_round = u_fission_round" ] },
+      { "math": [ "u_fission_active = 1" ] },
+      { "run_eocs": [ "utsuho_fissionaura_cycle1" ] }
+    ]
   },
   {
     "id": "utsuho_fissionaura_cycle1",
     "type": "effect_on_condition",
+    "//": "The first pulse is included. Pay for the next pulse now. A stopped or restarted aura ignores older callbacks.",
     "condition": {
-      "u_has_worn_with_flag": "UTSUHO_ROD_FLAG"
+      "and": [ { "math": [ "_fission_round == u_fission_round" ] }, { "math": [ "u_fission_active == 1" ] } ]
     },
     "effect": [
       {
-        "run_eocs": [
-          "utsuho_fissionaura_cycle2"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": [
-          "utsuho_fissionaura_cycle2_unc"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "utsuho_fissionaura_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_utsuho_fissionaura",
-        "<",
-        "2"
-      ]
-    },
-    "effect": [
-      {
-        "u_cast_spell": {
-          "id": "utsuho_fissionaura2"
-        },
-        "targeted": false
-      },
-      {
-        "run_eocs": [
-          "utsuho_fissionaura_cycle3"
-        ]
-      }
-    ],
-    "false_effect": {
-      "run_eocs": "utsuho_fissionaura_toggle"
-    }
-  },
-  {
-    "id": "utsuho_fissionaura_cycle3",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        {
-          "math": [
-            "u_val('mana')",
-            ">=",
-            "11"
-          ]
-        },
-        {
-          "math": [
-            "var_utsuho_fissionaura",
-            ">",
-            "0"
-          ]
-        }
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "11"
-        ]
-      },
-      {
-        "run_eocs": [
-          "utsuho_fissionaura_cycle1"
+        "if": { "u_has_worn_with_flag": "UTSUHO_ROD_FLAG" },
+        "then": [
+          { "u_cast_spell": { "id": "utsuho_fissionaura2" } },
+          { "math": [ "_price = 11" ] },
+          { "math": [ "_interval = 3" ] }
         ],
-        "time_in_future": "3 s"
-      }
-    ],
-    "false_effect": {
-      "run_eocs": "utsuho_fissionaura_oom"
-    }
-  },
-  {
-    "id": "utsuho_fissionaura_cycle2_unc",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_utsuho_fissionaura",
-        "<",
-        "2"
-      ]
-    },
-    "effect": [
-      {
-        "u_cast_spell": {
-          "id": "utsuho_fissionaura2_unc"
-        },
-        "targeted": false
-      },
-      {
-        "run_eocs": [
-          "utsuho_fissionaura_cycle3_unc"
-        ]
-      }
-    ],
-    "false_effect": {
-      "run_eocs": "utsuho_fissionaura_toggle"
-    }
-  },
-  {
-    "id": "utsuho_fissionaura_cycle3_unc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        {
-          "math": [
-            "u_val('mana')",
-            ">=",
-            "11"
-          ]
-        },
-        {
-          "math": [
-            "var_utsuho_fissionaura",
-            ">",
-            "0"
-          ]
-        }
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "11 + rand(6)"
+        "else": [
+          { "u_cast_spell": { "id": "utsuho_fissionaura2_unc" } },
+          { "math": [ "_price = 11 + rand(6)" ] },
+          { "math": [ "_interval = 2 + rand(2)" ] }
         ]
       },
       {
-        "run_eocs": [
-          "utsuho_fissionaura_cycle1"
+        "if": { "math": [ "u_val('mana') >= _price" ] },
+        "then": [
+          { "math": [ "u_val('mana') -= _price" ] },
+          { "run_eocs": [ "utsuho_fissionaura_cycle1" ], "time_in_future": { "math": [ "_interval" ] } }
         ],
-        "time_in_future": [
-          "2 s",
-          "4 s"
-        ]
-      }
-    ],
-    "false_effect": {
-      "run_eocs": "utsuho_fissionaura_oom"
-    }
-  },
-  {
-    "id": "utsuho_fissionaura_toggle",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_utsuho_fissionaura",
-        ">=",
-        "2"
-      ]
-    },
-    "effect": [
-      {
-        "u_message": "You return the fission controllers to base operational levels.",
-        "type": "mixed"
-      },
-      {
-        "math": [
-          "var_utsuho_fissionaura",
-          "=",
-          "0"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "utsuho_fissionaura_oom",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        "<",
-        "11"
-      ]
-    },
-    "effect": [
-      {
-        "u_message": "You ran out of energy!  The fission controllers default to base operational levels.",
-        "type": "mixed"
-      },
-      {
-        "math": [
-          "var_utsuho_fissionaura",
-          "=",
-          "0"
+        "else": [
+          { "math": [ "u_fission_active = 0" ] },
+          {
+            "u_message": "You ran out of energy!  The fission controllers default to base operational levels.",
+            "type": "mixed"
+          }
         ]
       }
     ]
@@ -4781,123 +4131,64 @@
   {
     "id": "utsuho_fusionblade_eoc",
     "type": "effect_on_condition",
+    "condition": { "math": [ "u_fusionblade_active == 1" ] },
     "effect": [
-      {
-        "math": [
-          "var_utsuho_fusionblade",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "run_eocs": [
-          "utsuho_fusionblade_cycle1"
-        ]
-      }
+      { "u_message": "You deactivate the fusion blade.", "type": "mixed" },
+      { "math": [ "u_fusionblade_active = 0" ] },
+      { "u_lose_effect": "aura_fusionblade" }
     ],
-    "//": "This EOC is a modified version of udonge_waveinsight_eoc . It has an extra step to check if Utsuho is wearing her rod"
+    "false_effect": [
+      { "math": [ "u_fusion_round += 1" ] },
+      { "math": [ "_fusion_round = u_fusion_round" ] },
+      { "math": [ "u_fusionblade_active = 1" ] },
+      { "run_eocs": [ "utsuho_fusionblade_cycle1" ] }
+    ]
   },
   {
     "id": "utsuho_fusionblade_cycle1",
     "type": "effect_on_condition",
     "condition": {
-      "u_has_worn_with_flag": "UTSUHO_ROD_FLAG"
+      "and": [ { "math": [ "_fusion_round == u_fusion_round" ] }, { "math": [ "u_fusionblade_active == 1" ] } ]
     },
     "effect": [
       {
-        "run_eocs": [
-          "utsuho_fusionblade_cycle2"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": [
-          "utsuho_fusionblade_unequipped"
-        ]
+        "if": { "u_has_worn_with_flag": "UTSUHO_ROD_FLAG" },
+        "then": [
+          {
+            "if": { "math": [ "u_val('mana') >= 2" ] },
+            "then": [
+              { "math": [ "u_val('mana') -= 2" ] },
+              { "u_add_effect": "aura_fusionblade", "duration": "2 s" },
+              { "run_eocs": [ "utsuho_fusionblade_cycle1" ], "time_in_future": "1 s" }
+            ],
+            "else": [
+              {
+                "u_message": {
+                  "str": "You ran out of energy! The fusion blade is extinguished.",
+                  "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
+                },
+                "type": "bad"
+              },
+              { "math": [ "u_fusionblade_active = 0" ] },
+              { "u_lose_effect": "aura_fusionblade" }
+            ]
+          }
+        ],
+        "else": [ { "run_eocs": [ "utsuho_fusionblade_unequipped" ] } ]
       }
     ]
   },
   {
-    "id": "utsuho_fusionblade_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_utsuho_fusionblade",
-        "<",
-        "2"
-      ]
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          "utsuho_fusionblade_cycle3"
-        ]
-      }
-    ],
-    "false_effect": {
-      "run_eocs": "utsuho_fusionblade_toggle"
-    }
-  },
-  {
-    "id": "utsuho_fusionblade_cycle3",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        {
-          "math": [
-            "u_val('mana')",
-            ">=",
-            "2"
-          ]
-        },
-        {
-          "math": [
-            "var_utsuho_fusionblade",
-            ">",
-            "0"
-          ]
-        }
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "2"
-        ]
-      },
-      {
-        "u_add_effect": "aura_fusionblade",
-        "duration": "2 s"
-      },
-      {
-        "run_eocs": [
-          "utsuho_fusionblade_cycle1"
-        ],
-        "time_in_future": "1 s"
-      }
-    ],
-    "false_effect": {
-      "run_eocs": "utsuho_fusionblade_oom"
-    },
-    "//": "-2 mana/s equals +8 min of keeping this active"
-  },
-  {
     "id": "utsuho_fusionblade_unequipped",
     "type": "effect_on_condition",
+    "condition": { "math": [ "u_fusionblade_active == 1" ] },
     "effect": [
       {
         "u_message": "You unequip your rod, extinguishing the blade.",
         "type": "mixed"
       },
       {
-        "math": [
-          "var_utsuho_fusionblade",
-          "=",
-          "0"
-        ]
+        "math": [ "u_fusionblade_active = 0" ]
       },
       {
         "u_lose_effect": "aura_fusionblade"
@@ -4905,61 +4196,20 @@
     ]
   },
   {
-    "id": "utsuho_fusionblade_toggle",
+    "id": "utsuho_fusionblade_broken",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_utsuho_fusionblade",
-        ">=",
-        "2"
-      ]
-    },
-    "effect": [
-      {
-        "u_message": "You deactivate the fusion blade.",
-        "type": "mixed"
-      },
-      {
-        "math": [
-          "var_utsuho_fusionblade",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "aura_fusionblade"
-      }
-    ]
+    "eoc_type": "EVENT",
+    "required_event": "character_armor_destroyed",
+    "condition": { "compare_string": [ "utsuho_rod", { "context_val": "itype" } ] },
+    "effect": [ { "run_eocs": [ "utsuho_fusionblade_unequipped" ] } ]
   },
   {
-    "id": "utsuho_fusionblade_oom",
+    "id": "utsuho_fusionblade_doff",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        "<",
-        "2"
-      ]
-    },
-    "effect": [
-      {
-        "u_message": {
-          "str": "You ran out of energy! The fusion blade is extinguished.",
-          "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
-        },
-        "type": "bad"
-      },
-      {
-        "math": [
-          "var_utsuho_fusionblade",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "aura_fusionblade"
-      }
-    ]
+    "eoc_type": "EVENT",
+    "required_event": "character_takeoff_item",
+    "condition": { "compare_string": [ "utsuho_rod", { "context_val": "itype" } ] },
+    "effect": [ { "run_eocs": [ "utsuho_fusionblade_unequipped" ] } ]
   },
   {
     "id": "utsuho_groundmelt_eoc",
@@ -4981,11 +4231,7 @@
         "type": "mixed"
       },
       {
-        "math": [
-          "u_val('mana')",
-          "+=",
-          "266"
-        ]
+        "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (266))" ]
       }
     ]
   },
@@ -4995,43 +4241,22 @@
     "condition": {
       "u_has_worn_with_flag": "UTSUHO_ROD_FLAG"
     },
-    "effect": [
-      {
-        "u_cast_spell": {
-          "id": "utsuho_hellcannon2"
-        },
-        "targeted": true
-      },
-      {
-        "u_cast_spell": {
-          "id": "hellcannon_to_mon"
-        },
-        "targeted": false
-      }
-    ],
+    "effect": [ { "u_cast_spell": { "id": "utsuho_hellcannon2" }, "targeted": true } ],
     "false_effect": [
       {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "50"
+        "if": { "math": [ "u_val('mana') >= 50" ] },
+        "then": [ { "u_cast_spell": { "id": "utsuho_hellcannon2_unc" }, "targeted": true } ],
+        "else": [
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (100))" ] },
+          { "u_message": "You don't have enough mana!", "type": "bad" }
         ]
-      },
-      {
-        "u_cast_spell": {
-          "id": "utsuho_hellcannon2_unc"
-        },
-        "targeted": true
-      },
-      {
-        "u_cast_spell": {
-          "id": "hellcannon_to_mon_unc"
-        },
-        "targeted": false
       }
-    ],
-    "//": "Every time Utsuho casts utsuho_hellcannon she checks if she's wearing her third leg and:",
-    "//2": "shoots hellcannon + runs the spell that tags *nearby* mon_utsuho_minisun with the EOC which adds the condition for their own hellcannon"
+    ]
+  },
+  {
+    "id": "utsuho_hellcannon_pay_eoc",
+    "type": "effect_on_condition",
+    "effect": [ { "math": [ "u_val('mana') -= 50" ] } ]
   },
   {
     "id": "utsuho_nuke_eoc",
@@ -5044,21 +4269,18 @@
         "message": "Set target",
         "range": 32,
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "touhou_pick_utsuho_nuke_loc" }
+        "target_var": { "context_val": "nuke" }
       },
       {
-        "if": { "math": [ "has_var(_touhou_pick_utsuho_nuke_loc)" ] },
+        "if": { "math": [ "has_var(_nuke)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_utsuho_nuke_loc" }, "target_var": { "global_val": "var_utsuho_nuke_loc" } },
-          {
-            "run_eocs": "utsuho_nuke_delay_eoc",
-            "variables": {
-              "utsuho_nuke_loc": "var_utsuho_nuke_loc"
-            },
-            "time_in_future": "3 s"
-          }
+          { "math": [ "_nuke_power = u_skill('dodge') * 37.5 + 45" ] },
+          { "run_eocs": [ "utsuho_nuke_delay_eoc" ], "time_in_future": "3 s" }
         ],
-        "else": [ { "math": [ "u_val('mana')", "+=", "750" ] }, { "u_message": "Canceled" } ]
+        "else": [
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (750))" ] },
+          { "u_message": "Canceled" }
+        ]
       }
     ],
     "false_effect": [
@@ -5067,131 +4289,74 @@
         "type": "mixed"
       },
       {
-        "math": [
-          "u_val('mana')",
-          "+=",
-          "800"
-        ]
+        "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (800))" ]
       }
-    ],
-    "//": "Does she? :^)"
+    ]
   },
   {
     "id": "utsuho_nuke_delay_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "expects_vars": [
-        "utsuho_nuke_loc"
-      ]
-    },
     "effect": [
-      {
-        "u_cast_spell": {
-          "id": "utsuho_nuke2"
-        },
-        "loc": {
-          "global_val": "var_utsuho_nuke_loc"
-        }
-      }
+      { "math": [ "u_nuke_power = _nuke_power" ] },
+      { "u_cast_spell": { "id": "utsuho_nuke2" }, "loc": { "context_val": "nuke" } },
+      { "u_lose_var": "nuke_power" }
     ]
   },
   {
     "id": "utsuho_ugeyser_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "u_has_worn_with_flag": "UTSUHO_ROD_FLAG"
-    },
     "effect": [
       {
         "message": "Set target",
         "range": 8,
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "touhou_pick_utsuho_ugeyser_loc" }
+        "target_var": { "context_val": "geyser" }
       },
       {
-        "if": { "math": [ "has_var(_touhou_pick_utsuho_ugeyser_loc)" ] },
+        "if": { "math": [ "has_var(_geyser)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_utsuho_ugeyser_loc" }, "target_var": { "global_val": "var_utsuho_ugeyser_loc" } },
+          { "math": [ "_geyser_dodge = u_skill('dodge')" ] },
           {
-            "run_eocs": "utsuho_ugeyser_delay_1",
-            "variables": {
-              "utsuho_ugeyser_loc": "var_utsuho_ugeyser_loc"
-            },
-            "time_in_future": "3 s"
-          }
-        ],
-        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
-      }
-    ],
-    "false_effect": [
-      {
-        "message": "Set target",
-        "range": 8,
-        "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "touhou_pick_utsuho_ugeyser_loc" }
-      },
-      {
-        "if": { "math": [ "has_var(_touhou_pick_utsuho_ugeyser_loc)" ] },
-        "then": [
-          { "copy_var": { "context_val": "touhou_pick_utsuho_ugeyser_loc" }, "target_var": { "global_val": "var_utsuho_ugeyser_loc" } },
-          {
-            "run_eocs": "utsuho_ugeyser_delay_2",
-            "variables": {
-              "utsuho_ugeyser_loc": "var_utsuho_ugeyser_loc"
-            },
-            "time_in_future": [
-              "2 s",
-              "5 s"
+            "if": { "u_has_worn_with_flag": "UTSUHO_ROD_FLAG" },
+            "then": [ { "run_eocs": [ "utsuho_ugeyser_delay_1" ], "time_in_future": "3 s" } ],
+            "else": [
+              {
+                "if": { "math": [ "u_val('mana') >= 50" ] },
+                "then": [
+                  { "math": [ "u_val('mana') -= 50" ] },
+                  { "run_eocs": [ "utsuho_ugeyser_delay_2" ], "time_in_future": [ "2 s", "5 s" ] }
+                ],
+                "else": [
+                  { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (100))" ] },
+                  { "u_message": "You don't have enough mana!", "type": "bad" }
+                ]
+              }
             ]
           }
         ],
-        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
+        "else": [
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (75))" ] },
+          { "u_message": "Canceled" }
+        ]
       }
     ]
   },
   {
     "id": "utsuho_ugeyser_delay_1",
     "type": "effect_on_condition",
-    "condition": {
-      "expects_vars": [
-        "utsuho_ugeyser_loc"
-      ]
-    },
     "effect": [
-      {
-        "u_cast_spell": {
-          "id": "utsuho_ugeyser2"
-        },
-        "loc": {
-          "global_val": "var_utsuho_ugeyser_loc"
-        }
-      }
+      { "math": [ "u_geyser_dodge = _geyser_dodge" ] },
+      { "u_cast_spell": { "id": "utsuho_ugeyser2" }, "loc": { "context_val": "geyser" } },
+      { "u_lose_var": "geyser_dodge" }
     ]
   },
   {
     "id": "utsuho_ugeyser_delay_2",
     "type": "effect_on_condition",
-    "condition": {
-      "expects_vars": [
-        "utsuho_ugeyser_loc"
-      ]
-    },
     "effect": [
-      {
-        "u_cast_spell": {
-          "id": "utsuho_ugeyser2_unc"
-        },
-        "loc": {
-          "global_val": "var_utsuho_ugeyser_loc"
-        }
-      },
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "50"
-        ]
-      }
+      { "math": [ "u_geyser_dodge = _geyser_dodge" ] },
+      { "u_cast_spell": { "id": "utsuho_ugeyser2_unc" }, "loc": { "context_val": "geyser" } },
+      { "u_lose_var": "geyser_dodge" }
     ]
   },
   {
@@ -5201,17 +4366,8 @@
       "u_has_effect": "icy_pyrexia"
     },
     "effect": [
-      {
-        "math": [
-          "var_miasmaburst_dmg",
-          "+=",
-          "var_icypyrexia_dot"
-        ]
-      }
+      { "run_eocs": [ "yamame_miasmaburst_gain" ], "alpha_talker": "npc" }
     ],
-    "//": "OK so the disease spell does several things. First, it applies the DISEASE effect on the target, then it runs a subspell which adds another effect for the player",
-    "//2": "The effect on the player, DISEASE_counter, runs an intermittent spell in aoe. This spell forces any target around to run these EOCs, which detect if these target have any disease",
-    "//3": "If they have any DISEASE effect, it adds to var_MIASMA ",
     "//note": "This is a workaround for queue_eocs/run_eocs not working on monsters AND enchants not working on monsters either. The second case would allow this same system to be monster-sided"
   },
   {
@@ -5221,13 +4377,7 @@
       "u_has_effect": "scarlet_plague"
     },
     "effect": [
-      {
-        "math": [
-          "var_miasmaburst_dmg",
-          "+=",
-          "var_scarletplague_dot"
-        ]
-      }
+      { "run_eocs": [ "yamame_miasmaburst_gain" ], "alpha_talker": "npc" }
     ]
   },
   {
@@ -5237,13 +4387,7 @@
       "u_has_effect": "volatile_rot"
     },
     "effect": [
-      {
-        "math": [
-          "var_miasmaburst_dmg",
-          "+=",
-          "var_volatilerot_dot"
-        ]
-      },
+      { "run_eocs": [ "yamame_miasmaburst_gain" ], "alpha_talker": "npc" },
       {
         "math": [
           "u_var_volatilerot_rand",
@@ -5280,10 +4424,7 @@
           }
         ]
       }
-    ],
-    "//": "This EOC checks does two things. First, it adds the var_MIASMA to the target, similar to the previous EOCs",
-    "//2": "It also adds a var_VOLATILE every 1 s, and checks if it's bigger than the minimum number between ( 4 to 2+rnd), if so target will cast the 'flare' spell and reset var_VOLATILE ",
-    "//3": "tl;dr the disease can 'flare' between 2 to 5 seconds"
+    ]
   },
   {
     "id": "yamame_damnedrope_eoc",
@@ -5291,470 +4432,94 @@
     "effect": [
       {
         "message": "Set target",
-        "range": { "math": [ "var_damnedrope_range" ] },
+        "range": { "math": [ "yamame_rope_range()" ] },
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "touhou_pick_damnedrope_loc" }
+        "target_var": { "context_val": "rope" }
       },
       {
-        "if": { "math": [ "has_var(_touhou_pick_damnedrope_loc)" ] },
-        "then": [
-          { "copy_var": { "context_val": "touhou_pick_damnedrope_loc" }, "target_var": { "global_val": "var_damnedrope_loc" } },
-          {
-            "if": {
-              "u_has_trait": "TSUCHIGUMO_SPECIES_active"
-            },
-            "then": [
-              {
-                "math": [
-                  "var_yamame_as_youkai",
-                  "=",
-                  "1"
-                ]
-              },
-              {
-                "math": [
-                  "var_yamame_as_human",
-                  "=",
-                  "0"
-                ]
-              }
-            ],
-            "else": [
-              {
-                "math": [
-                  "var_yamame_as_youkai",
-                  "=",
-                  "0"
-                ]
-              },
-              {
-                "math": [
-                  "var_yamame_as_human",
-                  "=",
-                  "1"
-                ]
-              }
-            ]
-          },
-          {
-            "run_eocs": [
-              "yamame_damnedrope_check_creature_eoc"
-            ]
-          },
-          {
-            "run_eocs": [
-              "yamame_damnedrope_check_item_eoc"
-            ]
-          },
-          {
-            "run_eocs": [
-              "yamame_damnedrope_self_pull_to_location_eoc"
-            ]
-          }
-        ],
-        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
+        "if": { "math": [ "has_var(_rope)" ] },
+        "then": [ { "u_cast_spell": { "id": "yamame_damnedrope_creature_spell" }, "loc": { "context_val": "rope" } } ],
+        "else": [
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (75))" ] },
+          { "u_message": "Canceled" }
+        ]
       }
-    ],
-    "//": "Based on nitori_extendo_arm_eoc ",
-    "//2": "This first saves the target's location, then checks if Yamame is in human or youkai form, then sequentially checks for creature > item > location, in order of priority",
-    "//3": "range 8 - 20"
-  },
-  {
-    "id": "yamame_damnedrope_check_creature_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_cast_spell": {
-          "id": "yamame_damnedrope_creature_spell"
-        },
-        "loc": {
-          "global_val": "var_damnedrope_loc"
-        }
-      }
-    ],
-    "//": "If there's a creature at the location, Yamame casts this spell on them, which forces to run the next EOC"
+    ]
   },
   {
     "id": "yamame_damnedrope_creature_eoc",
     "type": "effect_on_condition",
+    "condition": "has_alpha",
     "effect": [
+      { "u_cast_spell": { "id": "yamame_damnedrope3" } },
       {
-        "u_location_variable": {
-          "global_val": "var_damnedrope_creature_loc"
-        }
-      },
-      {
-        "run_eocs": [
-          {
-            "id": "yamame_damnedrope_pulling_creature_as_human",
-            "condition": {
-              "math": [
-                "var_yamame_as_human",
-                ">=",
-                "1"
-              ]
-            },
-            "effect": [
-              {
-                "run_eocs": [
-                  {
-                    "id": "yamame_damnedrope_pulling_1",
-                    "condition": {
-                      "math": [
-                        "( n_weight() * 2 )",
-                        ">=",
-                        "u_weight()"
-                      ]
-                    },
-                    "effect": [
-                      {
-                        "u_cast_spell": {
-                          "id": "yamame_damnedrope3"
-                        }
-                      },
-                      {
-                        "npc_cast_spell": {
-                          "id": "yamame_damnedrope_pull"
-                        },
-                        "loc": {
-                          "global_val": "var_damnedrope_creature_loc"
-                        }
-                      },
-                      {
-                        "npc_message": "You pull your target towards you!",
-                        "type": "good"
-                      }
-                    ],
-                    "false_effect": [
-                      {
-                        "u_cast_spell": {
-                          "id": "yamame_damnedrope3"
-                        }
-                      },
-                      {
-                        "npc_cast_spell": {
-                          "id": "yamame_damnedrope_self_pull"
-                        },
-                        "loc": {
-                          "global_val": "var_damnedrope_creature_loc"
-                        }
-                      },
-                      {
-                        "npc_message": "You pull yourself towards your target!",
-                        "type": "mixed"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "yamame_damnedrope_pulling_creature_as_youkai",
-            "condition": {
-              "math": [
-                "var_yamame_as_youkai",
-                ">=",
-                "1"
-              ]
-            },
-            "effect": [
-              {
-                "u_cast_spell": {
-                  "id": "yamame_damnedrope3"
-                }
-              },
-              {
-                "npc_cast_spell": {
-                  "id": "yamame_damnedrope_pull"
-                },
-                "loc": {
-                  "global_val": "var_damnedrope_creature_loc"
-                }
-              },
-              {
-                "npc_message": "You pull your target towards you!",
-                "type": "good"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "math": [
-          "yamame_damnedrope_creature",
-          "+=",
-          "1"
+        "if": {
+          "or": [ { "npc_has_trait": "TSUCHIGUMO_SPECIES_active" }, { "math": [ "n_weight() * 2 >= u_weight()" ] } ]
+        },
+        "then": [
+          { "npc_cast_spell": { "id": "yamame_damnedrope_pull" }, "loc": { "context_val": "spell_location" } },
+          { "npc_message": "You pull your target towards you!", "type": "good" }
+        ],
+        "else": [
+          { "npc_cast_spell": { "id": "yamame_damnedrope_self_pull" }, "loc": { "context_val": "spell_location" } },
+          { "npc_message": "You pull yourself towards your target!", "type": "mixed" }
         ]
       }
     ],
-    "//": "If there's no creature at the location, the previous EOC -> spell is not cast and this EOC is not run. This is run by the target, so n/npc_ here is Yamame",
-    "//2": "This checks if Yamame is in human form, then checks if the targeted creature's weight is less or equal than x2 Yamame's weight, and she either pulls it or pulls herself accordingly",
-    "//3": "If Yamame is in youkai form, she can only pull the target towards her",
-    "//4": "It also forces the target to cast the self stun",
-    "//5": "Then, it adds the var_CREATUREFOUND that stops the checks below"
+    "false_effect": [ { "run_eocs": [ "yamame_damnedrope_check_item_eoc" ], "alpha_talker": "npc" } ]
   },
   {
     "id": "yamame_damnedrope_check_item_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "yamame_damnedrope_creature",
-        "==",
-        "0"
-      ]
-    },
+    "//": "The native item push moves a whole stack. Weigh every item before deciding which end to move.",
     "effect": [
       {
         "u_map_run_item_eocs": "all",
-        "//search_data": [],
-        "loc": {
-          "global_val": "var_damnedrope_loc"
-        },
+        "loc": { "context_val": "spell_location" },
         "min_radius": 0,
         "max_radius": 0,
         "true_eocs": [
           {
-            "id": "yamame_damnedrope_pulling_item_as_human",
-            "condition": {
-              "math": [
-                "var_yamame_as_human",
-                ">=",
-                "1"
-              ]
-            },
-            "effect": [
-              {
-                "run_eocs": [
-                  {
-                    "id": "yamame_damnedrope_pulling_2",
-                    "condition": {
-                      "math": [
-                        "( u_weight() * 2 )",
-                        ">=",
-                        "n_weight()"
-                      ]
-                    },
-                    "effect": [
-                      {
-                        "u_cast_spell": {
-                          "id": "yamame_damnedrope_pull"
-                        },
-                        "loc": {
-                          "global_val": "var_damnedrope_loc"
-                        }
-                      },
-                      {
-                        "u_message": "You pull your target towards you!",
-                        "type": "good"
-                      },
-                      {
-                        "math": [
-                          "yamame_damnedrope_item",
-                          "+=",
-                          "1"
-                        ]
-                      }
-                    ],
-                    "false_effect": [
-                      {
-                        "u_cast_spell": {
-                          "id": "yamame_damnedrope_self_pull"
-                        },
-                        "loc": {
-                          "global_val": "var_damnedrope_loc"
-                        }
-                      },
-                      {
-                        "u_message": "You pull yourself towards your target!",
-                        "type": "mixed"
-                      },
-                      {
-                        "math": [
-                          "yamame_damnedrope_item",
-                          "+=",
-                          "1"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "yamame_damnedrope_pulling_item_as_youkai",
-            "condition": {
-              "math": [
-                "var_yamame_as_youkai",
-                ">=",
-                "1"
-              ]
-            },
-            "effect": [
-              {
-                "u_cast_spell": {
-                  "id": "yamame_damnedrope_pull"
-                },
-                "loc": {
-                  "global_val": "var_damnedrope_loc"
-                }
-              },
-              {
-                "u_message": "You pull your target towards you!",
-                "type": "good"
-              },
-              {
-                "math": [
-                  "yamame_damnedrope_item",
-                  "+=",
-                  "1"
-                ]
-              }
-            ]
+            "id": "yamame_damnedrope_weigh",
+            "effect": [ { "math": [ "u_rope_weight = max(u_rope_weight, n_weight())" ] } ]
           }
         ]
-      }
-    ],
-    "//": "Unlike the previous EOC, this is run by Yamame, so u_ is her",
-    "//2": "This only runs if there was no targeted creature",
-    "//3": "If that's the case, it first checks if Yamame is in human form, then checks for if Yamame is heavier than the (heaviest) item, and either pulls herself or the items",
-    "//4": "It pulls anything in the stack. If there's a single heavier item, it runs for every item but ultimately only pulls herself. It doesn't pull items out of furniture or containers",
-    "//5": "If Yamame is in youkai form, she can only pull the items towards her",
-    "//6": "Then, it adds the var_ITEMFOUND that stops the location check below"
-  },
-  {
-    "id": "yamame_damnedrope_self_pull_to_location_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        {
-          "math": [
-            "yamame_damnedrope_creature",
-            "==",
-            "0"
-          ]
-        },
-        {
-          "math": [
-            "yamame_damnedrope_item",
-            "==",
-            "0"
-          ]
-        }
-      ]
-    },
-    "effect": [
-      {
-        "if": {
-          "map_terrain_with_flag": "EMPTY_SPACE",
-          "loc": {
-            "global_val": "var_damnedrope_loc"
-          }
-        },
-        "then": {
-          "math": [
-            "yamame_damnedrope_loc_noground",
-            "+=",
-            "1"
-          ]
-        }
       },
       {
-        "if": {
-          "map_terrain_with_flag": "LIQUID",
-          "loc": {
-            "global_val": "var_damnedrope_loc"
-          }
-        },
-        "then": {
-          "math": [
-            "yamame_damnedrope_loc_noground",
-            "+=",
-            "1"
-          ]
-        }
-      },
-      {
-        "if": {
-          "math": [
-            "yamame_damnedrope_loc_noground",
-            "==",
-            "0"
-          ]
-        },
+        "if": { "math": [ "has_var(u_rope_weight)" ] },
         "then": [
           {
-            "u_cast_spell": {
-              "id": "yamame_damnedrope_self_pull"
+            "if": {
+              "or": [ { "u_has_trait": "TSUCHIGUMO_SPECIES_active" }, { "math": [ "u_weight() * 2 >= u_rope_weight" ] } ]
             },
-            "loc": {
-              "global_val": "var_damnedrope_loc"
-            }
-          },
-          {
-            "u_message": "You pull yourself!",
-            "type": "good"
-          },
-          {
-            "run_eocs": [
-              "yamame_damnedrope_reset_eoc"
+            "then": [
+              { "u_cast_spell": { "id": "yamame_damnedrope_pull_items" }, "loc": { "context_val": "spell_location" } },
+              { "u_message": "You pull your target towards you!", "type": "good" }
+            ],
+            "else": [
+              { "u_cast_spell": { "id": "yamame_damnedrope_self_pull" }, "loc": { "context_val": "spell_location" } },
+              { "u_message": "You pull yourself towards your target!", "type": "mixed" }
             ]
-          }
+          },
+          { "u_lose_var": "rope_weight" }
         ],
         "else": [
           {
-            "math": [
-              "u_val('mana')",
-              "+=",
-              "75"
-            ]
-          },
-          {
-            "u_message": "You can't pull yourself without solid ground.",
-            "type": "mixed"
-          },
-          {
-            "run_eocs": [
-              "yamame_damnedrope_reset_eoc"
+            "if": {
+              "or": [
+                { "map_terrain_with_flag": "EMPTY_SPACE", "loc": { "context_val": "spell_location" } },
+                { "map_terrain_with_flag": "LIQUID", "loc": { "context_val": "spell_location" } }
+              ]
+            },
+            "then": [
+              { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (75))" ] },
+              { "u_message": "You can't pull yourself without solid ground.", "type": "mixed" }
+            ],
+            "else": [
+              { "u_cast_spell": { "id": "yamame_damnedrope_self_pull" }, "loc": { "context_val": "spell_location" } },
+              { "u_message": "You pull yourself!", "type": "good" }
             ]
           }
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": [
-          "yamame_damnedrope_reset_eoc"
-        ]
-      }
-    ],
-    "//": "If there was no creature and no item at the location, Yamame checks if there's solid ground to pull herself to the location, and pulls herself accordingly",
-    "//2": "It runs the RESET_VARS EOC regardless of that"
-  },
-  {
-    "id": "yamame_damnedrope_reset_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "math": [
-          "yamame_damnedrope_creature",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "yamame_damnedrope_item",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "yamame_damnedrope_loc_noground",
-          "=",
-          "0"
         ]
       }
     ]
@@ -5764,40 +4529,39 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "math": [
-          "var_miasmaburst_dmg",
-          "=",
-          "0"
-        ]
+        "math": [ "u_yamame_miasma = 0" ]
       }
+    ]
+  },
+  {
+    "id": "yamame_miasmaburst_gain",
+    "type": "effect_on_condition",
+    "//": "One contribution per matching status and creature. Only the first starts the grace period.",
+    "effect": [
+      {
+        "if": { "math": [ "u_yamame_miasma <= 0" ] },
+        "then": [
+          { "math": [ "u_yamame_round += 1" ] },
+          { "math": [ "_yamame_round = u_yamame_round" ] },
+          { "run_eocs": [ "yamame_miasmaburst_stored_eoc" ], "time_in_future": "30 s" }
+        ]
+      },
+      { "math": [ "u_yamame_miasma += ( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )" ] }
     ]
   },
   {
     "id": "yamame_miasmaburst_stored_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_miasmaburst_dmg",
-        ">",
-        "0"
-      ]
-    },
+    "condition": { "and": [ { "math": [ "_yamame_round == u_yamame_round" ] }, { "math": [ "u_yamame_miasma > 0" ] } ] },
     "effect": [
       {
-        "math": [
-          "var_miasmaburst_dmg",
-          "-=",
-          "2"
-        ]
+        "math": [ "u_yamame_miasma = max(0, u_yamame_miasma - 2)" ]
       },
       {
-        "run_eocs": [
-          "yamame_miasmaburst_stored_eoc"
-        ],
-        "time_in_future": "7 s"
+        "if": { "math": [ "u_yamame_miasma > 0" ] },
+        "then": [ { "run_eocs": [ "yamame_miasmaburst_stored_eoc" ], "time_in_future": "7 s" } ]
       }
-    ],
-    "//": "Reduces var_miasmaburst_dmg every 7 s"
+    ]
   },
   {
     "id": "yamame_miasmaepidemic_eoc",
@@ -5889,14 +4653,8 @@
       ]
     },
     "effect": [
-      {
-        "u_cast_spell": {
-          "id": "yamame_miasmarelease3"
-        },
-        "targeted": false
-      }
-    ],
-    "//": "Checks if the target has the effects applied by each disease, if true it forces the target to cast the bonus dmg spell"
+      { "npc_cast_spell": { "id": "yamame_miasmarelease3" }, "loc": { "context_val": "spell_location" } }
+    ]
   },
   {
     "id": "youmu_doublewheel_eoc",

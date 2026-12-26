@@ -291,30 +291,6 @@
     "effect": [ { "u_lose_trait": "celestial_stance_mut" } ]
   },
   {
-    "id": "utsuho_opens_spellbook_eoc",
-    "type": "effect_on_condition",
-    "eoc_type": "EVENT",
-    "required_event": "opens_spellbook",
-    "condition": { "u_has_trait": "PROF_OKUU" },
-    "effect": [
-      { "math": [ "var_blacksun_dur", "=", "( (u_skill('dodge') * 1500 ) + 9000 )" ] },
-      { "math": [ "var_fissionaura_dmg", "=", "( (u_skill('dodge') * 1.75 ) + 3.5 )" ] },
-      { "math": [ "var_hellcannon_dmg", "=", "( (u_skill('dodge') * 33 ) - 33 )" ] },
-      { "math": [ "var_hellcannon_range", "=", "( (u_skill('dodge') * 1.5 ) + 6 )" ] },
-      { "math": [ "var_utsuho_nuke", "=", "( (u_skill('dodge') * 37.5 ) + 45 )" ] },
-      { "math": [ "var_ugeyser_dmg", "=", "( (u_skill('dodge') * 5.625 ) + 18.75 )" ] },
-      { "math": [ "var_ugeyser_pierce", "=", "( (u_skill('dodge') * 1.5 ) + 4 )" ] }
-    ],
-    "//": "This automatically sets the vars each time Utsuho opens the 'cast spell' window",
-    "//2": "The var_blacksun_dur is 120 - 240 s",
-    "//3": "The var_fissionaura_dmg is 7 - 21 (every 3 s)",
-    "//4": "The var_hellcannon_dmg is 33 - 297",
-    "//5": "The var_hellcannon_range is 9 - 24",
-    "//6": "The var_utsuho_nuke is 120 - 420",
-    "//7": "The var_ugeyser_dmg is 30 - 75",
-    "//8": "The var_ugeyser_pierce is 7 - 19"
-  },
-  {
     "id": "yamame_opens_spellbook_eoc",
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
@@ -343,17 +319,13 @@
           "=",
           "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )"
         ]
-      },
-      { "math": [ "var_miasmar_dmg", "=", "( (u_skill('speech') * 3.076 ) + (u_skill('dodge') * 3.076 ) + 3.461 )" ] },
-      { "math": [ "var_damnedrope_range", "=", "8 + (u_skill('fabrication') + u_skill('tailor') - 7) * 12 / 13" ] }
+      }
     ],
     "//": "This automatically sets the vars each time Yamame opens the 'cast spell' window",
     "//2": "Note: also tried chaining a subpsell for yamame_miasmaepidemic with 'self' EOC but it didn't trigger (for her)",
     "//3": "The var_disease_dur is 15 - 21 s",
     "//4": "The var_disease_range is 8 - 16",
-    "//5": "The var_DISEASE_dot is 2 - 5",
-    "//6": "The var_miasmar_dmg is 25 - 65",
-    "//7": "The var_damnedrope_range is 8 - 20"
+    "//5": "The var_DISEASE_dot is 2 - 5"
   },
   {
     "id": "youmu_opens_spellbook_eoc",

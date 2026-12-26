@@ -769,26 +769,6 @@
     "//2": "I need to set the penalty (and bonus) of eating human flesh to 0"
   },
   {
-    "id": "YAMAME_COUNTER_MUT",
-    "type": "mutation",
-    "name": { "str": "" },
-    "description": "",
-    "points": 0,
-    "player_display": false,
-    "purifiable": false,
-    "valid": false,
-    "processed_eocs": [ 
-      {
-        "id": "YAMAME_COUNTER_MUT_eoc",
-        "effect": [
-          { "u_lose_trait": "YAMAME_COUNTER_MUT" },
-          { "run_eocs": [ "yamame_miasmaburst_stored_eoc" ], "time_in_future": "30 s" }
-        ]
-      }
-    ],
-    "//": "Dummy mutation, used to queue the EOC"
-  },
-  {
     "id": "YOUKAI_SPECIES",
     "type": "mutation",
     "name": { "str": "Youkai" },
