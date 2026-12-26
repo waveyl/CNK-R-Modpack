@@ -1151,7 +1151,9 @@
           2
         ],
         "starts": "8 days"
-      }
+      },
+      { "monster": "mon_diplocaulus", "weight": 35, "starts": "8 days" },
+      { "monster": "mon_taeniolabis", "weight": 35, "starts": "8 days" }
     ],
     "//": "All things that prefer or are limited to swampy environments (including coasts) AND are not dangerous to have around should go here",
     "id": "GROUP_WILDLIFE_SWAMPY_GENERIC"

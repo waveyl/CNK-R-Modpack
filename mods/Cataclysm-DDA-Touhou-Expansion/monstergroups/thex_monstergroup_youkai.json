@@ -533,7 +533,8 @@
         "group": "GROUP_YOUKAI_SKINWALKER",
         "weight": 33,
         "starts": "80 days"
-      }
+      },
+      { "monster": "mon_squonk", "weight": 25, "starts": "8 days" }
     ],
     "//": "Youkai that would spawn in forests and some fields, NOT cities or nearby human dwellings",
     "id": "GROUP_YOUKAI_FOREST",
@@ -812,7 +813,8 @@
         "monster": "mon_oni_medium_4",
         "weight": 100,
         "starts": "8 days"
-      }
+      },
+      { "monster": "mon_oni_medium_5", "weight": 100, "starts": "8 days" }
     ],
     "id": "GROUP_YOUKAI_ONI_MEDIUM"
   },

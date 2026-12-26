@@ -138,7 +138,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 63,
@@ -305,7 +305,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 180,
@@ -426,7 +426,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 63,
@@ -592,7 +592,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 57,
@@ -736,7 +736,7 @@
       "str": "dinopithecus baby",
       "str_pl": "dinopithecus babies"
     },
-    "copy-from": "mon_glossotherium",
+    "copy-from": "mon_dinopithecus",
     "description": "A small baby dinopithecus.  Wants to play with phones.",
     "proportional": {
       "volume": 0.2,
@@ -748,7 +748,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 63,
@@ -886,7 +886,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 63,
@@ -1030,7 +1030,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 63,
@@ -1151,7 +1151,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -1284,7 +1284,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -1424,7 +1424,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -1566,7 +1566,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -1599,7 +1599,7 @@
       "weight": 1.1,
       "hp": 1.1,
       "speed": 1.1,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "anger_triggers": [
       "HURT",
@@ -1671,7 +1671,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -1845,7 +1845,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
