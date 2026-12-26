@@ -566,7 +566,7 @@
     "profession": false,
     "purifiable": false,
     "starting_trait": false,
-    "valid": true,
+    "valid": false,
     "triggers": [
       [
         {
@@ -590,7 +590,7 @@
     "profession": false,
     "purifiable": false,
     "starting_trait": false,
-    "valid": true,
+    "valid": false,
     "enchantments": [ 
       { 
         "condition": "ALWAYS", 
@@ -607,7 +607,7 @@
     "profession": false,
     "purifiable": false,
     "starting_trait": false,
-    "valid": true
+    "valid": false
   },
   {
     "id": "NON_HUMAN_SPECIES",
@@ -1177,7 +1177,8 @@
       ]
     ],
     "transform": { "target": "KOKORO_MORALE_2" },
-    "//": "Based on the approach of MISAKA_MOOD_1 "
+    "//": "Based on the approach of MISAKA_MOOD_1 ",
+    "valid": false
   },
   {
     "id": "KOKORO_MORALE_2",
@@ -1211,7 +1212,8 @@
         ]
       }
     ],
-    "//": "Dummy mutation, used only for the EOC effects"
+    "//": "Dummy mutation, used only for the EOC effects",
+    "valid": false
   },
   {
     "id": "PROF_MEILING",

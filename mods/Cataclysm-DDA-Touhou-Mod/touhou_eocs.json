@@ -59,9 +59,8 @@
       ]
     },
     "effect": [
-      { "math": [ "var_sakuyafocus", "=", "0" ] },
       { "u_lose_effect": "sakuya_maidsecret_effect" },
-      { "math": [ "var_barrierwave", "=", "0" ] },
+      { "math": [ "u_barrierwave", "=", "0" ] },
       { "u_lose_effect": "udonge_barrierwave_effect" }
     ]
   },
@@ -141,10 +140,15 @@
     "condition": { "u_has_trait": "PROF_IKU" },
     "effect": [
       { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
-      { "math": [ "var_iku_bonus", "=", "( max( 0, u_val('dexterity') - 8 ) * 1 )" ] }
+      { "run_eocs": [ "iku_refresh_bonus" ] }
     ],
     "//": "This automatically sets the vars each time Iku opens the 'cast spell' window",
     "//2": "The var_BONUS scales with bonus DEX, relative to Iku's starting stat"
+  },
+  {
+    "id": "iku_refresh_bonus",
+    "type": "effect_on_condition",
+    "effect": [ { "math": [ "var_iku_bonus", "=", "( max( 0, u_val('dexterity') - 8 ) * 1 )" ] } ]
   },
   {
     "id": "kaenbyou_opens_spellbook_eoc",
@@ -171,14 +175,12 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_KASEN" },
     "effect": [
-      { "math": [ "var_kasen_bonus", "=", "( max( 0, u_val('strength') - 12 ) * 1 )" ] },
-      { "math": [ "var_kasen_attack", "=", "( (u_skill('unarmed') * 1.285 ) + (u_skill('dodge') * 1.285 ) + 10.286 )" ] },
       { "math": [ "var_kasen_pet_dmg", "=", "( ( u_skill('speech') ) * 2.4 + ( u_skill('dodge') ) * 2.4 + 24 )" ] },
-      { "math": [ "var_rainboworb_dmg", "=", "( (u_skill('unarmed') * 3.857 ) + (u_skill('dodge') * 3.857 ) + 12.857 )" ] }
+      {
+        "math": [ "var_rainboworb_dmg", "=", "( (u_skill('unarmed') * 3.857 ) + (u_skill('dodge') * 3.857 ) + 12.857 )" ]
+      }
     ],
     "//": "This automatically sets the vars each time Kasen opens the 'cast spell' window",
-    "//2": "The var_BONUS scales with bonus STR, relative to Kasen's starting stat",
-    "//3": "The var_kasen_attack is 18 - 36, relative to a starting character's melee attack using Brawling",
     "//4": "The var_kasen_pet_dmg is 36 - 72",
     "//5": "The var_rainboworb_dmg is 36 - 90"
   },
@@ -190,13 +192,42 @@
     "condition": { "u_has_trait": "PROF_KOKORO" },
     "effect": [
       { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
-      { "math": [ "var_kokoro_bonus", "=", "( max( 0, u_val('dexterity') - 8 ) * 1 )" ] },
-      { "math": [ "var_kokoro_anger_mod", "=", "( 1 + var_kokoro_anger * rng( -0.2, 0.4 ) + var_kokoro_anger_boost * rng( -0.1, 0.8 ) )" ] },
-      { "math": [ "var_kokoro_deter_aoe_mod", "=", "( 1 + ( var_kokoro_melancholy * ( 1/5 ) ) + ( var_kokoro_melancholy_boost * ( 1/3 ) ) )" ] },
-      { "math": [ "var_kokoro_happiness_mod", "=", "( 1 - var_kokoro_happiness * rng( 0, 1/3 ) - var_kokoro_happiness_boost * rng( 0, 2/3 ) )" ] },
-      { "math": [ "var_kokoro_melancholy_mod", "=", "( 1 + ( var_kokoro_melancholy * ( 1/3 ) ) + ( var_kokoro_melancholy_boost * ( 2/3 ) ) )" ] },
+      {
+        "math": [
+          "var_kokoro_anger_mod",
+          "=",
+          "( 1 + var_kokoro_anger * rng( -0.2, 0.4 ) + var_kokoro_anger_boost * rng( -0.1, 0.8 ) )"
+        ]
+      },
+      {
+        "math": [
+          "var_kokoro_deter_aoe_mod",
+          "=",
+          "( 1 + ( var_kokoro_melancholy * ( 1/5 ) ) + ( var_kokoro_melancholy_boost * ( 1/3 ) ) )"
+        ]
+      },
+      {
+        "math": [
+          "var_kokoro_happiness_mod",
+          "=",
+          "( 1 - var_kokoro_happiness * rng( 0, 1/3 ) - var_kokoro_happiness_boost * rng( 0, 2/3 ) )"
+        ]
+      },
+      {
+        "math": [
+          "var_kokoro_melancholy_mod",
+          "=",
+          "( 1 + ( var_kokoro_melancholy * ( 1/3 ) ) + ( var_kokoro_melancholy_boost * ( 2/3 ) ) )"
+        ]
+      },
       { "math": [ "var_weaponspell_dmg", "=", "( (u_skill('melee') * 0.108 ) + (u_skill('dodge') * 0.108 ) + 0.033 )" ] },
-      { "math": [ "var_unleashed_emotion_aoe", "=", "( (u_skill('melee') * 1.333 ) + (u_skill('dodge') * 1.333 ) - 2.666 )" ] }
+      {
+        "math": [
+          "var_unleashed_emotion_aoe",
+          "=",
+          "8 + (u_skill('melee') + u_skill('dodge') - 8) * 4 / 3"
+        ]
+      }
     ],
     "//": "This automatically sets the vars each time Kokoro opens the 'cast spell' window. The vars are set here because they're awful to work with manually",
     "//2": "The anger mod is thus ~1.2 for the base anger stance and ~1.35 for the boosted anger stance (used as dmg mod)",
@@ -207,27 +238,12 @@
     "//7": "The var_unleashed_emotion_aoe is 8 - 24"
   },
   {
-    "id": "meiling_opens_spellbook_eoc",
-    "type": "effect_on_condition",
-    "eoc_type": "EVENT",
-    "required_event": "opens_spellbook",
-    "condition": { "u_has_trait": "PROF_MEILING" },
-    "effect": [
-      { "math": [ "var_meiling_bonus", "=", "( max( 0, u_val('dexterity') - 8, u_val('strength') - 8 ) * 1 )" ] }
-    ],
-    "//": "This automatically sets the vars each time Meiling opens the 'cast spell' window",
-    "//2": "The var_BONUS scales with bonus DEX/STR, whatever is higher, relative to Meiling's starting stats"
-  },
-  {
     "id": "mokou_opens_spellbook_eoc",
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_MOKOU" },
     "effect": [
-      { "math": [ "var_mokou_bonus", "=", "( max( 0, u_val('strength') - 8 ) * 1 )" ] },
-      { "math": [ "var_mokou_attack", "=", "( u_skill('melee') * 0.666 + u_skill('unarmed') * 0.666 + 2.666 )" ] },
-      { "math": [ "var_mokou_talons", "=", "( (u_skill('melee') * 2.166 ) + (u_skill('unarmed') * 2.166 ) - 0.333 )" ] },
       {
         "run_eocs": [
           {
@@ -244,9 +260,6 @@
       }
     ],
     "//": "This automatically sets the vars each time Mokou opens the 'cast spell' window",
-    "//2": "The var_BONUS scales with bonus STR, relative to Mokou's starting stat",
-    "//3": "The var_mokou_attack is 8 - 16, as bonus of ~20 (tested the pre-spell tec, base skills, and it did ~20, min 11 max 31)",
-    "//4": "The var_mokou_talons is 17 - 43",
     "//5": "The var_STANCE is used by mokou_stance_24_jmath "
   },
   {
@@ -272,7 +285,13 @@
     "condition": { "u_has_trait": "PROF_REMI" },
     "effect": [
       { "math": [ "var_darkdrain_dmg", "=", "( (u_skill('stabbing') * 2.22 ) + (u_skill('melee') * 2.22 ) + (u_skill('dodge') * 2.22 ) - 6.66 )" ] }, 
-      { "math": [ "var_darkdrain_range", "=", "( (u_skill('stabbing') * 0.222 ) + (u_skill('melee') * 0.222 ) + (u_skill('dodge') * 0.222 ) + 1.333 )" ] }, 
+      {
+        "math": [
+          "var_darkdrain_range",
+          "=",
+          "4 + (u_skill('stabbing') + u_skill('melee') + u_skill('dodge') - 12) * 2 / 9"
+        ]
+      },
       { "math": [ "var_gungnir_dur", "=", "( (u_skill('stabbing') * 3500 ) + (u_skill('melee') * 3500 ) - 10000 )" ] }, 
       { "math": [ "var_gungnir_dmg", "=", "( (u_skill('stabbing') * 20 ) + (u_skill('melee') * 20 ) - 120 )" ] } 
     ],
@@ -283,20 +302,6 @@
     "//5": "The var_gungnir_dmg is 40 - 280"
   },
   {
-    "id": "sakuya_opens_spellbook_eoc",
-    "type": "effect_on_condition",
-    "eoc_type": "EVENT",
-    "required_event": "opens_spellbook",
-    "condition": { "u_has_trait": "PROF_SAKUYA" },
-    "effect": [
-      { "math": [ "var_sakuyaradius", "=", "max( 4, ( - (u_skill('stabbing') * 0.5 ) - (u_skill('dodge') * 0.5 ) + 17.5 ) )" ] },
-      { "math": [ "var_timestop_drain", "=", "33" ] }
-    ],
-    "//": "This automatically sets the vars each time Sakuya opens the 'cast spell' window",
-    "//2": "The var_RADIUS is set to 14 - 4 tiles, scaling down with higher (stabbing + dodge)",
-    "//3": "The var_TIMESTOP is arbitrarily set at 33 mana/s"
-  },
-  {
     "id": "seiga_opens_spellbook_eoc",
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
@@ -304,7 +309,7 @@
     "condition": { "u_has_trait": "PROF_SEIGA" },
     "effect": [
       { "u_location_variable": { "global_val": "var_seiga_loc" }, "min_radius": 1, "max_radius": 3, "passable_only": true },
-      { "math": [ "var_seiga_range", "=", "( (u_skill('speech') * 0.333 ) + (u_skill('firstaid') * 0.333 ) + 1.333 )" ] },
+      { "math": [ "var_seiga_range", "=", "4 + (u_skill('speech') + u_skill('firstaid') - 8) / 3" ] },
       { "math": [ "var_seiga_minion_scaling_1", "=", "( 1 + ( u_skill('dodge') * 0.0714 ) + ( u_skill('firstaid') * 0.0714 ) - 0.428 )" ] },
       { "math": [ "var_seiga_minion_scaling_2", "=", "( 1 + ( u_skill('speech') * 0.111 ) + ( u_skill('firstaid') * 0.111 ) - 0.888 )" ] }
     ],
@@ -312,18 +317,6 @@
     "//2": "The var_seiga_range is 4 - 8",
     "//3": "The var_seiga_minion_scaling_1 is 1 - 2, used as multiplier for Yoshika's spells",
     "//4": "The var_seiga_minion_scaling_2 is 1 - 2.33, used as multiplier for Yoshika's spells"
-  },
-  {
-    "id": "tenko_opens_spellbook_eoc",
-    "type": "effect_on_condition",
-    "eoc_type": "EVENT",
-    "required_event": "opens_spellbook",
-    "condition": { "u_has_trait": "PROF_TENKO" },
-    "effect": [
-      { "math": [ "var_tenko_bonus", "=", "( max( 0, u_val('strength') - 8 ) * 1 )" ] }
-    ],
-    "//": "This automatically sets the vars each time Tenko opens the 'cast spell' window",
-    "//2": "The var_BONUS scales with bonus STR, relative to Tenko's starting stat"
   },
   {
     "id": "tenko_celestial_stance_1_eoc",
@@ -372,13 +365,13 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_YAMAME" },
     "effect": [
-      { "math": [ "var_disease_dur", "=", "( (u_skill('speech') * 46.153 ) + (u_skill('dodge') * 46.153 ) + 1176.923 )" ] },
-      { "math": [ "var_disease_range", "=", "( (u_skill('speech') * 0.615 ) + (u_skill('dodge') * 0.615 ) + 3.692 )" ] },
+      { "math": [ "var_disease_dur", "=", "1500 + (u_skill('speech') + u_skill('dodge') - 7) * 600 / 13" ] },
+      { "math": [ "var_disease_range", "=", "8 + (u_skill('speech') + u_skill('dodge') - 7) * 8 / 13" ] },
       { "math": [ "var_icypyrexia_dot", "=", "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )" ] },
       { "math": [ "var_scarletplague_dot", "=", "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )" ] },
       { "math": [ "var_volatilerot_dot", "=", "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )" ] },
       { "math": [ "var_miasmar_dmg", "=", "( (u_skill('speech') * 3.076 ) + (u_skill('dodge') * 3.076 ) + 3.461 )" ] },
-      { "math": [ "var_damnedrope_range", "=", "( (u_skill('fabrication') * 0.923 ) + (u_skill('tailor') * 0.923 ) + 1.538 )" ] }
+      { "math": [ "var_damnedrope_range", "=", "8 + (u_skill('fabrication') + u_skill('tailor') - 7) * 12 / 13" ] }
     ],
     "//": "This automatically sets the vars each time Yamame opens the 'cast spell' window",
     "//2": "Note: also tried chaining a subpsell for yamame_miasmaepidemic with 'self' EOC but it didn't trigger (for her)",
@@ -396,17 +389,44 @@
     "condition": { "u_has_trait": "PROF_YOUMU" },
     "effect": [
       { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
-      { "u_location_variable": { "global_val": "var_youmu_loc" }, "min_radius": 1, "max_radius": 2, "passable_only": true },
-      { "math": [ "var_youmu_bonus", "=", "( max( 0, u_val('dexterity') - 8, u_val('perception') - 8 ) * 1 )" ] },
-      { "math": [ "var_slasheternal_dmg", "=", "( ( u_touhou_melee_all_dmg * ( (u_skill('cutting') * 0.0909 ) + (u_skill('dodge') * 0.0909 ) + 0.1818 ) ) / 5 )" ] },
-      { "math": [ "var_slashnether_dmg", "=", "( u_touhou_melee_all_dmg * ( (u_skill('cutting') * 0.1818 ) + (u_skill('dodge') * 0.1818 ) - 0.6363 ) )" ] },
+      {
+        "u_location_variable": { "global_val": "var_youmu_loc" },
+        "min_radius": 1,
+        "max_radius": 2,
+        "passable_only": true
+      },
+      {
+        "math": [
+          "var_slasheternal_dmg",
+          "=",
+          "( ( u_touhou_melee_all_dmg * ( (u_skill('cutting') * 0.0909 ) + (u_skill('dodge') * 0.0909 ) + 0.1818 ) ) / 5 )"
+        ]
+      },
+      {
+        "math": [
+          "var_slashnether_dmg",
+          "=",
+          "( u_touhou_melee_all_dmg * ( (u_skill('cutting') * 0.1818 ) + (u_skill('dodge') * 0.1818 ) - 0.6363 ) )"
+        ]
+      },
       { "math": [ "var_slashnether_pierce", "=", "( u_touhou_melee_all_dmg / 3 )" ] },
-      { "math": [ "var_slashnether_range", "=", "( (u_skill('cutting') * 0.7272 ) + (u_skill('dodge') * 0.7272 ) - 2.5454 )" ] },
-      { "math": [ "var_slasheternal2_dur", "=", "( (u_skill('cutting') * 1272.72 ) + (u_skill('dodge') * 1272.72 ) - 4454.54 )" ] },
+      {
+        "math": [
+          "var_slashnether_range",
+          "=",
+          "4 + (u_skill('cutting') + u_skill('dodge') - 9) * 8 / 11"
+        ]
+      },
+      {
+        "math": [
+          "var_slasheternal2_dur",
+          "=",
+          "( (u_skill('cutting') * 1272.72 ) + (u_skill('dodge') * 1272.72 ) - 4454.54 )"
+        ]
+      },
       { "math": [ "var_slashnether2_dmg", "=", "( u_touhou_melee_all_dmg / 6 )" ] }
     ],
     "//": "This automatically sets the vars each time Youmu opens the 'cast spell' window",
-    "//2": "The var_BONUS scales with bonus DEX/PER, whatever is higher, relative to Youmu's starting stats",
     "//3": "The var_slasheternal_dmg is x1 - 2 weapon dmg / 5. The spell repeats that value 3 - 7 times",
     "//4": "The var_slashnether_dmg is x1 - 3 weapon dmg",
     "//5": "The var var_slashnether_range is 4 - 12",
@@ -751,15 +771,6 @@
     "effect": [ { "run_eocs": [ "sakuya_maidsecret_end_eoc" ] } ]
   },
   {
-    "id": "sakuya_timestop_avatar_moves_eoc",
-    "type": "effect_on_condition",
-    "eoc_type": "EVENT",
-    "required_event": "avatar_moves",
-    "condition": { "u_has_effect": "sakuya_timestop_self_effect" },
-    "effect": [ { "math": [ "var_timestop_timer", "+=", "1" ] } ],
-    "//": "Assumes moving 1 tile = 1 second"
-  },
-  {
     "id": "seiga_corpsecursed_kill_monster_eoc",
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
@@ -982,11 +993,11 @@
     "condition": {
       "and": [
         { "u_has_effect": "udonge_barrierwave_effect" },
-        { "math": [ "var_barrierwave", ">", "0" ] }
+        { "math": [ "u_barrierwave", ">", "0" ] }
       ]
     },
     "effect": [ 
-      { "math": [ "var_barrierwave", "-=", "1" ] },
+      { "math": [ "u_barrierwave", "-=", "1" ] },
       { "run_eocs": [ "udonge_barrierwave_hit2" ] }
     ],
     "//": "This EOC checks if Udonge has the barrierwave effect and at least one charge of it. If that's the case it reduces the charge by one and runs the following EOC",
@@ -996,7 +1007,7 @@
   {
     "id": "udonge_barrierwave_hit2",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_barrierwave", "==", "0" ] },
+    "condition": { "math": [ "u_barrierwave", "==", "0" ] },
     "effect": [ { "u_lose_effect": "udonge_barrierwave_effect" } ]
   },
   {
@@ -1006,7 +1017,7 @@
     "required_event": "game_load",
     "condition": { "u_has_effect": "udonge_barrierwave_effect" },
     "effect": [
-      { "math": [ "var_barrierwave", "=", "0" ] },
+      { "math": [ "u_barrierwave", "=", "0" ] },
       { "u_lose_effect": "udonge_barrierwave_effect" }
     ],
     "//": "This is just here because it works like that in TH15 (which means it's canon)"

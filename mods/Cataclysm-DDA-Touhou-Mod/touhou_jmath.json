@@ -7,5 +7,41 @@
     "//": "This is either up to x1.25 or x2 dmg, at 140 pain, according to the stance",
     "//2": "The jmath is used because: first it simplifies the pain formula everywhere, and second it can take a simple boolean which prevents duplicating everything",
     "//3": "Also, easier to use this and multiply the jmath formula by a factor, instead of making several of them which do the same thing"
+  },
+  {
+    "id": "touhou_youmu_bonus",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "max( 0, u_val('dexterity') - 8, u_val('perception') - 8 )"
+  },
+  {
+    "id": "touhou_meiling_bonus",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "max( 0, u_val('dexterity') - 8, u_val('strength') - 8 )"
+  },
+  {
+    "id": "touhou_kasen_attack",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "( (u_skill('unarmed') * 1.285 ) + (u_skill('dodge') * 1.285 ) + 10.286 )"
+  },
+  {
+    "id": "touhou_mokou_attack",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "( u_skill('melee') * 0.666 + u_skill('unarmed') * 0.666 + 2.666 )"
+  },
+  {
+    "id": "touhou_mokou_talons",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "( (u_skill('melee') * 2.166 ) + (u_skill('unarmed') * 2.166 ) - 0.333 )"
+  },
+  {
+    "id": "sakuya_focus_radius",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "max(4, 17.5 - (u_skill('stabbing') + u_skill('dodge')) / 2)"
   }
 ]

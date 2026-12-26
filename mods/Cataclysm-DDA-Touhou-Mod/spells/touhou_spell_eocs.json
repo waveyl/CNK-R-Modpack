@@ -469,28 +469,9 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_aya_fanwind_loc)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_aya_fanwind_loc" }, "target_var": { "global_val": "var_aya_fanwind_loc" } },
-          {
-            "math": [
-              "var_ayafanwind_dur",
-              "=",
-              "( ( (u_skill('dodge') * 100 ) + 200 ) - 100 )"
-            ]
-          },
-          {
-            "u_cast_spell": {
-              "id": "aya_fanwind3"
-            },
-            "loc": {
-              "global_val": "var_aya_fanwind_loc"
-            }
-          },
-          {
-            "run_eocs": "aya_fanwind_delay_eoc",
-            "variables": {
-              "aya_fanwind_loc": "var_aya_fanwind_loc"
-            }
-          }
+          { "math": [ "_aya_hits = u_skill('dodge') + 2" ] },
+          { "u_cast_spell": { "id": "aya_fanwind3" }, "loc": { "context_val": "touhou_pick_aya_fanwind_loc" } },
+          { "run_eocs": [ "aya_fanwind_delay_eoc" ] }
         ],
         "else": [ { "math": [ "u_val('mana')", "+=", "50" ] }, { "u_message": "Canceled" } ]
       }
@@ -501,50 +482,18 @@
     "type": "effect_on_condition",
     "condition": {
       "and": [
+        { "math": [ "has_var(_touhou_pick_aya_fanwind_loc)" ] },
         {
-          "expects_vars": [
-            "aya_fanwind_loc"
-          ]
-        },
-        {
-          "math": [
-            "var_ayafanwind_dur",
-            ">=",
-            "0"
-          ]
+          "math": [ "_aya_hits > 0" ]
         }
       ]
     },
     "effect": [
+      { "u_cast_spell": { "id": "aya_fanwind2" }, "loc": { "context_val": "touhou_pick_aya_fanwind_loc" } },
+      { "math": [ "_aya_hits -= 1" ] },
       {
-        "math": [
-          "var_ayafanwind_dur",
-          "-=",
-          "100"
-        ]
-      },
-      {
-        "u_cast_spell": {
-          "id": "aya_fanwind2"
-        },
-        "loc": {
-          "global_val": "var_aya_fanwind_loc"
-        }
-      },
-      {
-        "run_eocs": [
-          "aya_fanwind_delay_eoc"
-        ],
-        "time_in_future": "1 s"
-      }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_ayafanwind_dur",
-          "=",
-          "0"
-        ]
+        "if": { "math": [ "_aya_hits > 0" ] },
+        "then": [ { "run_eocs": [ "aya_fanwind_delay_eoc" ], "time_in_future": "1 s" } ]
       }
     ]
   },
@@ -4666,101 +4615,49 @@
     "//2": "max pull radius 8 - 24"
   },
   {
-    "id": "sakuya_maidsecret_eoc",
+    "id": "reisen_balance_self_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_sakuyafocus",
-        "==",
-        "0"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "var_sakuyafocus",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "run_eocs": [
-          "sakuya_maidsecret_start_eoc"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_sakuyafocus",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "sakuya_maidsecret_effect"
-      }
-    ],
-    "//": "Simplified version of stance_ninja_taijutsu_eoc ",
-    "//2": "Checks if var_FOCUS is active or not. If it's already active, it toggles OFF, otherwise continues with the mana cost"
+    "effect": [ { "u_cast_spell": { "id": "reisen_optimism3" } } ]
   },
   {
-    "id": "sakuya_maidsecret_start_eoc",
+    "id": "reisen_box_mark",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "50"
-      ]
-    },
+    "effect": [ { "math": [ "u_reisen_box_distance = clamp(n_skill('dodge') * 3.5 - 3, 0, 32)" ] } ]
+  },
+  {
+    "id": "reisen_box_release_eoc",
+    "type": "effect_on_condition",
+    "//": "The blast marks its original occupants first. Move the avatar last to avoid shifting the map under the blast.",
     "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "50"
-        ]
-      },
-      {
-        "u_cast_spell": {
-          "id": "sakuya_maidsecret_vfx"
-        }
-      },
-      {
-        "run_eocs": [
-          "sakuya_maidsecret_cycle1"
-        ]
-      }
-    ],
+      { "u_run_monster_eocs": [ "reisen_box_move" ] },
+      { "u_run_npc_eocs": [ "reisen_box_move" ], "local": true },
+      { "run_eocs": [ "reisen_box_move" ] }
+    ]
+  },
+  {
+    "id": "reisen_box_move",
+    "type": "effect_on_condition",
+    "condition": { "math": [ "has_var(u_reisen_box_distance)" ] },
+    "effect": [ { "u_cast_spell": { "id": "reisen_uncertaintybox2" } }, { "u_lose_var": "reisen_box_distance" } ]
+  },
+  {
+    "id": "sakuya_maidsecret_eoc",
+    "type": "effect_on_condition",
+    "condition": { "u_has_effect": "sakuya_maidsecret_effect" },
+    "effect": [ { "u_lose_effect": "sakuya_maidsecret_effect" } ],
     "false_effect": [
       {
-        "u_message": "You don't have enough mana.",
-        "type": "mixed"
-      },
-      {
-        "math": [
-          "var_sakuyafocus",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "sakuya_maidsecret_effect"
+        "if": { "math": [ "u_val('mana') >= 50" ] },
+        "then": [ { "run_eocs": [ "sakuya_maidsecret_cycle2" ] } ],
+        "else": [ { "u_message": "You don't have enough mana.", "type": "mixed" } ]
       }
-    ],
-    "//": "The cost check is run after the activation_EOC , so it can be toggled ON and OFF with no cost",
-    "//2": "The false_effect doesn't run the OOM_eoc as the messages are different"
+    ]
   },
   {
     "id": "sakuya_maidsecret_cycle1",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "var_sakuyafocus",
-        "==",
-        "1"
-      ]
+      "and": [ { "u_has_effect": "sakuya_maidsecret_effect" }, { "math": [ "_maid_round == u_maid_round" ] } ]
     },
     "effect": [
       {
@@ -4768,57 +4665,33 @@
           "sakuya_maidsecret_cycle2"
         ]
       }
-    ],
-    "//": "This re-checks if var_FOCUS is already active, if so it runs the next EOC",
-    "//IMPORTANT": "No false_effect here because the toggle is handled upstream. Adding a(ny) false effect results in duplicating the message"
+    ]
   },
   {
     "id": "sakuya_maidsecret_cycle2",
     "type": "effect_on_condition",
     "condition": {
       "and": [
+        { "math": [ "u_val('stamina') >= 2000" ] },
         {
           "math": [
-            "u_val('mana')",
-            ">=",
-            "50"
-          ]
-        },
-        {
-          "math": [
-            "u_val('stamina')",
-            ">=",
-            "2000"
-          ]
-        },
-        {
-          "math": [
-            "var_sakuyafocus",
-            "==",
-            "1"
-          ]
-        },
-        {
-          "math": [
-            "u_monsters_nearby('radius': var_sakuyaradius )",
-            "<",
-            "1"
+            "u_monsters_nearby('radius': sakuya_focus_radius()) < 1"
           ]
         }
       ]
     },
     "effect": [
       {
-        "math": [
-          "u_val('stamina')",
-          "+=",
-          "rand(1)"
+        "if": { "not": { "u_has_effect": "sakuya_maidsecret_effect" } },
+        "then": [
+          { "math": [ "u_val('mana') -= 50" ] },
+          { "u_cast_spell": { "id": "sakuya_maidsecret_vfx" } },
+          { "u_add_effect": "sakuya_maidsecret_effect", "duration": "PERMANENT" },
+          { "math": [ "u_maid_round += 1" ] },
+          { "math": [ "_maid_round = u_maid_round" ] }
         ]
       },
-      {
-        "u_add_effect": "sakuya_maidsecret_effect",
-        "duration": "3 s"
-      },
+      { "math": [ "u_val('stamina') += rand(1)" ] },
       {
         "run_eocs": [
           "sakuya_maidsecret_cycle1"
@@ -4832,366 +4705,104 @@
           "sakuya_maidsecret_end_eoc"
         ]
       }
-    ],
-    "//": "This checks if Sakuya isn't tired enough to keep her concentration OR if there's no monster closer to var_RADIUS "
+    ]
   },
   {
     "id": "sakuya_maidsecret_end_eoc",
     "type": "effect_on_condition",
     "effect": [
-      {
-        "u_message": "You lose your concentration!",
-        "type": "bad"
-      },
-      {
-        "math": [
-          "var_sakuyafocus",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "sakuya_maidsecret_effect"
-      }
+      { "u_message": "You lose your concentration!", "type": "bad" },
+      { "u_lose_effect": "sakuya_maidsecret_effect" }
     ]
   },
   {
     "id": "sakuya_timestop_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_timestop_active",
-        "==",
-        "0"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "var_timestop_active",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "run_eocs": [
-          "sakuya_timestop_start_eoc"
-        ]
-      }
-    ],
+    "condition": { "u_has_effect": "sakuya_timestop_self_effect" },
+    "effect": [ { "run_eocs": [ "sakuya_timestop_toggle_eoc" ] } ],
     "false_effect": [
       {
-        "run_eocs": "sakuya_timestop_toggle_eoc"
+        "run_eocs": [ "sakuya_timestop_start_eoc" ]
       }
-    ],
-    "//": "Modified version of stance_ninja_taijutsu_eoc , linked to sakuya_timestop_avatar_moves_eoc due how the time stop works",
-    "//2": "tl;dr these EOCs keep track of time (pressing .), while sakuya_timestop_avatar_moves_eoc keeps track of movement",
-    "//3": "The normal cycling, except mana drain has to be set up differently"
+    ]
   },
   {
     "id": "sakuya_timestop_start_eoc",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "33"
-      ]
+      "math": [ "u_val('mana') >= 33" ]
     },
     "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "33"
-        ]
-      },
-      {
-        "u_message": "Time is frozen.  Is it as if the entire world has stopped.",
-        "type": "mixed"
-      },
-      {
-        "u_cast_spell": {
-          "id": "sakuya_timestop_vfx"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "sakuya_timestop3"
-        },
-        "targeted": false
-      },
-      {
-        "u_add_effect": "sakuya_timestop_self_effect",
-        "duration": "PERMANENT"
-      },
-      {
-        "run_eocs": [
-          "sakuya_timestop_cycle1"
-        ]
-      }
+      { "math": [ "u_val('mana')", "-=", "33" ] },
+      { "u_message": "Time is frozen.  Is it as if the entire world has stopped.", "type": "mixed" },
+      { "u_cast_spell": { "id": "sakuya_timestop_vfx" } },
+      { "u_cast_spell": { "id": "sakuya_timestop3" }, "targeted": false },
+      { "u_add_effect": "sakuya_timestop_self_effect", "duration": "PERMANENT" },
+      { "math": [ "u_stop_round += 1" ] },
+      { "math": [ "_stop_round = u_stop_round" ] },
+      { "math": [ "_stop_paid_until = time('now') + 3" ] },
+      { "u_cast_spell": { "id": "sakuya_timestop2" } },
+      { "run_eocs": [ "sakuya_timestop_cycle1" ], "time_in_future": "1 s" }
     ],
-    "false_effect": [
-      {
-        "math": [
-          "var_timestop_active",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_timestop_timer",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "sakuya_timestop_self_effect"
-      },
-      {
-        "u_message": "You don't have enough mana!",
-        "type": "bad"
-      }
-    ],
-    "//": "The cost check is run after the activation_EOC , so it can be toggled ON and OFF with no cost",
-    "//2": "The false_effect doesn't run the OOM_eoc as the messages are different"
+    "false_effect": [ { "u_message": "You don't have enough mana!", "type": "bad" } ]
   },
   {
     "id": "sakuya_timestop_cycle1",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "var_timestop_active",
-        "==",
-        "1"
-      ]
+      "and": [ { "u_has_effect": "sakuya_timestop_self_effect" }, { "math": [ "_stop_round == u_stop_round" ] } ]
     },
     "effect": [
       {
-        "run_eocs": [
-          "sakuya_timestop_cycle2"
-        ]
-      }
-    ],
-    "//IMPORTANT": "No false_effect here because the toggle is handled upstream. Adding a(ny) false effect results in duplicating the message"
-  },
-  {
-    "id": "sakuya_timestop_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "var_timestop_drain"
-      ]
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          {
-            "id": "sakuya_timestop_core_eoc",
-            "effect": [
-              {
-                "run_eocs": [
-                  {
-                    "id": "sakuya_timestop_drain_eoc",
-                    "condition": {
-                      "math": [
-                        "var_timestop_timer",
-                        ">=",
-                        "3"
-                      ]
-                    },
-                    "effect": [
-                      {
-                        "math": [
-                          "u_val('mana')",
-                          "-=",
-                          "var_timestop_drain"
-                        ]
-                      },
-                      {
-                        "run_eocs": [
-                          "sakuya_timestop_timer_eoc"
-                        ]
-                      }
-                    ],
-                    "//note": "mana scaling down with higher skill?"
-                  },
-                  {
-                    "id": "sakuya_timestop_stall_eoc",
-                    "condition": {
-                      "math": [
-                        "var_timestop_timer",
-                        "<",
-                        "3"
-                      ]
-                    },
-                    "effect": [
-                      {
-                        "run_eocs": [
-                          "sakuya_timestop_timer_eoc"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "run_eocs": [
-          "sakuya_timestop_cycle1"
+        "if": { "or": [ { "math": [ "time('now') < _stop_paid_until" ] }, { "math": [ "u_val('mana') >= 33" ] } ] },
+        "then": [
+          { "if": { "math": [ "time('now') >= _stop_paid_until" ] }, "then": [ { "math": [ "u_val('mana') -= 33" ] } ] },
+          { "u_cast_spell": { "id": "sakuya_timestop2" } },
+          { "run_eocs": [ "sakuya_timestop_cycle1" ], "time_in_future": "1 s" }
         ],
-        "time_in_future": "1 s"
+        "else": [ { "run_eocs": [ "sakuya_timestop_oom_eoc" ] } ]
       }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": "sakuya_timestop_oom_eoc"
-      }
-    ],
-    "//": "Two sub-EOCs allow to stall mana drain for X s",
-    "//3": "The CORE_eoc is set up like this so sakuya_timestop_avatar_moves_eoc can connect to it, instead of running each inlined EOC separatedly"
-  },
-  {
-    "id": "sakuya_timestop_timer_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "math": [
-          "var_timestop_timer",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "u_cast_spell": {
-          "id": "sakuya_timestop2"
-        },
-        "targeted": false
-      }
-    ],
-    "//": "Common step, less maintenance, although more lines"
+    ]
   },
   {
     "id": "sakuya_timestop_toggle_eoc",
     "type": "effect_on_condition",
     "effect": [
-      {
-        "math": [
-          "var_timestop_active",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_timestop_timer",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "sakuya_timestop_self_effect"
-      },
-      {
-        "u_message": "Thus, time is flowing again.",
-        "type": "mixed"
-      }
+      { "u_lose_effect": "sakuya_timestop_self_effect" },
+      { "u_message": "Thus, time is flowing again.", "type": "mixed" }
     ]
   },
   {
     "id": "sakuya_timestop_oom_eoc",
     "type": "effect_on_condition",
     "effect": [
-      {
-        "math": [
-          "var_timestop_active",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_timestop_timer",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "sakuya_timestop_self_effect"
-      },
-      {
-        "u_message": "You ran out of mana!  Time is flowing again.",
-        "type": "bad"
-      }
+      { "u_lose_effect": "sakuya_timestop_self_effect" },
+      { "u_message": "You ran out of mana!  Time is flowing again.", "type": "bad" }
     ]
   },
   {
     "id": "sakuya_vanishingeverything_eoc",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "var_sakuya_ve_casted",
-        "==",
-        "0"
-      ]
+      "and": [ { "math": [ "has_var(u_sakuya_origin)" ] }, { "math": [ "time('now') < u_sakuya_return_until" ] } ]
     },
     "effect": [
-      {
-        "math": [
-          "var_sakuya_ve_casted",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "u_location_variable": {
-          "global_val": "var_sakuya_ve_loc"
-        }
-      },
-      {
-        "u_cast_spell": {
-          "id": "sakuya_vanishingeverything2"
-        },
-        "targeted": true
-      },
-      {
-        "run_eocs": [
-          "sakuya_vanishingeverything_off"
-        ],
-        "time_in_future": "3 s"
-      }
+      { "u_teleport": { "u_val": "sakuya_origin" } },
+      { "u_lose_var": "sakuya_origin" },
+      { "u_lose_var": "sakuya_return_until" }
     ],
     "false_effect": [
+      { "u_location_variable": { "u_val": "sakuya_origin" } },
+      { "u_cast_spell": { "id": "sakuya_vanishingeverything2" }, "targeted": true },
+      { "u_location_variable": { "context_val": "sakuya_landing" } },
       {
-        "math": [
-          "var_sakuya_ve_casted",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_teleport": {
-          "global_val": "var_sakuya_ve_loc"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sakuya_vanishingeverything_off",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "math": [
-          "var_sakuya_ve_casted",
-          "=",
-          "0"
-        ]
+        "if": { "compare_string": [ { "u_val": "sakuya_origin" }, { "context_val": "sakuya_landing" } ] },
+        "then": [
+          { "u_lose_var": "sakuya_origin" },
+          { "u_lose_var": "sakuya_return_until" },
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (133))" ] }
+        ],
+        "else": [ { "math": [ "u_sakuya_return_until = time('now') + 3" ] } ]
       }
     ]
   },
@@ -5748,17 +5359,9 @@
     "id": "udonge_barrierwave_eoc",
     "type": "effect_on_condition",
     "effect": [
-      {
-        "math": [
-          "var_barrierwave",
-          "=",
-          "3"
-        ]
-      },
-      {
-        "u_add_effect": "udonge_barrierwave_effect",
-        "duration": "PERMANENT"
-      }
+      { "run_eocs": [ "udonge_wave_end_eoc" ] },
+      { "math": [ "u_barrierwave", "=", "3" ] },
+      { "u_add_effect": "udonge_barrierwave_effect", "duration": "PERMANENT" }
     ]
   },
   {
@@ -5829,183 +5432,22 @@
   {
     "id": "udonge_waveinsight_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_waveinsight",
-        "==",
-        "0"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "var_barrierwave",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveinsight",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "math": [
-          "var_wavemfortitude",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveperception",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_wavestealth",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "udonge_barrierwave_effect"
-      },
-      {
-        "u_lose_effect": "udonge_mfortitude_effect"
-      },
-      {
-        "u_lose_effect": "udonge_perception_effect"
-      },
-      {
-        "u_lose_effect": "udonge_stealth_effect"
-      },
-      {
-        "run_eocs": [
-          "udonge_waveinsight_start_eoc"
-        ]
-      }
-    ],
+    "condition": { "u_has_effect": "udonge_insight_effect" },
+    "effect": [ { "run_eocs": [ "udonge_wave_end_eoc" ] } ],
     "false_effect": [
       {
-        "run_eocs": "udonge_wave_toggle_eoc"
-      }
-    ],
-    "//": "Original aura-EOC, the others are modeled after this",
-    "//2": "Updated with stance_ninja_taijutsu_eoc syntax, which removes the old double-stop issue of the old version ( udonge_waveinsight_start , 0.9.8.0b)"
-  },
-  {
-    "id": "udonge_waveinsight_start_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "30"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "30"
-        ]
-      },
-      {
-        "run_eocs": [
-          "udonge_waveinsight_cycle1"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "u_message": "You are too mentally exhausted!  You cannot focus the wavelengths.",
-        "type": "bad"
-      },
-      {
-        "run_eocs": [
-          "udonge_wave_end_eoc"
-        ]
-      }
-    ],
-    "//": "The cost check is run after the activation_EOC , so it can be toggled ON and OFF with no cost",
-    "//2": "The spell says it costs +2 mana. The difference is because the effect is granted while cycling once, which consumes that amount",
-    "//3": "The false_effect doesn't run the OOM_eoc as the messages are different"
-  },
-  {
-    "id": "udonge_waveinsight_cycle1",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_waveinsight",
-        "==",
-        "1"
-      ]
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          "udonge_waveinsight_cycle2"
-        ]
-      }
-    ],
-    "//": "This re-checks if var_WAVE_X is already active, if so it runs the next EOC",
-    "//IMPORTANT": "No false_effect here because the toggle is handled upstream. Adding a(ny) false effect results in duplicating the message"
-  },
-  {
-    "id": "udonge_waveinsight_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "3"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "1"
-        ]
-      },
-      {
-        "u_add_effect": "udonge_insight_effect",
-        "duration": "3 s"
-      },
-      {
-        "run_eocs": [
-          "udonge_waveinsight_cycle1"
+        "if": { "math": [ "u_val('mana') >= 33" ] },
+        "then": [
+          { "run_eocs": [ "udonge_wave_end_eoc" ] },
+          { "math": [ "u_val('mana') -= 33" ] },
+          { "u_add_effect": "udonge_insight_effect", "duration": "PERMANENT" },
+          { "math": [ "_wave_cost = 1" ] },
+          { "math": [ "_wave_round = u_wave_round" ] },
+          { "run_eocs": [ "udonge_wave_tick" ], "time_in_future": "2 s" }
         ],
-        "time_in_future": "2 s"
+        "else": [ { "u_message": "You are too mentally exhausted!  You cannot focus the wavelengths.", "type": "bad" } ]
       }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": "udonge_wave_oom_eoc"
-      }
-    ],
-    "//": "This checks if there's enough mana to keep var_WAVE_X active, if so it drains mana and cycles back",
-    "//2": "Otherwise it runs OOM_eoc "
-  },
-  {
-    "id": "udonge_wave_toggle_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "run_eocs": [
-          "udonge_wave_end_eoc"
-        ]
-      }
-    ],
-    "//": "The TOGGLE_eoc , deactivates the auras when the spell is casted more than once",
-    "//2": "No u_message as each effect has its own custom message"
+    ]
   },
   {
     "id": "udonge_wave_oom_eoc",
@@ -6026,534 +5468,87 @@
     "id": "udonge_wave_end_eoc",
     "type": "effect_on_condition",
     "effect": [
+      { "math": [ "u_wave_round += 1" ] },
+      { "math": [ "u_barrierwave = 0" ] },
+      { "u_lose_effect": "udonge_barrierwave_effect" },
+      { "u_lose_effect": "udonge_insight_effect" },
+      { "u_lose_effect": "udonge_mfortitude_effect" },
+      { "u_lose_effect": "udonge_perception_effect" },
+      { "u_lose_effect": "udonge_stealth_effect" }
+    ]
+  },
+  {
+    "id": "udonge_wave_tick",
+    "type": "effect_on_condition",
+    "condition": { "math": [ "_wave_round == u_wave_round" ] },
+    "effect": [
       {
-        "math": [
-          "var_barrierwave",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveinsight",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_wavemfortitude",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveperception",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_wavestealth",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "udonge_barrierwave_effect"
-      },
-      {
-        "u_lose_effect": "udonge_mfortitude_effect"
-      },
-      {
-        "u_lose_effect": "udonge_perception_effect"
-      },
-      {
-        "u_lose_effect": "udonge_stealth_effect"
-      },
-      {
-        "u_lose_effect": "udonge_insight_effect"
+        "if": { "math": [ "u_val('mana') >= _wave_cost" ] },
+        "then": [
+          { "math": [ "u_val('mana') -= _wave_cost" ] },
+          { "run_eocs": [ "udonge_wave_tick" ], "time_in_future": "2 s" }
+        ],
+        "else": [ { "run_eocs": [ "udonge_wave_oom_eoc" ] } ]
       }
-    ],
-    "//": "Resets all aura vars, removes all buffs",
-    "//2": "Necessary for Udonge's auras as they're stance-like"
+    ]
   },
   {
     "id": "udonge_wavemfortitude_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_wavemfortitude",
-        "==",
-        "0"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "var_barrierwave",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveinsight",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_wavemfortitude",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "math": [
-          "var_waveperception",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_wavestealth",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "udonge_barrierwave_effect"
-      },
-      {
-        "u_lose_effect": "udonge_insight_effect"
-      },
-      {
-        "u_lose_effect": "udonge_perception_effect"
-      },
-      {
-        "u_lose_effect": "udonge_stealth_effect"
-      },
-      {
-        "run_eocs": [
-          "udonge_wavemfortitude_start_eoc"
-        ]
-      }
-    ],
+    "condition": { "u_has_effect": "udonge_mfortitude_effect" },
+    "effect": [ { "run_eocs": [ "udonge_wave_end_eoc" ] } ],
     "false_effect": [
       {
-        "run_eocs": "udonge_wave_toggle_eoc"
-      }
-    ]
-  },
-  {
-    "id": "udonge_wavemfortitude_start_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "30"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "30"
-        ]
-      },
-      {
-        "run_eocs": [
-          "udonge_wavemfortitude_cycle1"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "u_message": "You are too mentally exhausted!  You cannot focus the wavelengths.",
-        "type": "bad"
-      },
-      {
-        "run_eocs": [
-          "udonge_wave_end_eoc"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "udonge_wavemfortitude_cycle1",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_wavemfortitude",
-        "==",
-        "1"
-      ]
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          "udonge_wavemfortitude_cycle2"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "udonge_wavemfortitude_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "3"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "6"
-        ]
-      },
-      {
-        "u_add_effect": "udonge_mfortitude_effect",
-        "duration": "3 s"
-      },
-      {
-        "run_eocs": [
-          "udonge_wavemfortitude_cycle1"
+        "if": { "math": [ "u_val('mana') >= 33" ] },
+        "then": [
+          { "run_eocs": [ "udonge_wave_end_eoc" ] },
+          { "math": [ "u_val('mana') -= 33" ] },
+          { "u_add_effect": "udonge_mfortitude_effect", "duration": "PERMANENT" },
+          { "math": [ "_wave_cost = 6" ] },
+          { "math": [ "_wave_round = u_wave_round" ] },
+          { "run_eocs": [ "udonge_wave_tick" ], "time_in_future": "2 s" }
         ],
-        "time_in_future": "2 s"
-      }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": "udonge_wave_oom_eoc"
+        "else": [ { "u_message": "You are too mentally exhausted!  You cannot focus the wavelengths.", "type": "bad" } ]
       }
     ]
   },
   {
     "id": "udonge_waveperception_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_waveperception",
-        "==",
-        "0"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "var_barrierwave",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveinsight",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_wavemfortitude",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveperception",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "math": [
-          "var_wavestealth",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "udonge_barrierwave_effect"
-      },
-      {
-        "u_lose_effect": "udonge_insight_effect"
-      },
-      {
-        "u_lose_effect": "udonge_mfortitude_effect"
-      },
-      {
-        "u_lose_effect": "udonge_stealth_effect"
-      },
-      {
-        "run_eocs": [
-          "udonge_waveperception_start_eoc"
-        ]
-      }
-    ],
+    "condition": { "u_has_effect": "udonge_perception_effect" },
+    "effect": [ { "run_eocs": [ "udonge_wave_end_eoc" ] } ],
     "false_effect": [
       {
-        "run_eocs": "udonge_wave_toggle_eoc"
-      }
-    ]
-  },
-  {
-    "id": "udonge_waveperception_start_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "30"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "30"
-        ]
-      },
-      {
-        "run_eocs": [
-          "udonge_waveperception_cycle1"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "u_message": "You are too mentally exhausted!  You cannot focus the wavelengths.",
-        "type": "bad"
-      },
-      {
-        "run_eocs": [
-          "udonge_wave_end_eoc"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "udonge_waveperception_cycle1",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_waveperception",
-        "==",
-        "1"
-      ]
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          "udonge_waveperception_cycle2"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "udonge_waveperception_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "3"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "6"
-        ]
-      },
-      {
-        "u_add_effect": "udonge_perception_effect",
-        "duration": "3 s"
-      },
-      {
-        "run_eocs": [
-          "udonge_waveperception_cycle1"
+        "if": { "math": [ "u_val('mana') >= 33" ] },
+        "then": [
+          { "run_eocs": [ "udonge_wave_end_eoc" ] },
+          { "math": [ "u_val('mana') -= 33" ] },
+          { "u_add_effect": "udonge_perception_effect", "duration": "PERMANENT" },
+          { "math": [ "_wave_cost = 6" ] },
+          { "math": [ "_wave_round = u_wave_round" ] },
+          { "run_eocs": [ "udonge_wave_tick" ], "time_in_future": "2 s" }
         ],
-        "time_in_future": "2 s"
-      }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": "udonge_wave_oom_eoc"
+        "else": [ { "u_message": "You are too mentally exhausted!  You cannot focus the wavelengths.", "type": "bad" } ]
       }
     ]
   },
   {
     "id": "udonge_wavestealth_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_wavestealth",
-        "==",
-        "0"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "var_barrierwave",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveinsight",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_wavemfortitude",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_waveperception",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "var_wavestealth",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "u_lose_effect": "udonge_barrierwave_effect"
-      },
-      {
-        "u_lose_effect": "udonge_insight_effect"
-      },
-      {
-        "u_lose_effect": "udonge_mfortitude_effect"
-      },
-      {
-        "u_lose_effect": "udonge_perception_effect"
-      },
-      {
-        "run_eocs": [
-          "udonge_wavestealth_start_eoc"
-        ]
-      }
-    ],
+    "condition": { "u_has_effect": "udonge_stealth_effect" },
+    "effect": [ { "run_eocs": [ "udonge_wave_end_eoc" ] } ],
     "false_effect": [
       {
-        "run_eocs": "udonge_wave_toggle_eoc"
-      }
-    ]
-  },
-  {
-    "id": "udonge_wavestealth_start_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "30"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "30"
-        ]
-      },
-      {
-        "run_eocs": [
-          "udonge_wavestealth_cycle1"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "u_message": "You are too mentally exhausted!  You cannot focus the wavelengths.",
-        "type": "bad"
-      },
-      {
-        "run_eocs": [
-          "udonge_wave_end_eoc"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "udonge_wavestealth_cycle1",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_wavestealth",
-        "==",
-        "1"
-      ]
-    },
-    "effect": [
-      {
-        "run_eocs": [
-          "udonge_wavestealth_cycle2"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "udonge_wavestealth_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_val('mana')",
-        ">=",
-        "3"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_val('mana')",
-          "-=",
-          "10"
-        ]
-      },
-      {
-        "u_add_effect": "udonge_stealth_effect",
-        "duration": "3 s"
-      },
-      {
-        "run_eocs": [
-          "udonge_wavestealth_cycle1"
+        "if": { "math": [ "u_val('mana') >= 33" ] },
+        "then": [
+          { "run_eocs": [ "udonge_wave_end_eoc" ] },
+          { "math": [ "u_val('mana') -= 33" ] },
+          { "u_add_effect": "udonge_stealth_effect", "duration": "PERMANENT" },
+          { "math": [ "_wave_cost = 10" ] },
+          { "math": [ "_wave_round = u_wave_round" ] },
+          { "run_eocs": [ "udonge_wave_tick" ], "time_in_future": "2 s" }
         ],
-        "time_in_future": "2 s"
-      }
-    ],
-    "false_effect": [
-      {
-        "run_eocs": "udonge_wave_oom_eoc"
+        "else": [ { "u_message": "You are too mentally exhausted!  You cannot focus the wavelengths.", "type": "bad" } ]
       }
     ]
   },

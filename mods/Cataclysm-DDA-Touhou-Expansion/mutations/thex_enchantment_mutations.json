@@ -8,7 +8,7 @@
     "profession": false,
     "purifiable": false,
     "starting_trait": false,
-    "valid": true,
+    "valid": false,
     "enchantments": [ 
       { 
         "condition": "ALWAYS",
@@ -27,7 +27,7 @@
     "profession": false,
     "purifiable": false,
     "starting_trait": false,
-    "valid": true,
+    "valid": false,
     "vitamins_absorb_multi": [ [ "veggy", [ [ "vitA", 0.33 ], [ "vitB", 0.33 ], [ "vitC", 0.33 ], [ "calcium", 0.33 ], [ "iron", 0.33 ] ] ] ],
     "ugliness": 4,
     "//": "Description is displayed by the enchantment"

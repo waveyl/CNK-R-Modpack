@@ -67,11 +67,11 @@
       "hostile"
     ],
     "effect": "flashbang",
-    "shape": "cone",
+    "shape": "blast",
     "min_damage": 10,
     "max_damage": 12,
-    "min_aoe": 90,
-    "max_aoe": 90,
+    "min_aoe": 8,
+    "max_aoe": 8,
     "min_range": 5,
     "max_range": 5,
     "flags": [

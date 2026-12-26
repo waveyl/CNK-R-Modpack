@@ -72,8 +72,16 @@
     "effect": "attack",
     "shape": "line",
     "damage_type": "soul",
-    "min_damage": { "math": [ "( ( (u_skill('swimming') * 1.592 ) + (u_skill('melee') * 1.592 ) + (u_skill('unarmed') * 1.592 ) + var_meiling_bonus + 22.25 ) * 0.75 )" ] },
-    "max_damage": { "math": [ "( ( (u_skill('swimming') * 1.592 ) + (u_skill('melee') * 1.592 ) + (u_skill('unarmed') * 1.592 ) + var_meiling_bonus + 22.25 ) * 1.25 )" ] },
+    "min_damage": {
+      "math": [
+        "( ( (u_skill('swimming') * 1.592 ) + (u_skill('melee') * 1.592 ) + (u_skill('unarmed') * 1.592 ) + touhou_meiling_bonus() + 22.25 ) * 0.75 )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( (u_skill('swimming') * 1.592 ) + (u_skill('melee') * 1.592 ) + (u_skill('unarmed') * 1.592 ) + touhou_meiling_bonus() + 22.25 ) * 1.25 )"
+      ]
+    },
     "min_pierce": { "math": [ "( (u_skill('swimming') * 0.546 ) + (u_skill('melee') * 0.546 ) + (u_skill('unarmed') * 0.546 ) + 1.62 )" ] },
     "max_pierce": 18,
     "min_range": 2,
@@ -98,8 +106,16 @@
     "effect": "attack",
     "shape": "line",
     "damage_type": "soul",
-    "min_damage": { "math": [ "( ( (u_skill('swimming') * 1.592 ) + (u_skill('melee') * 1.592 ) + (u_skill('unarmed') * 1.592 ) + var_meiling_bonus + 22.25 ) * 0.75 )" ] },
-    "max_damage": { "math": [ "( ( (u_skill('swimming') * 1.592 ) + (u_skill('melee') * 1.592 ) + (u_skill('unarmed') * 1.592 ) + var_meiling_bonus + 22.25 ) * 1.25 )" ] },
+    "min_damage": {
+      "math": [
+        "( ( (u_skill('swimming') * 1.592 ) + (u_skill('melee') * 1.592 ) + (u_skill('unarmed') * 1.592 ) + touhou_meiling_bonus() + 22.25 ) * 0.75 )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( (u_skill('swimming') * 1.592 ) + (u_skill('melee') * 1.592 ) + (u_skill('unarmed') * 1.592 ) + touhou_meiling_bonus() + 22.25 ) * 1.25 )"
+      ]
+    },
     "min_pierce": { "math": [ "( (u_skill('swimming') * 0.546 ) + (u_skill('melee') * 0.546 ) + (u_skill('unarmed') * 0.546 ) + 1.62 )" ] },
     "max_pierce": 18,
     "min_range": 2,
@@ -171,8 +187,16 @@
     "extra_effects": [ { "id": "meiling_qipunch2" } ],
     "shape": "blast",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( ( (u_skill('swimming') * 3.682 ) + (u_skill('melee') * 3.682 ) + (u_skill('unarmed') * 3.682 ) + var_meiling_bonus - 2.46 ) * 0.75 )" ] },
-    "max_damage": { "math": [ "( ( (u_skill('swimming') * 3.682 ) + (u_skill('melee') * 3.682 ) + (u_skill('unarmed') * 3.682 ) + var_meiling_bonus - 2.46 ) * 1.25 )" ] },
+    "min_damage": {
+      "math": [
+        "( ( (u_skill('swimming') * 3.682 ) + (u_skill('melee') * 3.682 ) + (u_skill('unarmed') * 3.682 ) + touhou_meiling_bonus() - 2.46 ) * 0.75 )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( (u_skill('swimming') * 3.682 ) + (u_skill('melee') * 3.682 ) + (u_skill('unarmed') * 3.682 ) + touhou_meiling_bonus() - 2.46 ) * 1.25 )"
+      ]
+    },
     "min_range": 1,
     "max_range": 1,
     "max_level": 1,

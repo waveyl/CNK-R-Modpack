@@ -120,7 +120,8 @@
     "eocs": [
       {
         "id": "tec_iku_palm_eoc",
-        "effect": [ 
+        "effect": [
+          { "run_eocs": [ "iku_refresh_bonus" ] },
           { "u_message": "You cross your hands and discharge energy at the <npc_name>!", "type": "good" },
           { "npc_message": "<npc_name> crosses their hands, sending a bolt of electricity at %s!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
@@ -229,7 +230,9 @@
     "eocs": [
       {
         "id": "tec_iku_rising_drill_eoc",
-        "effect": [ 
+        "effect": [
+          { "run_eocs": [ "iku_refresh_bonus" ] },
+          { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
           { "u_message": "You charge your weapon with static, and drill upwards through the <npc_name>!", "type": "good" },
           { "npc_message": "<npc_name> drills upwards through %s!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
@@ -297,7 +300,9 @@
     "eocs": [
       {
         "id": "tec_iku_slap_elec_eoc",
-        "effect": [ 
+        "effect": [
+          { "run_eocs": [ "iku_refresh_bonus" ] },
+          { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
           { "u_message": "You charge your weapon and use it to whip the <npc_name>!", "type": "good" },
           { "npc_message": "<npc_name> electrifies their weapon and strikes %s!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
@@ -334,8 +339,12 @@
     "eocs": [
       {
         "id": "tec_iku_step_eoc",
-        "effect": [ 
-          { "u_message": "One hand on your hip, finger pointing to the sky, a lightning strikes the <npc_name>! Sick!", "type": "good" },
+        "effect": [
+          { "run_eocs": [ "iku_refresh_bonus" ] },
+          {
+            "u_message": "One hand on your hip, finger pointing to the sky, a lightning strikes the <npc_name>! Sick!",
+            "type": "good"
+          },
           { "npc_message": "<npc_name> does a sick dance move and lightning hits %s!", "type": "good" },
           { "u_cast_spell": { "id": "iku_step" }, "targeted": false }
         ]
@@ -766,6 +775,7 @@
       {
         "id": "tec_kokoro_spin_eoc",
         "effect": [
+          { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
           { "u_message": "You spin, hitting nearby enemies!", "type": "good" },
           { "npc_message": "<npc_name> spins, hitting nearby enemies!", "type": "good" },
           { "u_cast_spell": { "id": "kokoro_spin" }, "targeted": false }
@@ -821,6 +831,7 @@
       {
         "id": "tec_kokoro_sweep_eoc",
         "effect": [
+          { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
           { "u_message": "You sweep the <npc_name>!", "type": "good" },
           { "npc_message": "<npc_name> sweeps %s!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
@@ -884,6 +895,7 @@
       {
         "id": "tec_kokoro_switch_eoc",
         "effect": [
+          { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
           { "u_message": "You turn around and attack the <npc_name> while moving backwards!", "type": "good" },
           { "npc_message": "<npc_name> turns around and attacks %s while moving backwards!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
@@ -1429,6 +1441,7 @@
       {
         "id": "tec_youmu_hilt_nudge_eoc",
         "effect": [
+          { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
           { "u_cast_spell": { "id": "youmu_hilt_nudge" }, "loc": { "context_val": "touhou_technique_target" } }
         ]
@@ -1477,7 +1490,8 @@
     "eocs": [
       {
         "id": "tec_youmu_stinger_eoc",
-        "effect": [ 
+        "effect": [
+          { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
           { "u_message": "You powerfully stab the <npc_name>!", "type": "good" },
           { "npc_message": "<npcname> stabs the <npc_name>!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
@@ -1535,7 +1549,8 @@
     "eocs": [
       {
         "id": "tec_youmu_knee_slasher_eoc",
-        "effect": [ 
+        "effect": [
+          { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
           { "u_message": "You perform a low slash at the <npc_name>!", "type": "good" },
           { "npc_message": "<npcname> perform a low slash at %s!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },

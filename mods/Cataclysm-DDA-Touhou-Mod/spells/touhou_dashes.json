@@ -177,7 +177,11 @@
     "effect_str": "dash_meiling_tag_effect",
     "shape": "line",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( (u_skill('swimming') * 1.089 ) + (u_skill('melee') * 1.089 ) + (u_skill('unarmed') * 1.089 ) + var_meiling_bonus + 15.3 )" ] },
+    "min_damage": {
+      "math": [
+        "( (u_skill('swimming') * 1.089 ) + (u_skill('melee') * 1.089 ) + (u_skill('unarmed') * 1.089 ) + touhou_meiling_bonus() + 15.3 )"
+      ]
+    },
     "max_damage": 48,
     "min_range": { "math": [ "var_dash_meiling_distance" ] },
     "max_range": { "math": [ "var_dash_meiling_distance" ] },
@@ -300,8 +304,12 @@
     "effect": "dash",
     "shape": "line",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( ( var_mokou_attack + var_mokou_bonus ) * mokou_stance_jmath() * 0.75 )" ] },
-    "max_damage": { "math": [ "( ( var_mokou_attack + var_mokou_bonus ) * mokou_stance_jmath() * 1.25 )" ] },
+    "min_damage": {
+      "math": [ "( ( touhou_mokou_attack() + max( 0, u_val('strength') - 8 ) ) * mokou_stance_jmath() * 0.75 )" ]
+    },
+    "max_damage": {
+      "math": [ "( ( touhou_mokou_attack() + max( 0, u_val('strength') - 8 ) ) * mokou_stance_jmath() * 1.25 )" ]
+    },
     "min_range": 5,
     "max_range": 5,
     "max_level": 1,
@@ -323,8 +331,12 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "heat",
-    "min_damage": { "math": [ "( ( var_mokou_attack * 2 + var_mokou_bonus ) * mokou_stance_jmath() * 0.75 )" ] },
-    "max_damage": { "math": [ "( ( var_mokou_attack * 2 + var_mokou_bonus ) * mokou_stance_jmath() * 1.25 )" ] },
+    "min_damage": {
+      "math": [ "( ( touhou_mokou_attack() * 2 + max( 0, u_val('strength') - 8 ) ) * mokou_stance_jmath() * 0.75 )" ]
+    },
+    "max_damage": {
+      "math": [ "( ( touhou_mokou_attack() * 2 + max( 0, u_val('strength') - 8 ) ) * mokou_stance_jmath() * 1.25 )" ]
+    },
     "min_aoe": 1,
     "max_aoe": 1,
     "max_level": 1,

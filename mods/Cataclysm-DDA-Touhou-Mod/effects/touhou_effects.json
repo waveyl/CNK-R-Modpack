@@ -1016,7 +1016,6 @@
     "apply_message": "You see yourself turn translucent!",
     "remove_message": "You return to normality.",
     "rating": "good",
-    "base_mods": { "dodge_mod": [ 4 ] },
     "removes_effects": [
       "beartrap",
       "downed",
@@ -1036,7 +1035,13 @@
       "webbed",
       "zapped"
     ],
-    "//": "Should remove all 'external' or imposed effects, focused on movement speed effects"
+    "//": "Should remove all 'external' or imposed effects, focused on movement speed effects",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [ { "value": "DODGE_CHANCE", "add": 4 }, { "value": "RANGE_DODGE", "add": 0.15 } ]
+      }
+    ]
   },
   {
     "id": "sakuya_contraction_effect",
@@ -1128,14 +1133,6 @@
     "rating": "good",
     "max_intensity": 1,
     "max_effective_intensity": 1,
-    "enchantments": [
-      {
-        "condition": "ALWAYS",
-        "values": [
-          { "value": "MOVE_COST", "multiply": -1 }
-        ]
-      }
-    ],
     "//note": "WARNING: This 'freezes' EOCs due negating move cost! DO NOT USE SEPARATED FROM THE MAIN EOC"
   },
   {
