@@ -758,7 +758,7 @@
   {
     "key": "407e28484261bae059b0f17ed2445d92",
     "original": "An add-on for The Backrooms: new levels, structures and survival resources.  Requires The Backrooms mod.  Built on TGWeaver's original Backrooms mod.  With Additions on too, its Flamero-Mado spear turns up in the Backrooms.",
-    "translation": "本扩展基于 TGWeaver 制作的《后室》，新增层级、建筑和生存物资。需启用原版《后室》。同时启用 Additions 后，还能在后室找到其中的 Flamero-Mado 长矛。",
+    "translation": "本扩展基于 TGWeaver 制作的《后室》，新增层级、建筑和生存物资。需启用原版《后室》。同时启用《Xbro的内容扩展》后，还能在后室找到 Flamero-Mado 长矛。",
     "context": "Mod Backrooms_Expanded · 1 处\nMOD_INFO · backrooms_expanded · mods/Backrooms_Expanded/modinfo.json#/0/description\nDescription of MOD 'Backrooms Expanded'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e2bd1a879dec3d8ebf623339ccacfa95b4cf7a78/mods/Backrooms_Expanded/modinfo.json",
     "stage": 0
   },
