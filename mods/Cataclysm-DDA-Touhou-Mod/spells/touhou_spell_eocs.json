@@ -437,6 +437,7 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_aya_fanwind_loc)" ] },
         "then": [
+          { "dimension_name": { "context_val": "touhou_cast_dimension" } },
           { "math": [ "_aya_hits = u_skill('dodge') + 2" ] },
           { "u_cast_spell": { "id": "aya_fanwind3" }, "loc": { "context_val": "touhou_pick_aya_fanwind_loc" } },
           { "run_eocs": [ "aya_fanwind_delay_eoc" ] }
@@ -450,6 +451,7 @@
     "type": "effect_on_condition",
     "condition": {
       "and": [
+        { "current_dimension": { "context_val": "touhou_cast_dimension" } },
         { "math": [ "has_var(_touhou_pick_aya_fanwind_loc)" ] },
         {
           "math": [ "_aya_hits > 0" ]
@@ -718,6 +720,7 @@
       {
         "if": { "math": [ "has_var(_wheel)" ] },
         "then": [
+          { "dimension_name": { "context_val": "touhou_cast_dimension" } },
           { "math": [ "u_var_soulshard -= 2" ] },
           { "math": [ "_wheel_speech = u_skill('speech')" ] },
           { "run_eocs": [ "kaenbyou_blazingwheel_delay_eoc" ], "time_in_future": "1 s" }
@@ -741,6 +744,7 @@
   {
     "id": "kaenbyou_blazingwheel_delay_eoc",
     "type": "effect_on_condition",
+    "condition": { "current_dimension": { "context_val": "touhou_cast_dimension" } },
     "effect": [
       { "math": [ "u_wheel_speech = _wheel_speech" ] },
       { "u_cast_spell": { "id": "kaenbyou_blazingwheel2" }, "loc": { "context_val": "wheel" } },
@@ -1053,24 +1057,21 @@
     "condition": {
       "or": [
         {
-          "math": [
-            "u_var_kasen_fangshu_placed_1",
-            ">=",
-            "1"
+          "and": [
+            { "math": [ "u_var_kasen_fangshu_placed_1", ">=", "1" ] },
+            { "current_dimension": { "u_val": "kasen_fangshu_1_dimension" } }
           ]
         },
         {
-          "math": [
-            "u_var_kasen_fangshu_placed_2",
-            ">=",
-            "1"
+          "and": [
+            { "math": [ "u_var_kasen_fangshu_placed_2", ">=", "1" ] },
+            { "current_dimension": { "u_val": "kasen_fangshu_2_dimension" } }
           ]
         },
         {
-          "math": [
-            "u_var_kasen_fangshu_placed_3",
-            ">=",
-            "1"
+          "and": [
+            { "math": [ "u_var_kasen_fangshu_placed_3", ">=", "1" ] },
+            { "current_dimension": { "u_val": "kasen_fangshu_3_dimension" } }
           ]
         }
       ]
@@ -1113,10 +1114,9 @@
     "id": "kasen_fangshu_move_1",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "u_var_kasen_fangshu_placed_1",
-        ">=",
-        "1"
+      "and": [
+        { "math": [ "u_var_kasen_fangshu_placed_1", ">=", "1" ] },
+        { "current_dimension": { "u_val": "kasen_fangshu_1_dimension" } }
       ]
     },
     "effect": [
@@ -1136,10 +1136,9 @@
     "id": "kasen_fangshu_move_2",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "u_var_kasen_fangshu_placed_2",
-        ">=",
-        "1"
+      "and": [
+        { "math": [ "u_var_kasen_fangshu_placed_2", ">=", "1" ] },
+        { "current_dimension": { "u_val": "kasen_fangshu_2_dimension" } }
       ]
     },
     "effect": [
@@ -1159,10 +1158,9 @@
     "id": "kasen_fangshu_move_3",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "u_var_kasen_fangshu_placed_3",
-        ">=",
-        "1"
+      "and": [
+        { "math": [ "u_var_kasen_fangshu_placed_3", ">=", "1" ] },
+        { "current_dimension": { "u_val": "kasen_fangshu_3_dimension" } }
       ]
     },
     "effect": [
@@ -1237,6 +1235,7 @@
       {
         "u_location_variable": { "u_val": "kasen_fangshu_1" }
       },
+      { "dimension_name": { "u_val": "kasen_fangshu_1_dimension" } },
       {
         "u_message": "You set an exit point at the location.",
         "type": "mixed"
@@ -1283,6 +1282,7 @@
       {
         "u_location_variable": { "u_val": "kasen_fangshu_2" }
       },
+      { "dimension_name": { "u_val": "kasen_fangshu_2_dimension" } },
       {
         "u_message": "You set an exit point at the location.",
         "type": "mixed"
@@ -1329,6 +1329,7 @@
       {
         "u_location_variable": { "u_val": "kasen_fangshu_3" }
       },
+      { "dimension_name": { "u_val": "kasen_fangshu_3_dimension" } },
       {
         "u_message": "You set an exit point at the location.",
         "type": "mixed"
@@ -1405,10 +1406,13 @@
       { "math": [ "u_var_kasen_fangshu_placed_2", "=", "0" ] },
       { "math": [ "u_var_kasen_fangshu_placed_3", "=", "0" ] },
       { "u_lose_var": "kasen_fangshu_1" },
+      { "u_lose_var": "kasen_fangshu_1_dimension" },
       { "u_lose_var": "u_var_kasen_fangshu_1_name" },
       { "u_lose_var": "kasen_fangshu_2" },
+      { "u_lose_var": "kasen_fangshu_2_dimension" },
       { "u_lose_var": "u_var_kasen_fangshu_2_name" },
       { "u_lose_var": "kasen_fangshu_3" },
+      { "u_lose_var": "kasen_fangshu_3_dimension" },
       { "u_lose_var": "u_var_kasen_fangshu_3_name" },
       { "u_message": "All exit points have been reset.", "type": "mixed" }
     ]
@@ -1463,6 +1467,7 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_kasen_rainboworb_loc)" ] },
         "then": [
+          { "dimension_name": { "context_val": "touhou_cast_dimension" } },
           { "math": [ "u_val('mana') -= 100" ] },
           { "math": [ "_orb_damage = ( (u_skill('unarmed') * 3.857 ) + (u_skill('dodge') * 3.857 ) + 12.857 )" ] },
           { "math": [ "u_kasen_orb = _orb_damage" ] },
@@ -1484,6 +1489,7 @@
   {
     "id": "kasen_rainboworb_delay",
     "type": "effect_on_condition",
+    "condition": { "current_dimension": { "context_val": "touhou_cast_dimension" } },
     "effect": [
       { "math": [ "u_kasen_orb = _orb_damage" ] },
       { "u_cast_spell": { "id": "kasen_rainboworb3" }, "loc": { "context_val": "touhou_pick_kasen_rainboworb_loc" } },
@@ -3451,17 +3457,24 @@
       "and": [ { "math": [ "has_var(u_sakuya_origin)" ] }, { "math": [ "time('now') < u_sakuya_return_until" ] } ]
     },
     "effect": [
-      { "u_teleport": { "u_val": "sakuya_origin" } },
+      {
+        "if": { "current_dimension": { "u_val": "sakuya_origin_dimension" } },
+        "then": [ { "u_teleport": { "u_val": "sakuya_origin" } } ],
+        "else": [ { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (133))" ] } ]
+      },
       { "u_lose_var": "sakuya_origin" },
+      { "u_lose_var": "sakuya_origin_dimension" },
       { "u_lose_var": "sakuya_return_until" }
     ],
     "false_effect": [
       { "u_location_variable": { "u_val": "sakuya_origin" } },
+      { "dimension_name": { "u_val": "sakuya_origin_dimension" } },
       { "u_cast_spell": { "id": "sakuya_vanishingeverything2" }, "targeted": true },
       {
         "if": { "math": [ "distance('u', u_sakuya_origin) == 0" ] },
         "then": [
           { "u_lose_var": "sakuya_origin" },
+          { "u_lose_var": "sakuya_origin_dimension" },
           { "u_lose_var": "sakuya_return_until" },
           { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (133))" ] }
         ],
@@ -3574,6 +3587,7 @@
           { "u_message": "You begin performing the ritual…", "type": "mixed" },
           "npc_die",
           { "turn_cost": "5 m" },
+          { "dimension_name": { "u_val": "seiga_bed_dimension" } },
           { "set_furniture": "f_bed_shikaisen", "location": { "u_val": "seiga_bed" }, "radius": 0 },
           {
             "run_eocs": [
@@ -3586,9 +3600,15 @@
                     "type": "good"
                   }
                 ],
-                "condition": { "map_furniture_id": "f_bed_shikaisen", "loc": { "u_val": "seiga_bed" } },
+                "condition": {
+                  "and": [
+                    { "current_dimension": { "u_val": "seiga_bed_dimension" } },
+                    { "map_furniture_id": "f_bed_shikaisen", "loc": { "u_val": "seiga_bed" } }
+                  ]
+                },
                 "false_effect": [
                   { "u_lose_var": "seiga_bed" },
+                  { "u_lose_var": "seiga_bed_dimension" },
                   { "u_message": "Some pieces to complete the ritual are missing.", "type": "mixed" }
                 ]
               }
@@ -4249,6 +4269,7 @@
       {
         "if": { "math": [ "has_var(_nuke)" ] },
         "then": [
+          { "dimension_name": { "context_val": "touhou_cast_dimension" } },
           { "math": [ "_nuke_power = u_skill('dodge') * 37.5 + 45" ] },
           { "run_eocs": [ "utsuho_nuke_delay_eoc" ], "time_in_future": "3 s" }
         ],
@@ -4271,6 +4292,7 @@
   {
     "id": "utsuho_nuke_delay_eoc",
     "type": "effect_on_condition",
+    "condition": { "current_dimension": { "context_val": "touhou_cast_dimension" } },
     "effect": [
       { "math": [ "u_nuke_power = _nuke_power" ] },
       { "u_cast_spell": { "id": "utsuho_nuke2" }, "loc": { "context_val": "nuke" } },
@@ -4290,6 +4312,7 @@
       {
         "if": { "math": [ "has_var(_geyser)" ] },
         "then": [
+          { "dimension_name": { "context_val": "touhou_cast_dimension" } },
           { "math": [ "_geyser_dodge = u_skill('dodge')" ] },
           {
             "if": { "u_has_worn_with_flag": "UTSUHO_ROD_FLAG" },
@@ -4319,6 +4342,7 @@
   {
     "id": "utsuho_ugeyser_delay_1",
     "type": "effect_on_condition",
+    "condition": { "current_dimension": { "context_val": "touhou_cast_dimension" } },
     "effect": [
       { "math": [ "u_geyser_dodge = _geyser_dodge" ] },
       { "u_cast_spell": { "id": "utsuho_ugeyser2" }, "loc": { "context_val": "geyser" } },
@@ -4328,6 +4352,7 @@
   {
     "id": "utsuho_ugeyser_delay_2",
     "type": "effect_on_condition",
+    "condition": { "current_dimension": { "context_val": "touhou_cast_dimension" } },
     "effect": [
       { "math": [ "u_geyser_dodge = _geyser_dodge" ] },
       { "u_cast_spell": { "id": "utsuho_ugeyser2_unc" }, "loc": { "context_val": "geyser" } },

@@ -840,17 +840,23 @@
       { "u_lose_trait": "PORTAL_RESURRECTION" },
       { "u_lose_effect": "seiga_shikaisen_effect" },
       { "run_eocs": [ "touhou_revive_body" ] },
-      { "u_teleport": { "u_val": "seiga_bed" }, "force_safe": true },
       {
-        "if": { "map_furniture_id": "f_bed_shikaisen", "loc": { "u_val": "seiga_bed" } },
-        "then": [ { "set_furniture": "f_null", "location": { "u_val": "seiga_bed" }, "radius": 0 } ]
+        "if": { "current_dimension": { "u_val": "seiga_bed_dimension" } },
+        "then": [
+          { "u_teleport": { "u_val": "seiga_bed" }, "force_safe": true },
+          {
+            "if": { "map_furniture_id": "f_bed_shikaisen", "loc": { "u_val": "seiga_bed" } },
+            "then": [ { "set_furniture": "f_null", "location": { "u_val": "seiga_bed" }, "radius": 0 } ]
+          }
+        ]
       },
       { "u_lose_var": "seiga_bed" },
+      { "u_lose_var": "seiga_bed_dimension" },
       { "message": "The replacement is broken.", "type": "mixed" }
     ],
     "//": "This EOC enables Seiga to resurrect/revive, if she has performed the Body Replacement ritual (which grants the effect)",
     "//2": "It removes the effect, resets her stats (because the alternative is to take snapshots every X min but that would doom her under certain circumstances)",
-    "//3": "It also resets her pain, else she's crippled with 0 stats post-revival. It teleports her to where the ritual was performed, and removes the custom bed",
+    "//3": "She revives in place in other dimensions. Only teleport and remove the custom bed in its original dimension.",
     "//4": "ANY trait that revives the character should be lost every time Seiga dies. So far, it's just PORTAL_RESURRECTION "
   },
   {
