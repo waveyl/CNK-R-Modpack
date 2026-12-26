@@ -119,7 +119,7 @@
       "RAD_RESIST",
       "SPAWN_ACTIVE"
     ],
-    "turns_per_charge": 3,
+    "turns_per_charge": 7,
     "revert_to": "voiro_yoshidasuit",
     "use_action": {
         "type": "transform",

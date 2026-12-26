@@ -297,13 +297,20 @@
     "use_action": { "type": "effect_on_conditions", "effect_on_conditions": [
         {
           "id": "EOC_VOIRO_UNPACK_YUKARI",
-          "effect": [ { "u_spawn_item": "gobag_contents_yukari", "use_item_group": true, "suppress_message": true } ]
+          "effect": [
+            {
+              "if": { "npc_has_flag": "FILTHY" },
+              "then": [ { "map_spawn_item": "gobag_packs_yukari", "use_item_group": true, "flags": [ "FILTHY" ] } ],
+              "else": [ { "map_spawn_item": "gobag_packs_yukari", "use_item_group": true } ]
+            },
+            { "map_spawn_item": "gobag_contents_yukari", "use_item_group": true }
+          ]
         }
       ], "menu_text": "Unpack", "consume": true },
     "copy-from": "duffelbag",
     "extend": { "flags": [ "SINGLE_USE" ] },
     "pocket_data": [],
-    "//": "Sealed until unpacked. The item group supplies the usable duffel bag and its contents."
+    "//": "The second actor is the sealed bag. Unpack at the user's feet and consume the bag once."
   },
   {
     "id": "voiro_aliceband_zunko",
@@ -865,7 +872,7 @@
         "coverage": 75
       }
     ],
-    "use_action": { "type": "firestarter", "moves": 1000, "moves_slow": 25000, "need_sunlight": true },
+    "use_action": { "type": "firestarter", "moves": 3700, "moves_slow": 25000, "need_sunlight": true },
     "flags": [ "WATER_FRIENDLY", "NO_WEAR_EFFECT", "FIRESTARTER", "FIX_NEARSIGHT", "FIX_FARSIGHT" ]
   },
   {
@@ -2015,6 +2022,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR" ],
     "copy-from": "mbag",
+    "use_action": [  ],
     "name": { "str_sp": "スクールバッグ[voiro]" },
     "description": "厚い本革の背負い鞄です。頑丈な作りで硬さがある為、収納容積は少なめです。",
     "weight": "750 g",
@@ -2608,6 +2616,14 @@
         "rigid": true,
         "flag_restriction": [ "BATTERY_LIGHT" ],
         "default_magazine": "light_battery_cell"
+      },
+      {
+        "pocket_type": "E_FILE_STORAGE",
+        "rigid": true,
+        "max_contains_volume": "1 ml",
+        "max_contains_weight": "1 g",
+        "weight_multiplier": 0.0,
+        "ememory_max": "32 GB"
       }
     ]
   },
