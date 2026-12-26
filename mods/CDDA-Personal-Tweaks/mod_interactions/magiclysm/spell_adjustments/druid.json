@@ -1,0 +1,9 @@
+[
+  {
+    "id": "summon_cats",
+    "copy-from": "summon_cats",
+    "type": "SPELL",
+    "name": { "str": "Summon Cats" },
+    "description": "Call forth a group of cats to distract your enemies.  They won't obey your commands, but when did cats ever do that anyway?"
+  }
+]

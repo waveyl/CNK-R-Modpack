@@ -1,0 +1,11 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "CDDA_personal_tweaks",
+    "name": "<color_green>My CDDA personal tweaks</color>",
+    "authors": [ "Standing-Storm" ],
+    "description": "Standing-Storm's tweaks make extensive changes to character progression, medical care, equipment, mutations, bionics, monsters, and world generation.\nExpect a slower pace and a tougher fight for survival, with more room for character growth later on and improvements to some equipment.\n\nPractice archery to build strength or hone your perception by surviving in the wild.  Bring an autodoc back to your base, install a microfusion generator in your body, or follow the Elf-A mutation path and release pollen to invigorate your companions.\n\nThere are also adjustments for nine other mods, including Magiclysm, Xedra Evolved, and Innawood.  See 修改说明.txt in the mod folder for a detailed guide in Chinese.",
+    "category": "misc_additions",
+    "dependencies": [ "dda", "bombastic_perks" ]
+  }
+]

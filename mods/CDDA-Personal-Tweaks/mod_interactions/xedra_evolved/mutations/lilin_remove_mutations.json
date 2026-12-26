@@ -1,0 +1,20 @@
+[
+  {
+    "type": "mutation",
+    "id": "LILIN_STEADY_SPEED",
+    "copy-from": "LILIN_STEADY_SPEED",
+    "valid": false
+  },
+  {
+    "type": "mutation",
+    "id": "LILIN_STRONGER_MOON",
+    "copy-from": "LILIN_STRONGER_MOON",
+    "valid": false
+  },
+  {
+    "type": "mutation",
+    "id": "LILIN_INCREMENTAL_SPEED_BOOST",
+    "copy-from": "LILIN_INCREMENTAL_SPEED_BOOST",
+    "valid": false
+  }
+]

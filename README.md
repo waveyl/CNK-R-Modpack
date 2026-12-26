@@ -21,6 +21,7 @@
 | 幸存者心声 | [Survivor_Minds](mods/Survivor_Minds/) | `survivor_minds` | 游戏本体 |
 | 后室扩展 | [Backrooms_Expanded](mods/Backrooms_Expanded/) | `backrooms_expanded` | 游戏自带的「后室」 |
 | 睡眠重生 | [Sleepscumming](mods/Sleepscumming/) | `sleepscumming` | 游戏本体 |
+| Standing-Storm的全面调整mod | [CDDA-Personal-Tweaks](mods/CDDA-Personal-Tweaks/) | `CDDA_personal_tweaks` | 游戏本体、游戏自带的「特色升级能力」 |
 
 多个版本的奥术可能共用游戏 ID `Arcana`，请只安装其中一个。
 
@@ -36,6 +37,8 @@
 
 **睡眠重生**　开局时可选永久死亡（默认）、保留物品、掉落物品或魂系惩罚，每个角色只能选一次。后三种模式从首次入睡起生效，死后在上次入睡处复活。请勿与上游任一独立版本同时启用。
 
+**Standing-Storm的全面调整mod**　对角色成长、医疗、装备、变异和世界生成等做了大量改动。整体倾向于放慢游戏节奏、提高生存难度，同时拓展角色后期的成长空间，强化部分装备。详见[修改说明](mods/CDDA-Personal-Tweaks/修改说明.txt)。
+
 ### 上游仓库
 
 - [YASUYASUYASUYASU/VOICEROID-Ex_mod](https://github.com/YASUYASUYASUYASU/VOICEROID-Ex_mod)
@@ -46,3 +49,4 @@
 - [healedworrior-glitch/Martial-Mastery-Reborn](https://github.com/healedworrior-glitch/Martial-Mastery-Reborn)
 - [XbroBuildz/cdda-mods](https://github.com/XbroBuildz/cdda-mods)
 - [Standing-Storm/sleepscumming](https://github.com/Standing-Storm/sleepscumming)
+- [Standing-Storm/CDDA-Personal-Tweaks](https://github.com/Standing-Storm/CDDA-Personal-Tweaks)

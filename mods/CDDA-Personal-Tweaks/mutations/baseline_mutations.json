@@ -1,0 +1,86 @@
+[
+  {
+    "type": "trait_group",
+    "id": "NPC_starting_traits",
+    "subtype": "collection",
+    "traits": [ { "trait": "BASELINE_STRENGTH_DEX_GAIN", "prob": 100 }, { "trait": "BASELINE_PERCEPTION_GAIN", "prob": 100 } ]
+  },
+  {
+    "type": "mutation",
+    "id": "BASELINE_STRENGTH_DEX_GAIN",
+    "name": { "str": "Strength/Dex Skills bonus" },
+    "description": "Increase your strength and dexterity slightly with your athletics, dodge, melee, and marksman ratings + various proficiencies.",
+    "purifiable": false,
+    "starting_trait": false,
+    "player_display": false,
+    "points": 0,
+    "enchantments": [
+      {
+        "values": [
+          {
+            "value": "STRENGTH",
+            "add": {
+              "math": [
+                "max( ( ( ( (u_skill('swimming') * 4 ) + (u_skill('melee') * 2) + u_skill('gun') + (u_has_proficiency('prof_bow_basic') * 2) + (u_has_proficiency('prof_bow_expert') * 4 ) + ( u_has_proficiency('prof_bow_master') * 6) + (u_has_proficiency('prof_athlete_basic') * 3) + (u_has_proficiency('prof_athlete_expert') * 6 ) + (u_has_proficiency('prof_athlete_master') * 8 ) + (u_has_proficiency('prof_parkour') * 3 ) ) / 8) - 3 ), 0)"
+              ]
+            }
+          },
+          {
+            "value": "DEXTERITY",
+            "add": {
+              "math": [
+                "max( ( ( ( (u_skill('swimming') * 2 ) + u_skill('melee') + ( u_skill('dodge') * 2 ) + u_skill('gun') + (u_has_proficiency('prof_bow_basic') * 2)+ (u_has_proficiency('prof_bow_expert') * 2 )+ (u_has_proficiency('prof_bow_master') * 4) + (u_has_proficiency('prof_athlete_basic') * 2 ) + (u_has_proficiency('prof_athlete_expert') * 3 ) + (u_has_proficiency('prof_athlete_master') * 4 ) + (u_has_proficiency('prof_parkour') * 6 ) ) / 8 ) - 2), 0)"
+              ]
+            }
+          },
+          {
+            "value": "CARDIO_MULTIPLIER",
+            "multiply": {
+              "math": [
+                "(sqrt(u_skill('swimming')) * 0.1) + (u_has_proficiency('prof_athlete_basic') * 0.1) + (u_has_proficiency('prof_athlete_expert') * 0.25) + (u_has_proficiency('prof_athlete_master') * 0.4) + (u_has_proficiency('prof_parkour') * 0.15)"
+              ]
+            }
+          },
+          { "value": "SPEED", "add": { "math": [ "clamp( ( (u_val('dexterity') - 10) / 2 ), 0,10)" ] } },
+          { "value": "SWEAT_MULTIPLIER", "multiply": -0.33 }
+        ]
+      },
+      {
+        "condition": {
+          "and": [
+            { "u_has_wielded_with_flag": "REACH3" },
+            { "math": [ "u_monsters_nearby('radius': 1) > 0" ] },
+            {
+              "or": [ { "u_is_on_terrain": "t_gutter" }, { "u_is_on_terrain": "t_gutter_drop" }, { "u_is_on_terrain": "t_glass_railing" } ]
+            }
+          ]
+        },
+        "values": [ { "value": "MELEE_RANGE_MODIFIER", "add": 1 } ]
+      }
+    ]
+  },
+  {
+    "type": "mutation",
+    "id": "BASELINE_PERCEPTION_GAIN",
+    "name": { "str": "Perception Skills bonus" },
+    "description": "Increase your perception slightly with your survival, melee, unarmed, devices, and marksman ratings.  Max of +6 to each.",
+    "purifiable": false,
+    "starting_trait": false,
+    "player_display": false,
+    "points": 0,
+    "enchantments": [
+      {
+        "values": [
+          {
+            "value": "PERCEPTION",
+            "add": {
+              "math": [
+                "max( ( ( (u_skill('traps') * 2 ) + u_skill('gun') + (u_skill('survival') * 2) + u_skill('unarmed') + (u_skill('melee') / 2) + (u_has_proficiency('prof_spotting') * 8 ) - 3 ) / 8 ), 0)"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

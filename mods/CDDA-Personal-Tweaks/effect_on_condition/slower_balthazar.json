@@ -1,0 +1,12 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_DAILY_BALTHAZAR_POWER",
+    "//": "Balthazar gains power every four days",
+    "recurrence": 345600,
+    "global": true,
+    "condition": { "math": [ "balthazar_destroyed != 1" ] },
+    "deactivate_condition": { "math": [ "balthazar_destroyed == 1" ] },
+    "effect": [ { "math": [ "balthazar_power += balthazar_daily_power_gain" ] }, { "run_eocs": "EOC_BALTHAZAR_CHECK_PROGRESS" } ]
+  }
+]
