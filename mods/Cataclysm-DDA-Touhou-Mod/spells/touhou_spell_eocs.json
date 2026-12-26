@@ -188,9 +188,8 @@
         "if": { "math": [ "has_var(_touhou_pick_dash_youmu_end_loc)" ] },
         "then": [
           { "u_teleport": { "context_val": "touhou_pick_dash_youmu_end_loc" } },
-          { "u_location_variable": { "context_val": "youmu_landed" } },
           {
-            "if": { "not": { "compare_string": [ { "context_val": "youmu_start" }, { "context_val": "youmu_landed" } ] } },
+            "if": { "math": [ "distance('u', _youmu_start) > 0" ] },
             "then": [ { "u_cast_spell": { "id": "dash_youmu2" }, "loc": { "context_val": "youmu_start" } } ]
           }
         ],
@@ -3479,9 +3478,8 @@
     "false_effect": [
       { "u_location_variable": { "u_val": "sakuya_origin" } },
       { "u_cast_spell": { "id": "sakuya_vanishingeverything2" }, "targeted": true },
-      { "u_location_variable": { "context_val": "sakuya_landing" } },
       {
-        "if": { "compare_string": [ { "u_val": "sakuya_origin" }, { "context_val": "sakuya_landing" } ] },
+        "if": { "math": [ "distance('u', u_sakuya_origin) == 0" ] },
         "then": [
           { "u_lose_var": "sakuya_origin" },
           { "u_lose_var": "sakuya_return_until" },
@@ -3678,16 +3676,13 @@
     "id": "seiga_recall",
     "type": "effect_on_condition",
     "effect": [
-      { "u_location_variable": { "context_val": "recall_origin" } },
       {
-        "u_map_run_eocs": [
-          "seiga_recall_found"
-        ],
+        "u_map_run_eocs": [ "seiga_recall_found" ],
         "store_coordinates_in": { "context_val": "recall_here" },
         "range": 3,
         "condition": {
           "and": [
-            { "not": { "compare_string": [ { "context_val": "recall_origin" }, { "context_val": "recall_here" } ] } },
+            { "math": [ "distance('u', _recall_here) > 0" ] },
             { "map_is_passable": { "context_val": "recall_here" } },
             { "not": { "map_terrain_with_flag": "NO_FLOOR", "loc": { "context_val": "recall_here" } } },
             { "math": [ "u_monsters_nearby('location': _recall_here, 'radius': 0, 'attitude': 'both') == 0" ] },
@@ -4788,16 +4783,13 @@
     "id": "youmu_recall",
     "type": "effect_on_condition",
     "effect": [
-      { "u_location_variable": { "context_val": "recall_origin" } },
       {
-        "u_map_run_eocs": [
-          "youmu_recall_found"
-        ],
+        "u_map_run_eocs": [ "youmu_recall_found" ],
         "store_coordinates_in": { "context_val": "recall_here" },
         "range": 2,
         "condition": {
           "and": [
-            { "not": { "compare_string": [ { "context_val": "recall_origin" }, { "context_val": "recall_here" } ] } },
+            { "math": [ "distance('u', _recall_here) > 0" ] },
             { "map_is_passable": { "context_val": "recall_here" } },
             { "not": { "map_terrain_with_flag": "NO_FLOOR", "loc": { "context_val": "recall_here" } } },
             { "math": [ "u_monsters_nearby('location': _recall_here, 'radius': 0, 'attitude': 'both') == 0" ] },
