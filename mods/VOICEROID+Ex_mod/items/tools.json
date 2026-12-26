@@ -220,6 +220,7 @@
     "looks_like": "voiro_poipon8",
     "symbol": ";",
     "color": "light_green",
+    "etransfer_rate": "30 MB",
     "use_action": [
       "E_FILE_DEVICE",
       "EBOOKSAVE",

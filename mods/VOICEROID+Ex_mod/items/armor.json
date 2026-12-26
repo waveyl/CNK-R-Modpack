@@ -2609,6 +2609,7 @@
     "tool_ammo": "battery",
     "flags": [ "WATER_BREAK_ACTIVE" ],
     "charges_per_use": 1,
+    "etransfer_rate": "30 MB",
     "use_action": [ "CAMERA" ],
     "pocket_data": [
       {
