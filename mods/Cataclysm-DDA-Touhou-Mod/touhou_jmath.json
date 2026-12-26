@@ -47,5 +47,11 @@
     "type": "jmath_function",
     "num_args": 0,
     "return": "(min(2400, (u_skill('stabbing') + u_skill('melee')) * 112.5 + 150) * (1 + u_kokoro_melancholy / 3))"
+  },
+  {
+    "id": "remilia_gungnir_duration",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "min(60000, (u_skill('stabbing') + u_skill('melee')) * 3500 - 10000)"
   }
 ]

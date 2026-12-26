@@ -151,6 +151,26 @@
     ]
   },
   {
+    "id": "dash_remi_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "npc_cast_spell": { "id": "touhou_dash_move" }, "loc": { "context_val": "spell_location" } },
+      { "npc_cast_spell": { "id": "dash_remi2" } }
+    ]
+  },
+  {
+    "id": "dash_utsuho_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "npc_cast_spell": { "id": "dash_utsuho2" } },
+      { "npc_cast_spell": { "id": "touhou_dash_move" }, "loc": { "context_val": "spell_location" } },
+      {
+        "if": "has_alpha",
+        "then": [ { "npc_cast_spell": { "id": "dash_utsuho3" }, "loc": { "context_val": "spell_location" } } ]
+      }
+    ]
+  },
+  {
     "id": "dash_youmu_eoc",
     "type": "effect_on_condition",
     "condition": { "test_eoc": "youmu_wields_sword" },
@@ -714,21 +734,19 @@
         "message": "Set target",
         "range": 12,
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "touhou_pick_kaenbyou_blazingwheel_loc" }
+        "target_var": { "context_val": "wheel" }
       },
       {
-        "if": { "math": [ "has_var(_touhou_pick_kaenbyou_blazingwheel_loc)" ] },
+        "if": { "math": [ "has_var(_wheel)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_kaenbyou_blazingwheel_loc" }, "target_var": { "global_val": "var_kaenbyou_blazingwheel_loc" } },
-          {
-            "run_eocs": "kaenbyou_blazingwheel_delay_eoc",
-            "variables": {
-              "kaenbyou_blazingwheel_loc": "var_kaenbyou_blazingwheel_loc"
-            },
-            "time_in_future": "1 s"
-          }
+          { "math": [ "u_var_soulshard -= 2" ] },
+          { "math": [ "_wheel_speech = u_skill('speech')" ] },
+          { "run_eocs": [ "kaenbyou_blazingwheel_delay_eoc" ], "time_in_future": "1 s" }
         ],
-        "else": [ { "math": [ "u_val('mana')", "+=", "150" ] }, { "u_message": "Canceled" } ]
+        "else": [
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (150))" ] },
+          { "u_message": "Canceled" }
+        ]
       }
     ],
     "false_effect": [
@@ -737,148 +755,78 @@
         "type": "mixed"
       },
       {
-        "math": [
-          "u_val('mana')",
-          "+=",
-          "150"
-        ]
+        "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (150))" ]
       }
-    ],
-    "//": "The soulshards are consumed after (automatically) chaining a spell EOC that runs kaenbyou_consume_soulshard_2_eoc "
+    ]
   },
   {
     "id": "kaenbyou_blazingwheel_delay_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "expects_vars": [
-        "kaenbyou_blazingwheel_loc"
-      ]
-    },
     "effect": [
-      {
-        "u_cast_spell": {
-          "id": "kaenbyou_blazingwheel2"
-        },
-        "loc": {
-          "global_val": "var_kaenbyou_blazingwheel_loc"
-        }
-      }
+      { "math": [ "u_wheel_speech = _wheel_speech" ] },
+      { "u_cast_spell": { "id": "kaenbyou_blazingwheel2" }, "loc": { "context_val": "wheel" } },
+      { "u_lose_var": "wheel_speech" }
     ]
   },
   {
     "id": "kaenbyou_corpseexplosion_eoc",
     "type": "effect_on_condition",
+    "//": "A consumed item also becomes null in the selector. Its recorded damage distinguishes a successful selection from cancellation.",
     "effect": [
       {
         "message": "Select target",
         "range": 8,
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "touhou_pick_corpseexplosion_loc" }
+        "target_var": { "context_val": "corpse" }
       },
       {
-        "if": { "math": [ "has_var(_touhou_pick_corpseexplosion_loc)" ] },
+        "if": { "math": [ "has_var(_corpse)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_corpseexplosion_loc" }, "target_var": { "global_val": "var_corpseexplosion_loc" } },
           {
-            "u_map_run_item_eocs": "all",
+            "u_map_run_item_eocs": "manual",
             "search_data": [
-              {
-                "id": "corpse"
-              },
-              {
-                "id": "corpse_generic_human"
-              },
-              {
-                "id": "corpse_generic_male"
-              },
-              {
-                "id": "corpse_generic_female"
-              },
-              {
-                "id": "corpse_generic_boy"
-              },
-              {
-                "id": "corpse_generic_girl"
-              }
+              { "id": "corpse" },
+              { "id": "corpse_generic_human" },
+              { "id": "corpse_generic_male" },
+              { "id": "corpse_generic_female" },
+              { "id": "corpse_generic_boy" },
+              { "id": "corpse_generic_girl" }
             ],
-            "loc": {
-              "global_val": "var_corpseexplosion_loc"
-            },
+            "loc": { "context_val": "corpse" },
             "min_radius": 0,
             "max_radius": 0,
             "true_eocs": [
               {
-                "id": "kaenbyou_corpseexplosion_explode",
+                "id": "kaenbyou_corpseexplosion_select",
                 "effect": [
-                  {
-                    "math": [
-                      "var_corpseexplosion_dmg",
-                      "=",
-                      "( ( ( n_weight() / 1000000 ) / 2 ) * 100 * rng( 0.75, 1.25 ) )"
-                    ]
-                  },
-                  "npc_die",
-                  {
-                    "math": [
-                      "var_corpseexplosion_aoe",
-                      "=",
-                      "1 + rand(1)"
-                    ]
-                  },
-                  {
-                    "u_cast_spell": {
-                      "id": "kaenbyou_corpseexplosion2"
-                    },
-                    "loc": {
-                      "global_val": "var_corpseexplosion_loc"
-                    }
-                  },
-                  {
-                    "u_cast_spell": {
-                      "id": "kaenbyou_corpseexplosion3"
-                    },
-                    "loc": {
-                      "global_val": "var_corpseexplosion_loc"
-                    }
-                  },
-                  {
-                    "u_cast_spell": {
-                      "id": "death_blood4"
-                    },
-                    "loc": {
-                      "global_val": "var_corpseexplosion_loc"
-                    }
-                  }
-                ]
-              }
-            ],
-            "false_eocs": [
-              {
-                "id": "kaenbyou_corpseexplosion_nocorpse",
-                "effect": [
-                  {
-                    "math": [
-                      "u_val('mana')",
-                      "+=",
-                      "75"
-                    ]
-                  },
-                  {
-                    "u_message": "There is no suitable corpse at the location.",
-                    "type": "mixed"
-                  }
+                  { "math": [ "u_corpseexplosion_dmg = floor(min(n_weight() / 1000000, 300) * rng(0.75, 1.25) / 2)" ] },
+                  "npc_die"
                 ]
               }
             ]
+          },
+          {
+            "if": { "math": [ "has_var(u_corpseexplosion_dmg)" ] },
+            "then": [
+              { "math": [ "u_corpseexplosion_aoe = 1 + rand(1)" ] },
+              { "u_cast_spell": { "id": "kaenbyou_corpseexplosion2" }, "loc": { "context_val": "corpse" } },
+              { "u_cast_spell": { "id": "kaenbyou_corpseexplosion3" }, "loc": { "context_val": "corpse" } },
+              { "u_cast_spell": { "id": "death_blood4" }, "loc": { "context_val": "corpse" } },
+              { "u_lose_var": "corpseexplosion_dmg" },
+              { "u_lose_var": "corpseexplosion_aoe" }
+            ],
+            "else": [
+              { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (75))" ] },
+              { "u_message": "There is no suitable corpse at the location.", "type": "mixed" }
+            ]
           }
         ],
-        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
+        "else": [
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (75))" ] },
+          { "u_message": "Canceled" }
+        ]
       }
-    ],
-    "//": "This asks for the player to select a location, checks if there's any corpse (fresh-ish)",
-    "//2": "If true, it saves the location, sets dmg as ( corpse_weight * 0.5 * ( 75 - 125% ) ), divided by two as the spell deals two instances of dmg, heat + bash",
-    "//3": "It then removes the corpse item, sets a random aoe, and casts the spells plus the vfx at the location. If there's no corpse or Kaenbyou cancels the cast, some mana is refunded",
-    "//4": "The corpse actual weight is not the monster's weight. After testing at bit, it goes from 0.5 - 1.2, up to 3 kg for common zombies. The formula above is adjusted to deal ~100x times that amount"
+    ]
   },
   {
     "id": "kaenbyou_infernoburst_eoc",
@@ -887,13 +835,8 @@
       "u_has_effect": "immolate_light"
     },
     "effect": [
-      {
-        "u_cast_spell": {
-          "id": "kaenbyou_infernoburst3"
-        }
-      }
-    ],
-    "//": "This just checks if the target has the immolate effect, if so it applies the self-spell for bonus dmg"
+      { "npc_cast_spell": { "id": "kaenbyou_infernoburst3" }, "loc": { "context_val": "spell_location" } }
+    ]
   },
   {
     "id": "kaenbyou_consume_soulshard_eoc",
@@ -911,46 +854,6 @@
           "u_var_soulshard",
           "-=",
           "1"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kaenbyou_consume_soulshard_2_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_var_soulshard",
-        ">=",
-        "2"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_var_soulshard",
-          "-=",
-          "2"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "kaenbyou_consume_soulshard_8_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "u_var_soulshard",
-        ">=",
-        "8"
-      ]
-    },
-    "effect": [
-      {
-        "math": [
-          "u_var_soulshard",
-          "-=",
-          "8"
         ]
       }
     ]
@@ -979,11 +882,7 @@
         "type": "mixed"
       },
       {
-        "math": [
-          "u_val('mana')",
-          "+=",
-          "133"
-        ]
+        "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (133))" ]
       }
     ]
   },
@@ -997,25 +896,14 @@
         "8"
       ]
     },
-    "effect": [
-      {
-        "u_cast_spell": {
-          "id": "kaenbyou_soulshard_fuel2"
-        },
-        "targeted": true
-      }
-    ],
+    "effect": [ { "math": [ "u_var_soulshard -= 8" ] }, { "u_cast_spell": { "id": "kaenbyou_soulshard_fuel2" } } ],
     "false_effect": [
       {
         "u_message": "You don't have enough soulshards to cast this.",
         "type": "mixed"
       },
       {
-        "math": [
-          "u_val('mana')",
-          "+=",
-          "50"
-        ]
+        "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (50))" ]
       }
     ]
   },
@@ -1029,25 +917,14 @@
         "1"
       ]
     },
-    "effect": [
-      {
-        "u_cast_spell": {
-          "id": "kaenbyou_soulshatter2"
-        },
-        "targeted": true
-      }
-    ],
+    "effect": [ { "math": [ "u_var_soulshard -= 1" ] }, { "u_cast_spell": { "id": "kaenbyou_soulshatter2" } } ],
     "false_effect": [
       {
         "u_message": "You don't have enough soulshards to cast this.",
         "type": "mixed"
       },
       {
-        "math": [
-          "u_val('mana')",
-          "+=",
-          "50"
-        ]
+        "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (50))" ]
       }
     ]
   },
@@ -1056,15 +933,51 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "math": [
-          "u_var_vspossess",
-          "+=",
-          "1"
-        ]
+        "math": [ "u_var_vspossess = 1" ]
       }
-    ],
-    "//": "This just tags the target with the var",
-    "//2": "Downstream effects are triggered by kaenbyou_vspossess_kill when the target dies and there's at least a vengeful spirit nearby"
+    ]
+  },
+  {
+    "id": "kaenbyou_vspossess2_eoc",
+    "type": "effect_on_condition",
+    "condition": { "and": [ "has_alpha", "u_is_monster" ] },
+    "effect": [
+      { "npc_set_talker": { "context_val": "owner" } },
+      {
+        "if": { "compare_string": [ { "context_val": "owner" }, { "u_val": "vs_owner" } ] },
+        "then": [ { "math": [ "n_vs_spent += 1" ] }, "u_die" ]
+      }
+    ]
+  },
+  {
+    "id": "kaenbyou_vsrelease_eoc",
+    "type": "effect_on_condition",
+    "condition": { "and": [ "has_alpha", "u_is_monster" ] },
+    "effect": [
+      { "npc_set_talker": { "context_val": "owner" } },
+      { "if": { "compare_string": [ { "context_val": "owner" }, { "u_val": "vs_owner" } ] }, "then": [ "u_die" ] }
+    ]
+  },
+  {
+    "id": "kaenbyou_vssummon_eoc",
+    "type": "effect_on_condition",
+    "//": "The caster is beta, including when the target is empty. Each spirit lasts six seconds per requested spirit.",
+    "effect": [
+      { "npc_set_talker": { "context_val": "owner" } },
+      { "math": [ "_count = clamp(n_skill('speech') - 2, 0, 8)" ] },
+      {
+        "npc_spawn_monster": "mon_vengeful_spirit",
+        "target_var": { "context_val": "spell_location" },
+        "min_radius": 0,
+        "max_radius": 2,
+        "open_air_allowed": true,
+        "friendly": true,
+        "summoner_is_beta": true,
+        "real_count": { "math": [ "_count" ] },
+        "lifespan": { "math": [ "_count * 6" ] },
+        "mon_variables": { "vs_owner": { "context_val": "owner" }, "vs_speech": { "math": [ "n_skill('speech')" ] } }
+      }
+    ]
   },
   {
     "id": "kasen_calorieburn_eoc",
@@ -3167,220 +3080,84 @@
   {
     "id": "remilia_darkdrain2_eoc",
     "type": "effect_on_condition",
+    "//": "The target is alpha. Skip bloodless creatures before checking dangerous, diluted, then human blood. Queue the result on the caster.",
+    "condition": { "not": { "or": [ { "u_has_species": "SLIME" }, { "u_has_flag": "BLEED_IMMUNE" } ] } },
     "effect": [
       {
         "math": [
-          "var_darkdrain_heal",
-          "=",
-          "0"
+          "_drain_base = max(0, ( (n_skill('stabbing') * 0.444 ) + (n_skill('melee') * 0.444 ) + (n_skill('dodge') * 0.444 ) - 1.333 ))"
         ]
       },
       {
-        "run_eocs": [
+        "if": {
+          "or": [
+            { "u_has_flag": "ACID_BLOOD" },
+            { "u_has_flag": "BILE_BLOOD" },
+            { "u_has_flag": "DEADLY_VIRUS" },
+            { "u_has_species": "FUNGUS" },
+            { "u_has_species": "MIGO" },
+            { "u_has_species": "NETHER" },
+            { "u_has_flag": "ACIDBLOOD" }
+          ]
+        },
+        "then": [ { "math": [ "_drain = -_drain_base * rng(0.33, 0.5)" ] } ],
+        "else": [
           {
-            "id": "remilia_darkdrain_human",
-            "condition": {
+            "if": {
               "or": [
-                {
-                  "u_has_species": "FERAL"
-                },
-                {
-                  "u_has_species": "HUMAN"
-                }
+                { "u_has_flag": "ARTHROPOD_BLOOD" },
+                { "u_has_species": "AMPHIBIAN" },
+                { "u_has_species": "BIRD" },
+                { "u_has_species": "CENTIPEDE" },
+                { "u_has_species": "CYBORG" },
+                { "u_has_species": "FISH" },
+                { "u_has_species": "INSECT" },
+                { "u_has_species": "INSECT_FLYING" },
+                { "u_has_species": "KRAKEN" },
+                { "u_has_species": "LEECH_PLANT" },
+                { "u_has_species": "MAMMAL" },
+                { "u_has_species": "MOLLUSK" },
+                { "u_has_species": "MUTANT" },
+                { "u_has_species": "PLANT" },
+                { "u_has_species": "REPTILE" },
+                { "u_has_species": "SPIDER" },
+                { "u_has_species": "WORM" },
+                { "u_has_species": "ZOMBIE" },
+                { "u_has_flag": "INSECTBLOOD" },
+                { "u_has_flag": "INVERTEBRATEBLOOD" },
+                { "u_has_flag": "PLANTBLOOD" }
               ]
             },
-            "effect": [
+            "then": [ { "math": [ "_drain = _drain_base * rng(0.17, 0.66)" ] } ],
+            "else": [
               {
-                "math": [
-                  "var_darkdrain_heal",
-                  "=",
-                  "( (u_skill('stabbing') * 0.444 ) + (u_skill('melee') * 0.444 ) + (u_skill('dodge') * 0.444 ) - 1.333 )"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "remilia_darkdrain_reduced",
-            "condition": {
-              "or": [
-                {
-                  "u_has_flag": "ARTHROPOD_BLOOD"
-                },
-                {
-                  "u_has_species": "AMPHIBIAN"
-                },
-                {
-                  "u_has_species": "BIRD"
-                },
-                {
-                  "u_has_species": "CENTIPEDE"
-                },
-                {
-                  "u_has_species": "CYBORG"
-                },
-                {
-                  "u_has_species": "FISH"
-                },
-                {
-                  "u_has_species": "INSECT"
-                },
-                {
-                  "u_has_species": "INSECT_FLYING"
-                },
-                {
-                  "u_has_species": "KRAKEN"
-                },
-                {
-                  "u_has_species": "LEECH_PLANT"
-                },
-                {
-                  "u_has_species": "MAMMAL"
-                },
-                {
-                  "u_has_species": "MOLLUSK"
-                },
-                {
-                  "u_has_species": "MUTANT"
-                },
-                {
-                  "u_has_species": "PLANT"
-                },
-                {
-                  "u_has_species": "REPTILE"
-                },
-                {
-                  "u_has_species": "SPIDER"
-                },
-                {
-                  "u_has_species": "WORM"
-                },
-                {
-                  "u_has_species": "ZOMBIE"
-                },
-                {
-                  "u_has_trait": "BLEEDSLOW2"
-                },
-                {
-                  "u_has_trait": "INSECTBLOOD"
-                },
-                {
-                  "u_has_trait": "INVERTEBRATEBLOOD"
-                },
-                {
-                  "u_has_trait": "PLANTBLOOD"
-                }
-              ]
-            },
-            "effect": [
-              {
-                "math": [
-                  "var_darkdrain_heal",
-                  "=",
-                  "( ( (u_skill('stabbing') * 0.444 ) + (u_skill('melee') * 0.444 ) + (u_skill('dodge') * 0.444 ) - 1.333 ) * rng( 0.17, 0.66 ) )"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "remilia_darkdrain_hazard",
-            "condition": {
-              "or": [
-                {
-                  "u_has_flag": "ACID_BLOOD"
-                },
-                {
-                  "u_has_flag": "BILE_BLOOD"
-                },
-                {
-                  "u_has_flag": "DEADLY_VIRUS"
-                },
-                {
-                  "u_has_species": "FUNGUS"
-                },
-                {
-                  "u_has_species": "MIGO"
-                },
-                {
-                  "u_has_species": "NETHER"
-                },
-                {
-                  "u_has_trait": "ACIDBLOOD"
-                }
-              ]
-            },
-            "effect": [
-              {
-                "math": [
-                  "var_darkdrain_heal",
-                  "=",
-                  " - ( ( (u_skill('stabbing') * 0.444 ) + (u_skill('melee') * 0.444 ) + (u_skill('dodge') * 0.444 ) - 1.333 ) * rng( 0.33, 0.5 ) )"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "remilia_darkdrain_noblood",
-            "condition": {
-              "or": [
-                {
-                  "u_has_species": "SLIME"
-                },
-                {
-                  "u_has_trait": "BLEED_IMMUNE"
-                }
-              ]
-            },
-            "effect": [
-              {
-                "math": [
-                  "var_darkdrain_heal",
-                  "=",
-                  "0"
-                ]
+                "if": { "or": [ { "u_has_species": "FERAL" }, { "u_has_species": "HUMAN" } ] },
+                "then": [ { "math": [ "_drain = _drain_base" ] } ]
               }
             ]
           }
         ]
-      }
-    ],
-    "//": "Resets the var to 0 and checks for the species/traits of the target she's draining, and sets var -> sets less var -> sets negative var -> sets no var, accordingly to the blood they have",
-    "//WIP": "Update with #71956 to keep consistency"
-  },
-  {
-    "id": "remilia_darkdrain3_eoc",
-    "type": "effect_on_condition",
-    "effect": [
+      },
       {
-        "run_eocs": [
-          "remilia_darkdrain_heal"
-        ],
-        "time_in_future": "3 s"
+        "if": { "math": [ "has_var(_drain)" ] },
+        "then": [ { "run_eocs": [ "remilia_darkdrain_heal" ], "alpha_talker": "npc", "time_in_future": "3 s" } ]
       }
-    ],
-    "//": "This runs at the same time (shortly after) the previous EOC. It just delays the self-heal spell by 3 s"
+    ]
   },
   {
     "id": "remilia_darkdrain_heal",
     "type": "effect_on_condition",
     "effect": [
+      { "math": [ "u_vitamin('blood') += round(_drain)" ] },
       {
-        "u_cast_spell": {
-          "id": "remilia_darkdrain4"
-        },
-        "targeted": false
+        "math": [ "u_vitamin('hblood_vitamin') += round(_drain * 1.5)" ]
       },
       {
-        "math": [
-          "u_vitamin('blood')",
-          "+=",
-          "( var_darkdrain_heal * 1 )"
-        ]
-      },
-      {
-        "math": [
-          "u_vitamin('hblood_vitamin')",
-          "+=",
-          "( var_darkdrain_heal * 1.5 )"
+        "if": { "math": [ "round(_drain) != 0" ] },
+        "then": [
+          { "math": [ "u_drain_damage = -round(_drain)" ] },
+          { "u_cast_spell": { "id": "remilia_darkdrain4" } },
+          { "u_lose_var": "drain_damage" }
         ]
       }
     ]
@@ -3389,59 +3166,26 @@
     "id": "remilia_gungnir_eoc",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "var_gungnir",
-        "<",
-        "1"
+      "or": [
+        { "u_has_item": "remilia_gungnir2" },
+        { "and": [ { "math": [ "has_var(u_gungnir_until)" ] }, { "math": [ "time('now') < u_gungnir_until" ] } ] }
       ]
     },
     "effect": [
-      {
-        "math": [
-          "var_gungnir",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "u_message": "You summon the Gungnir!",
-        "type": "good"
-      },
-      {
-        "u_cast_spell": {
-          "id": "remilia_gungnir2"
-        }
-      },
-      {
-        "run_eocs": [
-          "remilia_gungnir_timer_eoc"
-        ],
-        "time_in_future": {
-          "math": [
-            "( ( var_gungnir_dur / 100 ) - 1 )"
-          ]
-        }
-      }
+      { "u_message": "Your Gungnir is already summoned.", "type": "mixed" },
+      { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (133))" ] }
     ],
     "false_effect": [
-      {
-        "u_message": "Your Gungnir is already summoned.",
-        "type": "mixed"
-      }
-    ],
-    "//": "Internal timer to prevent Remi from summoning more than one Gungnir"
+      { "math": [ "u_gungnir_until = time('now') + floor(remilia_gungnir_duration() / 100)" ] },
+      { "u_message": "You summon the Gungnir!", "type": "good" },
+      { "u_cast_spell": { "id": "remilia_gungnir2" } }
+    ]
   },
   {
     "id": "remilia_gungnir_timer_eoc",
     "type": "effect_on_condition",
     "effect": [
-      {
-        "math": [
-          "var_gungnir",
-          "=",
-          "0"
-        ]
-      }
+      { "u_lose_var": "gungnir_until" }
     ]
   },
   {
@@ -3469,19 +3213,9 @@
                 "effect": [
                   "npc_die",
                   {
-                    "math": [
-                      "u_val('mana')",
-                      "+=",
-                      "100"
-                    ]
+                    "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (100))" ]
                   },
-                  {
-                    "math": [
-                      "var_gungnir",
-                      "=",
-                      "0"
-                    ]
-                  },
+                  { "run_eocs": [ "remilia_gungnir_timer_eoc" ] },
                   {
                     "u_message": "You dismiss the Gungnir.",
                     "type": "good"

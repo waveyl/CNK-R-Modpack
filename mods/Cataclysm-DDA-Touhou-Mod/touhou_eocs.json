@@ -143,24 +143,6 @@
     "effect": [ { "math": [ "var_iku_bonus", "=", "( max( 0, u_val('dexterity') - 8 ) * 1 )" ] } ]
   },
   {
-    "id": "kaenbyou_opens_spellbook_eoc",
-    "type": "effect_on_condition",
-    "eoc_type": "EVENT",
-    "required_event": "opens_spellbook",
-    "condition": { "u_has_trait": "PROF_KAENBYOU" },
-    "effect": [
-      { "math": [ "var_immolate_dmg", "=", "( u_skill('speech') * 3 - 1 )" ] },
-      { "math": [ "var_immolate_dot", "=", "( u_skill('speech') * 0.666 - 0.666 )" ] },
-      { "math": [ "var_immolate_pierce", "=", "( u_skill('speech') * 0.5 - 1 )" ] },
-      { "math": [ "var_immolate_dur", "=", "( u_skill('speech') * 200 + 400 )" ] }
-    ],
-    "//": "This automatically sets the vars each time Kaenbyou opens the 'cast spell' window",
-    "//2": "The var_immolate_dmg is 11 - 29",
-    "//3": "The var_immolate_dot is 2 - 6",
-    "//4": "The var_immolate_pierce is 1 - 4",
-    "//5": "The var_immolate_dur is 12 - 24 s"
-  },
-  {
     "id": "kasen_opens_spellbook_eoc",
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
@@ -237,22 +219,26 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_REMI" },
     "effect": [
-      { "math": [ "var_darkdrain_dmg", "=", "( (u_skill('stabbing') * 2.22 ) + (u_skill('melee') * 2.22 ) + (u_skill('dodge') * 2.22 ) - 6.66 )" ] }, 
       {
         "math": [
-          "var_darkdrain_range",
+          "u_darkdrain_dmg",
+          "=",
+          "( (u_skill('stabbing') * 2.22 ) + (u_skill('melee') * 2.22 ) + (u_skill('dodge') * 2.22 ) - 6.66 )"
+        ]
+      },
+      {
+        "math": [
+          "u_darkdrain_range",
           "=",
           "4 + (u_skill('stabbing') + u_skill('melee') + u_skill('dodge') - 12) * 2 / 9"
         ]
       },
-      { "math": [ "var_gungnir_dur", "=", "( (u_skill('stabbing') * 3500 ) + (u_skill('melee') * 3500 ) - 10000 )" ] }, 
-      { "math": [ "var_gungnir_dmg", "=", "( (u_skill('stabbing') * 20 ) + (u_skill('melee') * 20 ) - 120 )" ] } 
+      { "math": [ "u_gungnir_dmg", "=", "( (u_skill('stabbing') * 20 ) + (u_skill('melee') * 20 ) - 120 )" ] }
     ],
     "//": "This automatically sets the vars each time Remi opens the 'cast spell' window",
-    "//2": "The var_darkdrain_dmg is 20 - 60",
-    "//3": "The var_darkdrain_range is 4 - 8",
-    "//4": "The var_gungnir_dur is 180 - 600 s",
-    "//5": "The var_gungnir_dmg is 40 - 280"
+    "//2": "The u_darkdrain_dmg is 20 - 60",
+    "//3": "The u_darkdrain_range is 4 - 8",
+    "//5": "The u_gungnir_dmg is 40 - 280"
   },
   {
     "id": "seiga_opens_spellbook_eoc",
@@ -261,7 +247,13 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_SEIGA" },
     "effect": [
-      { "math": [ "var_seiga_range", "=", "4 + (u_skill('speech') + u_skill('firstaid') - 8) / 3" ] },
+      {
+        "math": [
+          "var_seiga_range",
+          "=",
+          "4 + (u_skill('speech') + u_skill('firstaid') - 8) / 3"
+        ]
+      },
       {
         "math": [
           "var_seiga_minion_scaling_1",
@@ -331,9 +323,27 @@
     "effect": [
       { "math": [ "var_disease_dur", "=", "1500 + (u_skill('speech') + u_skill('dodge') - 7) * 600 / 13" ] },
       { "math": [ "var_disease_range", "=", "8 + (u_skill('speech') + u_skill('dodge') - 7) * 8 / 13" ] },
-      { "math": [ "var_icypyrexia_dot", "=", "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )" ] },
-      { "math": [ "var_scarletplague_dot", "=", "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )" ] },
-      { "math": [ "var_volatilerot_dot", "=", "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )" ] },
+      {
+        "math": [
+          "var_icypyrexia_dot",
+          "=",
+          "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )"
+        ]
+      },
+      {
+        "math": [
+          "var_scarletplague_dot",
+          "=",
+          "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )"
+        ]
+      },
+      {
+        "math": [
+          "var_volatilerot_dot",
+          "=",
+          "( (u_skill('speech') * 0.23075 ) + (u_skill('dodge') * 0.23075 ) + 0.3846 )"
+        ]
+      },
       { "math": [ "var_miasmar_dmg", "=", "( (u_skill('speech') * 3.076 ) + (u_skill('dodge') * 3.076 ) + 3.461 )" ] },
       { "math": [ "var_damnedrope_range", "=", "8 + (u_skill('fabrication') + u_skill('tailor') - 7) * 12 / 13" ] }
     ],
@@ -389,67 +399,51 @@
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
     "required_event": "character_kills_monster",
-    "condition": {
-      "and": [
-        { "u_has_trait": "PROF_KAENBYOU" },
-        { "math": [ "n_var_vspossess", ">", "0" ] }
-      ]
-    },
+    "//": "Count the spirits actually spent. A death blast can trigger another marked kill before this one finishes.",
+    "condition": { "and": [ { "u_has_trait": "PROF_KAENBYOU" }, { "math": [ "n_var_vspossess", ">", "0" ] } ] },
     "effect": [
-      { "math": [ "n_var_vspossess", "=", "0" ] },
-      { "npc_location_variable": { "global_val": "var_vspossess_loc" } },
+      { "npc_lose_var": "var_vspossess" },
+      { "npc_location_variable": { "context_val": "possess" } },
+      { "math": [ "_outer_spent = u_vs_spent" ] },
+      { "math": [ "u_vs_spent = 0" ] },
+      { "u_cast_spell": { "id": "kaenbyou_vspossess2" }, "loc": { "context_val": "possess" } },
       {
-        "run_eocs": [
+        "if": { "math": [ "u_vs_spent == 1" ] },
+        "then": [
           {
-            "id": "kaenbyou_vspossess_kill_monster_check_1",
-            "condition": { "math": [ "monsters_nearby('mon_vengeful_spirit', 'location': var_vspossess_loc, 'radius': 3, 'attitude': 'friendly')", ">", "0" ] },
-            "effect": [ 
-              { 
-                "run_eocs": [
-                  {
-                    "id": "kaenbyou_vspossess_kill_monster_check_2",
-                    "condition": { "math": [ "monsters_nearby('mon_vengeful_spirit', 'location': var_vspossess_loc, 'radius': 3, 'attitude': 'friendly')", "==", "1" ] },
-                    "effect": [ 
-                      { "u_cast_spell": { "id": "kaenbyou_vspossess2" }, "loc": { "global_val": "var_vspossess_loc" } },
-                      {
-                        "u_spawn_monster": "mon_vengeful_posessed",
-                        "real_count": 1,
-                        "min_radius": 0,
-                        "max_radius": 2,
-                        "friendly": true,
-                        "spawn_message": "A nearby vengeful spirit takes control!",
-                        "spawn_message_plural": "",
-                        "target_var": { "global_val": "var_vspossess_loc" }
-                      }
-                    ]
-                  },
-                  {
-                    "id": "kaenbyou_vspossess_kill_monster_check_3",
-                    "condition": { "math": [ "monsters_nearby('mon_vengeful_spirit', 'location': var_vspossess_loc, 'radius': 3, 'attitude': 'friendly')", ">", "1" ] },
-                    "effect": [ 
-                      { "u_cast_spell": { "id": "kaenbyou_vspossess2" }, "loc": { "global_val": "var_vspossess_loc" } },
-                      {
-                        "u_spawn_monster": "mon_vengeful_chasm",
-                        "real_count": 1,
-                        "min_radius": 0,
-                        "max_radius": 2,
-                        "friendly": true,
-                        "spawn_message": "Nearby vengeful spirits take control, fusing together!",
-                        "spawn_message_plural": "",
-                        "target_var": { "global_val": "var_vspossess_loc" }
-                      }
-                    ]
-                  }
-                ]
+            "u_spawn_monster": "mon_vengeful_posessed",
+            "real_count": 1,
+            "min_radius": 0,
+            "max_radius": 2,
+            "friendly": true,
+            "spawn_message": "A nearby vengeful spirit takes control!",
+            "spawn_message_plural": "",
+            "target_var": { "context_val": "possess" },
+            "summoner_is_alpha": true,
+            "mon_variables": { "vs_speech": { "math": [ "u_skill('speech')" ] } }
+          }
+        ],
+        "else": [
+          {
+            "if": { "math": [ "u_vs_spent > 1" ] },
+            "then": [
+              {
+                "u_spawn_monster": "mon_vengeful_chasm",
+                "real_count": 1,
+                "min_radius": 0,
+                "max_radius": 2,
+                "friendly": true,
+                "spawn_message": "Nearby vengeful spirits take control, fusing together!",
+                "spawn_message_plural": "",
+                "target_var": { "context_val": "possess" },
+                "summoner_is_alpha": true
               }
             ]
           }
         ]
-      }
-    ],
-    "//": "If Kaenbyou kills a monster, and the monster was tagged by kaenbyou_vspossess , and there are nearby vss, she spawns one of two monsters depending on the number of nearby vss",
-    "//2": "This can't be just copied for character_kills_character as there's some beta talker issue",
-    "//3": "Seems dots from spells are not proccing character_kills_monster events (#71408)"
+      },
+      { "math": [ "u_vs_spent = _outer_spent" ] }
+    ]
   },
   {
     "id": "kappa_diet_eoc",
@@ -468,9 +462,7 @@
         }
       ]
     },
-    "effect": [ 
-      { "u_add_morale": "morale_cucumber", "bonus": 13, "max_bonus": 39 }
-    ],
+    "effect": [ { "u_add_morale": "morale_cucumber", "bonus": 13, "max_bonus": 39 } ],
     "//": "Simplified version of vampire_hblood_food_eoc ",
     "//2": "The u_add_morale effect default is 1 h, decay_start 30 m, successive bonus give sqrt(n*bonus)"
   },
@@ -485,7 +477,9 @@
         { "u_has_effect": "parry_effect" }
       ]
     },
-    "effect": [ { "run_eocs": [ "kasen_parry_counter" ] } ]
+    "effect": [
+      { "run_eocs": [ "kasen_parry_counter" ] }
+    ]
   },
   {
     "id": "kasen_calorieburn_dmg",
@@ -498,9 +492,7 @@
         { "u_has_effect": "kasen_calorieburn" }
       ]
     },
-    "effect": [ 
-      { "u_lose_effect": "kasen_calorieburn" }
-    ]
+    "effect": [ { "u_lose_effect": "kasen_calorieburn" } ]
   },
   {
     "id": "kokoro_timer_eoc",
@@ -525,12 +517,7 @@
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
     "required_event": "character_takes_damage",
-    "condition": {
-      "and": [
-        { "u_has_trait": "PROF_MEILING" },
-        { "u_has_effect": "parry_effect" }
-      ]
-    },
+    "condition": { "and": [ { "u_has_trait": "PROF_MEILING" }, { "u_has_effect": "parry_effect" } ] },
     "effect": [ { "run_eocs": [ "meiling_mountainbreak_counter" ] } ]
   },
   {
@@ -561,9 +548,7 @@
         }
       ]
     },
-    "effect": [
-      { "math": [ "u_mokou_relief = ceil(_damage / 2)" ] }
-    ]
+    "effect": [ { "math": [ "u_mokou_relief = ceil(_damage / 2)" ] } ]
   },
   {
     "id": "mokou_release_pain",
@@ -576,12 +561,7 @@
     "id": "mokou_death_eoc",
     "type": "effect_on_condition",
     "eoc_type": "PREVENT_DEATH",
-    "condition": {
-      "and": [
-        { "u_has_trait": "PROF_MOKOU" },
-        { "math": [ "u_mokou_risk", "<", "rand(504)" ] }
-      ]
-    },
+    "condition": { "and": [ { "u_has_trait": "PROF_MOKOU" }, { "math": [ "u_mokou_risk", "<", "rand(504)" ] } ] },
     "effect": [
       { "u_message": "Too bad you can't actually die for good.", "popup": true },
       "u_prevent_death",
@@ -660,12 +640,7 @@
         "run_eocs": [
           {
             "id": "mokou_stance_timer_eoc",
-            "condition": {
-              "and": [
-                { "u_has_trait": "MOKOU_STANCE_cooldown" },
-                { "math": [ "u_pain()", "<=", "0" ] }
-              ]
-            },
+            "condition": { "and": [ { "u_has_trait": "MOKOU_STANCE_cooldown" }, { "math": [ "u_pain()", "<=", "0" ] } ] },
             "effect": [
               { "u_message": "GAINS_BBB", "type": "mixed" },
               {
@@ -682,7 +657,10 @@
                 "time_in_future": [ "60 s", "15 m" ]
               }
             ],
-            "false_effect": [ { "u_message": "GAINS_BBB_FALSE", "type": "mixed" }, { "run_eocs": [ "mokou_stance_timer_eoc" ], "time_in_future": "60 s" } ]
+            "false_effect": [
+              { "u_message": "GAINS_BBB_FALSE", "type": "mixed" },
+              { "run_eocs": [ "mokou_stance_timer_eoc" ], "time_in_future": "60 s" }
+            ]
           }
         ]
       }
@@ -758,12 +736,7 @@
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
     "required_event": "character_kills_monster",
-    "condition": {
-      "and": [
-        { "u_has_trait": "PROF_SEIGA" },
-        { "npc_has_effect": "seiga_corpsecurse_effect" }
-      ]
-    },
+    "condition": { "and": [ { "u_has_trait": "PROF_SEIGA" }, { "npc_has_effect": "seiga_corpsecurse_effect" } ] },
     "effect": [
       { "npc_location_variable": { "global_val": "var_corpsecursed_loc" } },
       { "npc_lose_effect": "seiga_corpsecurse_effect" },
@@ -846,7 +819,7 @@
                                 { "math": [ "n_weight()", ">=", "65000" ] }
                               ]
                             },
-                            "effect": [ 
+                            "effect": [
                               {
                                 "u_spawn_monster": "mon_disgrace_seiga",
                                 "real_count": 1,
@@ -911,20 +884,12 @@
     "eoc_type": "EVENT",
     "required_event": "character_kills_character",
     "condition": {
-      "and": [ 
-        { 
-          "or": [ 
-            { "u_has_trait": "KASHA_SPECIES" }, 
-            { "u_has_trait": "KASHA_SPECIES_active" }
-          ]
-        },
+      "and": [
+        { "or": [ { "u_has_trait": "KASHA_SPECIES" }, { "u_has_trait": "KASHA_SPECIES_active" } ] },
         { "math": [ "u_var_soulshard", "<", "16" ] }
       ]
     },
-    "effect": [ 
-      { "math": [ "u_var_soulshard", "+=", "1" ] },
-      { "u_message": "You gained a soulshard", "type": "mixed" }
-    ],
+    "effect": [ { "math": [ "u_var_soulshard", "+=", "1" ] }, { "u_message": "You gained a soulshard", "type": "mixed" } ],
     "//": "Simple EOC checks when a Kasha kills characters (avatars and npcs), if it's humanoid or close enough it adds the u_var "
   },
   {
@@ -933,22 +898,18 @@
     "eoc_type": "EVENT",
     "required_event": "character_kills_monster",
     "condition": {
-      "and": [ 
-        { 
-          "or": [ 
-            { "u_has_trait": "KASHA_SPECIES" }, 
-            { "u_has_trait": "KASHA_SPECIES_active" }
+      "and": [
+        { "or": [ { "u_has_trait": "KASHA_SPECIES" }, { "u_has_trait": "KASHA_SPECIES_active" } ] },
+        {
+          "or": [
+            { "npc_has_species": "FERAL" },
+            { "npc_has_species": "HUMAN" },
+            { "npc_has_species": "NETHER" },
+            { "npc_has_species": "ZOMBIE" }
           ]
         },
-        { 
-          "or": [ 
-            { "npc_has_species": "FERAL" }, 
-            { "npc_has_species": "HUMAN" }, 
-            { "npc_has_species": "NETHER" }, 
-            { "npc_has_species": "ZOMBIE" } 
-          ] 
-        },
-        { "math": [ "u_var_soulshard", "<", "16" ] }
+        { "math": [ "u_var_soulshard", "<", "16" ] },
+        { "not": { "npc_has_effect": "revived_marker" } }
       ]
     },
     "effect": [ 
@@ -957,6 +918,14 @@
     ],
     "//": "Simple EOC checks when a Kasha kills monsters, if it's humanoid or close enough it adds the u_var ",
     "//2": "For balancing purposes, ZOMBIES drop soul shards, otherwise Kaenbyou is forced to go murderhobo on humans (are there that many humans left too? they're non-renewable fuel now)"
+  },
+  {
+    "id": "kaenbyou_zz_soulshard_refund",
+    "type": "effect_on_condition",
+    "eoc_type": "EVENT",
+    "required_event": "character_casts_spell",
+    "condition": { "compare_string": [ "kaenbyou_zz_soulshard", { "context_val": "spell" } ] },
+    "effect": [ { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (_cost))" ] } ]
   },
   {
     "id": "udonge_barrierwave_hit_eoc",
@@ -1013,7 +982,7 @@
           },
           {
             "id": "vampire_bloodthirst_veryhigh",
-            "condition": { "math": [ "u_vitamin('hblood_vitamin')", "<", "144" ] },
+            "condition": { "math": [ "u_vitamin('hblood_vitamin')", "<=", "144" ] },
             "effect": [
               { "u_lose_effect": "bloodthirst_low" },
               { "u_lose_effect": "bloodthirst_medium" },
@@ -1026,7 +995,7 @@
             "condition": {
               "and": [
                 { "math": [ "u_vitamin('hblood_vitamin')", ">=", "145" ] },
-                { "math": [ "u_vitamin('hblood_vitamin')", "<", "288" ] }
+                { "math": [ "u_vitamin('hblood_vitamin')", "<=", "288" ] }
               ]
             },
             "effect": [
@@ -1041,7 +1010,7 @@
             "condition": {
               "and": [
                 { "math": [ "u_vitamin('hblood_vitamin')", ">=", "289" ] },
-                { "math": [ "u_vitamin('hblood_vitamin')", "<", "432" ] }
+                { "math": [ "u_vitamin('hblood_vitamin')", "<=", "432" ] }
               ]
             },
             "effect": [
@@ -1056,7 +1025,7 @@
             "condition": {
               "and": [
                 { "math": [ "u_vitamin('hblood_vitamin')", ">=", "433" ] },
-                { "math": [ "u_vitamin('hblood_vitamin')", "<", "576" ] }
+                { "math": [ "u_vitamin('hblood_vitamin')", "<=", "576" ] }
               ]
             },
             "effect": [
@@ -1093,7 +1062,8 @@
       "and": [
         { "u_has_trait": "PROF_REMI" },
         { "u_has_effect": "aura_vampiric" },
-        { "math": [ "_hits", "!=", "0" ] }
+        { "math": [ "_hits", "!=", "0" ] },
+        { "not": "u_has_weapon" }
       ]
     },
     "effect": [ 

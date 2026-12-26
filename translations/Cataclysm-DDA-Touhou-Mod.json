@@ -1,5 +1,33 @@
 [
  {
+  "key": "be3fad51b865873ba1915d09a3e3b1f6",
+  "original": "Allows Gungnir to be summoned again after a throw.",
+  "translation": "投出冈格尼尔之枪后便可再次召唤。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · remilia_gungnir_throw3 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_remi.json#/11/description\nDescription of spell 'Throw Gungnir (reset timer)'",
+  "stage": 0
+ },
+ {
+  "key": "df0ae7fad3995b6c24a6e7e31b486481",
+  "original": "Consumes a soulshard when Soulfire is cast.",
+  "translation": "施放灵魂烈焰时消耗一个灵魂碎片。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · kaenbyou_consume_soulshard · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json#/14/description\nDescription of spell 'Consume 1 soulshard'",
+  "stage": 0
+ },
+ {
+  "key": "2f88cca5641887d4af424ba3793bb0a0",
+  "original": "Extra damage against a target already burning in hellfire.",
+  "translation": "对已被地狱之火点燃的目标造成额外伤害。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · kaenbyou_infernoburst3 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json#/8/description\nDescription of spell 'Inferno burst (extra)'",
+  "stage": 0
+ },
+ {
+  "key": "1ddb37f37eae786238a6fe07eab0730a",
+  "original": "Sacrifice your nearby vengeful spirits for possession.",
+  "translation": "牺牲你召唤的、位于目标附近的怨灵来附身。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · kaenbyou_vspossess2 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json#/22/description\nDescription of spell 'Possession: Vengeful spirit (kill monsters)'",
+  "stage": 0
+ },
+ {
   "key": "b4d8e5ebdf908b0e722ae7e0f245e5f8",
   "original": "Draw a nearby <color_dark_gray>keystone</color> from underground to form a solid wall.  It remains until destroyed or dismissed.",
   "translation": "让一块<color_dark_gray>要石</color>从附近的地下升起，形成一道坚固的护墙。除非被破坏或解除召唤，否则它会一直留在原地。",
