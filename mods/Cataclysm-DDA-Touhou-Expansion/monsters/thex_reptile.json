@@ -305,7 +305,7 @@
       "str_sp": "barinasuchus"
     },
     "copy-from": "mon_pseudosuchia_runner",
-    "description": "An very large, crocodile-looking beast.  With the frame of an oversized gator, except for the long legs that support its body well above the ground, it wanders around with a primal hunger for smaller, slower creatures.",
+    "description": "A very large, crocodile-looking beast.  With the frame of an oversized gator, except for the long legs that support its body well above the ground, it wanders around with a primal hunger for smaller, slower creatures.",
     "volume": "1500 L",
     "weight": "1600 kg",
     "bodytype": "pig",

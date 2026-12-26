@@ -69,7 +69,7 @@
     "name": [ "Entangled" ],
     "desc": [ "Movement speed is reduced." ],
     "show_in_info": true,
-    "apply_message": "You're ensared!",
+    "apply_message": "You're ensnared!",
     "remove_message": "You move normally again.",
     "rating": "bad",
     "base_mods": { "speed_mod": [ -50 ] },

@@ -140,7 +140,7 @@
       "str_sp": "kanabo (two-handed)"
     },
     "copy-from": "kanabo",
-    "description": "A very large, dual kanabo.  Consists of a long stout wooden rod, capped with two studded metal caps at each end.  Heavy enough to require two hands to wield, to say it would hurt being hit by this is an understatment.",
+    "description": "A very large, dual kanabo.  Consists of a long stout wooden rod, capped with two studded metal caps at each end.  Heavy enough to require two hands to wield, to say it would hurt being hit by this is an understatement.",
     "volume": "4000 ml",
     "weight": "11000 g",
     "longest_side": "200 cm",
@@ -191,7 +191,7 @@
       "str_sp": "kanabo (two-handed, spiked)"
     },
     "copy-from": "kanabo_2h",
-    "description": "A very large, dual kanabo.  Consists of a long stout wooden rod, capped with two spiked metal caps at each end.  Heavy enough to require two hands to wield, to say it would hurt being hit by this is an understatment.",
+    "description": "A very large, dual kanabo.  Consists of a long stout wooden rod, capped with two spiked metal caps at each end.  Heavy enough to require two hands to wield, to say it would hurt being hit by this is an understatement.",
     "melee_damage": {
       "bash": 52,
       "cut": 8

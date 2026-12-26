@@ -322,7 +322,7 @@
     "id": "mon_tsukumogami_table_1",
     "type": "MONSTER",
     "name": { "str": "animated table" },
-    "description": "An animated wooden chair.  Seems to shift slightly every time you glance at it.",
+    "description": "An animated wooden table.  Seems to shift slightly every time you glance at it.",
     "volume": "35000 ml",
     "weight": "22500 g",
     "default_faction": "touhou_youkai_neutral",

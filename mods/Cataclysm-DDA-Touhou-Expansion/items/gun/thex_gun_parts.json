@@ -35,7 +35,7 @@
       "str": "lunar scouting rifle (action)",
       "str_pl": "lunar scouting rifles (action)"
     },
-    "description": "The action mechanism of a lunar scouting rifle.  This one enables using .",
+    "description": "The action mechanism of a lunar scouting rifle.",
     "weight": "950 g",
     "volume": "600 ml",
     "longest_side": "220 mm",

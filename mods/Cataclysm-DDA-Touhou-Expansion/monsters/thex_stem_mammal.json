@@ -5,7 +5,7 @@
     "name": {
       "str_sp": "cotylorhynchus"
     },
-    "description": "A very bizarre, very large looking animal.  The body looks like a barrel, powered by two pairs of strong limbs at each side, with a fat, leathery tail at the end.  Despite the imponent size, this is a fast and peaceful animal, judging by their feeding habits and indiference to the world around it.  By the way, the head is at least three sizes smaller than you expected it to be.",
+    "description": "A very bizarre, very large looking animal.  The body looks like a barrel, powered by two pairs of strong limbs at each side, with a fat, leathery tail at the end.  Despite its imposing size, this is a fast and peaceful animal, judging by its feeding habits and indifference to the world around it.  By the way, the head is at least three sizes smaller than you expected it to be.",
     "volume": "1800 L",
     "weight": "1500 kg",
     "default_faction": "touhou_herbivoreancient_large",

@@ -430,7 +430,7 @@
     "name": {
       "str_sp": "icadyptes"
     },
-    "description": "A big penguin.  Rather unremarkable except for it's height, standing one and a half meters tall, and the flexible neck.",
+    "description": "A big penguin.  Rather unremarkable except for its height of one and a half meters and its flexible neck.",
     "volume": "62 L",
     "weight": "60 kg",
     "default_faction": "touhou_piscivore",
