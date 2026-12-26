@@ -1,0 +1,49 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SLEEPSCUMMING_CHOOSE_MODE",
+    "eoc_type": "EVENT",
+    "required_event": "game_start",
+    "condition": { "and": [ "u_is_avatar", { "not": { "math": [ "has_var(u_sleepscumming_mode)" ] } } ] },
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_SLEEPSCUMMING_PERMADEATH",
+          "EOC_SLEEPSCUMMING_KEEP_ITEMS",
+          "EOC_SLEEPSCUMMING_DROP_ITEMS",
+          "EOC_SLEEPSCUMMING_SOULSLIKE"
+        ],
+        "title": "Choose a death penalty for this character.  You can only choose once.",
+        "names": [ "Permadeath (vanilla)", "Keep your items", "Drop your items", "Soulslike penalty" ],
+        "keys": [ "1", "2", "3", "4" ],
+        "descriptions": [
+          "The normal rules of death apply.  Sleeping will not set a respawn point.",
+          "After your first sleep, you respawn where you last fell asleep, with your gear.",
+          "After your first sleep, you respawn where you last fell asleep.  Your gear stays where you died.",
+          "After your first sleep, you respawn where you last fell asleep and drop your gear where you died.  Examine your gravestone to lift the 15% penalty to damage and maximum HP."
+        ],
+        "allow_cancel": false
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SLEEPSCUMMING_PERMADEATH",
+    "effect": { "math": [ "u_sleepscumming_mode = 1" ] }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SLEEPSCUMMING_KEEP_ITEMS",
+    "effect": { "math": [ "u_sleepscumming_mode = 2" ] }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SLEEPSCUMMING_DROP_ITEMS",
+    "effect": { "math": [ "u_sleepscumming_mode = 3" ] }
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_SLEEPSCUMMING_SOULSLIKE",
+    "effect": { "math": [ "u_sleepscumming_mode = 4" ] }
+  }
+]
