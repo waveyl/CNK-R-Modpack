@@ -53,7 +53,7 @@
     },
     "copy-from": "765x53_arg",
     "description": {
-      "str": "Reloaded 7.92x57mm Arg. ammunition with 153 gr steel core, copper jacket bullet.  This slightly increases penetration at the cost of reduced damage.",
+      "str": "Reloaded 7.65x53mm Arg. ammunition with a 153 gr steel-core, copper-jacketed bullet.  This slightly increases penetration at the cost of reduced damage.",
       "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
     },
     "material": [

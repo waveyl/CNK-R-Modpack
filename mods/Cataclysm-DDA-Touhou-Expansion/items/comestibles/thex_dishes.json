@@ -665,7 +665,7 @@
         "type": "COMPONENT_ID_SUBSTRING",
         "condition": "mutant",
         "name": {
-          "str_sp": "\"deluxe\" beans and rice"
+          "str_sp": "vulgar paella"
         }
       }
     ],
@@ -1113,7 +1113,7 @@
     "id": "yakitori_deluxe",
     "type": "ITEM",
     "name": {
-      "str_sp": "yakiniku"
+      "str_sp": "yakitori"
     },
     "description": "Skewered bird meat and vegetables, covered in a sweet and salty sauce, roasted over a fire.",
     "copy-from": "yakitori_humble",

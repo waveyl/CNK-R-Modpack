@@ -4,7 +4,7 @@
     "type": "ITEM",
     "name": { "str": "lunar riot shotgun (vacuum mode)", "str_pl": "lunar riot shotguns (vacuum mode)" },
     "copy-from": "gun_base_shotgun_manual",
-    "description": "The \"Boudou Sandanjou\" is an revolving LDC auto launcher.  This belongs to an intermediate technological tier, consisting of human devices adapted with weaponized Lunarian tech as noted by the extremely wide and otherwise unwieldy barrel.  The weapon has two modes: projectile mode, and blast mode.  Currently set as blast mode, the action mechanism generates vacuum inside the barrel, causing powerful short-ranged blasts after pulling the trigger.  Switching between modes is done by activating a button in the thumbhole.",
+    "description": "The \"Boudou Sandanjou\" is a revolving LDC auto launcher.  This belongs to an intermediate technological tier, consisting of human devices adapted with weaponized Lunarian tech as noted by the extremely wide and otherwise unwieldy barrel.  The weapon has two modes: projectile mode and vacuum blast mode.  Currently set to vacuum blast mode, the action mechanism generates vacuum inside the barrel, causing powerful short-ranged blasts after pulling the trigger.  Switching between modes is done by activating a button in the thumbhole.",
     "volume": "3400 ml",
     "weight": "3000 g",
     "longest_side": "900 mm",
@@ -112,7 +112,7 @@
     "type": "ITEM",
     "name": { "str": "lunar riot shotgun (projectile mode)", "str_pl": "lunar riot shotguns (projectile mode)" },
     "copy-from": "lunar_bousan",
-    "description": "The \"Boudou Sandanjou\" is an revolving LDC auto launcher.  This belongs to an intermediate technological tier, consisting of human devices adapted with weaponized Lunarian tech as noted by the extremely wide and otherwise unwieldy barrel.  The weapon has two modes: projectile mode, and blast mode.  Currently set as projectile mode, the action mechanism works somewhat similar to a human-crafted shotgun.  Switching between modes is done by activating a button in the thumbhole.",
+    "description": "The \"Boudou Sandanjou\" is a revolving LDC auto launcher.  This belongs to an intermediate technological tier, consisting of human devices adapted with weaponized Lunarian tech as noted by the extremely wide and otherwise unwieldy barrel.  The weapon has two modes: projectile mode and vacuum blast mode.  Currently set to projectile mode, the action mechanism works much like that of a human-crafted shotgun.  Switching between modes is done by activating a button in the thumbhole.",
     "ammo_effects": [
       "SHOT"
     ],
@@ -129,7 +129,7 @@
     "use_action": {
       "type": "transform",
       "menu_text": "Switch mode: Vacuum",
-      "msg": "You switch to blast mode.",
+      "msg": "You switch to vacuum blast mode.",
       "target": "lunar_bousan",
       "ammo_scale": 0
     },
@@ -154,7 +154,7 @@
     "type": "ITEM",
     "name": "lunar scouting rifle",
     "copy-from": "tera_2",
-    "description": "The \"Chakuriku Gyokuto\" is a modular bolt-action LDC rifle.  Like other Lunarian pattern guns, this is based on an old human firearm, fabricated and upgraded with Lunarian technology.  Intended to be used by scouting and first wave forces, it's characterized by it's relatively compact size and the modular nature of its parts.",
+    "description": "The \"Chakuriku Gyokuto\" is a modular bolt-action LDC rifle.  Like other Lunarian pattern guns, this is based on an old human firearm, fabricated and upgraded with Lunarian technology.  Intended to be used by scouting and first wave forces, it's characterized by its relatively compact size and the modular nature of its parts.",
     "volume": "2200 ml",
     "weight": "2700 g",
     "longest_side": "850 mm",

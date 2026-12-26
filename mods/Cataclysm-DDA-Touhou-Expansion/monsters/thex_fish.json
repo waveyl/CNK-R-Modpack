@@ -355,7 +355,7 @@
     "id": "mon_dunkleosteus_baby",
     "type": "MONSTER",
     "name": {
-      "str_sp": "baby ichthyosaurus"
+      "str_sp": "baby dunkleosteus"
     },
     "copy-from": "mon_dunkleosteus",
     "description": "A smaller Dunkleosteus, this almost looks cute snapping smaller fish.  Almost.",

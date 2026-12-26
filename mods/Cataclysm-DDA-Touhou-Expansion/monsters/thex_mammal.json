@@ -872,7 +872,7 @@
     "id": "mon_glossotherium_cub",
     "type": "MONSTER",
     "name": {
-      "str": "megatherium cub"
+      "str": "glossotherium cub"
     },
     "copy-from": "mon_glossotherium",
     "description": "A small baby glossotherium, the size of two big sloths (or four medium dogs), but moving at average speed.",
@@ -1016,7 +1016,7 @@
     "id": "mon_glyptodont_baby",
     "type": "MONSTER",
     "name": {
-      "str": "megatherium cub"
+      "str": "glyptodont cub"
     },
     "copy-from": "mon_glyptodont",
     "description": "A small glyptodont, the size of a car's wheel.",

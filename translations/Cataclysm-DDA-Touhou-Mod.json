@@ -15359,7 +15359,7 @@
  {
   "key": "f8d177e846e8c1e3d676074a75830482",
   "original": "You were walking to some location in Gensokyo, and ended up in the Outside World.  Not only that, but thousands of ri away! This incident seems to be on another whole level.",
-  "translation": "你本来在幻想乡内去某个地方的路上，却意外来到了外界。不仅如此，你还离原来的地方有数千里之遥！这次异变程度似乎到另一种层次的等级了。",
+  "translation": "你本来正要去幻想乡里的某个地方，走着走着却到了外界。更离谱的是，竟然离原地有数千里之遥！这次异变看来非同小可。",
   "context": "ID: touhou_everything\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/touhou_scenarios.json\n类型为 scenario\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→scenario→touhou_everything\n",
   "stage": 3
  },

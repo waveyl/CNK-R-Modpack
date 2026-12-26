@@ -6,7 +6,7 @@
       "str": "Magazine for medium-sized Lunar ammo",
       "str_pl": "Magazines for medium-sized Lunar ammo"
     },
-    "description": "A compact 11-round clip for medium-sized Lunar weapons, made of polymer.",
+    "description": "A compact 5-round magazine for medium-sized Lunar weapons, made of polymer.",
     "weight": "35 g",
     "volume": "150 ml",
     "price_postapoc": "50 cent",
@@ -42,7 +42,7 @@
       "str": "Magazine for small-sized Lunar ammo",
       "str_pl": "Magazines for small-sized Lunar ammo"
     },
-    "description": "A compact 13-round magazine for small-sized Lunar weapons, made of polymer.",
+    "description": "A compact 7-round magazine for small-sized Lunar weapons, made of polymer.",
     "weight": "25 g",
     "volume": "150 ml",
     "price_postapoc": "50 cent",

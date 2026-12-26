@@ -3,9 +3,9 @@
     "id": "bipod_ceamm1",
     "type": "ITEM",
     "name": {
-      "str": "CEAM Mòdele 1 bipod"
+      "str": "CEAM Modèle 1 bipod"
     },
-    "description": "A factory bipod/handguard for the CEAM Mòdele 1.  Helps reducing recoil while resting on a surface, and slightly increases handling overall.",
+    "description": "A factory bipod/handguard for the CEAM Modèle 1.  Helps reduce recoil while resting on a surface and slightly increases handling overall.",
     "volume": "500 ml",
     "weight": "400 g",
     "integral_volume": "0 ml",

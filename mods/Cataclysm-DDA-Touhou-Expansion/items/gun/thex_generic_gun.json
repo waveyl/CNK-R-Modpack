@@ -6,7 +6,7 @@
       "str": "Anzio 20mm rifle"
     },
     "copy-from": "gun_base_rifle_semi",
-    "description": "A huge anti-materiel rifle, featuring a 20mm bore, basically \"hand\"held artillery - assuming you're strong enough to hold this 27 kilo monster it from the hip.",
+    "description": "A huge anti-materiel rifle, featuring a 20mm bore, basically \"hand\"held artillery - assuming you're strong enough to hold this 27-kilo monster at your hip.",
     "volume": "15000 ml",
     "weight": "27 kg",
     "//": "Arbitrary volume, weight is lower value according to their website",
@@ -323,8 +323,8 @@
     "id": "ceamm1",
     "type": "ITEM",
     "name": {
-      "str": "CEAM Mòdele 1",
-      "str_pl": "CEAM Mòdeles 1"
+      "str": "CEAM Modèle 1",
+      "str_pl": "CEAM Modèles 1"
     },
     "copy-from": "gun_base_rifle_semi",
     "description": "A delayed blowback operated, prototype assault rifle.  The CEAM Modèle 1 was developed from the StG 45(M), also using the 7.92x33mm Kurz round.  Later chambered for .30 Carbine ammo, the weapon was never deployed, with the development cancelled due economic reasons.",
@@ -379,8 +379,8 @@
       {
         "id": "ceamm_49",
         "name": {
-          "str": "CEAM Mòdele 1949",
-          "str_pl": "CEAM Mòdeles 1949"
+          "str": "CEAM Modèle 1949",
+          "str_pl": "CEAM Modèles 1949"
         },
         "description": "A delayed blowback operated, prototype assault rifle.  The CEAM Modèle 1949 was the second CEAM prototype, developed from the StG 45(M).  The weapon was never deployed, with the development cancelled due economic reasons.",
         "weight": 1
@@ -388,8 +388,8 @@
       {
         "id": "ceamm_ii",
         "name": {
-          "str": "CEAM Mòdele II",
-          "str_pl": "CEAM Mòdeles II"
+          "str": "CEAM Modèle II",
+          "str_pl": "CEAM Modèles II"
         },
         "description": "A delayed blowback operated, prototype assault rifle.  The CEAM Modèle II was the third CEAM prototype, developed from the StG 45(M).  The weapon was never deployed, with the development cancelled due economic reasons.",
         "weight": 1
@@ -397,8 +397,8 @@
       {
         "id": "ceamm_50",
         "name": {
-          "str": "CEAM Mòdele 1950",
-          "str_pl": "CEAM Mòdeles 1950"
+          "str": "CEAM Modèle 1950",
+          "str_pl": "CEAM Modèles 1950"
         },
         "description": "A delayed blowback operated, prototype assault rifle.  The CEAM Modèle 1950 was the last CEAM prototype, developed from the StG 45(M).  The weapon was never deployed, with the development cancelled due economic reasons.",
         "weight": 1
@@ -693,7 +693,7 @@
       "str": "M1941 Johnson"
     },
     "copy-from": "garand",
-    "description": "A semi-automatic .30-06 battle rifle, developed to compete after the M1 Garand entered production.  While it presented some advantages over its competitor, such as increased ammo capacity and the use of recoil to cycle, it's several minor disadvantages were enough to make the switch.",
+    "description": "A semi-automatic .30-06 battle rifle, developed to compete after the M1 Garand entered production.  While it presented some advantages over its competitor, such as increased ammo capacity and the use of recoil to cycle, its several minor disadvantages were enough to make the switch.",
     "volume": "3200 ml",
     "weight": "4310 g",
     "longest_side": "1165 mm",
@@ -1051,7 +1051,7 @@
       "str": "M76 Zastava"
     },
     "copy-from": "svd",
-    "description": "A gas-operated, semi-automatic Serbian DMR, based on the Soviet SVD-63.  Created to fulfill the (then novel) role as its spiritual predecesor, it was first deployed during the Yugoslav Wars.  Unlike the SVD however, the M76 is actually based on the AK design, overhauled to fit the bigger 7.92x57mm Mauser.",
+    "description": "A gas-operated, semi-automatic Serbian DMR, based on the Soviet SVD-63.  Created to fulfill the same (then novel) role as its spiritual predecessor, it was first deployed during the Yugoslav Wars.  Unlike the SVD, however, the M76 is actually based on the AK design, overhauled to fit the bigger 7.92x57mm Mauser.",
     "volume": "3000 ml",
     "weight": "4600 g",
     "longest_side": "1135 mm",
@@ -2801,7 +2801,7 @@
       "str_sp": "VSK-94"
     },
     "copy-from": "gun_base_rifle_semi",
-    "description": "The VSK-94 is a compact, gas-operated, subsonic DMR featuring an integrated supressor.  Belongs to the \"spetsialnaya\" group, which includes weapons such as the SR-3MP and the VSS.  The VSK-94 can be considered the sniper variant of the 9A-91, featuring a few components made with polymer.  Uses 9x39mm ammo.",
+    "description": "The VSK-94 is a compact, gas-operated, subsonic DMR featuring an integrated suppressor.  Belongs to the \"spetsialnaya\" group, which includes weapons such as the SR-3MP and the VSS.  The VSK-94 can be considered the sniper variant of the 9A-91, featuring a few components made with polymer.  Uses 9x39mm ammo.",
     "volume": "2200 ml",
     "weight": "2800 g",
     "longest_side": "932 mm",
@@ -2896,7 +2896,7 @@
       "str_sp": "VSS Vintorez"
     },
     "copy-from": "gun_base_rifle_semi",
-    "description": "The VSS is a compact, subsonic Soviet DMR featuring an integrated supressor and PSO-1 scope.  Designed alongside other \"spetsialnaya\" group Soviet era weapons such as the AS Val and the OTs-14 \"Groza\", in order to replace general use weapons, such as the AK-74.  Ironically enough, the Vintorez also lacks a niche: it can be used in stealth operations, as marksman rifle, as a pseudo-SMG, and as general use \"assault weapon\".  The only downsides are the relative low effective range and the pronunciated bullet drop, both due the properties of the 9x39mm.",
+    "description": "The VSS is a compact, subsonic Soviet DMR featuring an integrated suppressor and PSO-1 scope.  Designed alongside other \"spetsialnaya\" group Soviet era weapons such as the AS Val and the OTs-14 \"Groza\", in order to replace general use weapons, such as the AK-74.  Ironically enough, the Vintorez also lacks a niche: it can be used in stealth operations, as a marksman rifle, as a pseudo-SMG, and as a general-purpose \"assault weapon\".  The only downsides are the relatively low effective range and the pronounced bullet drop, both due to the properties of the 9x39mm.",
     "volume": "2000 ml",
     "weight": "2040 g",
     "longest_side": "694 mm",

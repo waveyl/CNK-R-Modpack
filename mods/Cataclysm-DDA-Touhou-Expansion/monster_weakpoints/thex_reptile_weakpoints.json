@@ -114,7 +114,7 @@
       { "id": "torso", "name": "body", "coverage": 65 },
       {
         "id": "caparace",
-        "name": "a portion of the caparace",
+        "name": "a portion of the carapace",
         "coverage": 35,
         "coverage_mult": { "broad": 1.35 },
         "armor_mult": { "all": 2 }
@@ -538,7 +538,7 @@
       },
       {
         "id": "caparace",
-        "name": "a portion of the caparace",
+        "name": "a portion of the carapace",
         "coverage": 45,
         "coverage_mult": { "broad": 1.35 },
         "armor_mult": { "all": 2 }

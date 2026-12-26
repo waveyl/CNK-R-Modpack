@@ -540,10 +540,10 @@
     "id": "retool_30carbine_ceamm1",
     "type": "ITEM",
     "name": {
-      "str": ".30 Carbine conversion kit for the CEAM Mòdele 1",
-      "str_pl": ".30 Carbine conversion kits for the CEAM Mòdele 1"
+      "str": ".30 Carbine conversion kit for the CEAM Modèle 1",
+      "str_pl": ".30 Carbine conversion kits for the CEAM Modèle 1"
     },
-    "description": "A complete CEAM Mòdele 1 assembly and barrel, designed to fit .30 Carbine ammo.",
+    "description": "A complete CEAM Modèle 1 assembly and barrel, designed to fit .30 Carbine ammo.",
     "volume": "500 ml",
     "weight": "1000 g",
     "integral_volume": "0 ml",

@@ -374,7 +374,7 @@
       "str_sp": "chasmataspis"
     },
     "copy-from": "mon_opabinia",
-    "description": "A horseshoe-crab looking animal, close to Eurypterids and related chelicerates.  Has a relatively small cephalotorax relative to the long, segmented, spiky tail.  It scuttles around, looking for small prey.",
+    "description": "A horseshoe-crab looking animal, close to Eurypterids and related chelicerates.  It has a small cephalothorax compared to the long, segmented, spiky tail.  It scuttles around, looking for small prey.",
     "volume": "110 ml",
     "weight": "80 g",
     "harvest": "mammal_tiny",
@@ -473,7 +473,7 @@
     "name": {
       "str_sp": "eusarcana"
     },
-    "description": "A huge lobster-looking arachnid with a bunch of barbed claws and a very menacing spiked tail.  The torax seems fat, with a small head having a pair of compound eyes on top.  In contrast with other Eurypterids, the legs are relatively shorter.  The tail features a stinger, like your average land scorpion, only about ten times bigger.",
+    "description": "A huge lobster-looking arachnid with a bunch of barbed claws and a very menacing spiked tail.  The thorax seems fat, with a small head having a pair of compound eyes on top.  In contrast with other Eurypterids, the legs are relatively shorter.  The tail features a stinger, like your average land scorpion, only about ten times bigger.",
     "volume": "15000 ml",
     "weight": "17500 g",
     "default_faction": "touhou_arthropod_aquatic_medium",
@@ -1530,7 +1530,7 @@
     "name": {
       "str_sp": "parastylonurus"
     },
-    "description": "An ancient arachnid, looking somewhat like a lobster.  The overall shape is that of a flat crustacean, with a rounded cephalotorax and a long, segmented and flexible tail.  The chelicera are small stubs in front of the animal, the rather meaty legs are oriented downwards as they're used for walking, given the animal seems unable to swim.",
+    "description": "An ancient arachnid, looking somewhat like a lobster.  The overall shape is that of a flat crustacean, with a rounded cephalothorax and a long, segmented and flexible tail.  The chelicerae are small stubs in front of the animal.  The rather meaty legs are oriented downwards as they're used for walking, given the animal seems unable to swim.",
     "volume": "11000 ml",
     "weight": "10000 g",
     "default_faction": "touhou_arthropod_aquatic_small",

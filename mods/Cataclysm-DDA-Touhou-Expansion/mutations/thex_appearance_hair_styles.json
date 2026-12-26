@@ -349,55 +349,55 @@
       },
       {
         "id": "cinnabar",
-        "name": { "str": "Hair: cinnabar, long" },
+        "name": { "str": "Hair: cinnabar, long over-eye" },
         "description": "You have long cinnabar hair, swooping over one eye.",
         "weight": 1
       },
       {
         "id": "jacaranda",
-        "name": { "str": "Hair: jacaranda, long" },
+        "name": { "str": "Hair: jacaranda, long over-eye" },
         "description": "You have long jacaranda hair, swooping over one eye.",
         "weight": 1
       },
       {
         "id": "lapis",
-        "name": { "str": "Hair: lapis, long" },
+        "name": { "str": "Hair: lapis, long over-eye" },
         "description": "You have long lapis hair, swooping over one eye.",
         "weight": 1
       },
       {
         "id": "lightblue",
-        "name": { "str": "Hair: light-blue, long" },
+        "name": { "str": "Hair: light-blue, long over-eye" },
         "description": "You have long light-blue hair, swooping over one eye.",
         "weight": 1
       },
       {
         "id": "lightgray",
-        "name": { "str": "Hair: light-gray, long" },
+        "name": { "str": "Hair: light-gray, long over-eye" },
         "description": "You have long light-gray hair, swooping over one eye.",
         "weight": 1
       },
       {
         "id": "lightgreen",
-        "name": { "str": "Hair: light-green, long" },
+        "name": { "str": "Hair: light-green, long over-eye" },
         "description": "You have long light-green hair, swooping over one eye.",
         "weight": 1
       },
       {
         "id": "magenta",
-        "name": { "str": "Hair: magenta, long" },
+        "name": { "str": "Hair: magenta, long over-eye" },
         "description": "You have long magenta hair, swooping over one eye.",
         "weight": 1
       },
       {
         "id": "midnight",
-        "name": { "str": "Hair: midnight, long" },
+        "name": { "str": "Hair: midnight, long over-eye" },
         "description": "You have long midnight hair, swooping over one eye.",
         "weight": 1
       },
       {
         "id": "topaz",
-        "name": { "str": "Hair: topaz, long" },
+        "name": { "str": "Hair: topaz, long over-eye" },
         "description": "You have long topaz hair, swooping over one eye.",
         "weight": 1
       }
@@ -1056,7 +1056,7 @@
     "id": "hair_twintails_touhou",
 	"type": "mutation",
     "name": { "str": "Hair: twintails (Touhou mod)" },
-    "description": "You have short hair, with the fringe over one eye.",
+    "description": "You have long hair, styled as twintails.",
     "points": 0,
     "starting_trait": true,
     "valid": false,

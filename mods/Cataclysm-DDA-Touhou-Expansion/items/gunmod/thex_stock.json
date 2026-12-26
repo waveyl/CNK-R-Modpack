@@ -111,7 +111,7 @@
     "id": "stock_ceamm1_unfolded",
     "type": "ITEM",
     "name": {
-      "str": "CEAM Mòdele 1 stock"
+      "str": "CEAM Modèle 1 stock"
     },
     "description": "A folding, wooden stock.  Currently unfolded.",
     "volume": "600 ml",
@@ -156,8 +156,8 @@
     "id": "stock_ceamm1_folded",
     "type": "ITEM",
     "name": {
-      "str": "CEAM Mòdele 1 stock (folded)",
-      "str_pl": "CEAM Mòdele 1 stocks (folded)"
+      "str": "CEAM Modèle 1 stock (folded)",
+      "str_pl": "CEAM Modèle 1 stocks (folded)"
     },
     "copy-from": "stock_ceamm1_unfolded",
     "description": "A folded wooden stock.  Currently folded, reducing the size, at the cost of also reducing handling.",
