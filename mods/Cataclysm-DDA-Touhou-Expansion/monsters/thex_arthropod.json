@@ -377,7 +377,7 @@
     "description": "A horseshoe-crab looking animal, close to Eurypterids and related chelicerates.  Has a relatively small cephalotorax relative to the long, segmented, spiky tail.  It scuttles around, looking for small prey.",
     "volume": "110 ml",
     "weight": "80 g",
-    "harvest": "arthropod_small_harvest",
+    "harvest": "mammal_tiny",
     "speed": 100,
     "color": "brown",
     "dodge": 1,
@@ -639,7 +639,7 @@
       "str_sp": "hurdia"
     },
     "description": "A funny looking animal, you could mistake it with an isopod if it weren't for the weird pointed \"hat\" or \"mask\" on front.  Similar to other Anomalocarids, it has two barbed beards slash tentacle bar fingers, beneath the head which are used for feeding.  The compound eyes are situated at the sides on top.  The animal has a fleshy \"skirt\" which undulates for allowing locomotion.",
-    "volume": "250 L",
+    "volume": "250 ml",
     "weight": "300 g",
     "default_faction": "touhou_arthropod_aquatic_small",
     "bodytype": "crab",
@@ -746,7 +746,8 @@
       "flags": [
         "NO_BREED"
       ]
-    }
+    },
+    "harvest": "mammal_tiny"
   },
   {
     "id": "mon_jaekelopterus",
@@ -1011,7 +1012,8 @@
         "NO_BREED",
         "WATER_CAMOUFLAGE"
       ]
-    }
+    },
+    "harvest": "mammal_tiny"
   },
   {
     "id": "mon_megalograptus",
@@ -1276,7 +1278,8 @@
         "NO_BREED",
         "WATER_CAMOUFLAGE"
       ]
-    }
+    },
+    "harvest": "mammal_tiny"
   },
   {
     "id": "mon_opabinia",
@@ -1296,7 +1299,7 @@
     "species": [
       "ARTHROPOD"
     ],
-    "harvest": "arthropod_shrimplike_harvest",
+    "harvest": "mammal_tiny",
     "hp": 2,
     "speed": 150,
     "material": [
@@ -1518,7 +1521,8 @@
       "flags": [
         "NO_BREED"
       ]
-    }
+    },
+    "harvest": "mammal_tiny"
   },
   {
     "id": "mon_parastylonurus",

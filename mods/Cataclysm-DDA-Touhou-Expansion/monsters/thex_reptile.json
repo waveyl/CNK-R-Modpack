@@ -2932,6 +2932,7 @@
       "flags": [
         "NO_BREED"
       ]
-    }
+    },
+    "harvest": "mammal_tiny"
   }
 ]

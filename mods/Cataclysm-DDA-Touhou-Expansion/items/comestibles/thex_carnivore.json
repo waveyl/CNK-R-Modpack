@@ -49,9 +49,7 @@
     },
     "copy-from": "fat",
     "description": "Freshly butchered bug fat.  You could eat it raw, but it is better used as an ingredient in other foods or projects.  Definitely.",
-    "price_postapoc": "200 cent",
     "color": "white",
-    "calories": 1740,
     "parasites": 16,
     "subtypes": [
       "COMESTIBLE"
@@ -185,7 +183,6 @@
     },
     "copy-from": "tallow",
     "description": "A smooth white block of cleaned and rendered bug fat.  It will remain edible for a very long time, and can be used as an ingredient in many foods and projects.",
-    "price_postapoc": "50 cent",
     "subtypes": [
       "COMESTIBLE"
     ]
@@ -281,7 +278,9 @@
     "//": "Taking a 3500 g chicken as reference",
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "cooks_like": "",
+    "smoking_result": "null"
   },
   {
     "id": "bird_leg_large",
