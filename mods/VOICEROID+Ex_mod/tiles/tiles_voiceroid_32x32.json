@@ -262,7 +262,7 @@
         { "id": "overlay_worn_voiro_shield_tuina",			"fg": 265, "rotates": false },
         
         { "id": "voiro_hair_nozomi",						"fg": 241, "rotates": false },
-        { "id": "overlay_worn_voiro_hair_tuina",			"fg": 241, "rotates": false },
+        { "id": "overlay_worn_voiro_hair_nozomi",			"fg": 241, "rotates": false },
 
         { "id": "voiro_blouse_nozomi",						"fg": 242, "rotates": false },
         { "id": "overlay_worn_voiro_blouse_nozomi",			"fg": 242, "rotates": false },

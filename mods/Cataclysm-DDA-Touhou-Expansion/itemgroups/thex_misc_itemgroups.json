@@ -67,14 +67,14 @@
           },
           { 
             "collection": [ 
-              { "item": "792x33_me", "count": 15 }, 
+              { "item": "792x33_me", "charges": 15 },
               { "item": "box_kurz" } 
             ], 
             "prob": 100 
           },
           { 
             "collection": [ 
-              { "item": "792x57_clip", "count": 3 }, 
+              { "item": "792x57_clip", "count": 3, "charges": 5 },
               { "item": "box_mauser" } 
             ], 
             "prob": 100

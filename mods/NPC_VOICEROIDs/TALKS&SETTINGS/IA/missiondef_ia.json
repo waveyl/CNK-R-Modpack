@@ -31,7 +31,7 @@
     "value": 60000,
     "start": { "effect": "follow_only" },
     "origins": [ "ORIGIN_SECONDARY" ],
-    "destination": "fema",
+    "destination": "fema_entrance",
     "dialogue": {
       "describe": "FEMAキャンプ……そこにならONEちゃんいるのかな？",
       "offer": "あ、生存者さん。　ちょっと相談したいことがあるんですけども、私、妹を探してるって言いましたよね？　実はFEMAキャンプっていうのがあるって知りまして。　それで、もしよければ一緒にそこまで行ってもらえませんか？　もしかしたらONEちゃんそこに非難してるかも……。　一人じゃちょっと不安なんで、デートのつもりでお願いします！",

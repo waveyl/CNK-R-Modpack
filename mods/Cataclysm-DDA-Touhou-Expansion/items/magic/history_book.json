@@ -751,12 +751,12 @@
           "fail_factor": 0.1
         },
         {
-          "proficiency": "prof_case_hardening",
+          "proficiency": "prof_hardening",
           "time_factor": 0.9,
           "fail_factor": 0.1
         },
         {
-          "proficiency": "prof_quenching",
+          "proficiency": "prof_tempering",
           "time_factor": 0.9,
           "fail_factor": 0.1
         },
@@ -1106,16 +1106,6 @@
           "fail_factor": 0.1
         },
         {
-          "proficiency": "prof_wp_slime_basic",
-          "time_factor": 0.9,
-          "fail_factor": 0.1
-        },
-        {
-          "proficiency": "prof_wp_slime_advanced",
-          "time_factor": 0.9,
-          "fail_factor": 0.1
-        },
-        {
           "proficiency": "prof_wp_triffid_basic",
           "time_factor": 0.9,
           "fail_factor": 0.1
@@ -1237,6 +1227,8 @@
       "regenerate_ammo": true,
       "recharge_type": "periodic",
       "time": "24 h"
-    }
+    },
+    "read_fun": 0,
+    "chapters": 0
   }
 ]

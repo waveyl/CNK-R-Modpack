@@ -8,9 +8,6 @@
     "copy-from": "egg_anomalocaris",
     "description": "A clump of Aegirocassis eggs.",
     "color": "pink",
-    "rot_spawn": {
-      "group": "GROUP_EGG_AEGIROCASSIS"
-    },
     "flags": [
       "FREEZERBURN",
       "NO_AUTO_CONSUME",
@@ -18,7 +15,8 @@
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_AEGIROCASSIS" } }
   },
   {
     "id": "egg_anatosuchus",
@@ -34,16 +32,14 @@
       "quench": 0.25,
       "calories": 0.25
     },
-    "rot_spawn": {
-      "group": "GROUP_EGG_ANATOSUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_ANATOSUCHUS" } }
   },
   {
     "id": "egg_anomalocaris",
@@ -108,9 +104,6 @@
     "copy-from": "egg_anomalocaris",
     "description": "A clump of Arthropleura eggs.",
     "color": "brown",
-    "rot_spawn": {
-      "group": "GROUP_EGG_ARTHROPLEURA"
-    },
     "flags": [
       "FREEZERBURN",
       "NO_AUTO_CONSUME",
@@ -118,7 +111,8 @@
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_ARTHROPLEURA" } }
   },
   {
     "id": "egg_arthropod_aquatic_small",
@@ -128,9 +122,6 @@
     },
     "copy-from": "egg_anomalocaris",
     "description": "A clump of ancient arthropod eggs.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_ARTHROPODAQUATIC_SMALL"
-    },
     "flags": [
       "FREEZERBURN",
       "NO_AUTO_CONSUME",
@@ -138,7 +129,8 @@
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_ARTHROPODAQUATIC_SMALL" } }
   },
   {
     "id": "egg_barinasuchus",
@@ -148,16 +140,14 @@
     },
     "copy-from": "egg_erythrosuchus",
     "description": "A Barinasuchus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_BARINASUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_BARINASUCHUS" } }
   },
   {
     "id": "egg_belodon",
@@ -167,16 +157,14 @@
     },
     "copy-from": "egg_carnufex",
     "description": "A Belodon egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_BELODON"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_BELODON" } }
   },
   {
     "id": "egg_boverisuchus",
@@ -186,16 +174,14 @@
     },
     "copy-from": "egg_carnufex",
     "description": "A Boverisuchus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_BOVERISUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_BOVERISUCHUS" } }
   },
   {
     "id": "egg_carbonemys",
@@ -206,16 +192,14 @@
     "copy-from": "egg_erythrosuchus",
     "description": "A Carbonemys egg.",
     "comestible_type": "FOOD",
-    "rot_spawn": {
-      "group": "GROUP_EGG_CARBONEMYS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_CARBONEMYS" } }
   },
   {
     "id": "egg_carnufex",
@@ -267,16 +251,14 @@
     },
     "copy-from": "egg_dimetrodon",
     "description": "A Cotylorhynchus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_COTYLORHYNCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_COTYLORHYNCHUS" } }
   },
   {
     "id": "egg_dimetrodon",
@@ -507,16 +489,14 @@
     },
     "copy-from": "egg_smilosuchus",
     "description": "An Erythrosuchus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_ERYTHROSUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_ERYTHROSUCHUS" } }
   },
   {
     "id": "egg_eurypterid",
@@ -555,9 +535,6 @@
       "weight": 0.1,
       "calories": 0.2
     },
-    "rot_spawn": {
-      "group": "GROUP_EGG_EURYPTERID_SMALL"
-    },
     "flags": [
       "FREEZERBURN",
       "NO_AUTO_CONSUME",
@@ -565,7 +542,8 @@
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_EURYPTERID_SMALL" } }
   },
   {
     "id": "egg_fasolasuchus",
@@ -575,16 +553,14 @@
     },
     "copy-from": "egg_erythrosuchus",
     "description": "A Fasolasuchus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_FASOLASUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_FASOLASUCHUS" } }
   },
   {
     "id": "egg_fishancient_medium",
@@ -634,16 +610,14 @@
     },
     "copy-from": "egg_dodo",
     "description": "A Garganornis egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_GARGANORNIS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_GARGANORNIS" } }
   },
   {
     "id": "egg_hesperosuchus",
@@ -653,16 +627,14 @@
     },
     "copy-from": "egg_anatosuchus",
     "description": "A Hesperosuchus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_HESPEROSUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_HESPEROSUCHUS" } }
   },
   {
     "id": "egg_icadyptes",
@@ -672,16 +644,14 @@
     },
     "copy-from": "egg_dodo",
     "description": "An Icadyptes egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_ICADYPTES"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_ICADYPTES" } }
   },
   {
     "id": "egg_inostrancevia",
@@ -741,16 +711,14 @@
     "copy-from": "egg_carnufex",
     "description": "A Lotosaurus egg.",
     "comestible_type": "FOOD",
-    "rot_spawn": {
-      "group": "GROUP_EGG_LOTOSAURUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_LOTOSAURUS" } }
   },
   {
     "id": "egg_lystrosaurus",
@@ -765,16 +733,14 @@
       "weight": 0.5,
       "calories": 0.5
     },
-    "rot_spawn": {
-      "group": "GROUP_EGG_LYSTROSAURUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_LYSTROSAURUS" } }
   },
   {
     "id": "egg_mazothairos",
@@ -876,9 +842,6 @@
     },
     "copy-from": "egg_mollusk_small",
     "description": "A clump of ancient mollusk eggs.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_MOLLUSK_LARGE"
-    },
     "flags": [
       "FREEZERBURN",
       "NO_AUTO_CONSUME",
@@ -886,7 +849,8 @@
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_MOLLUSK_LARGE" } }
   },
   {
     "id": "egg_mollusk_small",
@@ -897,9 +861,6 @@
     "copy-from": "egg_anomalocaris",
     "description": "A clump of ancient mollusk eggs.",
     "color": "light_gray",
-    "rot_spawn": {
-      "group": "GROUP_EGG_MOLLUSK_SMALL"
-    },
     "flags": [
       "FREEZERBURN",
       "NO_AUTO_CONSUME",
@@ -907,7 +868,8 @@
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_MOLLUSK_SMALL" } }
   },
   {
     "id": "egg_moschorhinus",
@@ -917,16 +879,14 @@
     },
     "copy-from": "egg_pristerognathus",
     "description": "A Moschorhinus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_MOSCHORHINUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_MOSCHORHINUS" } }
   },
   {
     "id": "egg_nochnitsa",
@@ -936,16 +896,14 @@
     },
     "copy-from": "egg_pristerognathus",
     "description": "A Nochnitsa egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_NOCHNITSA"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_NOCHNITSA" } }
   },
   {
     "id": "egg_pampaphoneus",
@@ -955,16 +913,14 @@
     },
     "copy-from": "egg_inostrancevia",
     "description": "A Pampaphoneus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_PAMPAPHONEUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_PAMPAPHONEUS" } }
   },
   {
     "id": "egg_pederpes",
@@ -1000,9 +956,6 @@
     },
     "copy-from": "egg_prionosuchus",
     "description": "A clump of Pholiderpeton eggs.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_PHOLIDERPETON"
-    },
     "flags": [
       "FREEZERBURN",
       "NO_AUTO_CONSUME",
@@ -1010,7 +963,8 @@
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_PHOLIDERPETON" } }
   },
   {
     "id": "egg_phytosaurus",
@@ -1020,16 +974,14 @@
     },
     "copy-from": "egg_carnufex",
     "description": "A Phytosaurus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_PHYTOSAURUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_PHYTOSAURUS" } }
   },
   {
     "id": "egg_platyoposaurus",
@@ -1039,9 +991,6 @@
     },
     "copy-from": "egg_prionosuchus",
     "description": "A clump of Platyoposaurus eggs.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_PLATYOPOSAURUS"
-    },
     "flags": [
       "FREEZERBURN",
       "NO_AUTO_CONSUME",
@@ -1049,7 +998,8 @@
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_PLATYOPOSAURUS" } }
   },
   {
     "id": "egg_prestosuchus",
@@ -1059,16 +1009,14 @@
     },
     "copy-from": "egg_carnufex",
     "description": "A Prestosuchus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_PRESTOSUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_PRESTOSUCHUS" } }
   },
   {
     "id": "egg_prionosuchus",
@@ -1105,16 +1053,14 @@
       "quench": 0.5,
       "calories": 0.5
     },
-    "rot_spawn": {
-      "group": "GROUP_EGG_PRISTEROGNATHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_PRISTEROGNATHUS" } }
   },
   {
     "id": "egg_redondasaurus",
@@ -1124,16 +1070,14 @@
     },
     "copy-from": "egg_smilosuchus",
     "description": "A Redondasaurus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_REDONDASAURUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_REDONDASAURUS" } }
   },
   {
     "id": "egg_scutosaurus",
@@ -1150,9 +1094,6 @@
       "quench": 0.5,
       "calories": 0.5
     },
-    "rot_spawn": {
-      "group": "GROUP_EGG_SCUTOSAURUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
@@ -1160,7 +1101,8 @@
     "//": "Proportional end values of egg_carnufex ",
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_SCUTOSAURUS" } }
   },
   {
     "id": "egg_simosuchus",
@@ -1170,16 +1112,14 @@
     },
     "copy-from": "egg_anatosuchus",
     "description": "A Simosuchus egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_SIMOSUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_SIMOSUCHUS" } }
   },
   {
     "id": "egg_smilosuchus",
@@ -1197,16 +1137,14 @@
       "quench": 2,
       "calories": 2
     },
-    "rot_spawn": {
-      "group": "GROUP_EGG_SMILOSUCHUS"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_SMILOSUCHUS" } }
   },
   {
     "id": "egg_typothorax",
@@ -1216,16 +1154,14 @@
     },
     "copy-from": "egg_carnufex",
     "description": "A Typothorax egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_TYPOTHORAX"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_TYPOTHORAX" } }
   },
   {
     "id": "egg_viatkogorgon",
@@ -1235,16 +1171,14 @@
     },
     "copy-from": "egg_pristerognathus",
     "description": "A Viatkogorgon egg.",
-    "rot_spawn": {
-      "group": "GROUP_EGG_VIATKOGORGON"
-    },
     "flags": [
       "FREEZERBURN",
       "RAW"
     ],
     "subtypes": [
       "COMESTIBLE"
-    ]
+    ],
+    "extend": { "rot_spawn": { "group": "GROUP_EGG_VIATKOGORGON" } }
   },
   {
     "id": "egg_weigeltisaurus",

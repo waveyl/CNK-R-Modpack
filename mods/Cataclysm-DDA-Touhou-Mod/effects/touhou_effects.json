@@ -121,6 +121,15 @@
     "//": "This effect is used in dashes, so the caster can 'jump' between z-level falls without dropping, breaking some bones, and moving to the end position"
   },
   {
+    "id": "touhou_fission_dive_protection",
+    "type": "effect_type",
+    "name": [ "" ],
+    "desc": [ "" ],
+    "rating": "good",
+    "flags": [ "ELECTRIC_IMMUNE", "BIO_IMMUNE", "BASH_IMMUNE", "CUT_IMMUNE", "ACID_IMMUNE", "STAB_IMMUNE", "HEAT_IMMUNE", "COLD_IMMUNE" ],
+    "//": "Fission dive grants its original eight resistances even when Magiclysm is absent."
+  },
+  {
     "id": "dash_meiling_tag_effect",
     "type": "effect_type",
     "name": [ "" ],
@@ -201,13 +210,9 @@
     "enchantments": [
       {
         "condition": "ALWAYS",
-        "intermittent_activation": 
-          { 
-            "effects": [ 
-              { "spell_effects": [ { "id": "yamame_disease_icypyrexia2_2" } ], "frequency": "1 s" }
-          ] 
-        },
-        "mutations": [ "YAMAME_COUNTER_MUT" ]
+        "intermittent_activation": {
+          "effects": [ { "spell_effects": [ { "id": "yamame_disease_icypyrexia2_2" } ], "frequency": "1 s" } ]
+        }
       }
     ]
   },
@@ -274,13 +279,9 @@
     "enchantments": [
       {
         "condition": "ALWAYS",
-        "intermittent_activation": 
-          { 
-            "effects": [ 
-              { "spell_effects": [ { "id": "yamame_disease_scarletplague2_2" } ], "frequency": "1 s" }
-          ] 
-        },
-        "mutations": [ "YAMAME_COUNTER_MUT" ]
+        "intermittent_activation": {
+          "effects": [ { "spell_effects": [ { "id": "yamame_disease_scarletplague2_2" } ], "frequency": "1 s" } ]
+        }
       }
     ]
   },
@@ -326,7 +327,7 @@
     ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ],
     "show_in_info": true,
-    "immune_flags": [ "PROF_MOKOU" ],
+    "immune_flags": [ "TOUHOU_MOKOU" ],
     "//": "Only adds immunity for Mokou"
   },
   {
@@ -360,7 +361,7 @@
     ],
     "flags": [ "EFFECT_LIMB_SCORE_MOD" ],
     "show_in_info": true,
-    "immune_flags": [ "PROF_MOKOU" ],
+    "immune_flags": [ "INHALED_TOXIN_IMMUNE", "TOUHOU_MOKOU" ],
     "//": "Only adds immunity for Mokou"
   },
   {
@@ -382,13 +383,9 @@
     "enchantments": [
       {
         "condition": "ALWAYS",
-        "intermittent_activation": 
-          { 
-            "effects": [ 
-              { "spell_effects": [ { "id": "yamame_disease_volatilerot2_2" } ], "frequency": "1 s" }
-          ] 
-        },
-        "mutations": [ "YAMAME_COUNTER_MUT" ]
+        "intermittent_activation": {
+          "effects": [ { "spell_effects": [ { "id": "yamame_disease_volatilerot2_2" } ], "frequency": "1 s" } ]
+        }
       }
     ]
   },
@@ -716,6 +713,15 @@
     ]
   },
   {
+    "id": "meiling_bloodfm_effect",
+    "type": "effect_type",
+    "name": [ "Blood flow manipulation" ],
+    "desc": [ "Your blood loss is suppressed, but your wounds still need treatment." ],
+    "rating": "good",
+    "max_duration": "10 m",
+    "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "BLEEDING_RATE", "multiply": -1 } ] } ]
+  },
+  {
     "id": "mokou_cauterize_effect",
     "type": "effect_type",
     "name": [ "Cauterize (effect)" ],
@@ -1007,7 +1013,6 @@
     "apply_message": "You see yourself turn translucent!",
     "remove_message": "You return to normality.",
     "rating": "good",
-    "base_mods": { "dodge_mod": [ 4 ] },
     "removes_effects": [
       "beartrap",
       "downed",
@@ -1027,7 +1032,13 @@
       "webbed",
       "zapped"
     ],
-    "//": "Should remove all 'external' or imposed effects, focused on movement speed effects"
+    "//": "Should remove all 'external' or imposed effects, focused on movement speed effects",
+    "enchantments": [
+      {
+        "condition": "ALWAYS",
+        "values": [ { "value": "DODGE_CHANCE", "add": 4 }, { "value": "RANGE_DODGE", "add": 0.15 } ]
+      }
+    ]
   },
   {
     "id": "sakuya_contraction_effect",
@@ -1119,14 +1130,6 @@
     "rating": "good",
     "max_intensity": 1,
     "max_effective_intensity": 1,
-    "enchantments": [
-      {
-        "condition": "ALWAYS",
-        "values": [
-          { "value": "MOVE_COST", "multiply": -1 }
-        ]
-      }
-    ],
     "//note": "WARNING: This 'freezes' EOCs due negating move cost! DO NOT USE SEPARATED FROM THE MAIN EOC"
   },
   {
@@ -1262,6 +1265,17 @@
     "max_intensity": 1,
     "max_effective_intensity": 1,
     "//": "Dummy effect, used to detect she has a double somewhere"
+  },
+  {
+    "id": "seiga_phasing",
+    "type": "effect_type",
+    "name": [ "Pass through wall" ],
+    "desc": [
+      "Use your <color_light_cyan>ability</color> to step through thin obstacles for 3 seconds.  Only you can pass through."
+    ],
+    "max_duration": "3 s",
+    "rating": "good",
+    "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "PHASE_DISTANCE", "add": 1 } ] } ]
   },
   {
     "id": "udonge_barrierwave_effect",

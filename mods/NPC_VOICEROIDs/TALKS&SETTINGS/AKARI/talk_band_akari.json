@@ -231,17 +231,14 @@
       {
         "for_item": [
           "hamburger",
-          "hamburger_wheat_free",
           "chilidogs",
-          "chilidogs_wheat_free",
           "soup_chicken",
           "chili",
           "cracklins",
           "meat_canned",
           "fried_brain",
           "fried_livers",
-          "meat_smoked",
-          "peppermeat"
+          "meat_smoked"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+2" }
       },
@@ -264,7 +261,6 @@
         "for_item": [
           "pizza_meat",
           "hotdogs_newyork",
-          "hotdogs_newyork_wheat_free",
           "cooked_dinner",
           "currywurst",
           "sausage",
@@ -284,8 +280,7 @@
           "fchicken",
           "mre_hashbrownbacon",
           "deluxe_cheeseburger",
-          "deluxe_cheeseburger_wheat_free",
-          "sandwich_deluxe_wheat_free",
+          "sandwich_deluxe",
           "bacon",
           "milk_coffee_sweetened",
           "protein_smoothie"

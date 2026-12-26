@@ -514,21 +514,21 @@
         "difficulty": { "melee": 2, "ranged": 4 },
         "effects": [
           {
-            "effect": "maimed_nose",
+            "effect": "maimed_snout",
             "chance": 10,
             "duration": [ 5, 25 ],
             "message": "The %s's \"nose\" is broken!",
             "damage_required": [ 1, 20 ]
           },
           {
-            "effect": "maimed_nose",
+            "effect": "maimed_snout",
             "chance": 25,
             "duration": [ 15, 50 ],
             "message": "The %s's \"nose\" is broken!",
             "damage_required": [ 21, 40 ]
           },
           {
-            "effect": "maimed_nose",
+            "effect": "maimed_snout",
             "chance": 50,
             "permanent": true,
             "message": "The %s's \"nose\" caved in!",

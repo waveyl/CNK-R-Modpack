@@ -333,7 +333,7 @@
       { "item": "svd", "charges-min": 0, "charges-max": 30 }, 
       { "group": "nested_svdmag" }, 
       { "group": "nested_svdmag", "prob": 50 }, 
-      { "group": "on_hand_792x57" } 
+      { "group": "on_hand_762R" }
     ]
   },
   {
@@ -526,7 +526,7 @@
       { "group": "nested_wa2000_gun_only", "charges-min": 0, "charges-max": 6 },
       { "group": "nested_wa2000mag" },
       { "group": "nested_wa2000mag", "prob": 50 },
-      { "group": "on_hand_308" }
+      { "group": "on_hand_300" }
     ]
   },
   {

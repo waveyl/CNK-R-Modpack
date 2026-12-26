@@ -100,7 +100,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -223,7 +223,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -363,7 +363,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -503,7 +503,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -643,7 +643,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -783,7 +783,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,

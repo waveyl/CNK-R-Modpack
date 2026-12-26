@@ -215,12 +215,10 @@
       {
         "for_item": [
           "sandwich_veggy",
-          "sandwich_veggy_wheat_free",
           "gelatin_dessert_vegan_fruit",
           "corn_on_cob",
           "crab_cakes",
           "sloppyjoe",
-          "sloppyjoe_wheat_free",
           "milk",
           "dry_fruit",
           "dry_veggy",
@@ -231,8 +229,6 @@
       },
       {
         "for_item": [
-          "sandwich_veggy_cheese",
-          "sandwich_veggy_cheese_wheat_free",
           "mre_sfettuccine",
           "jerusalem_artichoke_fruitmash",
           "gelatin_dessert_homemade",
@@ -242,14 +238,13 @@
           "soup_instant_chicken_noodle_prepared",
           "deluxe_veggy_beansnrice",
           "broth",
-          "homemade_toasterpastry"
+          "toasterpastry"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+2" }
       },
       {
         "for_item": [
           "sandwich_deluxe",
-          "sandwich_deluxe_wheat_free",
           "mre_cheesetort",
           "sauerkraut_onions",
           "glazed_tenderloin",
@@ -266,11 +261,10 @@
         "for_item": [
           "tortilla_flour",
           "sandwich_reuben",
-          "sandwich_reuben_wheat_free",
           "sashimi",
           "sundae_cup",
           "chocpretzels",
-          "coffe_sweetened",
+          "coffee_sweetened",
           "milk_coffee_sweetened",
           "milk_tea",
           "tea_green",
@@ -280,22 +274,17 @@
       },
       {
         "for_item": [
-          "sandwich_jam_butter",
-          "sandwich_jam_butter_wheat_free",
           "deluxe_fried_eggs",
-          "sandwich_deluxe",
-          "sandwich_deluxe_wheat_free",
-          "homemade_toasterpastry2",
           "hazelnut_cake",
           "milkshake_deluxe",
           "milkshake_deluxe_choc",
           "hot_chocolate",
-          "chocdrink"
+          "choc_drink"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+5" }
       },
       {
-        "for_item": [ "pudding", "mintpatties", "icecream_choooc" ],
+        "for_item": [ "pudding", "mintpatties", "icecream_choc" ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+EX" }
       }
     ],

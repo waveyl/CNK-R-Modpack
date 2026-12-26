@@ -30,7 +30,6 @@
     "range": 0,
     "recoil": 200,
     "effects": [
-      "NEVER_MISFIRES",
       "ammo_lunar_bousan_effect"
     ],
     "flags": [
@@ -69,9 +68,6 @@
     "dispersion": 30,
     "range": 64,
     "recoil": 200,
-    "effects": [
-      "NEVER_MISFIRES"
-    ],
     "flags": [
       "IRREPLACEABLE_CONSUMABLE",
       "NON_FOULING"
@@ -107,9 +103,6 @@
     "dispersion": 15,
     "range": 64,
     "recoil": 200,
-    "effects": [
-      "NEVER_MISFIRES"
-    ],
     "flags": [
       "IRREPLACEABLE_CONSUMABLE",
       "NON_FOULING"
@@ -148,7 +141,6 @@
     "range": 64,
     "recoil": 200,
     "effects": [
-      "NEVER_MISFIRES",
       "impurity_ammo_effect"
     ],
     "flags": [
@@ -186,9 +178,6 @@
     "dispersion": 0,
     "range": 64,
     "recoil": 200,
-    "effects": [
-      "NEVER_MISFIRES"
-    ],
     "flags": [
       "IRREPLACEABLE_CONSUMABLE",
       "NON_FOULING"

@@ -566,7 +566,7 @@
     "profession": false,
     "purifiable": false,
     "starting_trait": false,
-    "valid": true,
+    "valid": false,
     "triggers": [
       [
         {
@@ -590,7 +590,7 @@
     "profession": false,
     "purifiable": false,
     "starting_trait": false,
-    "valid": true,
+    "valid": false,
     "enchantments": [ 
       { 
         "condition": "ALWAYS", 
@@ -607,7 +607,7 @@
     "profession": false,
     "purifiable": false,
     "starting_trait": false,
-    "valid": true
+    "valid": false
   },
   {
     "id": "NON_HUMAN_SPECIES",
@@ -769,26 +769,6 @@
     "//2": "I need to set the penalty (and bonus) of eating human flesh to 0"
   },
   {
-    "id": "YAMAME_COUNTER_MUT",
-    "type": "mutation",
-    "name": { "str": "" },
-    "description": "",
-    "points": 0,
-    "player_display": false,
-    "purifiable": false,
-    "valid": false,
-    "processed_eocs": [ 
-      {
-        "id": "YAMAME_COUNTER_MUT_eoc",
-        "effect": [
-          { "u_lose_trait": "YAMAME_COUNTER_MUT" },
-          { "run_eocs": [ "yamame_miasmaburst_stored_eoc" ], "time_in_future": "30 s" }
-        ]
-      }
-    ],
-    "//": "Dummy mutation, used to queue the EOC"
-  },
-  {
     "id": "YOUKAI_SPECIES",
     "type": "mutation",
     "name": { "str": "Youkai" },
@@ -829,6 +809,7 @@
     "enchantments": [ 
       { 
         "condition": "ALWAYS", 
+        "incoming_damage_mod_post_absorbed": [ { "type": "soul", "multiply": 1 } ],
         "values": [ 
           { "value": "PAIN_PENALTY_MOD_DEX", "multiply": -0.66 },
           { "value": "PAIN_PENALTY_MOD_INT", "multiply": -0.66 },
@@ -1170,13 +1151,14 @@
     "triggers": [
       [
         {
-          "condition": { "math": [ "u_val('morale')", "!=", "0" ] },
+          "condition": { "math": [ "u_morale()", "!=", "0" ] },
           "msg_on": { "text": "", "rating": "mixed" }
         }
       ]
     ],
     "transform": { "target": "KOKORO_MORALE_2" },
-    "//": "Based on the approach of MISAKA_MOOD_1 "
+    "//": "Based on the approach of MISAKA_MOOD_1 ",
+    "valid": false
   },
   {
     "id": "KOKORO_MORALE_2",
@@ -1186,31 +1168,35 @@
     "points": 0,
     "player_display": false,
     "purifiable": false,
-    "processed_eocs": [ 
+    "processed_eocs": [
       {
         "id": "KOKORO_MORALE_2_1_eoc",
-        "condition": { "math": [ "u_val('morale')", ">", "0" ] },
-        "effect": [ 
-          { "u_add_morale": "morale_kokoro", "bonus": -1, "max_bonus": -200, "capped": true },
-          { "math": [ "var_kokoro_instability", "+=", "1" ] },
-          { "math": [ "u_val('mana')", "+=", "rand(25)" ] },
-          { "u_lose_trait": "KOKORO_MORALE_2" },
-          { "u_add_trait": "KOKORO_MORALE_1" }
-        ]
-      },
-      {
-        "id": "KOKORO_MORALE_2_2_eoc",
-        "condition": { "math": [ "u_val('morale')", "<", "0" ] },
-        "effect": [ 
-          { "u_add_morale": "morale_kokoro", "bonus": 1, "max_bonus": 200, "capped": true },
-          { "math": [ "var_kokoro_instability", "+=", "1" ] },
-          { "math": [ "u_val('mana')", "+=", "rand(25)" ] },
+        "effect": [
+          { "math": [ "_before = u_morale()" ] },
+          {
+            "if": { "math": [ "_before > 0" ] },
+            "then": [ { "u_add_morale": "morale_kokoro", "bonus": -1, "max_bonus": -200, "capped": true } ],
+            "else": [
+              {
+                "if": { "math": [ "_before < 0" ] },
+                "then": [ { "u_add_morale": "morale_kokoro", "bonus": 1, "max_bonus": 200, "capped": true } ]
+              }
+            ]
+          },
+          {
+            "if": { "math": [ "abs(u_morale()) < abs(_before)" ] },
+            "then": [
+              { "math": [ "u_kokoro_instability += 1" ] },
+              { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (rand(25)))" ] }
+            ]
+          },
           { "u_lose_trait": "KOKORO_MORALE_2" },
           { "u_add_trait": "KOKORO_MORALE_1" }
         ]
       }
     ],
-    "//": "Dummy mutation, used only for the EOC effects"
+    "//": "Dummy mutation, used only for the EOC effects",
+    "valid": false
   },
   {
     "id": "PROF_MEILING",
@@ -1265,7 +1251,7 @@
       }
     ],
     "cancels": [ "NOPAIN", "PAINRESIST" ],
-    "flags": [ "HEAT_IMMUNE" ],
+    "flags": [ "HEAT_IMMUNE", "TOUHOU_MOKOU" ],
     "//": "Bonus melee scales as KI_STRIKE , plus pain modifier"
   },
   {
@@ -1363,17 +1349,23 @@
     "processed_eocs": [ 
       {
         "id": "MOKOU_STANCE_cooldown_eoc",
-        "condition": { "math": [ "u_pain()", "<=", "0" ] },
-        "effect": [ 
+        "condition": { "and": [ { "math": [ "u_pain() <= 0" ] }, { "math": [ "u_mokou_recovering == 0" ] } ] },
+        "effect": [
+          { "math": [ "u_mokou_recovering = 1" ] },
           {
             "run_eocs": [
               {
                 "id": "MOKOU_STANCE_reset_eoc",
-                "condition": { "u_has_trait": "MOKOU_STANCE_cooldown" },
                 "effect": [
-                  { "u_lose_trait": "MOKOU_STANCE_cooldown" },
-                  { "u_add_trait": "MOKOU_STANCE_BELAY" },
-                  { "u_message": "You have recovered from pain.  You can switch stances again.", "type": "mixed" }
+                  { "math": [ "u_mokou_recovering = 0" ] },
+                  {
+                    "if": { "and": [ { "u_has_trait": "MOKOU_STANCE_cooldown" }, { "math": [ "u_pain() <= 0" ] } ] },
+                    "then": [
+                      { "u_lose_trait": "MOKOU_STANCE_cooldown" },
+                      { "u_add_trait": "MOKOU_STANCE_BELAY" },
+                      { "u_message": "You have recovered from pain.  You can switch stances again.", "type": "mixed" }
+                    ]
+                  }
                 ]
               }
             ],

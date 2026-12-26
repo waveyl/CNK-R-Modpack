@@ -29,7 +29,6 @@
       "ammo_lunar_bousan_type"
     ],
     "ammo_effects": [
-      "NEVER_MISFIRES",
       "NOGIB"
     ],
     "ammo_to_fire": 0,
@@ -115,7 +114,6 @@
     "copy-from": "lunar_bousan",
     "description": "The \"Boudou Sandanjou\" is an revolving LDC auto launcher.  This belongs to an intermediate technological tier, consisting of human devices adapted with weaponized Lunarian tech as noted by the extremely wide and otherwise unwieldy barrel.  The weapon has two modes: projectile mode, and blast mode.  Currently set as projectile mode, the action mechanism works somewhat similar to a human-crafted shotgun.  Switching between modes is done by activating a button in the thumbhole.",
     "ammo_effects": [
-      "NEVER_MISFIRES",
       "SHOT"
     ],
     "ammo_to_fire": 1,
@@ -726,6 +724,7 @@
       {
         "id": "ench_lunar_psychic_weapon_2"
       }
-    ]
+    ],
+    "skill": "smg"
   }
 ]

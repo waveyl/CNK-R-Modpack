@@ -29,9 +29,6 @@
     "dispersion": 7,
     "range": 64,
     "recoil": 1416,
-    "effects": [
-      "NEVER_MISFIRES"
-    ],
     "flags": [
       "IRREPLACEABLE_CONSUMABLE",
       "CASELESS_ROUNDS"
@@ -63,9 +60,6 @@
       ]
     },
     "delete": {
-      "effects": [
-        "NEVER_MISFIRES"
-      ],
       "flags": [
         "IRREPLACEABLE_CONSUMABLE"
       ]
@@ -88,7 +82,6 @@
       "armor_penetration": 20
     },
     "effects": [
-      "NEVER_MISFIRES",
       "473x33_TEST"
     ],
     "subtypes": [

@@ -22,6 +22,16 @@
     "//": "Stamina severely limits the usage of this spell. Another new resource should be used instead to emulate an average of 3 charges that quickly recovers over time during battle. This would allow the use of wind up and telegraph mechanics for enemies and make combat more dynamic. Different characters have different variations of the dash: Remi should have a shorter spammeable dash that automatically does damage if targeted to an enemy, while Utsuho's should be longer and spawn perpendicular danmaku so she keeps her distance. Because of the current stamina limitations, I assume a pool of 7000 stamina can be used for dashes in a given combat situation"
   },
   {
+    "type": "SPELL",
+    "id": "touhou_dash_move",
+    "copy-from": "dash_basic",
+    "teachable": false,
+    "min_range": 10,
+    "max_range": 10,
+    "base_energy_cost": 0,
+    "base_casting_time": 0
+  },
+  {
     "id": "dash_basic_levitate",
     "type": "SPELL",
     "name": { "str": "Dash (levitation)" },
@@ -177,7 +187,11 @@
     "effect_str": "dash_meiling_tag_effect",
     "shape": "line",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( (u_skill('swimming') * 1.089 ) + (u_skill('melee') * 1.089 ) + (u_skill('unarmed') * 1.089 ) + var_meiling_bonus + 15.3 )" ] },
+    "min_damage": {
+      "math": [
+        "( (u_skill('swimming') * 1.089 ) + (u_skill('melee') * 1.089 ) + (u_skill('unarmed') * 1.089 ) + touhou_meiling_bonus() + 15.3 )"
+      ]
+    },
     "max_damage": 48,
     "min_range": { "math": [ "var_dash_meiling_distance" ] },
     "max_range": { "math": [ "var_dash_meiling_distance" ] },
@@ -300,8 +314,12 @@
     "effect": "dash",
     "shape": "line",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( ( var_mokou_attack + var_mokou_bonus ) * mokou_stance_jmath() * 0.75 )" ] },
-    "max_damage": { "math": [ "( ( var_mokou_attack + var_mokou_bonus ) * mokou_stance_jmath() * 1.25 )" ] },
+    "min_damage": {
+      "math": [ "( ( touhou_mokou_attack() + max( 0, u_val('strength') - 8 ) ) * mokou_stance_jmath() * 0.75 )" ]
+    },
+    "max_damage": {
+      "math": [ "( ( touhou_mokou_attack() + max( 0, u_val('strength') - 8 ) ) * mokou_stance_jmath() * 1.25 )" ]
+    },
     "min_range": 5,
     "max_range": 5,
     "max_level": 1,
@@ -323,8 +341,12 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "heat",
-    "min_damage": { "math": [ "( ( var_mokou_attack * 2 + var_mokou_bonus ) * mokou_stance_jmath() * 0.75 )" ] },
-    "max_damage": { "math": [ "( ( var_mokou_attack * 2 + var_mokou_bonus ) * mokou_stance_jmath() * 1.25 )" ] },
+    "min_damage": {
+      "math": [ "( ( touhou_mokou_attack() * 2 + max( 0, u_val('strength') - 8 ) ) * mokou_stance_jmath() * 0.75 )" ]
+    },
+    "max_damage": {
+      "math": [ "( ( touhou_mokou_attack() * 2 + max( 0, u_val('strength') - 8 ) ) * mokou_stance_jmath() * 1.25 )" ]
+    },
     "min_aoe": 1,
     "max_aoe": 1,
     "max_level": 1,
@@ -334,7 +356,8 @@
     "base_energy_cost": 0,
     "energy_source": "MANA",
     "flags": [ "IGNITE_FLAMMABLE", "LOUD", "NO_HANDS", "RANDOM_DAMAGE" ],
-    "//": "dmg is ( 16 - 32 ) ± 25% variance (skill scaling only)"
+    "//": "dmg is ( 16 - 32 ) ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "dash_reisen",
@@ -367,9 +390,8 @@
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ground", "hostile" ],
-    "effect": "dash",
-    "extra_effects": [ { "id": "dash_basic_levitate" } ],
-    "shape": "line",
+    "effect": "effect_on_condition",
+    "shape": "blast",
     "damage_type": "cut",
     "min_damage": { "math": [ "( (u_skill('stabbing') * 0.888 ) + (u_skill('melee') * 0.888 ) + (u_skill('dodge') * 0.888 ) + 5.333 )" ] },
     "max_damage": 32,
@@ -383,9 +405,8 @@
     "base_casting_time": 66,
     "base_energy_cost": 1777,
     "energy_source": "STAMINA",
-    "flags": [ "EXTRA_EFFECTS_FIRST", "NO_HANDS", "NO_LEGS", "SILENT" ],
-    "//note": "Sadly the HEART can't be prioritized. YET",
-    "//2": "min dmg 16, min pierce 2"
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ],
+    "effect_str": "dash_remi_eoc"
   },
   {
     "id": "dash_remi2",
@@ -409,8 +430,7 @@
     "base_energy_cost": 0,
     "energy_source": "STAMINA",
     "flags": [ "NO_HANDS", "NO_LEGS" ],
-    "//": "min dmg 16, min pierce 2",
-    "//WIP": "This is not used atm. I can't think of a better way to apply damage other than to just use a circular aoe at the end location"
+    "//": "min dmg 16, min pierce 2"
   },
   {
     "id": "dash_sakuya",
@@ -441,9 +461,8 @@
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ground", "hostile" ],
-    "effect": "dash",
-    "extra_effects": [ { "id": "dash_utsuho2" }, { "id": "dash_basic_levitate" } ],
-    "shape": "line",
+    "effect": "effect_on_condition",
+    "shape": "blast",
     "damage_type": "bash",
     "min_damage": { "math": [ "( (u_skill('dodge') * 6 ) + 4 )" ] },
     "max_damage": 64,
@@ -455,10 +474,9 @@
     "base_casting_time": 150,
     "base_energy_cost": 2500,
     "energy_source": "STAMINA",
-    "flags": [ "EXTRA_EFFECTS_FIRST", "NO_HANDS", "NO_LEGS" ],
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ],
     "//": "min dmg 16",
-    "//2": "Ideally, this dash should have a fixed minimum travel distance of 6 and a fixed maximum of 10",
-    "//note": "How long is the travel time for dashes?"
+    "effect_str": "dash_utsuho_eoc"
   },
   {
     "id": "dash_utsuho2",
@@ -468,7 +486,7 @@
     "spell_class": "NONE",
     "valid_targets": [ "self" ],
     "effect": "attack",
-    "effect_str": "debug_full_protection",
+    "effect_str": "touhou_fission_dive_protection",
     "shape": "blast",
     "min_range": 1,
     "max_range": 1,
@@ -487,20 +505,21 @@
     "name": { "str": "Fission dive (dmg)" },
     "description": "Damage component for dash_utsuho ",
     "spell_class": "NONE",
-    "valid_targets": [ "ground", "hostile" ],
+    "valid_targets": [ "hostile" ],
     "effect": "attack",
-    "shape": "line",
+    "shape": "blast",
     "damage_type": "bash",
     "min_damage": { "math": [ "( (u_skill('dodge') * 6 ) + 4 )" ] },
     "max_damage": 64,
-    "min_range": 10,
-    "max_range": 10,
+    "min_range": 1,
+    "max_range": 1,
     "max_level": 1,
     "difficulty": -20,
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "STAMINA",
-    "flags": [ "NO_HANDS", "NO_LEGS" ]
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE" ],
+    "target_condition": { "math": [ "distance('u', 'npc') == 1" ] }
   },
   {
     "id": "dash_youmu",

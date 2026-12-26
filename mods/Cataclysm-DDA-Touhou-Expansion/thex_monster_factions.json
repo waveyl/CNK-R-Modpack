@@ -3,7 +3,7 @@
     "name": "touhou_amphibianancient_large",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "by_mood": [ "exodii", "human", "kraken", "nether", "your_followers", "touhou_amphibianancient_medium" ],
+    "by_mood": [ "exodii", "human", "kraken", "nether", "touhou_amphibianancient_medium" ],
     "hate": [
       "fish",
       "frog",
@@ -20,7 +20,7 @@
     "name": "touhou_amphibianancient_medium",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "by_mood": [ "exodii", "human", "kraken", "nether", "your_followers" ],
+    "by_mood": [ "exodii", "human", "kraken", "nether" ],
     "hate": [ "fish", "frog", "insect", "touhou_arthropod_aquatic_small", "touhou_fishancient_small", "zombie" ],
     "//": "1 - 2 m long ancient amphibians, these should attack smaller fish, insects, and smaller things in general"
   },
@@ -30,14 +30,14 @@
     "base_faction": "insect",
     "neutral": [ "touhou_arthropod_aquatic_large" ],
     "by_mood": [ "animal", "kraken", "nether" ],
-    "hate": [ "exodii", "fish", "human", "insect", "touhou_arthropod_aquatic_small", "your_followers", "zombie" ],
+    "hate": [ "exodii", "fish", "human", "insect", "touhou_arthropod_aquatic_small", "zombie" ],
     "//": "2 - 3 m long arthropods that feed from smaller whatever, including attacking humans and zombies because that's horrifying"
   },
   {
     "name": "touhou_arthropod_aquatic_medium",
     "type": "MONSTER_FACTION",
     "base_faction": "insect",
-    "by_mood": [ "animal", "exodii", "human", "kraken", "nether", "your_followers", "zombie" ],
+    "by_mood": [ "animal", "exodii", "human", "kraken", "nether", "zombie" ],
     "hate": [ "fish", "insect" ],
     "//": "1 - 2 m long arthropods, these should attack smaller fish, insects, and distinct touhou_arthropod_aquatic_medium"
   },
@@ -45,7 +45,7 @@
     "name": "touhou_arthropod_aquatic_small",
     "type": "MONSTER_FACTION",
     "base_faction": "insect",
-    "by_mood": [ "animal", "exodii", "human", "your_followers", "zombie" ],
+    "by_mood": [ "animal", "exodii", "human", "zombie" ],
     "hate": [ "fish", "insect" ],
     "//": "<1 m long arthropods, these should attack smaller fish, insects, and distinct touhou_arthropod_aquatic_small"
   },
@@ -61,7 +61,7 @@
     "name": "touhou_dimetrodon",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "by_mood": [ "bot", "exodii", "human", "nether", "your_followers" ],
+    "by_mood": [ "bot", "exodii", "human", "nether" ],
     "hate": [
       "fish",
       "frog",
@@ -78,15 +78,15 @@
     "name": "touhou_carbonemys",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "by_mood": [ "animal", "exodii", "fungus", "human", "insect", "kraken", "mi-go", "nether", "triffid", "your_followers", "zombie" ],
+    "by_mood": [ "animal", "exodii", "fungus", "human", "insect", "kraken", "mi-go", "nether", "triffid", "zombie" ],
     "friendly": [ "touhou_carbonemys" ]
   },
   {
     "name": "touhou_crocodilelike_large",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "neutral": [ "touhou_crocodylelike_large" ],
-    "by_mood": [ "bot", "exodii", "human", "kraken", "nether", "your_followers" ],
+    "neutral": [ "touhou_crocodilelike_large" ],
+    "by_mood": [ "bot", "exodii", "human", "kraken", "nether" ],
     "hate": [ "animal", "herbivore", "insect", "mi-go", "triffid", "zombie" ],
     "//": "2 - +3 m long croco-looking things. Assumed to be either the apex predator or member of the top predators. These should attack whatever is weak or below their size, except for humans unless they're weak"
   },
@@ -94,8 +94,8 @@
     "name": "touhou_crocodilelike_small",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "neutral": [ "touhou_crocodylelike_small" ],
-    "by_mood": [ "exodii", "human", "nether", "your_followers" ],
+    "neutral": [ "touhou_crocodilelike_small" ],
+    "by_mood": [ "exodii", "human", "nether" ],
     "hate": [ "insect", "small_animal" ],
     "//": "<1 m long croco-looking things. Would hunt small things"
   },
@@ -104,7 +104,7 @@
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
     "neutral": [ "fish", "touhou_stem_whippomorphs" ],
-    "by_mood": [ "bot", "exodii", "human", "your_followers" ],
+    "by_mood": [ "bot", "exodii", "human" ],
     "hate": [ "animal", "fungus", "insect", "mi-go", "nether", "small_animal", "triffid", "zombie" ],
     "//": "Big Artiodactyls that should attempt to eat anything that crosses their path, except for exodii and humans unless provoked or they're weak"
   },
@@ -120,7 +120,7 @@
       "exodii",
       "human",
       "insect",
-	  "nether", 
+      "nether",
       "touhou_arthropod_aquatic_large",
       "touhou_arthropod_aquatic_medium",
       "touhou_arthropod_aquatic_small",
@@ -128,7 +128,6 @@
       "touhou_fishancient_medium",
       "touhou_fishancient_small",
       "touhou_reptile_marine_large",
-      "your_followers",
       "zombie"
     ],
     "//": "Apex predator, equivalent to touhou_fishancient_huge but I can't think of anything else that would get close in size"
@@ -138,7 +137,7 @@
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
     "neutral": [ "fish", "isolated_artisans", "passive_machine", "small_animal" ],
-    "by_mood": [ "bot", "exodii", "human", "nether", "your_followers", "insect", "zombie" ],
+    "by_mood": [ "bot", "exodii", "human", "nether", "insect", "zombie" ],
     "//": "Like herbivore but for giant extinct vertebrates, separated from dda's herbivore to override attack patterns. Also added the by_mood field"
   },
   {
@@ -146,7 +145,7 @@
     "type": "MONSTER_FACTION",
     "base_faction": "fish",
     "neutral": [ "touhou_fishancient_large" ],
-    "by_mood": [ "exodii", "human", "kraken", "nether", "touhou_dunkleosteus", "your_followers" ],
+    "by_mood": [ "exodii", "human", "kraken", "nether", "touhou_dunkleosteus" ],
     "hate": [
       "fish",
       "insect",
@@ -162,7 +161,7 @@
     "type": "MONSTER_FACTION",
     "base_faction": "fish",
     "neutral": [ "touhou_fishancient_large", "touhou_fishancient_medium" ],
-    "by_mood": [ "exodii", "human", "touhou_dunkleosteus", "your_followers" ],
+    "by_mood": [ "exodii", "human", "touhou_dunkleosteus" ],
     "hate": [ "fish", "insect", "touhou_arthropod_aquatic_small", "touhou_fishancient_small", "zombie" ],
     "//": "1 - 2 m long ancient fish, should feed on smaller fish"
   },
@@ -171,7 +170,7 @@
     "type": "MONSTER_FACTION",
     "base_faction": "fish",
     "neutral": [ "touhou_fishancient_large", "touhou_fishancient_medium", "touhou_fishancient_small" ],
-    "by_mood": [ "exodii", "human", "touhou_dunkleosteus", "your_followers" ],
+    "by_mood": [ "exodii", "human", "touhou_dunkleosteus" ],
     "hate": [ "fish", "insect", "touhou_arthropod_aquatic_small", "zombie" ],
     "//": "<1 m long ancient fish, should feed on smaller fish"
   },
@@ -198,10 +197,9 @@
       "fungus",
       "herbivore",
       "human",
-      "your_followers",
       "mi-go",
       "mutant",
-	  "nether", 
+      "nether",
       "triffid",
       "touhou_herbivoreancient_large",
       "touhou_mib",
@@ -216,45 +214,28 @@
     "name": "touhou_piscivore",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "by_mood": [ "exodii", "human", "nether", "small_animal", "your_followers", "zombie" ],
+    "by_mood": [ "exodii", "human", "nether", "small_animal", "zombie" ],
     "hate": [ "fish" ]
   },
   {
     "name": "touhou_predatorancient_medium",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "by_mood": [
-      "animal",
-      "exodii",
-      "human",
-      "insect",
-      "nether",
-      "fungus",
-      "zombie",
-      "your_followers"
-    ],
+    "by_mood": [ "animal", "exodii", "human", "insect", "nether", "fungus", "zombie" ],
     "hate": [ "small_animal", "herbivore" ]
   },
   {
     "name": "touhou_predatorancient_small",
     "type": "MONSTER_FACTION",
     "base_faction": "small_animal",
-    "by_mood": [
-      "exodii",
-      "human",
-      "insect",
-      "nether",
-      "fungus",
-      "zombie",
-      "your_followers"
-    ],
+    "by_mood": [ "exodii", "human", "insect", "nether", "fungus", "zombie" ],
     "hate": [ "small_animal" ]
   },
   {
     "name": "touhou_reptile_marine_large",
     "type": "MONSTER_FACTION",
     "base_faction": "animal",
-    "by_mood": [ "animal", "bot", "exodii", "human", "kraken", "nether", "your_followers" ],
+    "by_mood": [ "animal", "bot", "exodii", "human", "kraken", "nether" ],
     "hate": [ "fish", "insect", "small_animal", "zombie" ],
     "//": "2 - 3 m long aquatic reptiles that feed from fish-sized things, zombies included because why not"
   },
@@ -268,7 +249,22 @@
   {
     "name": "touhou_fairy",
     "type": "MONSTER_FACTION",
-    "by_mood": [ "animal", "bot", "exodii", "fungus", "human", "mi-go", "mutant", "nether", "triffid", "your_followers", "zombie", "touhou_mib", "touhou_fairy", "touhou_youkai_neutral", "touhou_youkai_hostile" ],
+    "by_mood": [
+      "animal",
+      "bot",
+      "exodii",
+      "fungus",
+      "human",
+      "mi-go",
+      "mutant",
+      "nether",
+      "triffid",
+      "zombie",
+      "touhou_mib",
+      "touhou_fairy",
+      "touhou_youkai_neutral",
+      "touhou_youkai_hostile"
+    ],
     "//": "Fairies should be chaotic, randomly attacking whatever they have around but also not, so the player is always wary of them"
   },
   {
@@ -288,14 +284,14 @@
     "type": "MONSTER_FACTION",
     "neutral": [ "animal" ],
     "by_mood": [ "bot", "fungus", "kraken", "nether", "touhou_youkai_neutral", "touhou_youkai_hostile", "zombie" ],
-    "hate": [ "exodii", "human", "mutant", "triffid", "your_followers" ]
+    "hate": [ "exodii", "human", "mutant", "triffid" ]
   },
   {
     "name": "touhou_sasquatch",
     "type": "MONSTER_FACTION",
     "friendly": [ "touhou_youkai_neutral", "touhou_yeti" ],
     "neutral": [ "animal" ],
-    "by_mood": [ "exodii", "fungus", "human", "mi-go", "mutant", "nether", "small_animal", "triffid", "your_followers", "zombie" ],
+    "by_mood": [ "exodii", "fungus", "human", "mi-go", "mutant", "nether", "small_animal", "triffid", "zombie" ],
     "hate": [ "herbivore", "insect" ],
     "//": "self explanatory, however it should fear everything at by_mood except for small_animal "
   },
@@ -303,7 +299,19 @@
     "name": "touhou_yeti",
     "type": "MONSTER_FACTION",
     "base_faction": "touhou_sasquatch",
-    "by_mood": [ "bot", "exodii", "fungus", "human", "kraken", "mi-go", "mutant", "nether", "small_animal", "triffid", "your_followers", "zombie" ],
+    "by_mood": [
+      "bot",
+      "exodii",
+      "fungus",
+      "human",
+      "kraken",
+      "mi-go",
+      "mutant",
+      "nether",
+      "small_animal",
+      "triffid",
+      "zombie"
+    ],
     "hate": [ "animal", "insect" ],
     "//": "more aggressive sasquatchs, should be territorial"
   },
@@ -311,21 +319,48 @@
     "name": "touhou_sewer_ape",
     "type": "MONSTER_FACTION",
     "neutral": [ "animal" ],
-    "by_mood": [ "bot", "exodii", "fungus", "herbivore", "human", "insect", "kraken", "mi-go", "mutant", "nether", "small_animal", "triffid", "your_followers", "zombie" ],
+    "by_mood": [
+      "bot",
+      "exodii",
+      "fungus",
+      "herbivore",
+      "human",
+      "insect",
+      "kraken",
+      "mi-go",
+      "mutant",
+      "nether",
+      "small_animal",
+      "triffid",
+      "zombie"
+    ],
     "hate": [ "rat" ],
     "//": "not really aggressive unless provoked"
   },
   {
     "name": "touhou_fortean",
     "type": "MONSTER_FACTION",
-    "by_mood": [ "bot", "animal", "exodii", "fungus", "human", "mi-go", "mutant", "triffid", "touhou_youkai_hostile", "touhou_youkai_neutral", "your_followers", "zombie", "touhou_mib" ],
+    "by_mood": [
+      "bot",
+      "animal",
+      "exodii",
+      "fungus",
+      "human",
+      "mi-go",
+      "mutant",
+      "triffid",
+      "touhou_youkai_hostile",
+      "touhou_youkai_neutral",
+      "zombie",
+      "touhou_mib"
+    ],
     "//": "Based on touhou_youkai_neutral , to allow attacking that faction"
   },
   {
     "name": "touhou_shadow_faction",
     "type": "MONSTER_FACTION",
     "by_mood": [ "bot", "animal", "fungus", "kraken", "mi-go", "mutant", "triffid", "touhou_youkai_hostile", "touhou_youkai_neutral", "touhou_mib" ],
-    "hate": [ "exodii", "human", "your_followers", "zombie" ],
+    "hate": [ "exodii", "human", "zombie" ],
     "//": "Based on touhou_youkai_hostile , to prevent self-attacking"
   },
   {
@@ -333,14 +368,14 @@
     "type": "MONSTER_FACTION",
     "friendly": [ "touhou_youkai_neutral" ],
     "by_mood": [ "bot", "animal", "fungus", "kraken", "mi-go", "mutant", "triffid", "touhou_youkai_hostile", "touhou_mib" ],
-    "hate": [ "exodii", "human", "your_followers", "zombie" ],
+    "hate": [ "exodii", "human", "zombie" ],
     "//": "Default faction for naturally hostile youkai, these should prey on humans and company, on a psychological level"
   },
   {
     "name": "touhou_youkai_neutral",
     "type": "MONSTER_FACTION",
     "friendly": [ "touhou_youkai_hostile" ],
-    "by_mood": [ "bot", "animal", "exodii", "fungus", "human", "mi-go", "mutant", "triffid", "your_followers", "zombie", "touhou_mib" ],
+    "by_mood": [ "bot", "animal", "exodii", "fungus", "human", "mi-go", "mutant", "triffid", "zombie", "touhou_mib" ],
     "//": "Default faction for neutral youkai, these should be neutral to humans and company until attacked. Think of passively causing fear or at least a sense of caution in humans"
   },
   {
@@ -348,7 +383,7 @@
     "type": "MONSTER_FACTION",
     "neutral": [ "touhou_youkai_neutral" ],
     "by_mood": [ "bot", "touhou_youkai_hostile" ],
-    "hate": [ "animal", "exodii", "fungus", "human", "kraken", "mi-go", "mutant", "triffid", "your_followers", "zombie", "touhou_mib" ],
+    "hate": [ "animal", "exodii", "fungus", "human", "kraken", "mi-go", "mutant", "triffid", "zombie", "touhou_mib" ],
     "//": "Even more aggressive than touhou_youkai_hostile "
   },
   {
@@ -357,7 +392,7 @@
     "friendly": [ "small_animal" ],
     "neutral": [ "touhou_youkai_neutral" ],
     "by_mood": [ "bot", "touhou_youkai_hostile" ],
-    "hate": [ "animal", "exodii", "fungus", "human", "kraken", "mi-go", "mutant", "triffid", "your_followers", "zombie", "touhou_mib" ],
+    "hate": [ "animal", "exodii", "fungus", "human", "kraken", "mi-go", "mutant", "triffid", "zombie", "touhou_mib" ],
     "//": "Exactly the same as touhou_youkai_skinwalker except friendly to small_animal so it doesn't attack rabbits"
   },
   {
@@ -365,7 +400,7 @@
     "type": "MONSTER_FACTION",
     "base_faction": "touhou_youkai_hostile",
     "by_mood": [ "bot", "kraken", "touhou_youkai_hostile", "touhou_youkai_neutral" ],
-    "hate": [ "animal", "exodii", "human", "mutant", "your_followers", "zombie" ],
+    "hate": [ "animal", "exodii", "human", "mutant", "zombie" ],
     "//": "Default faction for generic oni"
   }
 ]

@@ -208,6 +208,13 @@
   "stage": 3
  },
  {
+  "key": "2dec7ef763134d492ef5dec774e1d714",
+  "original": "<swear!_yukari>！<swear!_yukari>！！",
+  "translation": "<swear!_yukari>！<swear!_yukari>！！",
+  "context": "Mod VOICEROID+Ex_mod · 3 处\nsnippet · — · mods/VOICEROID+Ex_mod/npcs/TALK/talk_tags_YUKARI.json#/15/text/4\nSnippet in category '<general_danger_h_yukari>' / (プレイヤーに対して)敵対的なNPCが「安全な状況から危険な状況に変化した場合」に発するセリフです。例えば街を歩いていたらゾンビ犬が大量に走ってきた時とか。\nsnippet · — · mods/VOICEROID+Ex_mod/npcs/TALK/talk_tags_YUKARI.json#/16/text/4\nSnippet in category '<general_danger_yukari>' / 味方NPCが「安全な状況から危険な状況に変化した場合」に発するセリフです。例えば、地下室から大量のGが飛び出してきたとか。\nsnippet · — · mods/VOICEROID+Ex_mod/npcs/TALK/talk_tags_YUKARI.json#/16/text/13\nSnippet in category '<general_danger_yukari>' / 味方NPCが「安全な状況から危険な状況に変化した場合」に発するセリフです。例えば、地下室から大量のGが飛び出してきたとか。",
+  "stage": 0
+ },
+ {
   "key": "5f893ea595603dbfcb64cf1fcd6aad65",
   "original": "<swear_yukari!>！<swear!_yukari>！！",
   "translation": "<swear_yukari!>！<swear!_yukari>！！",

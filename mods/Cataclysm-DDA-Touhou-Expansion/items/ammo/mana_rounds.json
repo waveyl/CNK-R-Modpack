@@ -27,15 +27,10 @@
     "dispersion": 15,
     "range": 64,
     "recoil": 2000,
-    "effects": [
-      "CASELESS_ROUNDS",
-      "DRAW_AS_LINE",
-      "NEVER_MISFIRES",
-      "NOGIB",
-      "WIDE"
-    ],
+    "effects": [ "DRAW_AS_LINE", "NOGIB", "WIDE" ],
     "subtypes": [
       "AMMO"
-    ]
+    ],
+    "flags": [ "CASELESS_ROUNDS" ]
   }
 ]

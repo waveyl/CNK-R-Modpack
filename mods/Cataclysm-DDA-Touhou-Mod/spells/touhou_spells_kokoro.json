@@ -9,8 +9,12 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( ( var_melee_phys_dmg * 0.9 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( var_melee_phys_dmg * 1.3 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
+    "min_damage": {
+      "math": [ "( ( u_touhou_melee_phys_dmg * 0.9 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )" ]
+    },
+    "max_damage": {
+      "math": [ "( ( u_touhou_melee_phys_dmg * 1.3 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )" ]
+    },
     "min_aoe": 2,
     "max_aoe": 2,
     "max_level": 1,
@@ -32,8 +36,12 @@
     "effect": "attack",
     "shape": "cone",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( ( var_melee_phys_dmg * 1.1 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( var_melee_phys_dmg * 1.3 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
+    "min_damage": {
+      "math": [ "( ( u_touhou_melee_phys_dmg * 1.1 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )" ]
+    },
+    "max_damage": {
+      "math": [ "( ( u_touhou_melee_phys_dmg * 1.3 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )" ]
+    },
     "min_range": 2,
     "max_range": 2,
     "min_aoe": 90,
@@ -55,11 +63,14 @@
     "spell_class": "NONE",
     "valid_targets": [ "ally", "hostile" ],
     "effect": "attack",
-    "extra_effects": [ { "id": "kokoro_switch2" } ],
     "shape": "blast",
     "damage_type": "stab",
-    "min_damage": { "math": [ "( ( var_melee_phys_dmg * 0.9 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( var_melee_phys_dmg * 1.3 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
+    "min_damage": {
+      "math": [ "( ( u_touhou_melee_phys_dmg * 0.9 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )" ]
+    },
+    "max_damage": {
+      "math": [ "( ( u_touhou_melee_phys_dmg * 1.3 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )" ]
+    },
     "min_range": 1,
     "max_range": 1,
     "max_level": 1,
@@ -67,7 +78,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "EXTRA_EFFECTS_FIRST", "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ],
+    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ],
     "//": "dmg is ~1.1x weapon dmg",
     "//2": "The anger modifier is set at kokoro_opens_spellbook_eoc "
   },
@@ -159,8 +170,8 @@
     "max_level": 1,
     "difficulty": -11,
     "message": "",
-    "base_casting_time": { "math": [ "( 100 * var_kokoro_happiness_mod )" ] },
-    "base_energy_cost": { "math": [ "( 133 * var_kokoro_happiness_mod )" ] },
+    "base_casting_time": { "math": [ "( 100 * (1 - u_kokoro_discount) )" ] },
+    "base_energy_cost": { "math": [ "( 133 * (1 - u_kokoro_discount) )" ] },
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ]
   },
@@ -175,9 +186,17 @@
     "extra_effects": [ { "id": "kokoro_backsweep3" } ],
     "shape": "cone",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) * 0.9 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) * 1.1 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "min_range": { "math": [ "( 4 + var_kokoro_determination + var_kokoro_determination_boost * 2 )" ] },
+    "min_damage": {
+      "math": [
+        "( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) * 0.9 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) * 1.1 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "min_range": { "math": [ "( 4 + u_kokoro_determination )" ] },
     "max_range": 6,
     "min_aoe": 90,
     "max_aoe": 90,
@@ -201,9 +220,17 @@
     "extra_effects": [ { "id": "kokoro_backsweep3" } ],
     "shape": "cone",
     "damage_type": "cut",
-    "min_damage": { "math": [ "( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) * 0.9 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) * 1.1 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "min_range": { "math": [ "( 4 + var_kokoro_determination + var_kokoro_determination_boost * 2 )" ] },
+    "min_damage": {
+      "math": [
+        "( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) * 0.9 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) * 1.1 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "min_range": { "math": [ "( 4 + u_kokoro_determination )" ] },
     "max_range": 6,
     "min_aoe": 90,
     "max_aoe": 90,
@@ -225,9 +252,17 @@
     "extra_effects": [ { "id": "kokoro_backsweep3" } ],
     "shape": "cone",
     "damage_type": "stab",
-    "min_damage": { "math": [ "( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) * 0.9 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) * 1.1 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "min_range": { "math": [ "( 4 + var_kokoro_determination + var_kokoro_determination_boost * 2 )" ] },
+    "min_damage": {
+      "math": [
+        "( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) * 0.9 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) * 1.1 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "min_range": { "math": [ "( 4 + u_kokoro_determination )" ] },
     "max_range": 6,
     "min_aoe": 90,
     "max_aoe": 90,
@@ -248,9 +283,9 @@
     "effect": "directed_push",
     "shape": "cone",
     "damage_type": "pure",
-    "min_damage": { "math": [ "( - 3 - var_kokoro_determination - var_kokoro_determination_boost * 2 )" ] },
+    "min_damage": { "math": [ "( - 3 - u_kokoro_determination )" ] },
     "max_damage": -6,
-    "min_range": { "math": [ "( 4 + var_kokoro_determination + var_kokoro_determination_boost * 2 )" ] },
+    "min_range": { "math": [ "( 4 + u_kokoro_determination )" ] },
     "max_range": 6,
     "min_aoe": 90,
     "max_aoe": 90,
@@ -275,8 +310,8 @@
     "max_level": 1,
     "difficulty": -11,
     "message": "",
-    "base_casting_time": { "math": [ "( 85 * var_kokoro_happiness_mod )" ] },
-    "base_energy_cost": { "math": [ "( 133 * var_kokoro_happiness_mod )" ] },
+    "base_casting_time": { "math": [ "( 85 * (1 - u_kokoro_discount) )" ] },
+    "base_energy_cost": { "math": [ "( 133 * (1 - u_kokoro_discount) )" ] },
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ]
   },
@@ -291,7 +326,7 @@
     "extra_effects": [ { "id": "kokoro_quick_attack3_bash" } ],
     "shape": "line",
     "min_damage": 3,
-    "max_damage": { "math": [ "( 3 + var_kokoro_determination + var_kokoro_determination_boost )" ] },
+    "max_damage": { "math": [ "( 3 + min(1, u_kokoro_determination) )" ] },
     "min_range": 2,
     "max_range": 2,
     "max_level": 1,
@@ -311,8 +346,16 @@
     "effect": "attack",
     "shape": "cone",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( ( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) / 3 ) * 0.9 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) / 3 ) * 1.1 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
+    "min_damage": {
+      "math": [
+        "( ( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) / 3 ) * 0.9 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) / 3 ) * 1.1 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
     "max_level": 1,
     "difficulty": -11,
     "message": "",
@@ -335,7 +378,7 @@
     "extra_effects": [ { "id": "kokoro_quick_attack3_cut" } ],
     "shape": "line",
     "min_damage": 3,
-    "max_damage": { "math": [ "( 3 + var_kokoro_determination + var_kokoro_determination_boost )" ] },
+    "max_damage": { "math": [ "( 3 + min(1, u_kokoro_determination) )" ] },
     "min_range": 2,
     "max_range": 2,
     "max_level": 1,
@@ -355,8 +398,16 @@
     "effect": "attack",
     "shape": "cone",
     "damage_type": "cut",
-    "min_damage": { "math": [ "( ( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) / 3 ) * 0.9 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) / 3 ) * 1.1 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
+    "min_damage": {
+      "math": [
+        "( ( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) / 3 ) * 0.9 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) / 3 ) * 1.1 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
     "max_level": 1,
     "difficulty": -11,
     "message": "",
@@ -376,10 +427,10 @@
     "spell_class": "NONE",
     "valid_targets": [ "ally", "ground", "hostile" ],
     "effect": "attack",
-    "extra_effects": [ { "id": "kokoro_quick_attack3_bash" } ],
+    "extra_effects": [ { "id": "kokoro_quick_attack3_stab" } ],
     "shape": "line",
     "min_damage": 3,
-    "max_damage": { "math": [ "( 3 + var_kokoro_determination + var_kokoro_determination_boost )" ] },
+    "max_damage": { "math": [ "( 3 + min(1, u_kokoro_determination) )" ] },
     "min_range": 2,
     "max_range": 2,
     "max_level": 1,
@@ -399,8 +450,16 @@
     "effect": "attack",
     "shape": "cone",
     "damage_type": "stab",
-    "min_damage": { "math": [ "( ( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) / 3 ) * 0.9 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( ( ( ( var_melee_phys_dmg * var_weaponspell_dmg ) / 3 ) * 1.1 + var_kokoro_bonus ) * var_kokoro_anger_mod )" ] },
+    "min_damage": {
+      "math": [
+        "( ( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) / 3 ) * 0.9 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "( ( ( ( u_touhou_melee_phys_dmg * u_kokoro_weaponspell_dmg ) / 3 ) * 1.1 + max( 0, u_val('dexterity') - 8 ) ) * (1 + u_kokoro_anger_bonus) )"
+      ]
+    },
     "max_level": 1,
     "difficulty": -11,
     "message": "",
@@ -426,16 +485,20 @@
     "max_range": 5,
     "min_aoe": 90,
     "max_aoe": 90,
-    "min_duration": { "math": [ "( ( ( (u_skill('melee') * 100 ) + (u_skill('dodge') * 100 ) + 400 ) ) * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 2400 * var_kokoro_melancholy_mod )" ] },
+    "min_duration": {
+      "math": [
+        "( ( ( (u_skill('melee') * 100 ) + (u_skill('dodge') * 100 ) + 400 ) ) * (1 + u_kokoro_melancholy / 3) )"
+      ]
+    },
+    "max_duration": { "math": [ "( 2400 * (1 + u_kokoro_melancholy / 3) )" ] },
     "field_id": "fd_web3",
     "field_chance": 1,
     "min_field_intensity": 1,
     "max_field_intensity": 2,
     "max_level": 1,
     "difficulty": -11,
-    "base_casting_time": { "math": [ "( 100 * var_kokoro_happiness_mod )" ] },
-    "base_energy_cost": { "math": [ "( 100 * var_kokoro_happiness_mod )" ] },
+    "base_casting_time": { "math": [ "( 100 * (1 - u_kokoro_discount) )" ] },
+    "base_energy_cost": { "math": [ "( 100 * (1 - u_kokoro_discount) )" ] },
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ],
     "//": "Shouldn't hit flying targets or be activated without ground. Should be castable with a single free hand",
@@ -453,13 +516,17 @@
     "effect": "effect_on_condition",
     "effect_str": "kokoro_spirit_naginata_eoc",
     "shape": "blast",
-    "min_duration": { "math": [ "( ( (u_skill('stabbing') * 112.5 ) + (u_skill('melee') * 112.5 ) + 150 ) * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 2400 * var_kokoro_melancholy_mod )" ] },
+    "min_duration": {
+      "math": [
+        "kokoro_naginata_duration()"
+      ]
+    },
+    "max_duration": { "math": [ "kokoro_naginata_duration()" ] },
     "max_level": 1,
     "difficulty": -11,
     "message": "",
-    "base_casting_time": { "math": [ "( 66 * var_kokoro_happiness_mod )" ] },
-    "base_energy_cost": { "math": [ "( 66 * var_kokoro_happiness_mod )" ] },
+    "base_casting_time": { "math": [ "( 66 * (1 - u_kokoro_discount) )" ] },
+    "base_energy_cost": { "math": [ "( 66 * (1 - u_kokoro_discount) )" ] },
     "energy_source": "MANA",
     "flags": [ "NO_LEGS", "SOMATIC" ],
     "//": "dur 600 - 2400",
@@ -475,8 +542,12 @@
     "effect": "spawn_item",
     "effect_str": "kokoro_naginata",
     "shape": "blast",
-    "min_duration": { "math": [ "( ( (u_skill('stabbing') * 112.5 ) + (u_skill('melee') * 112.5 ) + 150 ) * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 2400 * var_kokoro_melancholy_mod )" ] },
+    "min_duration": {
+      "math": [
+        "kokoro_naginata_duration()"
+      ]
+    },
+    "max_duration": { "math": [ "kokoro_naginata_duration()" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -501,8 +572,8 @@
     "max_level": 1,
     "difficulty": -11,
     "message": "",
-    "base_casting_time": { "math": [ "( 100 * var_kokoro_happiness_mod )" ] },
-    "base_energy_cost": { "math": [ "( 100 * var_kokoro_happiness_mod )" ] },
+    "base_casting_time": { "math": [ "( 100 * (1 - u_kokoro_discount) )" ] },
+    "base_energy_cost": { "math": [ "( 100 * (1 - u_kokoro_discount) )" ] },
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ],
     "//": "The initial idea was for her to get a short, big throw skill bonus, around x3 of the scaling above",
@@ -521,10 +592,14 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( var_melee_phys_dmg * 0.9 * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( var_melee_phys_dmg * 1.1 * var_kokoro_anger_mod )" ] },
-    "min_range": { "math": [ "( ( ( max( (u_skill('melee') ), u_skill('dodge'), u_skill('throw') ) ) * 2 + 4 ) * var_kokoro_deter_aoe_mod )" ] },
-    "max_range": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_damage": { "math": [ "( u_touhou_melee_phys_dmg * 0.9 * (1 + u_kokoro_anger_bonus) )" ] },
+    "max_damage": { "math": [ "( u_touhou_melee_phys_dmg * 1.1 * (1 + u_kokoro_anger_bonus) )" ] },
+    "min_range": {
+      "math": [
+        "( ( ( max( (u_skill('melee') ), u_skill('dodge'), u_skill('throw') ) ) * 2 + 4 ) * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )"
+      ]
+    },
+    "max_range": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -545,10 +620,14 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "cut",
-    "min_damage": { "math": [ "( var_melee_phys_dmg * 0.9 * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( var_melee_phys_dmg * 1.1 * var_kokoro_anger_mod )" ] },
-    "min_range": { "math": [ "( ( ( max( (u_skill('melee') ), u_skill('dodge'), u_skill('throw') ) ) * 2 + 4 ) * var_kokoro_deter_aoe_mod )" ] },
-    "max_range": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_damage": { "math": [ "( u_touhou_melee_phys_dmg * 0.9 * (1 + u_kokoro_anger_bonus) )" ] },
+    "max_damage": { "math": [ "( u_touhou_melee_phys_dmg * 1.1 * (1 + u_kokoro_anger_bonus) )" ] },
+    "min_range": {
+      "math": [
+        "( ( ( max( (u_skill('melee') ), u_skill('dodge'), u_skill('throw') ) ) * 2 + 4 ) * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )"
+      ]
+    },
+    "max_range": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -567,10 +646,14 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "stab",
-    "min_damage": { "math": [ "( var_melee_phys_dmg * 0.9 * var_kokoro_anger_mod )" ] },
-    "max_damage": { "math": [ "( var_melee_phys_dmg * 1.1 * var_kokoro_anger_mod )" ] },
-    "min_range": { "math": [ "( ( ( max( (u_skill('melee') ), u_skill('dodge'), u_skill('throw') ) ) * 2 + 4 ) * var_kokoro_deter_aoe_mod )" ] },
-    "max_range": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_damage": { "math": [ "( u_touhou_melee_phys_dmg * 0.9 * (1 + u_kokoro_anger_bonus) )" ] },
+    "max_damage": { "math": [ "( u_touhou_melee_phys_dmg * 1.1 * (1 + u_kokoro_anger_bonus) )" ] },
+    "min_range": {
+      "math": [
+        "( ( ( max( (u_skill('melee') ), u_skill('dodge'), u_skill('throw') ) ) * 2 + 4 ) * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )"
+      ]
+    },
+    "max_range": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -608,10 +691,14 @@
     "extra_effects": [ { "id": "kokoro_unleash_emotion0_2" } ],
     "shape": "blast",
     "damage_type": "pure",
-    "min_duration": { "math": [ "( ( (u_skill('melee') * 50 ) + (u_skill('dodge') * 50 ) - 100 ) * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 900 * var_kokoro_melancholy_mod )" ] },
-    "min_aoe": { "math": [ "( var_unleashed_emotion_aoe * var_kokoro_deter_aoe_mod )" ] },
-    "max_aoe": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_duration": {
+      "math": [ "( ( (u_skill('melee') * 50 ) + (u_skill('dodge') * 50 ) - 100 ) * (1 + u_kokoro_melancholy / 3) )" ]
+    },
+    "max_duration": { "math": [ "( 900 * (1 + u_kokoro_melancholy / 3) )" ] },
+    "min_aoe": {
+      "math": [ "( u_unleashed_emotion_aoe * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ]
+    },
+    "max_aoe": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -634,8 +721,10 @@
     "effect_str": "kokoro_unleash_happiness_effect",
     "shape": "blast",
     "damage_type": "pure",
-    "min_duration": { "math": [ "( ( (u_skill('melee') * 50 ) + (u_skill('dodge') * 50 ) + 200 ) * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 1200 * var_kokoro_melancholy_mod )" ] },
+    "min_duration": {
+      "math": [ "( ( (u_skill('melee') * 50 ) + (u_skill('dodge') * 50 ) + 200 ) * (1 + u_kokoro_melancholy / 3) )" ]
+    },
+    "max_duration": { "math": [ "( 1200 * (1 + u_kokoro_melancholy / 3) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -657,10 +746,14 @@
     "extra_effects": [ { "id": "kokoro_unleash_emotion1_2" } ],
     "shape": "blast",
     "damage_type": "pure",
-    "min_duration": { "math": [ "( ( (u_skill('melee') * 333.33 ) + (u_skill('dodge') * 333.33 ) - 666.66 ) * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 6000 * var_kokoro_melancholy_mod )" ] },
-    "min_aoe": { "math": [ "( var_unleashed_emotion_aoe * var_kokoro_deter_aoe_mod )" ] },
-    "max_aoe": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_duration": {
+      "math": [ "(2000 + (u_skill('melee') + u_skill('dodge') - 8) * 1000 / 3) * (1 + u_kokoro_melancholy / 3)" ]
+    },
+    "max_duration": { "math": [ "( 6000 * (1 + u_kokoro_melancholy / 3) )" ] },
+    "min_aoe": {
+      "math": [ "( u_unleashed_emotion_aoe * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ]
+    },
+    "max_aoe": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -683,10 +776,12 @@
     "effect_str": "downed",
     "shape": "blast",
     "damage_type": "pure",
-    "min_duration": { "math": [ "( 600 * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 600 * var_kokoro_melancholy_mod )" ] },
-    "min_aoe": { "math": [ "( var_unleashed_emotion_aoe * var_kokoro_deter_aoe_mod )" ] },
-    "max_aoe": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_duration": { "math": [ "( 600 * (1 + u_kokoro_melancholy / 3) )" ] },
+    "max_duration": { "math": [ "( 600 * (1 + u_kokoro_melancholy / 3) )" ] },
+    "min_aoe": {
+      "math": [ "( u_unleashed_emotion_aoe * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ]
+    },
+    "max_aoe": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -708,10 +803,14 @@
     "effect_str": "kokoro_unleash_melancholy_effect",
     "shape": "blast",
     "damage_type": "pure",
-    "min_duration": { "math": [ "( ( (u_skill('melee') * 333.33 ) + (u_skill('dodge') * 333.33 ) - 666.66 ) * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 6000 * var_kokoro_melancholy_mod )" ] },
-    "min_aoe": { "math": [ "( var_unleashed_emotion_aoe * var_kokoro_deter_aoe_mod )" ] },
-    "max_aoe": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_duration": {
+      "math": [ "(2000 + (u_skill('melee') + u_skill('dodge') - 8) * 1000 / 3) * (1 + u_kokoro_melancholy / 3)" ]
+    },
+    "max_duration": { "math": [ "( 6000 * (1 + u_kokoro_melancholy / 3) )" ] },
+    "min_aoe": {
+      "math": [ "( u_unleashed_emotion_aoe * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ]
+    },
+    "max_aoe": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -737,10 +836,14 @@
     "damage_type": "pure",
     "min_dot": 2,
     "max_dot": 2,
-    "min_duration": { "math": [ "( ( (u_skill('melee') * 250 ) + (u_skill('dodge') * 250 ) + 1000 ) * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 6000 * var_kokoro_melancholy_mod )" ] },
-    "min_aoe": { "math": [ "( var_unleashed_emotion_aoe * var_kokoro_deter_aoe_mod )" ] },
-    "max_aoe": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_duration": {
+      "math": [ "( ( (u_skill('melee') * 250 ) + (u_skill('dodge') * 250 ) + 1000 ) * (1 + u_kokoro_melancholy / 3) )" ]
+    },
+    "max_duration": { "math": [ "( 6000 * (1 + u_kokoro_melancholy / 3) )" ] },
+    "min_aoe": {
+      "math": [ "( u_unleashed_emotion_aoe * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ]
+    },
+    "max_aoe": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
@@ -764,10 +867,12 @@
     "damage_type": "pure",
     "min_dot": -1,
     "max_dot": -1,
-    "min_duration": { "math": [ "( 2000 * var_kokoro_melancholy_mod )" ] },
-    "max_duration": { "math": [ "( 2000 * var_kokoro_melancholy_mod )" ] },
-    "min_aoe": { "math": [ "( var_unleashed_emotion_aoe * var_kokoro_deter_aoe_mod )" ] },
-    "max_aoe": { "math": [ "( 24 * var_kokoro_deter_aoe_mod )" ] },
+    "min_duration": { "math": [ "( 2000 * (1 + u_kokoro_melancholy / 3) )" ] },
+    "max_duration": { "math": [ "( 2000 * (1 + u_kokoro_melancholy / 3) )" ] },
+    "min_aoe": {
+      "math": [ "( u_unleashed_emotion_aoe * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ]
+    },
+    "max_aoe": { "math": [ "( 24 * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )" ] },
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,

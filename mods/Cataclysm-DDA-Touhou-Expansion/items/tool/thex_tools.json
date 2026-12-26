@@ -75,13 +75,13 @@
         "id": "neuralyser_stun"
       }
     ],
-    "shape": "cone",
+    "shape": "blast",
     "min_damage": 16,
     "max_damage": 24,
     "min_range": 3,
     "max_range": 3,
-    "min_aoe": 90,
-    "max_aoe": 90,
+    "min_aoe": 8,
+    "max_aoe": 8,
     "flags": [
       "NO_LEGS",
       "NO_HANDS",

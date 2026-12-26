@@ -13,7 +13,7 @@
     "material": [ "paper", "leather" ],
     "symbol": ";",
     "color": "green",
-    "flags": [ "SINGLE_USE" ],
+    "flags": [ "SINGLE_USE", "TRADER_AVOID" ],
     "use_action": {
       "type": "place_npc",
       "npc_class_id": "KIRITAN",
@@ -36,7 +36,7 @@
     "material": [ "paper", "leather" ],
     "symbol": ";",
     "color": "green",
-    "flags": [ "SINGLE_USE" ],
+    "flags": [ "SINGLE_USE", "TRADER_AVOID" ],
     "use_action": {
       "type": "place_npc",
       "npc_class_id": "IA",
@@ -59,7 +59,7 @@
     "material": [ "paper", "leather" ],
     "symbol": ";",
     "color": "green",
-    "flags": [ "SINGLE_USE" ],
+    "flags": [ "SINGLE_USE", "TRADER_AVOID" ],
     "use_action": {
       "type": "place_npc",
       "npc_class_id": "AKARI",
@@ -85,7 +85,7 @@
     "material": [ "paper", "leather" ],
     "symbol": ";",
     "color": "green",
-    "flags": [ "SINGLE_USE" ],
+    "flags": [ "SINGLE_USE", "TRADER_AVOID" ],
     "use_action": {
       "type": "place_npc",
       "npc_class_id": "YUKARI",
@@ -111,7 +111,7 @@
     "material": [ "paper", "leather" ],
     "symbol": ";",
     "color": "green",
-    "flags": [ "SINGLE_USE" ],
+    "flags": [ "SINGLE_USE", "TRADER_AVOID" ],
     "use_action": {
       "type": "place_npc",
       "npc_class_id": "AKANE",
@@ -137,7 +137,7 @@
     "material": [ "paper", "leather" ],
     "symbol": ";",
     "color": "green",
-    "flags": [ "SINGLE_USE" ],
+    "flags": [ "SINGLE_USE", "TRADER_AVOID" ],
     "use_action": {
       "type": "place_npc",
       "npc_class_id": "AOI",
@@ -160,7 +160,7 @@
     "material": [ "paper", "leather" ],
     "symbol": ";",
     "color": "green",
-    "flags": [ "SINGLE_USE" ],
+    "flags": [ "SINGLE_USE", "TRADER_AVOID" ],
     "use_action": {
       "type": "place_npc",
       "npc_class_id": "TUMUGI",

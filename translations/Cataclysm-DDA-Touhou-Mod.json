@@ -1,5 +1,89 @@
 [
  {
+  "key": "4b47663f81b5abea305c461f5036372f",
+  "original": "Use one matching Black Sun command.",
+  "translation": "消耗一次对应的「黑色的太阳」指令。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · mon_msun_hellcannon_reduce · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_utsuho_hellcannon.json#/6/description\nDescription of spell 'Hell wave cannon (minisun) (reduce EOC)'",
+  "stage": 0
+ },
+ {
+  "key": "be3fad51b865873ba1915d09a3e3b1f6",
+  "original": "Allows Gungnir to be summoned again after a throw.",
+  "translation": "投出冈格尼尔之枪后便可再次召唤。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · remilia_gungnir_throw3 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_remi.json#/11/description\nDescription of spell 'Throw Gungnir (reset timer)'",
+  "stage": 0
+ },
+ {
+  "key": "df0ae7fad3995b6c24a6e7e31b486481",
+  "original": "Consumes a soulshard when Soulfire is cast.",
+  "translation": "施放灵魂烈焰时消耗一个灵魂碎片。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · kaenbyou_consume_soulshard · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json#/14/description\nDescription of spell 'Consume 1 soulshard'",
+  "stage": 0
+ },
+ {
+  "key": "2f88cca5641887d4af424ba3793bb0a0",
+  "original": "Extra damage against a target already burning in hellfire.",
+  "translation": "对已被地狱之火点燃的目标造成额外伤害。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · kaenbyou_infernoburst3 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json#/8/description\nDescription of spell 'Inferno burst (extra)'",
+  "stage": 0
+ },
+ {
+  "key": "1ddb37f37eae786238a6fe07eab0730a",
+  "original": "Sacrifice your nearby vengeful spirits for possession.",
+  "translation": "牺牲你召唤的、位于目标附近的怨灵来附身。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · kaenbyou_vspossess2 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kaenbyou.json#/22/description\nDescription of spell 'Possession: Vengeful spirit (kill monsters)'",
+  "stage": 0
+ },
+ {
+  "key": "b4d8e5ebdf908b0e722ae7e0f245e5f8",
+  "original": "Draw a nearby <color_dark_gray>keystone</color> from underground to form a solid wall.  It remains until destroyed or dismissed.",
+  "translation": "让一块<color_dark_gray>要石</color>从附近的地下升起，形成一道坚固的护墙。除非被破坏或解除召唤，否则它会一直留在原地。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · tenko_keystonepillar · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json#/10/description\nDescription of spell 'Pillar of earthen punishment'",
+  "stage": 0
+ },
+ {
+  "key": "6209bb8ebcaf15f16cfb24958c42a4e8",
+  "original": "Dismiss nearby summoned <color_dark_gray>keystones</color>.",
+  "translation": "解除附近<color_dark_gray>要石</color>的召唤。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · tenko_keystonedismiss · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json#/3/description\nDescription of spell 'Dismiss <color_dark_gray>keystones</color>'",
+  "stage": 0
+ },
+ {
+  "key": "19f53c3ae0becbf2d807d78938ef8b0f",
+  "original": "You need to be standing on solid ground.",
+  "translation": "你得脚踏实地才能施展这一招。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nSPELL · tenko_earthquake · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json#/1/caster_condition_fail_message\nCaster condition failure message of spell 'Earthquake signs'\nSPELL · tenko_unletting_soil · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json#/13/caster_condition_fail_message\nCaster condition failure message of spell 'Unletting soil'",
+  "stage": 0
+ },
+ {
+  "key": "9627ca1a312bd94662bf243b97776a60",
+  "original": "You need to be able to use your bandaged right arm and hand.",
+  "translation": "你得能活动缠着绷带的右臂和右手才能施展这一招。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 4 处\nSPELL · kasen_biting_strike · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json#/7/caster_condition_fail_message\nCaster condition failure message of spell 'Biting strike'\nSPELL · kasen_palmfly2 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json#/12/caster_condition_fail_message\nCaster condition failure message of spell 'Palm strike (Wrap)'\nSPELL · kasen_punch_right2 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json#/17/caster_condition_fail_message\nCaster condition failure message of spell 'Punch (right hand)'\nSPELL · kasen_unravel · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json#/26/caster_condition_fail_message\nCaster condition failure message of spell 'Unravel arm'",
+  "stage": 0
+ },
+ {
+  "key": "acc26172dd3a579ea1105bbdb2077b42",
+  "original": "Concentrate to control your blood pressure and suppress blood loss for 10 minutes.  Your wounds still need treatment.",
+  "translation": "凝神控制血压，抑制失血，持续 10 分钟。伤口仍需处理。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · meiling_bloodfm · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_meiling.json#/0/description\nDescription of spell 'Blood flow manipulation'",
+  "stage": 0
+ },
+ {
+  "key": "1caf45adffe8e4edc5c491a9c3844545",
+  "original": "Your blood loss is suppressed, but your wounds still need treatment.",
+  "translation": "失血已受到抑制，但伤口仍需处理。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_type · meiling_bloodfm_effect · mods/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json#/40/desc/0\nDescription of effect 'Blood flow manipulation'",
+  "stage": 0
+ },
+ {
+  "key": "970049dbaf317af3b95ef46ce64b0602",
+  "original": "Use your <color_light_cyan>ability</color> to step through thin obstacles for 3 seconds.  Only you can pass through.",
+  "translation": "运用你的<color_light_cyan>能力</color>，在 3 秒内穿过较薄的障碍物。只有你自己能穿过去。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\neffect_type · seiga_phasing · mods/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json#/60/desc/0\nDescription of effect 'Pass through wall'\nSPELL · seiga_wallwalk · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json#/18/description\nDescription of spell 'Pass through wall'",
+  "stage": 0
+ },
+ {
   "key": "7215ee9c7d9dc229d2921a40e899ec5f",
   "original": " ",
   "translation": " ",

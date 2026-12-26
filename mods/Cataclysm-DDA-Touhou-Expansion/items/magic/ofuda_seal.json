@@ -61,6 +61,10 @@
       {
         "id": "ench_ofuda_seal"
       }
+    ],
+    "max_worn": 1,
+    "armor": [
+      { "covers": [ "head" ], "specifically_covers": [ "head_ear_l", "head_ear_r" ], "coverage": 0, "encumbrance": 0 }
     ]
   }
 ]

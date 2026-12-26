@@ -23,6 +23,7 @@
     "activity_level": "LIGHT_EXERCISE",
     "skill_used": "survival",
     "time": "48 s",
+    "autolearn": true,
     "reversible": true,
     "using": [ [ "cordage", 1 ] ],
     "components": [ [ [ "voiro_jeans_kou", 1 ] ] ],

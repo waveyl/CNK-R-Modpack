@@ -15,6 +15,6 @@
     "dispersion" : 160,
     "loudness": 0,
     "count" : 1,
-    "effects": [ "RECOVER_2" ]
+    "recovery_chance": 5
   }
 ]

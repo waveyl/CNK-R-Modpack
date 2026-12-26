@@ -224,7 +224,6 @@
           "buttercream",
           "maple_candy",
           "sandwich_sauce",
-          "sandwich_sauce_wheat_free",
           "onion_rings"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+1" }
@@ -255,7 +254,7 @@
           "almond_milk",
           "cranberry_juice",
           "lemonade",
-          "milk_coffee_sweeteeened"
+          "milk_coffee_sweetened"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+3" }
       },
@@ -276,22 +275,18 @@
       },
       {
         "for_item": [
-          "sandwich_jam_butter",
-          "sandwich_jam_butter_wheat_free",
           "deluxe_fried_eggs",
           "sandwich_deluxe",
-          "sandwich_deluxe_wheat_free",
-          "homemade_toasterpastry2",
           "hazelnut_cake",
           "milkshake_deluxe",
           "milkshake_deluxe_choc",
           "hot_chocolate",
-          "chocdrink"
+          "choc_drink"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+5" }
       },
       {
-        "for_item": [ "sandwich_pbh", "sandwich_pbh_wheat_free", "sandwich_pbm", "sandwich_pbm_wheat_free", "hickory_nut_ambrosia" ],
+        "for_item": [ "sandwich_pbj", "sandwich_pbf", "hickory_nut_ambrosia" ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+EX" }
       }
     ],

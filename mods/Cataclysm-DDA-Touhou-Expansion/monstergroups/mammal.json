@@ -7,29 +7,30 @@
         "monster": "mon_lotosaurus",
         "weight": 25,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_cotylorhynchus",
         "weight": 75,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_scutosaurus",
         "weight": 75,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_typothorax",
         "weight": 25,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
-    "id": "GROUP_COWS_DAIRY"
+    "id": "GROUP_COWS_DAIRY",
+    "is_animal": true
   },
   {
     "type": "monstergroup",
@@ -38,29 +39,30 @@
         "monster": "mon_lotosaurus",
         "weight": 25,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_cotylorhynchus",
         "weight": 75,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_scutosaurus",
         "weight": 75,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_typothorax",
         "weight": 25,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
-    "id": "GROUP_COWS"
+    "id": "GROUP_COWS",
+    "is_animal": true
   },
   {
     "type": "monstergroup",
@@ -69,17 +71,18 @@
         "monster": "mon_glossotherium",
         "weight": 65,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_megatherium",
         "weight": 65,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
-    "id": "GROUP_BEARS"
+    "id": "GROUP_BEARS",
+    "is_animal": true
   },
   {
     "type": "monstergroup",
@@ -88,11 +91,12 @@
         "monster": "mon_daeodon",
         "weight": 35,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
-    "id": "GROUP_BOARS"
+    "id": "GROUP_BOARS",
+    "is_animal": true
   },
   {
     "type": "monstergroup",
@@ -101,13 +105,13 @@
         "monster": "mon_daeodon",
         "weight": 15,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_andrewsarchus",
         "weight": 15,
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_lystrosaurus",
@@ -117,11 +121,12 @@
           4
         ],
         "cost_multiplier": 4,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
-    "id": "GROUP_PIGS"
+    "id": "GROUP_PIGS",
+    "is_animal": true
   },
   {
     "type": "monstergroup",
@@ -178,7 +183,8 @@
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
-    "id": "GROUP_WOLFS"
+    "id": "GROUP_WOLFS",
+    "is_animal": true
   },
   {
     "type": "monstergroup",
@@ -226,7 +232,8 @@
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
-    "id": "GROUP_STRAY_DOGS"
+    "id": "GROUP_STRAY_DOGS",
+    "is_animal": true
   },
   {
     "type": "monstergroup",
@@ -236,7 +243,7 @@
         "monster": "mon_nochnitsa",
         "weight": 50,
         "cost_multiplier": 0,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DUSK",
           "NIGHT"
@@ -244,6 +251,7 @@
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
-    "id": "GROUP_STRAY_CATS"
+    "id": "GROUP_STRAY_CATS",
+    "is_animal": true
   }
 ]

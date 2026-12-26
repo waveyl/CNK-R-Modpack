@@ -2,6 +2,7 @@
   {
     "id": "gap_generator_eoc",
     "type": "effect_on_condition",
+    "condition": { "current_dimension": "default" },
     "effect": [
       {
         "run_eoc_selector": [
@@ -25,329 +26,28 @@
         "allow_cancel": true
       }
     ],
-    "false_effect": [ { "u_message": " ", "type": "mixed" } ],
-    "//": "Based on kasen_fangshu_selector_eoc , except this places more points, and the tp is randomized",
-    "//2": "The actual EOC starts with gap_generator_place_check_eoc ",
-    "//3": "Sadly, I'm not confident furniture can be removed from outside the reality bubble, so a 'remove all gaps' option can be done and will remove the var_COORDINATEs but not the furniture"
+    "false_effect": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
   },
   {
-    "id": "gap_generator_move_check_eoc",
+    "id": "gap_generator_recount_eoc",
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_choose_adjacent_highlight": { "context_val": "touhou_pick_gap_generator_move_loc" },
-        "message": "Select gap:"
-      },
-      {
-        "if": { "math": [ "has_var(_touhou_pick_gap_generator_move_loc)" ] },
-        "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_move_loc" }, "target_var": { "global_val": "var_gap_generator_move_loc" } },
-          {
-                "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_move_loc" } },
-                "then": [ { "run_eocs": [ "gap_generator_move_tag_1_eoc" ] } ],
-                "else": { "u_message": "There is no gap at the location.", "type": "mixed" }
-              }
-        ],
-        "else": { "u_message": "Canceled" }
-      }
-    ],
-    "//": "This just checks if any f_gap has been placed at the selected location, if true it 'tags' it (required down the line)"
-  },
-  {
-    "id": "gap_generator_move_tag_1_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_1", "loc": { "global_val": "var_gap_generator_move_loc" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_picked_1", "=", "1" ] },
-          { "run_eocs": [ "gap_generator_move_repeater_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_move_tag_2_eoc" ] }
-      }
-    ],
-    "//": "This checks which one of the f_gap markers has been placed at the location, and adds the 'tag' var_PICKED_# ",
-    "//2": "If that's not the furniture marker #, it runs the other EOCs to find which one is",
-    "//3": "After it finds the correct marker, it runs the repeater EOC",
-    "//4": "Again, this has to be done as math cannot check coordinate variables (throws error, if used as condition it always returns TRUE), so the furniture markers are checked instead"
-  },
-  {
-    "id": "gap_generator_move_tag_2_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_2", "loc": { "global_val": "var_gap_generator_move_loc" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_picked_2", "=", "1" ] },
-          { "run_eocs": [ "gap_generator_move_repeater_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_move_tag_3_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_move_tag_3_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_3", "loc": { "global_val": "var_gap_generator_move_loc" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_picked_3", "=", "1" ] },
-          { "run_eocs": [ "gap_generator_move_repeater_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_move_tag_4_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_move_tag_4_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_4", "loc": { "global_val": "var_gap_generator_move_loc" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_picked_4", "=", "1" ] },
-          { "run_eocs": [ "gap_generator_move_repeater_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_move_tag_5_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_move_tag_5_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_5", "loc": { "global_val": "var_gap_generator_move_loc" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_picked_5", "=", "1" ] },
-          { "run_eocs": [ "gap_generator_move_repeater_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_move_tag_6_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_move_tag_6_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_6", "loc": { "global_val": "var_gap_generator_move_loc" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_picked_6", "=", "1" ] },
-          { "run_eocs": [ "gap_generator_move_repeater_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_move_tag_7_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_move_tag_7_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_7", "loc": { "global_val": "var_gap_generator_move_loc" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_picked_7", "=", "1" ] },
-          { "run_eocs": [ "gap_generator_move_repeater_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_move_tag_8_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_move_tag_8_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_8", "loc": { "global_val": "var_gap_generator_move_loc" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_picked_8", "=", "1" ] },
-          { "run_eocs": [ "gap_generator_move_repeater_eoc" ] }
-        ],
-        "else": { "u_message": "There is no gap at the location.", "type": "mixed" }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_move_repeater_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_move_iterations", "<=", "88" ] },
-        { "math": [ "var_gap_generator_counter", ">=", "2" ] }
-      ]
-    },
-    "effect": [ 
-      { "math": [ "var_gap_generator_move_iterations", "+=", "1" ] },
-      {
-        "weighted_list_eocs": [
-          [ "gap_generator_move_1_eoc", 1 ],
-          [ "gap_generator_move_2_eoc", 1 ],
-          [ "gap_generator_move_3_eoc", 1 ],
-          [ "gap_generator_move_4_eoc", 1 ],
-          [ "gap_generator_move_5_eoc", 1 ],
-          [ "gap_generator_move_6_eoc", 1 ],
-          [ "gap_generator_move_7_eoc", 1 ],
-          [ "gap_generator_move_8_eoc", 1 ]
+        "math": [
+          "var_gap_generator_counter = var_gap_generator_placed_1 + var_gap_generator_placed_2 + var_gap_generator_placed_3 + var_gap_generator_placed_4 + var_gap_generator_placed_5 + var_gap_generator_placed_6 + var_gap_generator_placed_7 + var_gap_generator_placed_8"
         ]
       }
-    ],
-    "false_effect": [ 
-      { "math": [ "var_gap_generator_move_iterations", "=", "0" ] },
-      { "u_message": "The gap generator does nothing.", "type": "mixed" }
-    ],
-    "//": "This repeater selects a random 'move to point # ?' EOC each time it's run",
-    "//2": "It self-inactivates after N attempts, and only runs if there are at least two available locations"
-  },
-  {
-    "id": "gap_generator_move_1_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_placed_1", "!=", "0" ] },
-        { "math": [ "var_gap_generator_picked_1", "!=", "1" ] }
-      ]
-    },
-    "effect": [ 
-      { "run_eocs": [ "gap_generator_move_picked_eoc" ] },
-      { "u_teleport": { "global_val": "var_gap_generator_loc_1" } }
-    ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_move_repeater_eoc" ] } ],
-    "//": "This checks if the var_PLACED_# exists, and if the player is teleporting from this specific var_PICKED_# point",
-    "//2": "If the point DOES exists, and this is NOT where the player is teleporting from, it resets all the var_PICKED_# values via the EOC, and teleports the player to that var_LOCATION_# ",
-    "//3": "If either not the case, it re-runs the repeater instead"
-  },
-  {
-    "id": "gap_generator_move_2_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_placed_2", "!=", "0" ] },
-        { "math": [ "var_gap_generator_picked_2", "!=", "1" ] }
-      ]
-    },
-    "effect": [ 
-      { "run_eocs": [ "gap_generator_move_picked_eoc" ] },
-      { "u_teleport": { "global_val": "var_gap_generator_loc_2" } }
-    ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_move_repeater_eoc" ] } ]
-  },
-  {
-    "id": "gap_generator_move_3_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_placed_3", "!=", "0" ] },
-        { "math": [ "var_gap_generator_picked_3", "!=", "1" ] }
-      ]
-    },
-    "effect": [ 
-      { "run_eocs": [ "gap_generator_move_picked_eoc" ] },
-      { "u_teleport": { "global_val": "var_gap_generator_loc_3" } }
-    ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_move_repeater_eoc" ] } ]
-  },
-  {
-    "id": "gap_generator_move_4_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_placed_4", "!=", "0" ] },
-        { "math": [ "var_gap_generator_picked_4", "!=", "1" ] }
-      ]
-    },
-    "effect": [ 
-      { "run_eocs": [ "gap_generator_move_picked_eoc" ] },
-      { "u_teleport": { "global_val": "var_gap_generator_loc_4" } }
-    ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_move_repeater_eoc" ] } ]
-  },
-  {
-    "id": "gap_generator_move_5_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_placed_5", "!=", "0" ] },
-        { "math": [ "var_gap_generator_picked_5", "!=", "1" ] }
-      ]
-    },
-    "effect": [ 
-      { "run_eocs": [ "gap_generator_move_picked_eoc" ] },
-      { "u_teleport": { "global_val": "var_gap_generator_loc_5" } }
-    ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_move_repeater_eoc" ] } ]
-  },
-  {
-    "id": "gap_generator_move_6_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_placed_6", "!=", "0" ] },
-        { "math": [ "var_gap_generator_picked_6", "!=", "1" ] }
-      ]
-    },
-    "effect": [ 
-      { "run_eocs": [ "gap_generator_move_picked_eoc" ] },
-      { "u_teleport": { "global_val": "var_gap_generator_loc_6" } }
-    ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_move_repeater_eoc" ] } ]
-  },
-  {
-    "id": "gap_generator_move_7_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_placed_7", "!=", "0" ] },
-        { "math": [ "var_gap_generator_picked_7", "!=", "1" ] }
-      ]
-    },
-    "effect": [ 
-      { "run_eocs": [ "gap_generator_move_picked_eoc" ] },
-      { "u_teleport": { "global_val": "var_gap_generator_loc_7" } }
-    ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_move_repeater_eoc" ] } ]
-  },
-  {
-    "id": "gap_generator_move_8_eoc",
-    "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        { "math": [ "var_gap_generator_placed_8", "!=", "0" ] },
-        { "math": [ "var_gap_generator_picked_8", "!=", "1" ] }
-      ]
-    },
-    "effect": [ 
-      { "run_eocs": [ "gap_generator_move_picked_eoc" ] },
-      { "u_teleport": { "global_val": "var_gap_generator_loc_8" } }
-    ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_move_repeater_eoc" ] } ]
-  },
-  {
-    "id": "gap_generator_move_picked_eoc",
-    "type": "effect_on_condition",
-    "effect": [ 
-      { "math": [ "var_gap_generator_picked_1", "=", "0" ] },
-      { "math": [ "var_gap_generator_picked_2", "=", "0" ] },
-      { "math": [ "var_gap_generator_picked_3", "=", "0" ] },
-      { "math": [ "var_gap_generator_picked_4", "=", "0" ] },
-      { "math": [ "var_gap_generator_picked_5", "=", "0" ] },
-      { "math": [ "var_gap_generator_picked_6", "=", "0" ] },
-      { "math": [ "var_gap_generator_picked_7", "=", "0" ] },
-      { "math": [ "var_gap_generator_picked_8", "=", "0" ] }
-    ],
-    "//": "This only runs if the player is actually teleporting, it resets the var_PICKED_# so they can be re-used"
+    ]
   },
   {
     "id": "gap_generator_place_check_eoc",
     "type": "effect_on_condition",
-    "effect": [ { "run_eocs": [ "gap_generator_place_1_eoc" ] } ],
-    "//": "This is just so the run_eoc_selector is not blocked by gap_generator_place_1_eoc condition being false"
+    "effect": [ { "run_eocs": [ "gap_generator_place_1_eoc" ] } ]
   },
   {
     "id": "gap_generator_place_1_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_gap_generator_placed_1", "==", "0" ] },
+    "condition": { "math": [ "var_gap_generator_placed_1 == 0" ] },
     "effect": [
       {
         "message": "Select target",
@@ -358,45 +58,40 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_gap_generator_loc_1)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_loc_1" }, "target_var": { "global_val": "var_gap_generator_loc_1" } },
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_loc_1" } },
+            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "context_val": "touhou_pick_gap_generator_loc_1" } },
             "then": [ { "u_message": "There's already a gap at the location.", "type": "mixed" } ],
             "else": [
               {
-                "if": { "math": [ "var_gap_generator_counter", "<=", "8" ] },
+                "u_transform_radius": 0,
+                "ter_furn_transform": "gap_fur_1",
+                "target_var": { "context_val": "touhou_pick_gap_generator_loc_1" }
+              },
+              {
+                "if": { "map_furniture_id": "f_gap_1", "loc": { "context_val": "touhou_pick_gap_generator_loc_1" } },
                 "then": [
-                  { "u_transform_radius": 0, "ter_furn_transform": "gap_fur_1", "target_var": { "global_val": "var_gap_generator_loc_1" } },
                   {
-                    "if": { "map_furniture_id": "f_gap_1", "loc": { "global_val": "var_gap_generator_loc_1" } },
-                    "then": [
-                      { "math": [ "var_gap_generator_placed_1", "=", "1" ] },
-                      { "math": [ "var_gap_generator_counter", "+=", "1" ] }
-                    ],
-                    "else": { "u_message": "You can't open a gap at the location.", "type": "mixed" }
-                  }
+                    "copy_var": { "context_val": "touhou_pick_gap_generator_loc_1" },
+                    "target_var": { "global_val": "var_gap_generator_loc_1" }
+                  },
+                  { "math": [ "var_gap_generator_placed_1 = 1" ] },
+                  { "run_eocs": [ "gap_generator_recount_eoc" ] },
+                  { "if": "has_beta", "then": { "math": [ "n_val('power') -= 1" ] } }
                 ],
-                "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+                "else": [ { "u_message": "You can't open a gap at the location.", "type": "mixed" } ]
               }
             ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "Canceled" } ]
       }
     ],
-    "false_effect": [ { "run_eocs": [ "gap_generator_place_2_eoc" ] } ],
-    "//": "This first checks if var_PLACED_# has NOT been placed yet",
-    "//2": "Then, it sets the var_LOCATION_# , and checks if ANY furniture marker is NOT already placed there, then checks if less than 8 have been placed, then tries to place one",
-    "//3": "If a the furniture marker has been placed (because there's empty space or w/e), it sets the var_PLACED_# and +1 to the var_GAPS counter",
-    "//4": "The var_LOCATION_# is only valid if its var_PLACED_# is also set, otherwise it does nothing",
-    "//5": "Every time the var_PLACED_# check fails (because it already exists), it checks for the next one",
-    "//6": "The next EOC is gap_generator_move_check_eoc ",
-    "//7": "Currently, math cannot check coordinate variables (throws error, if used as condition it always returns TRUE), so 8 different var_PLACED_# checks have to be done instead"
+    "false_effect": [ { "run_eocs": [ "gap_generator_place_2_eoc" ] } ]
   },
   {
     "id": "gap_generator_place_2_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_gap_generator_placed_2", "==", "0" ] },
+    "condition": { "math": [ "var_gap_generator_placed_2 == 0" ] },
     "effect": [
       {
         "message": "Select target",
@@ -407,30 +102,32 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_gap_generator_loc_2)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_loc_2" }, "target_var": { "global_val": "var_gap_generator_loc_2" } },
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_loc_2" } },
+            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "context_val": "touhou_pick_gap_generator_loc_2" } },
             "then": [ { "u_message": "There's already a gap at the location.", "type": "mixed" } ],
             "else": [
               {
-                "if": { "math": [ "var_gap_generator_counter", "<=", "8" ] },
+                "u_transform_radius": 0,
+                "ter_furn_transform": "gap_fur_2",
+                "target_var": { "context_val": "touhou_pick_gap_generator_loc_2" }
+              },
+              {
+                "if": { "map_furniture_id": "f_gap_2", "loc": { "context_val": "touhou_pick_gap_generator_loc_2" } },
                 "then": [
-                  { "u_transform_radius": 0, "ter_furn_transform": "gap_fur_2", "target_var": { "global_val": "var_gap_generator_loc_2" } },
                   {
-                    "if": { "map_furniture_id": "f_gap_2", "loc": { "global_val": "var_gap_generator_loc_2" } },
-                    "then": [
-                      { "math": [ "var_gap_generator_placed_2", "=", "1" ] },
-                      { "math": [ "var_gap_generator_counter", "+=", "1" ] }
-                    ],
-                    "else": { "u_message": "You can't open a gap at the location.", "type": "mixed" }
-                  }
+                    "copy_var": { "context_val": "touhou_pick_gap_generator_loc_2" },
+                    "target_var": { "global_val": "var_gap_generator_loc_2" }
+                  },
+                  { "math": [ "var_gap_generator_placed_2 = 1" ] },
+                  { "run_eocs": [ "gap_generator_recount_eoc" ] },
+                  { "if": "has_beta", "then": { "math": [ "n_val('power') -= 1" ] } }
                 ],
-                "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+                "else": [ { "u_message": "You can't open a gap at the location.", "type": "mixed" } ]
               }
             ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [ { "run_eocs": [ "gap_generator_place_3_eoc" ] } ]
@@ -438,7 +135,7 @@
   {
     "id": "gap_generator_place_3_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_gap_generator_placed_3", "==", "0" ] },
+    "condition": { "math": [ "var_gap_generator_placed_3 == 0" ] },
     "effect": [
       {
         "message": "Select target",
@@ -449,30 +146,32 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_gap_generator_loc_3)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_loc_3" }, "target_var": { "global_val": "var_gap_generator_loc_3" } },
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_loc_3" } },
+            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "context_val": "touhou_pick_gap_generator_loc_3" } },
             "then": [ { "u_message": "There's already a gap at the location.", "type": "mixed" } ],
             "else": [
               {
-                "if": { "math": [ "var_gap_generator_counter", "<=", "8" ] },
+                "u_transform_radius": 0,
+                "ter_furn_transform": "gap_fur_3",
+                "target_var": { "context_val": "touhou_pick_gap_generator_loc_3" }
+              },
+              {
+                "if": { "map_furniture_id": "f_gap_3", "loc": { "context_val": "touhou_pick_gap_generator_loc_3" } },
                 "then": [
-                  { "u_transform_radius": 0, "ter_furn_transform": "gap_fur_3", "target_var": { "global_val": "var_gap_generator_loc_3" } },
                   {
-                    "if": { "map_furniture_id": "f_gap_3", "loc": { "global_val": "var_gap_generator_loc_3" } },
-                    "then": [
-                      { "math": [ "var_gap_generator_placed_3", "=", "1" ] },
-                      { "math": [ "var_gap_generator_counter", "+=", "1" ] }
-                    ],
-                    "else": { "u_message": "You can't open a gap at the location.", "type": "mixed" }
-                  }
+                    "copy_var": { "context_val": "touhou_pick_gap_generator_loc_3" },
+                    "target_var": { "global_val": "var_gap_generator_loc_3" }
+                  },
+                  { "math": [ "var_gap_generator_placed_3 = 1" ] },
+                  { "run_eocs": [ "gap_generator_recount_eoc" ] },
+                  { "if": "has_beta", "then": { "math": [ "n_val('power') -= 1" ] } }
                 ],
-                "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+                "else": [ { "u_message": "You can't open a gap at the location.", "type": "mixed" } ]
               }
             ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [ { "run_eocs": [ "gap_generator_place_4_eoc" ] } ]
@@ -480,7 +179,7 @@
   {
     "id": "gap_generator_place_4_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_gap_generator_placed_4", "==", "0" ] },
+    "condition": { "math": [ "var_gap_generator_placed_4 == 0" ] },
     "effect": [
       {
         "message": "Select target",
@@ -491,30 +190,32 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_gap_generator_loc_4)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_loc_4" }, "target_var": { "global_val": "var_gap_generator_loc_4" } },
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_loc_4" } },
+            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "context_val": "touhou_pick_gap_generator_loc_4" } },
             "then": [ { "u_message": "There's already a gap at the location.", "type": "mixed" } ],
             "else": [
               {
-                "if": { "math": [ "var_gap_generator_counter", "<=", "8" ] },
+                "u_transform_radius": 0,
+                "ter_furn_transform": "gap_fur_4",
+                "target_var": { "context_val": "touhou_pick_gap_generator_loc_4" }
+              },
+              {
+                "if": { "map_furniture_id": "f_gap_4", "loc": { "context_val": "touhou_pick_gap_generator_loc_4" } },
                 "then": [
-                  { "u_transform_radius": 0, "ter_furn_transform": "gap_fur_4", "target_var": { "global_val": "var_gap_generator_loc_4" } },
                   {
-                    "if": { "map_furniture_id": "f_gap_4", "loc": { "global_val": "var_gap_generator_loc_4" } },
-                    "then": [
-                      { "math": [ "var_gap_generator_placed_4", "=", "1" ] },
-                      { "math": [ "var_gap_generator_counter", "+=", "1" ] }
-                    ],
-                    "else": { "u_message": "You can't open a gap at the location.", "type": "mixed" }
-                  }
+                    "copy_var": { "context_val": "touhou_pick_gap_generator_loc_4" },
+                    "target_var": { "global_val": "var_gap_generator_loc_4" }
+                  },
+                  { "math": [ "var_gap_generator_placed_4 = 1" ] },
+                  { "run_eocs": [ "gap_generator_recount_eoc" ] },
+                  { "if": "has_beta", "then": { "math": [ "n_val('power') -= 1" ] } }
                 ],
-                "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+                "else": [ { "u_message": "You can't open a gap at the location.", "type": "mixed" } ]
               }
             ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [ { "run_eocs": [ "gap_generator_place_5_eoc" ] } ]
@@ -522,7 +223,7 @@
   {
     "id": "gap_generator_place_5_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_gap_generator_placed_5", "==", "0" ] },
+    "condition": { "math": [ "var_gap_generator_placed_5 == 0" ] },
     "effect": [
       {
         "message": "Select target",
@@ -533,30 +234,32 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_gap_generator_loc_5)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_loc_5" }, "target_var": { "global_val": "var_gap_generator_loc_5" } },
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_loc_5" } },
+            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "context_val": "touhou_pick_gap_generator_loc_5" } },
             "then": [ { "u_message": "There's already a gap at the location.", "type": "mixed" } ],
             "else": [
               {
-                "if": { "math": [ "var_gap_generator_counter", "<=", "8" ] },
+                "u_transform_radius": 0,
+                "ter_furn_transform": "gap_fur_5",
+                "target_var": { "context_val": "touhou_pick_gap_generator_loc_5" }
+              },
+              {
+                "if": { "map_furniture_id": "f_gap_5", "loc": { "context_val": "touhou_pick_gap_generator_loc_5" } },
                 "then": [
-                  { "u_transform_radius": 0, "ter_furn_transform": "gap_fur_5", "target_var": { "global_val": "var_gap_generator_loc_5" } },
                   {
-                    "if": { "map_furniture_id": "f_gap_5", "loc": { "global_val": "var_gap_generator_loc_5" } },
-                    "then": [
-                      { "math": [ "var_gap_generator_placed_5", "=", "1" ] },
-                      { "math": [ "var_gap_generator_counter", "+=", "1" ] }
-                    ],
-                    "else": { "u_message": "You can't open a gap at the location.", "type": "mixed" }
-                  }
+                    "copy_var": { "context_val": "touhou_pick_gap_generator_loc_5" },
+                    "target_var": { "global_val": "var_gap_generator_loc_5" }
+                  },
+                  { "math": [ "var_gap_generator_placed_5 = 1" ] },
+                  { "run_eocs": [ "gap_generator_recount_eoc" ] },
+                  { "if": "has_beta", "then": { "math": [ "n_val('power') -= 1" ] } }
                 ],
-                "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+                "else": [ { "u_message": "You can't open a gap at the location.", "type": "mixed" } ]
               }
             ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [ { "run_eocs": [ "gap_generator_place_6_eoc" ] } ]
@@ -564,7 +267,7 @@
   {
     "id": "gap_generator_place_6_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_gap_generator_placed_6", "==", "0" ] },
+    "condition": { "math": [ "var_gap_generator_placed_6 == 0" ] },
     "effect": [
       {
         "message": "Select target",
@@ -575,30 +278,32 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_gap_generator_loc_6)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_loc_6" }, "target_var": { "global_val": "var_gap_generator_loc_6" } },
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_loc_6" } },
+            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "context_val": "touhou_pick_gap_generator_loc_6" } },
             "then": [ { "u_message": "There's already a gap at the location.", "type": "mixed" } ],
             "else": [
               {
-                "if": { "math": [ "var_gap_generator_counter", "<=", "8" ] },
+                "u_transform_radius": 0,
+                "ter_furn_transform": "gap_fur_6",
+                "target_var": { "context_val": "touhou_pick_gap_generator_loc_6" }
+              },
+              {
+                "if": { "map_furniture_id": "f_gap_6", "loc": { "context_val": "touhou_pick_gap_generator_loc_6" } },
                 "then": [
-                  { "u_transform_radius": 0, "ter_furn_transform": "gap_fur_6", "target_var": { "global_val": "var_gap_generator_loc_6" } },
                   {
-                    "if": { "map_furniture_id": "f_gap_6", "loc": { "global_val": "var_gap_generator_loc_6" } },
-                    "then": [
-                      { "math": [ "var_gap_generator_placed_6", "=", "1" ] },
-                      { "math": [ "var_gap_generator_counter", "+=", "1" ] }
-                    ],
-                    "else": { "u_message": "You can't open a gap at the location.", "type": "mixed" }
-                  }
+                    "copy_var": { "context_val": "touhou_pick_gap_generator_loc_6" },
+                    "target_var": { "global_val": "var_gap_generator_loc_6" }
+                  },
+                  { "math": [ "var_gap_generator_placed_6 = 1" ] },
+                  { "run_eocs": [ "gap_generator_recount_eoc" ] },
+                  { "if": "has_beta", "then": { "math": [ "n_val('power') -= 1" ] } }
                 ],
-                "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+                "else": [ { "u_message": "You can't open a gap at the location.", "type": "mixed" } ]
               }
             ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [ { "run_eocs": [ "gap_generator_place_7_eoc" ] } ]
@@ -606,7 +311,7 @@
   {
     "id": "gap_generator_place_7_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_gap_generator_placed_7", "==", "0" ] },
+    "condition": { "math": [ "var_gap_generator_placed_7 == 0" ] },
     "effect": [
       {
         "message": "Select target",
@@ -617,30 +322,32 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_gap_generator_loc_7)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_loc_7" }, "target_var": { "global_val": "var_gap_generator_loc_7" } },
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_loc_7" } },
+            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "context_val": "touhou_pick_gap_generator_loc_7" } },
             "then": [ { "u_message": "There's already a gap at the location.", "type": "mixed" } ],
             "else": [
               {
-                "if": { "math": [ "var_gap_generator_counter", "<=", "8" ] },
+                "u_transform_radius": 0,
+                "ter_furn_transform": "gap_fur_7",
+                "target_var": { "context_val": "touhou_pick_gap_generator_loc_7" }
+              },
+              {
+                "if": { "map_furniture_id": "f_gap_7", "loc": { "context_val": "touhou_pick_gap_generator_loc_7" } },
                 "then": [
-                  { "u_transform_radius": 0, "ter_furn_transform": "gap_fur_7", "target_var": { "global_val": "var_gap_generator_loc_7" } },
                   {
-                    "if": { "map_furniture_id": "f_gap_7", "loc": { "global_val": "var_gap_generator_loc_7" } },
-                    "then": [
-                      { "math": [ "var_gap_generator_placed_7", "=", "1" ] },
-                      { "math": [ "var_gap_generator_counter", "+=", "1" ] }
-                    ],
-                    "else": { "u_message": "You can't open a gap at the location.", "type": "mixed" }
-                  }
+                    "copy_var": { "context_val": "touhou_pick_gap_generator_loc_7" },
+                    "target_var": { "global_val": "var_gap_generator_loc_7" }
+                  },
+                  { "math": [ "var_gap_generator_placed_7 = 1" ] },
+                  { "run_eocs": [ "gap_generator_recount_eoc" ] },
+                  { "if": "has_beta", "then": { "math": [ "n_val('power') -= 1" ] } }
                 ],
-                "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+                "else": [ { "u_message": "You can't open a gap at the location.", "type": "mixed" } ]
               }
             ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [ { "run_eocs": [ "gap_generator_place_8_eoc" ] } ]
@@ -648,7 +355,7 @@
   {
     "id": "gap_generator_place_8_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_gap_generator_placed_8", "==", "0" ] },
+    "condition": { "math": [ "var_gap_generator_placed_8 == 0" ] },
     "effect": [
       {
         "message": "Select target",
@@ -659,33 +366,53 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_gap_generator_loc_8)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_loc_8" }, "target_var": { "global_val": "var_gap_generator_loc_8" } },
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_loc_8" } },
+            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "context_val": "touhou_pick_gap_generator_loc_8" } },
             "then": [ { "u_message": "There's already a gap at the location.", "type": "mixed" } ],
             "else": [
               {
-                "if": { "math": [ "var_gap_generator_counter", "<=", "8" ] },
+                "u_transform_radius": 0,
+                "ter_furn_transform": "gap_fur_8",
+                "target_var": { "context_val": "touhou_pick_gap_generator_loc_8" }
+              },
+              {
+                "if": { "map_furniture_id": "f_gap_8", "loc": { "context_val": "touhou_pick_gap_generator_loc_8" } },
                 "then": [
-                  { "u_transform_radius": 0, "ter_furn_transform": "gap_fur_8", "target_var": { "global_val": "var_gap_generator_loc_8" } },
                   {
-                    "if": { "map_furniture_id": "f_gap_8", "loc": { "global_val": "var_gap_generator_loc_8" } },
-                    "then": [
-                      { "math": [ "var_gap_generator_placed_8", "=", "1" ] },
-                      { "math": [ "var_gap_generator_counter", "+=", "1" ] }
-                    ],
-                    "else": { "u_message": "You can't open a gap at the location.", "type": "mixed" }
-                  }
+                    "copy_var": { "context_val": "touhou_pick_gap_generator_loc_8" },
+                    "target_var": { "global_val": "var_gap_generator_loc_8" }
+                  },
+                  { "math": [ "var_gap_generator_placed_8 = 1" ] },
+                  { "run_eocs": [ "gap_generator_recount_eoc" ] },
+                  { "if": "has_beta", "then": { "math": [ "n_val('power') -= 1" ] } }
                 ],
-                "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+                "else": [ { "u_message": "You can't open a gap at the location.", "type": "mixed" } ]
               }
             ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "Canceled" } ]
       }
     ],
     "false_effect": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+  },
+  {
+    "id": "gap_generator_move_check_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      {
+        "u_choose_adjacent_highlight": { "context_val": "gap_source" },
+        "message": "Select gap:"
+      },
+      {
+        "if": { "math": [ "has_var(_gap_source)" ] },
+        "then": [
+          { "math": [ "_gap_close = 0" ] },
+          { "run_eocs": [ "gap_generator_lookup_eoc" ] }
+        ],
+        "else": [ { "u_message": "Canceled" } ]
+      }
+    ]
   },
   {
     "id": "gap_generator_remove_check_eoc",
@@ -695,146 +422,230 @@
         "message": "Select target",
         "range": 20,
         "u_query_tile": "line_of_sight",
-        "target_var": { "context_val": "touhou_pick_gap_generator_remove" }
+        "target_var": { "context_val": "gap_source" }
       },
       {
-        "if": { "math": [ "has_var(_touhou_pick_gap_generator_remove)" ] },
+        "if": { "math": [ "has_var(_gap_source)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_gap_generator_remove" }, "target_var": { "global_val": "var_gap_generator_remove" } },
+          { "math": [ "_gap_close = 1" ] },
+          { "run_eocs": [ "gap_generator_lookup_eoc" ] }
+        ],
+        "else": [ { "u_message": "Canceled" } ]
+      }
+    ]
+  },
+  {
+    "id": "gap_generator_lookup_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      {
+        "if": {
+          "and": [
+            { "map_furniture_id": "f_gap_1", "loc": { "context_val": "gap_source" } },
+            { "math": [ "var_gap_generator_placed_1 == 1" ] },
+            { "math": [ "distance(_gap_source, var_gap_generator_loc_1) == 0" ] }
+          ]
+        },
+        "then": [ { "math": [ "_gap_origin = 1" ] } ]
+      },
+      {
+        "if": {
+          "and": [
+            { "map_furniture_id": "f_gap_2", "loc": { "context_val": "gap_source" } },
+            { "math": [ "var_gap_generator_placed_2 == 1" ] },
+            { "math": [ "distance(_gap_source, var_gap_generator_loc_2) == 0" ] }
+          ]
+        },
+        "then": [ { "math": [ "_gap_origin = 2" ] } ]
+      },
+      {
+        "if": {
+          "and": [
+            { "map_furniture_id": "f_gap_3", "loc": { "context_val": "gap_source" } },
+            { "math": [ "var_gap_generator_placed_3 == 1" ] },
+            { "math": [ "distance(_gap_source, var_gap_generator_loc_3) == 0" ] }
+          ]
+        },
+        "then": [ { "math": [ "_gap_origin = 3" ] } ]
+      },
+      {
+        "if": {
+          "and": [
+            { "map_furniture_id": "f_gap_4", "loc": { "context_val": "gap_source" } },
+            { "math": [ "var_gap_generator_placed_4 == 1" ] },
+            { "math": [ "distance(_gap_source, var_gap_generator_loc_4) == 0" ] }
+          ]
+        },
+        "then": [ { "math": [ "_gap_origin = 4" ] } ]
+      },
+      {
+        "if": {
+          "and": [
+            { "map_furniture_id": "f_gap_5", "loc": { "context_val": "gap_source" } },
+            { "math": [ "var_gap_generator_placed_5 == 1" ] },
+            { "math": [ "distance(_gap_source, var_gap_generator_loc_5) == 0" ] }
+          ]
+        },
+        "then": [ { "math": [ "_gap_origin = 5" ] } ]
+      },
+      {
+        "if": {
+          "and": [
+            { "map_furniture_id": "f_gap_6", "loc": { "context_val": "gap_source" } },
+            { "math": [ "var_gap_generator_placed_6 == 1" ] },
+            { "math": [ "distance(_gap_source, var_gap_generator_loc_6) == 0" ] }
+          ]
+        },
+        "then": [ { "math": [ "_gap_origin = 6" ] } ]
+      },
+      {
+        "if": {
+          "and": [
+            { "map_furniture_id": "f_gap_7", "loc": { "context_val": "gap_source" } },
+            { "math": [ "var_gap_generator_placed_7 == 1" ] },
+            { "math": [ "distance(_gap_source, var_gap_generator_loc_7) == 0" ] }
+          ]
+        },
+        "then": [ { "math": [ "_gap_origin = 7" ] } ]
+      },
+      {
+        "if": {
+          "and": [
+            { "map_furniture_id": "f_gap_8", "loc": { "context_val": "gap_source" } },
+            { "math": [ "var_gap_generator_placed_8 == 1" ] },
+            { "math": [ "distance(_gap_source, var_gap_generator_loc_8) == 0" ] }
+          ]
+        },
+        "then": [ { "math": [ "_gap_origin = 8" ] } ]
+      },
+      {
+        "if": { "math": [ "_gap_origin > 0" ] },
+        "then": [
           {
-            "if": { "map_furniture_with_flag": "GAP_FLAG", "loc": { "global_val": "var_gap_generator_remove" } },
-            "then": [ { "run_eocs": [ "gap_generator_remove_1_eoc" ] } ],
-            "else": [ { "u_message": "There is no gap at the location.", "type": "mixed" } ]
+            "if": { "math": [ "_gap_close == 1" ] },
+            "then": [ { "run_eocs": [ "gap_generator_close_eoc" ] } ],
+            "else": [ { "run_eocs": [ "gap_generator_choose_eoc" ] } ]
           }
         ],
-        "else": { "u_message": "Canceled" }
+        "else": [ { "u_message": "There is no gap at the location.", "type": "mixed" } ]
+      }
+    ]
+  },
+  {
+    "id": "gap_generator_close_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_cast_spell": { "id": "gap_remove" }, "loc": { "context_val": "gap_source" } },
+      {
+        "if": { "map_furniture_id": "f_null", "loc": { "context_val": "gap_source" } },
+        "then": [
+          { "if": { "math": [ "_gap_origin == 1" ] }, "then": [ { "math": [ "var_gap_generator_placed_1 = 0" ] } ] },
+          { "if": { "math": [ "_gap_origin == 2" ] }, "then": [ { "math": [ "var_gap_generator_placed_2 = 0" ] } ] },
+          { "if": { "math": [ "_gap_origin == 3" ] }, "then": [ { "math": [ "var_gap_generator_placed_3 = 0" ] } ] },
+          { "if": { "math": [ "_gap_origin == 4" ] }, "then": [ { "math": [ "var_gap_generator_placed_4 = 0" ] } ] },
+          { "if": { "math": [ "_gap_origin == 5" ] }, "then": [ { "math": [ "var_gap_generator_placed_5 = 0" ] } ] },
+          { "if": { "math": [ "_gap_origin == 6" ] }, "then": [ { "math": [ "var_gap_generator_placed_6 = 0" ] } ] },
+          { "if": { "math": [ "_gap_origin == 7" ] }, "then": [ { "math": [ "var_gap_generator_placed_7 = 0" ] } ] },
+          { "if": { "math": [ "_gap_origin == 8" ] }, "then": [ { "math": [ "var_gap_generator_placed_8 = 0" ] } ] },
+          { "run_eocs": [ "gap_generator_recount_eoc" ] },
+          { "u_message": "The gap closes unto itself.", "type": "mixed" }
+        ],
+        "else": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
+      }
+    ]
+  },
+  {
+    "id": "gap_generator_choose_eoc",
+    "type": "effect_on_condition",
+    "condition": { "math": [ "var_gap_generator_counter >= 2" ] },
+    "effect": [
+      {
+        "weighted_list_eocs": [
+          [ "gap_generator_move_1_eoc", { "math": [ "_gap_origin == 1 ? 0 : var_gap_generator_placed_1" ] } ],
+          [ "gap_generator_move_2_eoc", { "math": [ "_gap_origin == 2 ? 0 : var_gap_generator_placed_2" ] } ],
+          [ "gap_generator_move_3_eoc", { "math": [ "_gap_origin == 3 ? 0 : var_gap_generator_placed_3" ] } ],
+          [ "gap_generator_move_4_eoc", { "math": [ "_gap_origin == 4 ? 0 : var_gap_generator_placed_4" ] } ],
+          [ "gap_generator_move_5_eoc", { "math": [ "_gap_origin == 5 ? 0 : var_gap_generator_placed_5" ] } ],
+          [ "gap_generator_move_6_eoc", { "math": [ "_gap_origin == 6 ? 0 : var_gap_generator_placed_6" ] } ],
+          [ "gap_generator_move_7_eoc", { "math": [ "_gap_origin == 7 ? 0 : var_gap_generator_placed_7" ] } ],
+          [ "gap_generator_move_8_eoc", { "math": [ "_gap_origin == 8 ? 0 : var_gap_generator_placed_8" ] } ]
+        ]
       }
     ],
-    "//": "This is the last component. It checks if there's a f_gap at the location, and then checks which one is present there"
+    "false_effect": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
   },
   {
-    "id": "gap_generator_remove_1_eoc",
+    "id": "gap_generator_move_1_eoc",
     "type": "effect_on_condition",
     "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_1", "loc": { "global_val": "var_gap_generator_remove" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_placed_1", "=", "0" ] },
-          { "run_eocs": [ "gap_generator_remove_end_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_remove_2_eoc" ] }
-      }
+      { "copy_var": { "global_val": "var_gap_generator_loc_1" }, "target_var": { "context_val": "gap_destination" } },
+      { "run_eocs": [ "gap_generator_travel_eoc" ] }
+    ]
+  },
+  {
+    "id": "gap_generator_move_2_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "copy_var": { "global_val": "var_gap_generator_loc_2" }, "target_var": { "context_val": "gap_destination" } },
+      { "run_eocs": [ "gap_generator_travel_eoc" ] }
+    ]
+  },
+  {
+    "id": "gap_generator_move_3_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "copy_var": { "global_val": "var_gap_generator_loc_3" }, "target_var": { "context_val": "gap_destination" } },
+      { "run_eocs": [ "gap_generator_travel_eoc" ] }
+    ]
+  },
+  {
+    "id": "gap_generator_move_4_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "copy_var": { "global_val": "var_gap_generator_loc_4" }, "target_var": { "context_val": "gap_destination" } },
+      { "run_eocs": [ "gap_generator_travel_eoc" ] }
+    ]
+  },
+  {
+    "id": "gap_generator_move_5_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "copy_var": { "global_val": "var_gap_generator_loc_5" }, "target_var": { "context_val": "gap_destination" } },
+      { "run_eocs": [ "gap_generator_travel_eoc" ] }
+    ]
+  },
+  {
+    "id": "gap_generator_move_6_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "copy_var": { "global_val": "var_gap_generator_loc_6" }, "target_var": { "context_val": "gap_destination" } },
+      { "run_eocs": [ "gap_generator_travel_eoc" ] }
+    ]
+  },
+  {
+    "id": "gap_generator_move_7_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "copy_var": { "global_val": "var_gap_generator_loc_7" }, "target_var": { "context_val": "gap_destination" } },
+      { "run_eocs": [ "gap_generator_travel_eoc" ] }
+    ]
+  },
+  {
+    "id": "gap_generator_move_8_eoc",
+    "type": "effect_on_condition",
+    "effect": [
+      { "copy_var": { "global_val": "var_gap_generator_loc_8" }, "target_var": { "context_val": "gap_destination" } },
+      { "run_eocs": [ "gap_generator_travel_eoc" ] }
+    ]
+  },
+  {
+    "id": "gap_generator_travel_eoc",
+    "type": "effect_on_condition",
+    "condition": { "math": [ "distance('u', _gap_destination) > 0" ] },
+    "effect": [
+      { "u_teleport": { "context_val": "gap_destination" } },
+      { "if": { "math": [ "distance('u', _gap_destination) == 0" ] }, "then": [ { "math": [ "n_val('power') -= 1" ] } ] }
     ],
-    "//": "These check which one of the f_gap marker # is present at the location",
-    "//2": "When the correct marker is found, it resets the var_PLACED_# (so it's free to place again), and runs the ter_furn_transform EOC",
-    "//3": "Again, this has to be done as math cannot check coordinate variables (throws error, if used as condition it always returns TRUE), so the furniture markers are checked instead"
-  },
-  {
-    "id": "gap_generator_remove_2_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_2", "loc": { "global_val": "var_gap_generator_remove" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_placed_2", "=", "0" ] },
-          { "run_eocs": [ "gap_generator_remove_end_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_remove_3_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_remove_3_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_3", "loc": { "global_val": "var_gap_generator_remove" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_placed_3", "=", "0" ] },
-          { "run_eocs": [ "gap_generator_remove_end_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_remove_4_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_remove_4_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_4", "loc": { "global_val": "var_gap_generator_remove" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_placed_4", "=", "0" ] },
-          { "run_eocs": [ "gap_generator_remove_end_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_remove_5_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_remove_5_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_5", "loc": { "global_val": "var_gap_generator_remove" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_placed_5", "=", "0" ] },
-          { "run_eocs": [ "gap_generator_remove_end_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_remove_6_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_remove_6_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_6", "loc": { "global_val": "var_gap_generator_remove" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_placed_6", "=", "0" ] },
-          { "run_eocs": [ "gap_generator_remove_end_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_remove_7_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_remove_7_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_7", "loc": { "global_val": "var_gap_generator_remove" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_placed_7", "=", "0" ] },
-          { "run_eocs": [ "gap_generator_remove_end_eoc" ] }
-        ],
-        "else": { "run_eocs": [ "gap_generator_remove_8_eoc" ] }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_remove_8_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "if": { "map_furniture_id": "f_gap_8", "loc": { "global_val": "var_gap_generator_remove" } },
-        "then": [ 
-          { "math": [ "var_gap_generator_placed_8", "=", "0" ] },
-          { "run_eocs": [ "gap_generator_remove_end_eoc" ] }
-        ],
-        "else": { "u_message": "There is no gap at the location.", "type": "mixed" }
-      }
-    ]
-  },
-  {
-    "id": "gap_generator_remove_end_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      { "math": [ "var_gap_generator_counter", "-=", "1" ] },
-      { "u_cast_spell": { "id": "gap_remove" }, "loc": { "global_val": "var_gap_generator_remove" } },
-      { "u_message": "The gap closes unto itself.", "type": "mixed" }
-    ],
-    "//": "After the proper marker has been found, and its var_PLACED_# has been reset, this substracts one from var_GAPS and removes the furniture marker"
+    "false_effect": [ { "u_message": "The gap generator does nothing.", "type": "mixed" } ]
   }
 ]

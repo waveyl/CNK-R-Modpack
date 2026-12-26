@@ -42,6 +42,7 @@
     "type": "ITEM",
     "subtypes": [ "ARMOR","TOOL" ],
     "copy-from": "hentai_band_aid",
+    "use_action": [  ],
     "name": { "str_sp": "ニプレス(絆創膏)[voiro]" },
     "description": "人類の英知にして尊厳を守る最後の砦です。",
     "weight": "2 g",

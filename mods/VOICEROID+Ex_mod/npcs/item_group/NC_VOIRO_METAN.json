@@ -10,8 +10,13 @@
       { "item": "voiro_tights_metan" },
       { "item": "voiro_dress_metan" },
       { "item": "voiro_hat_metan" },
-      { "item": "voiro_spear_pipe_metan" },
       { "item": "mbag" }
     ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_METAN_weapon",
+    "subtype": "collection",
+    "entries": [ { "item": "voiro_spear_pipe_metan" } ]
   }
 ]

@@ -250,7 +250,7 @@
     "effect": "attack",
     "effect_str": "aura_windsickle",
     "shape": "blast",
-    "min_duration": { "math": [ "( (u_skill('dodge') * 266.66 ) + 1733.33 )" ] },
+    "min_duration": { "math": [ "2800 + (u_skill('dodge') - 4) * 800 / 3" ] },
     "max_duration": 4400,
     "max_level": 1,
     "difficulty": -11,

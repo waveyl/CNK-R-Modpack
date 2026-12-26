@@ -406,7 +406,7 @@
     "ammo_modifier": [
       "792x33"
     ],
-    "location": "bore",
+    "location": "barrel",
     "overwrite_min_cycle_recoil": 1718,
     "magazine_adaptor": [
       [
@@ -483,13 +483,7 @@
         4
       ]
     ],
-    "mod_targets": [
-      "mosin44",
-      "mosin91_30",
-      "ots48",
-      "ots48k",
-      "spanish_m1893"
-    ],
+    "mod_targets": [ "ots48", "ots48k", "spanish_m1893" ],
     "subtypes": [
       "GUNMOD"
     ]

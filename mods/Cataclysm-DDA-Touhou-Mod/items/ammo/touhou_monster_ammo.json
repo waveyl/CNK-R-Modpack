@@ -23,7 +23,7 @@
     "dispersion": 15,
     "range": 24,
     "recoil": 0,
-    "effects": [ "CASELESS_ROUNDS", "NEVER_MISFIRES", "NOGIB" ],
+    "effects": [ "CASELESS_ROUNDS", "NOGIB" ],
     "flags": [ "DURABLE_MELEE" ]
   },
   {
@@ -46,7 +46,7 @@
     "dispersion": 35,
     "range": 20,
     "recoil": 0,
-    "effects": [ "CASELESS_ROUNDS", "NEVER_MISFIRES", "NOGIB" ],
+    "effects": [ "CASELESS_ROUNDS", "NOGIB" ],
     "//": "dmg is ~ ammo_lunar_small_1 / 5 copies"
   },
   {
@@ -68,7 +68,7 @@
     "dispersion": 35,
     "range": 20,
     "recoil": 2036,
-    "effects": [ "CASELESS_ROUNDS", "NEVER_MISFIRES", "NOGIB" ],
+    "effects": [ "CASELESS_ROUNDS", "NOGIB" ],
     "//": "Based on 7.62x39mm",
     "//note": "Probably way too strong depending on their accuracy"
   },
@@ -94,7 +94,7 @@
     "dispersion": 15,
     "range": 24,
     "recoil": 0,
-    "effects": [ "CASELESS_ROUNDS", "NEVER_MISFIRES", "NOGIB" ],
+    "effects": [ "CASELESS_ROUNDS", "NOGIB" ],
     "flags": [ "DURABLE_MELEE" ]
   }
 ]

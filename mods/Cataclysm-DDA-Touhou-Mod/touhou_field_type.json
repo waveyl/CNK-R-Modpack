@@ -30,17 +30,6 @@
     "//": "Extra bloody blood"
   },
   {
-    "id": "fd_clairvoyant2",
-    "type": "field_type",
-    "intensity_levels": [ { "name": "clairvoyance", "sym": "8", "dangerous": false, "light_emitted": 1 } ],
-    "priority": 9999,
-    "half_life": "6 seconds",
-    "phase": "solid",
-    "display_items": true,
-    "display_field": false,
-    "//": "Custom fd_clairvoyant2 so it's more reliable for Detection spells"
-  },
-  {
     "id": "fd_incendiary2",
     "type": "field_type",
     "intensity_levels": [
@@ -64,7 +53,7 @@
     "display_items": false,
     "display_field": true,
     "looks_like": "fd_fire",
-    "immunity_data": { "flags": [ "PROF_MOKOU" ] },
+    "immunity_data": { "flags": [ "TOUHOU_MOKOU" ] },
     "//": "Fire field for mokou_fujiyamakazan , closest thing to the 6 - 9 turn fire field I wanted"
   },
   {

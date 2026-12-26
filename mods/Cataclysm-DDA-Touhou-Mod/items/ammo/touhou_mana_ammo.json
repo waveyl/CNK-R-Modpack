@@ -20,7 +20,7 @@
     "dispersion": 15,
     "range": 100,
     "recoil": 3144,
-    "effects": [ "CASELESS_ROUNDS", "NEVER_MISFIRES" ],
+    "effects": [ "CASELESS_ROUNDS" ],
     "//2": "The basis is 77x58a ammo, however delete field doesn't remove the casing"
   },
   {
@@ -44,7 +44,7 @@
     "range": 64,
     "recoil": 483,
     "//": "Currently 45_acp has recoil of 100, which is too low",
-    "effects": [ "CASELESS_ROUNDS", "NEVER_MISFIRES" ],
+    "effects": [ "CASELESS_ROUNDS" ],
     "//2": "The basis is 45_acp ammo, however delete field doesn't remove the casing"
   },
   {
@@ -55,7 +55,7 @@
     "copy-from": "ammo_lunar_small_1",
     "description": "Small-sized shot-type Lunar ammo, crafted from mana.",
     "damage": { "damage_type": "bullet", "amount": 23, "armor_penetration": 6 },
-    "effects": [ "CASELESS_ROUNDS", "NEVER_MISFIRES", "SHOT" ]
+    "effects": [ "CASELESS_ROUNDS", "SHOT" ]
   },
   {
     "id": "mana_fuel",

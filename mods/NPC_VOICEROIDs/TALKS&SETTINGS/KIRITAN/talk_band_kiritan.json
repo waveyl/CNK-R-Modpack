@@ -215,16 +215,14 @@
     "repeat_responses": [
       {
         "for_item": [
-          "fresh_fries",
+          "fries",
           "hotdogs_newyork",
-          "hotdogs_newyork_wheat_free",
           "cow_candy",
           "cookies_egg",
           "chocolate",
-          "chips2",
+          "chips",
           "baklava",
           "voiro_zunda",
-          "sandwich_honey",
           "nachosv"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+1" }
@@ -236,8 +234,7 @@
           "gelatin_dessert_processed",
           "nachosc",
           "powder_candy",
-          "homemade_toasterpastry",
-          "toastem4",
+          "toastem",
           "juice",
           "oj_fresh",
           "can_coconut"
@@ -280,11 +277,9 @@
           "candy3gator",
           "marshmallow",
           "sandwich_fairy",
-          "sandwich_fairy_wheat_free",
           "smores",
           "mex_chocolate",
           "chilidogs",
-          "chilidogs_wheat_free",
           "pudding",
           "yoghurt"
         ],

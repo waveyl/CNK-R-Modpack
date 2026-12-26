@@ -6,7 +6,7 @@
       "str": "chicken"
     },
     "copy-from": "mon_chicken",
-    "harvest": "bird_small",
+    "harvest": "thex_bird_small",
     "//": "Improved harvest for chickens"
   },
   {
@@ -20,7 +20,7 @@
       "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
     },
     "volume": "25 L",
-    "weight": "23 g",
+    "weight": "23 kg",
     "default_faction": "small_animal",
     "bodytype": "bird",
     "categories": [
@@ -29,7 +29,7 @@
     "species": [
       "BIRD"
     ],
-    "harvest": "bird_large",
+    "harvest": "thex_bird_large",
     "hp": 25,
     "speed": 110,
     "material": [
@@ -135,7 +135,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -145,7 +145,8 @@
       "flags": [
         "NO_BREED"
       ]
-    }
+    },
+    "harvest": "bird_small"
   },
   {
     "id": "mon_ectopistes",
@@ -164,7 +165,7 @@
     "species": [
       "BIRD"
     ],
-    "harvest": "bird_tiny",
+    "harvest": "thex_bird_tiny",
     "hp": 2,
     "speed": 200,
     "material": [
@@ -273,7 +274,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 12,
@@ -302,7 +303,7 @@
     "species": [
       "BIRD"
     ],
-    "harvest": "bird_large",
+    "harvest": "thex_bird_large",
     "hp": 25,
     "speed": 100,
     "material": [
@@ -410,17 +411,18 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
-      "into": "mon_dodo"
+      "into": "mon_garganornis"
     },
     "extend": {
       "flags": [
         "NO_BREED"
       ]
-    }
+    },
+    "harvest": "bird_small"
   },
   {
     "id": "mon_icadyptes",
@@ -439,7 +441,7 @@
     "species": [
       "BIRD"
     ],
-    "harvest": "bird_larger",
+    "harvest": "thex_bird_larger",
     "hp": 60,
     "speed": 100,
     "material": [
@@ -544,7 +546,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -554,7 +556,8 @@
       "flags": [
         "NO_BREED"
       ]
-    }
+    },
+    "harvest": "bird_large"
   },
   {
     "id": "mon_moa",
@@ -574,7 +577,7 @@
     "species": [
       "BIRD"
     ],
-    "harvest": "bird_largest",
+    "harvest": "thex_bird_largest",
     "hp": 80,
     "speed": 100,
     "material": [
@@ -671,7 +674,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 84,
@@ -681,6 +684,7 @@
       "flags": [
         "NO_BREED"
       ]
-    }
+    },
+    "harvest": "bird_large"
   }
 ]

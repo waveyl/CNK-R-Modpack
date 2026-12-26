@@ -99,55 +99,55 @@
     "volume": 8
   },
   {
-    "speaker": "mon_ichthyosaurus",
+    "speaker": [ "mon_ichthyosaurus", "mon_ichthyosaurus_baby" ],
     "type": "speech",
     "sound": "*repeated clicking*",
     "volume": 24
   },
   {
-    "speaker": "mon_ichthyosaurus",
+    "speaker": [ "mon_ichthyosaurus", "mon_ichthyosaurus_baby" ],
     "type": "speech",
     "sound": "*short clicking*",
     "volume": 32
   },
   {
-    "speaker": "mon_ichthyosaurus",
+    "speaker": [ "mon_ichthyosaurus", "mon_ichthyosaurus_baby" ],
     "type": "speech",
     "sound": "*a deep, screech-like sound as it were coming underwater*",
     "volume": 20
   },
   {
-    "speaker": "mon_ichthyosaurus",
+    "speaker": [ "mon_ichthyosaurus", "mon_ichthyosaurus_baby" ],
     "type": "speech",
     "sound": "*a \"reptilian\" kind of whistle*",
     "volume": 32
   },
   {
-    "speaker": "mon_jinmenken",
+    "speaker": [ "mon_jinmenken", "mon_jinmenken_young" ],
     "type": "speech",
     "sound": "Leave me alone…",
     "volume": 6
   },
   {
-    "speaker": "mon_jinmenken",
+    "speaker": [ "mon_jinmenken", "mon_jinmenken_young" ],
     "type": "speech",
     "sound": "Please…",
     "volume": 7
   },
   {
-    "speaker": "mon_jinmenken",
+    "speaker": [ "mon_jinmenken", "mon_jinmenken_young" ],
     "type": "speech",
     "sound": "*audible sigh*",
     "volume": 8
   },
   {
-    "speaker": "mon_jinmenken",
+    "speaker": [ "mon_jinmenken", "mon_jinmenken_young" ],
     "type": "speech",
     "sound": "Go away…",
     "volume": 5
   },
   {
-    "speaker": "mon_jinmenken",
+    "speaker": [ "mon_jinmenken", "mon_jinmenken_young" ],
     "type": "speech",
     "sound": "No…",
     "volume": 6
@@ -219,133 +219,133 @@
     "volume": 16
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Stop!",
     "volume": 24
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Desist!",
     "volume": 20
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Found it.",
     "volume": 24
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 37's wrench at 47, noise.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 11 on 7 hammer's, jammer.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 5 past 13, set.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Cease!",
     "volume": 24
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Freeze!",
     "volume": 20
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Catching.",
     "volume": 24
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 19's key in 43, string.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 97 to 61, lines.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 89 under 2, push.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Ovv er.",
     "volume": 24
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "S Top!",
     "volume": 20
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "*unintelligible*",
     "volume": 24
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Num mber 29's key it 3.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 67 *indiscernible speech* 17",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 59 unm 71 tl-tl.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Engaging.",
     "volume": 24
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 73 near 29, cut",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 53 by 23, pull.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5" ],
+    "speaker": [ "mon_mib_1", "mon_mib_2", "mon_mib_3", "mon_mib_4", "mon_mib_5", "mon_mib_agent" ],
     "type": "speech",
     "sound": "Number 79 blocking 31, undo.",
     "volume": 12
@@ -364,61 +364,61 @@
     "volume": 24
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "*laugh*",
     "volume": 16
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "Ha ha ha ha",
     "volume": 16
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_witch_bear" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_witch_bear", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "Hey!",
     "volume": 20
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "Yo.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": " ",
     "volume": 20
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_witch_wolf" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_witch_wolf", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "Hello?",
     "volume": 16
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_witch_wolf" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_witch_wolf", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "Hey.",
     "volume": 12
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_witch_bear" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_witch_bear", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "Do you hear me?",
     "volume": 20
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "*piercing scream*",
     "volume": 33
   },
   {
-    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo" ],
+    "speaker": [ "mon_skinwalker_twig", "mon_skinwalker_wendigo", "mon_skinwalker_rabbit" ],
     "type": "speech",
     "sound": "*blood curdling scream*",
     "volume": 33
