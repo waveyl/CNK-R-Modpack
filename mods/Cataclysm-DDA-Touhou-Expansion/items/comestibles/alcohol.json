@@ -12,19 +12,5 @@
       "COMESTIBLE",
       "AMMO"
     ]
-  },
-  {
-    "type": "ITEM",
-    "id": "sake_unfiltered",
-    "looks_like": "vodka",
-    "name": {
-      "str_sp": "nigori sake"
-    },
-    "copy-from": "sake_unfiltered",
-    "ammo_type": "touhou_sake_ammo",
-    "subtypes": [
-      "COMESTIBLE",
-      "AMMO"
-    ]
   }
 ]

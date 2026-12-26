@@ -26,23 +26,14 @@
     "symbol": ")",
     "looks_like": "bottle_gourd",
     "color": "magenta",
-    "charges_per_use": 1,
     "pocket_data": [
       {
         "pocket_type": "MAGAZINE",
         "ammo_restriction": {
-          "touhou_sake_ammo": 1
+          "touhou_sake_ammo": 7
         },
         "airtight": true,
         "watertight": true
-      }
-    ],
-    "use_action": [
-      {
-        "type": "cast_spell",
-        "spell_id": "oni_gourd_spell",
-        "no_fail": true,
-        "level": 1
       }
     ],
     "flags": [
@@ -51,7 +42,7 @@
       "TRADER_AVOID",
       "UNBREAKABLE"
     ],
-    "//": "MAGAZINE cannot be drinked from, it has to be a CONTAINER, but charge_info requires MAGAZINE to work",
+    "//": "Unload the regenerated sake directly into a container.",
     "subtypes": [
       "TOOL",
       "ARTIFACT"
@@ -59,36 +50,7 @@
     "charge_info": {
       "regenerate_ammo": true,
       "recharge_type": "periodic",
-      "time": "2 h"
+      "time": "17 m"
     }
-  },
-  {
-    "id": "oni_gourd_spell",
-    "type": "SPELL",
-    "name": {
-      "str": "Pour sake"
-    },
-    "description": "Pour some sake.",
-    "spell_class": "NONE",
-    "valid_targets": [
-      "ground",
-      "self"
-    ],
-    "effect": "spawn_item",
-    "effect_str": "sake_filtered",
-    "shape": "blast",
-    "min_range": 1,
-    "max_range": 1,
-    "max_level": 1,
-    "difficulty": -20,
-    "message": "",
-    "base_casting_time": 0,
-    "base_energy_cost": 0,
-    "energy_source": "MANA",
-    "flags": [
-      "NO_LEGS",
-      "PERMANENT_ALL_LEVELS"
-    ],
-    "//": "lol"
   }
 ]

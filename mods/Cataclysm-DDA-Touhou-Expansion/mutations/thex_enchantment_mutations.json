@@ -13,7 +13,7 @@
       { 
         "condition": "ALWAYS",
         "values": [
-          { "value": "MAX_HP", "add": { "math": [ "var_point_life_fragment" ] } }
+          { "value": "MAX_HP", "add": { "math": [ "u_var_point_life_fragment" ] } }
         ]
       }
     ]

@@ -45,12 +45,7 @@
         ]
       }
     ],
-    "flags": [
-      "NO_RELOAD",
-      "TARDIS",
-      "TRADER_AVOID",
-      "UNBREAKABLE"
-    ],
+    "flags": [ "NO_RELOAD", "NO_UNLOAD", "TARDIS", "TRADER_AVOID", "UNBREAKABLE" ],
     "//": "MAGAZINE cannot be drinked from, it has to be a CONTAINER, but charge_info requires MAGAZINE to work. The spell should be replaced by a custom sake that adds the healing effect",
     "subtypes": [
       "TOOL",

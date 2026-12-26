@@ -2,11 +2,7 @@
   {
     "id": "thex_everything_eoc",
     "type": "effect_on_condition",
-    "effect": [
-      { "run_eocs": [ "daily_randomization_eoc" ] },
-      { "run_eocs": [ "impurity_start_eoc" ] },
-      { "run_eocs": [ "wind_blessing_eoc" ] }
-    ]
+    "effect": [ { "run_eocs": [ "daily_randomization_eoc" ] }, { "run_eocs": [ "impurity_start_eoc" ] } ]
   },
   {
     "id": "daily_randomization_eoc",

@@ -147,12 +147,13 @@
       {
         "condition": "ALWAYS",
         "values": [
-          { "value": "INTELLIGENCE", "add": { "math": [ "var_history_book_int" ] } },
+          { "value": "INTELLIGENCE", "add": { "math": [ "u_var_history_book_int" ] } },
           { "value": "LEARNING_FOCUS", "add": { "math": [ "rand(15) + 1" ] } },
           { "value": "READING_EXP", "add": { "math": [ "rand(8) + 1" ] } }
         ]
       }
-    ]
+    ],
+    "max_duration": "24 h"
   },
   {
     "id": "lavender_grimoire_bubble_effect",
@@ -234,10 +235,10 @@
       {
         "condition": "ALWAYS",
         "values": [
-          { "value": "DEXTERITY", "add": { "math": [ "var_posessed_trumpet_dex" ] } },
-          { "value": "INTELLIGENCE", "add": { "math": [ "var_posessed_trumpet_int" ] } },
-          { "value": "PERCEPTION", "add": { "math": [ "var_posessed_trumpet_per" ] } },
-          { "value": "STRENGTH", "add": { "math": [ "var_posessed_trumpet_str" ] } }
+          { "value": "DEXTERITY", "add": { "math": [ "u_var_posessed_trumpet_dex" ] } },
+          { "value": "INTELLIGENCE", "add": { "math": [ "u_var_posessed_trumpet_int" ] } },
+          { "value": "PERCEPTION", "add": { "math": [ "u_var_posessed_trumpet_per" ] } },
+          { "value": "STRENGTH", "add": { "math": [ "u_var_posessed_trumpet_str" ] } }
         ]
       }
     ],

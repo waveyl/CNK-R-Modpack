@@ -68,8 +68,8 @@
       "ground"
     ],
     "spell_class": "NONE",
-    "effect": "ter_transform",
-    "effect_str": "sunflower_spam_fur",
+    "effect": "effect_on_condition",
+    "effect_str": "sunflower_spam_eoc",
     "shape": "blast",
     "min_aoe": 6,
     "max_aoe": 6,
@@ -81,6 +81,26 @@
     "flags": [
       "NO_EXPLOSION_SFX",
       "SILENT"
+    ]
+  },
+  {
+    "id": "sunflower_spam_eoc",
+    "type": "effect_on_condition",
+    "condition": {
+      "and": [
+        { "map_terrain_with_flag": "DIGGABLE", "loc": { "context_val": "spell_location" } },
+        { "map_is_passable": { "context_val": "spell_location" } },
+        { "map_furniture_id": "f_null", "loc": { "context_val": "spell_location" } },
+        { "x_in_y_chance": { "x": 2, "y": 5 } }
+      ]
+    },
+    "effect": [
+      {
+        "set_furniture": "f_sunflower",
+        "location": { "context_val": "spell_location" },
+        "radius": 0,
+        "avoid_creatures": true
+      }
     ]
   }
 ]

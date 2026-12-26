@@ -1227,6 +1227,8 @@
       "regenerate_ammo": true,
       "recharge_type": "periodic",
       "time": "24 h"
-    }
+    },
+    "read_fun": 0,
+    "chapters": 0
   }
 ]
