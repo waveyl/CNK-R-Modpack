@@ -30,7 +30,6 @@
     "effects": [
       "CASELESS_ROUNDS",
       "DRAW_AS_LINE",
-      "NEVER_MISFIRES",
       "NOGIB",
       "WIDE"
     ],

@@ -147,12 +147,6 @@
     ],
     "passive_effects": [
       {
-        "condition": "ALWAYS",
-        "mutations": [
-          "lampad_torch_lit_mut"
-        ]
-      },
-      {
         "id": "ench_lampad_torch_lit"
       }
     ],

@@ -39,8 +39,7 @@
     "range": 16,
     "recoil": 500,
     "effects": [
-      "COOKOFF",
-      "NEVER_MISFIRES"
+      "COOKOFF"
     ],
     "flags": [
       "CASELESS_ROUNDS",

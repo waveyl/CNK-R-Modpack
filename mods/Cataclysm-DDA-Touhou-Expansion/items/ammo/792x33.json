@@ -32,8 +32,7 @@
     "range": 64,
     "recoil": 1909,
     "effects": [
-      "COOKOFF",
-      "NEVER_MISFIRES"
+      "COOKOFF"
     ],
     "flags": [
       "IRREPLACEABLE_CONSUMABLE"
@@ -152,9 +151,6 @@
       ]
     },
     "delete": {
-      "effects": [
-        "NEVER_MISFIRES"
-      ],
       "flags": [
         "IRREPLACEABLE_CONSUMABLE"
       ]
@@ -188,9 +184,6 @@
       ]
     },
     "delete": {
-      "effects": [
-        "NEVER_MISFIRES"
-      ],
       "flags": [
         "IRREPLACEABLE_CONSUMABLE"
       ]
