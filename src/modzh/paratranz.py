@@ -52,6 +52,12 @@ class ParaTranz:
             raise Error(f"ParaTranz {method} {resource} 返回 HTTP {response.status_code}")
         raise AssertionError("unreachable")
 
+    def description(self) -> str:
+        data = decode(self.request("GET", "").content, "ParaTranz 项目说明")
+        if not isinstance(data, dict) or not isinstance(data.get("desc"), str):
+            raise Error("无法读取项目说明")
+        return data["desc"]
+
     def files(self) -> dict[str, int]:
         data = decode(self.request("GET", "/files").content, "ParaTranz 文件列表")
         if not isinstance(data, list):
@@ -116,6 +122,17 @@ class ParaTranz:
             for item in items
         ):
             raise Error("批量回填只接受有效的目标 ID、非空译文和可编辑的原状态")
+        self._edit(items)
+
+    def hide_strings(self, ids: list[int]):
+        if not 1 <= len(ids) <= EDIT_LIMIT or any(type(i) is not int or i <= 0 for i in ids):
+            raise Error("隐藏词条只接受有效的目标 ID")
+        if len(set(ids)) != len(ids):
+            raise Error("隐藏词条的目标 ID 重复")
+        # A status-only operation must never send a translation, even an empty one.
+        self._edit([{"id": ident, "stage": -1} for ident in ids])
+
+    def _edit(self, items: list[dict]):
         response = self.request("PUT", "/strings", json={"op": "edit", "items": items})
         ids = decode(response.content, "ParaTranz 回填结果")
         if (

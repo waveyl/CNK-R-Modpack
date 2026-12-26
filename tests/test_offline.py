@@ -14,6 +14,27 @@ from tests.shared import Workspace, fixture, row
 
 
 class Offline(Workspace):
+    def test_base_matches_keep_scope_and_locations_without_editing(self):
+        items = self.folder / "items.json"
+        base = self.data(items)
+        base[0]["name"]["ctxt"] = "food"
+        items.write_bytes(encode(base))
+        original = encode([row("Test Mod", "Test Mod", stage=3), row("Welcome", "欢迎")])
+        self.snapshot.write_bytes(original)
+        language = self.root / "sample.mo"
+        language.write_bytes(b"")
+        with patch("modzh.cli.gettext.GNUTranslations") as mo:
+            mo.return_value.npgettext.return_value = "橡子"
+            self.cli("check", "--base-mo", str(language))
+            mo.return_value.npgettext.assert_called_once_with("food", "acorn", "acorns", 1)
+            mo.return_value.gettext.assert_not_called()
+        matches = self.data("dist/base-matches.json")[self.folder.name]
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["base"], "橡子")
+        self.assertEqual(matches[0]["scope"], "food")
+        self.assertEqual(len(matches[0]["locations"]), 2)
+        self.assertEqual(self.snapshot.read_bytes(), original)
+
     def test_build_roundtrip(self):
         def inputs():
             return {

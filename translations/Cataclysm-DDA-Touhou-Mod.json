@@ -1159,7 +1159,7 @@
   "original": "A dense cloud of smoke enters your lungs.",
   "translation": "A dense cloud of smoke enters your lungs.",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "3a759e9df08996f417a66ebb5f01665a",
@@ -1386,7 +1386,7 @@
   "original": "A noticeable volume of smoke fills your lungs.",
   "translation": "A noticeable volume of smoke fills your lungs.",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "8ac3dd7ee5005f0a1cd1194a1eec2f10",
@@ -13853,7 +13853,7 @@
   "original": "You can barely see anything due to your massive eye irritation and the flood of tears streaming from them.",
   "translation": "You can barely see anything due to your massive eye irritation and the flood of tears streaming from them.",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "099e4b3f2ed12b78427281ca6510d126",
@@ -14102,7 +14102,7 @@
   "original": "You draw in a faint whiff of smoke.",
   "translation": "You draw in a faint whiff of smoke.",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "1747bb082e3b75d7a3fff205b0954574",
@@ -14617,7 +14617,7 @@
   "original": "You inhale an overwhelming volume of smoke.",
   "translation": "You inhale an overwhelming volume of smoke.",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "b1408c1ba522fd9982015a561f540873",
@@ -15794,7 +15794,7 @@
   "original": "Your eyes are mildly irritated.",
   "translation": "Your eyes are mildly irritated.",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "7f954e887334c58f54a59564ac1f8459",
@@ -15808,14 +15808,14 @@
   "original": "Your eyes sting and tear from the irritation.",
   "translation": "Your eyes sting and tear from the irritation.",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "11f0d0363343ea3c49b07c94f95e8ce5",
   "original": "Your eyes sting badly and tears stream from them continuously.",
   "translation": "Your eyes sting badly and tears stream from them continuously.",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "924760664ee9b25f87b0ee558289cf21",
@@ -18611,5 +18611,264 @@
   "translation": "钢块 → 河童废料",
   "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_on_condition · nitori_transformate_obtain_eoc · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json#/1/effect/0/names/1\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/bc829c5b64140f76dc7805b278916becdfe4d5fa/mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spell_eocs_nitori.json",
   "stage": 1
+ },
+ {
+  "key": "fa9b925eb3eddb0c06b3ff17ecf685c5",
+  "original": "Attached with a carabiner or strap.",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nITEM · nitori_backpack · mods/Cataclysm-DDA-Touhou-Mod/items/armor/touhou_clothing.json#/18/pocket_data/4/description\nDescription of a pocket in 'kappa backpack'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/armor/touhou_clothing.json\nITEM · nitori_backpack · mods/Cataclysm-DDA-Touhou-Mod/items/armor/touhou_clothing.json#/18/pocket_data/5/description\nDescription of a pocket in 'kappa backpack'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/armor/touhou_clothing.json",
+  "stage": -1
+ },
+ {
+  "key": "a0c40cdb6127c6801e51d52aa4719ec9",
+  "original": "The %s dissipates.",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nMONSTER · mon_risen_child_seiga · mods/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json#/7/death_function/message\nDeath message of monster 'risen child'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json",
+  "stage": -1
+ },
+ {
+  "key": "fd2a19af7b13c8a1fd4bc7de9c035136",
+  "original": "The %s explodes!",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nMONSTER · mon_vengeful_spirit · mods/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json#/12/death_function/message\nDeath message of monster 'vengeful spirit'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json\nMONSTER · mon_vengeful_posessed · mods/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json#/13/death_function/message\nDeath message of monster 'vengeful posession'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monsters/touhou_summoned.json",
+  "stage": -1
+ },
+ {
+  "key": "d4b8cbbb6b62e151742fbad8472f31e7",
+  "original": "You brush aside some webs.",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nfield_type · fd_web2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/7/bash/msg_success\nBashing message of fields: ['cobwebs', 'webs']\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json\nfield_type · fd_web3 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/8/bash/msg_success\nBashing message of fields: ['cobwebs', 'webs']\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "464b656ace0f8ba7b077c68256c26730",
+  "original": "accessories",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 5 处\nITEM · lunatic_pistol2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/0/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunatic_pistol2_illusionary · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/2/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json",
+  "stage": -1
+ },
+ {
+  "key": "5f3e7df3ef62ec84d43dc030dc592d3e",
+  "original": "arm stubs",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nctxt = bodypart_accusative\nbody_part · arm_stub_r · mods/Cataclysm-DDA-Touhou-Mod/touhou_wip.json#/1/accusative_multiple/str\nAccusative name of body part\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_wip.json",
+  "stage": -1
+ },
+ {
+  "key": "9df22f196a33acd0b372fe502de51211",
+  "original": "auto",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/modes/1/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json",
+  "stage": -1
+ },
+ {
+  "key": "578298fd3a289f161b5b13ae9bf06085",
+  "original": "blood splatter",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nfield_type · fd_blood2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/0/intensity_levels/0/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "c6985a05fddd7bd70acbcf6483f67b63",
+  "original": "blood stain",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nfield_type · fd_blood2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/0/intensity_levels/1/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "0de8ffa1aa0e2b4993a464ae3784ba7b",
+  "original": "burst",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 3 处\nITEM · bio_udonge_shot · mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json#/0/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json\nITEM · chasm_gun · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/0/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json\nITEM · water_mp5 · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/4/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json",
+  "stage": -1
+ },
+ {
+  "key": "5bed3976be9e505777ffbfbf0495ebb6",
+  "original": "clang!",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nfurniture · f_keystone · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json#/2/bash/sound\nBashing sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json\nfurniture · f_keystone_pillar · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json#/3/bash/sound\nBashing sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json",
+  "stage": -1
+ },
+ {
+  "key": "c6557a03f9ed8a59c9ef0c6691714e11",
+  "original": "cobwebs",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nfield_type · fd_web2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/7/intensity_levels/0/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json\nfield_type · fd_web3 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/8/intensity_levels/0/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "9b7d722b58370498cd39104b2d971978",
+  "original": "darkness",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nfield_type · fd_smoke2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/6/intensity_levels/1/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "fb2c6e7e0ea6d4915d77a9b52b1109d7",
+  "original": "emitter",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json",
+  "stage": -1
+ },
+ {
+  "key": "bad80228e42e43bf67d6ac89344788e3",
+  "original": "fire",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nctxt = noun\nfield_type · fd_incendiary2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/2/intensity_levels/1/name/str\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "125097a929a62998c06340ea9ef43d77",
+  "original": "grip",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 3 处\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json",
+  "stage": -1
+ },
+ {
+  "key": "45049ad22ee743c2076556dd31acb7e9",
+  "original": "legacy rubble",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nfield_type · fd_rubble2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/5/intensity_levels/0/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "241ad9e2478814ae0eb54db8c62efaf2",
+  "original": "lens",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json",
+  "stage": -1
+ },
+ {
+  "key": "6675092214cac5e0dc0e7eafbcb4ebdb",
+  "original": "pistol",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 5 处\nctxt = gun_type_type\nITEM · lunatic_pistol2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/0/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · bio_udonge_shot · mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json#/0/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json\nITEM · bio_reisen_shot · mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json#/1/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/touhou_bionic_items.json\nITEM · lunatic_pistol2_illusionary · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/2/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json",
+  "stage": -1
+ },
+ {
+  "key": "ac0df5554b674e74d4d992ed7d446d0e",
+  "original": "puddle of blood",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nfield_type · fd_blood2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/0/intensity_levels/2/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "415c459491825e88394b789a0c951a0c",
+  "original": "raging fire",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nfield_type · fd_incendiary2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/2/intensity_levels/2/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "70036b7bb753dee338a8a6baa67e2103",
+  "original": "rail",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 5 处\nITEM · lunatic_pistol2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/0/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunatic_pistol2_illusionary · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/2/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json",
+  "stage": -1
+ },
+ {
+  "key": "1648f025b0cbee4dc07c94a260072f28",
+  "original": "rifle",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nctxt = gun_type_type\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json",
+  "stage": -1
+ },
+ {
+  "key": "35a2f0dc4138ed53aa5326e86db9f054",
+  "original": "right arm stub",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nctxt = bodypart_accusative\nbody_part · arm_stub_r · mods/Cataclysm-DDA-Touhou-Mod/touhou_wip.json#/1/accusative/str\nAccusative name of body part\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_wip.json",
+  "stage": -1
+ },
+ {
+  "key": "852915ab3a5a9401d8fd8b73cfb04656",
+  "original": "rrrrip!",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nfurniture · f_web_rappel · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json#/4/bash/sound\nBashing sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json\nterrain · t_web_bridge · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_terrain.json#/1/bash/sound\nBashing sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_terrain.json",
+  "stage": -1
+ },
+ {
+  "key": "9f18e64b97b884ab9d371d5625c90792",
+  "original": "semi-auto",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 5 处\nITEM · lunatic_pistol2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/0/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · alternate_knife_gun · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/1/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json\nITEM · lunatic_pistol2_illusionary · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/2/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json",
+  "stage": -1
+ },
+ {
+  "key": "5abe8656c7d84730e58f272deca225d4",
+  "original": "sights",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 3 处\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/valid_mod_locations/5/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/5/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json",
+  "stage": -1
+ },
+ {
+  "key": "09eb6448f873a4efb839bbc17b08b325",
+  "original": "sling",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/6/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json",
+  "stage": -1
+ },
+ {
+  "key": "96bb418111999a3d3f9e304088c6bf95",
+  "original": "small fire",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nfield_type · fd_incendiary2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/2/intensity_levels/0/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
+ },
+ {
+  "key": "72b0ab6f1e89388140983f6b5ec9add8",
+  "original": "smg",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nctxt = gun_type_type\nITEM · chasm_gun · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/0/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json\nITEM · water_mp5 · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/4/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json",
+  "stage": -1
+ },
+ {
+  "key": "908880209a64ea539ae8dc5fdb7e0a91",
+  "original": "stock",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 3 处\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/valid_mod_locations/5/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/valid_mod_locations/6/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/7/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json",
+  "stage": -1
+ },
+ {
+  "key": "8118e5d4c9bcdbfedfc06e8e53680093",
+  "original": "throw",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nctxt = gun_type_type\nITEM · alternate_knife_gun · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/1/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json",
+  "stage": -1
+ },
+ {
+  "key": "a126bdeb5b73e2cb4099493a40a2d7dd",
+  "original": "thud!",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nfurniture · f_keystone · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json#/2/bash/sound_fail\nBashing failed sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json\nfurniture · f_keystone_pillar · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json#/3/bash/sound_fail\nBashing failed sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json",
+  "stage": -1
+ },
+ {
+  "key": "6c84cf23180a518c826b2fb879e568c0",
+  "original": "tink!",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nfurniture · f_frozen_knife · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json#/1/bash/sound_fail\nBashing failed sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json\nterrain · t_frozen_knife · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_terrain.json#/0/bash/sound_fail\nBashing failed sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_terrain.json",
+  "stage": -1
+ },
+ {
+  "key": "626dbd1f9a1ad181abffecaf1c63fcaf",
+  "original": "twang.",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nfurniture · f_web_rappel · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json#/4/bash/sound_fail\nBashing failed sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_furniture.json\nterrain · t_web_bridge · mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_terrain.json#/1/bash/sound_fail\nBashing failed sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/terrain_furniture/touhou_magic_terrain.json",
+  "stage": -1
+ },
+ {
+  "key": "20eb6413f4d1a6a6c44cb374a375782c",
+  "original": "underbarrel",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 5 处\nITEM · lunatic_pistol2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/0/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunar_rifle2 · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json#/1/valid_mod_locations/6/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_lunar_gun.json\nITEM · lunatic_pistol · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/0/valid_mod_locations/7/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunar_rifle · mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json#/1/valid_mod_locations/8/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/items/gun/touhou_ups.json\nITEM · lunatic_pistol2_illusionary · mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json#/2/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/monster_special_attacks/touhou_monster_gun.json",
+  "stage": -1
+ },
+ {
+  "key": "4eab361344cc05aec95dec18e3c6c37b",
+  "original": "webs",
+  "translation": "",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nfield_type · fd_web2 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/7/intensity_levels/1/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json\nfield_type · fd_web3 · mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json#/8/intensity_levels/1/name\nField intensity level\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/Cataclysm-DDA-Touhou-Mod/touhou_field_type.json",
+  "stage": -1
  }
 ]

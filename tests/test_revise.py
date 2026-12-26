@@ -7,7 +7,7 @@ import httpx
 from modzh.catalog import read_rows
 from modzh.files import Error, encode
 from modzh.paratranz import ParaTranz
-from modzh.revise import changes, revise
+from modzh.revise import changes, hide_changes, revise
 from tests.shared import Workspace, fixture, row
 
 
@@ -27,6 +27,7 @@ class Revisions(Workspace):
             {**self.before[2], "id": 13, "translation": "他人的修改", "stage": 3},
         ]
         self.writes = []
+        self.hiding = False
         client = httpx.Client(transport=httpx.MockTransport(self.service))
         self.addCleanup(client.close)
         self.api = ParaTranz(client, "test-token")
@@ -45,9 +46,12 @@ class Revisions(Workspace):
         by_id = {r["id"]: r for r in self.remote}
         ids = []
         for item in payload["items"]:
-            self.assertEqual(item.keys(), {"id", "translation", "stage"})
             target = by_id[item["id"]]
-            self.assertEqual(target["stage"], item["stage"])
+            if self.hiding:
+                self.assertEqual(item, {"id": target["id"], "stage": -1})
+            else:
+                self.assertEqual(item.keys(), {"id", "translation", "stage"})
+                self.assertEqual(target["stage"], item["stage"])
             ids.append(item["id"])
             target.update(item)
         self.writes.append(ids)
@@ -65,28 +69,29 @@ class Revisions(Workspace):
         with patch("modzh.revise.commit_changes", return_value=("a" * 40, files)):
             revise(self.root, self.api, "", apply=True)
 
-    def test_select_a_real_commit_preview_apply_and_rerun(self):
-        def git(*args):
-            return (
-                subprocess.check_output(
-                    [
-                        "git",
-                        "-c",
-                        "user.name=Test",
-                        "-c",
-                        "user.email=test@example.invalid",
-                        "-c",
-                        "commit.gpgSign=false",
-                        "-c",
-                        "core.autocrlf=false",
-                        *args,
-                    ],
-                    cwd=self.root,
-                )
-                .decode()
-                .strip()
+    def git(self, *args):
+        return (
+            subprocess.check_output(
+                [
+                    "git",
+                    "-c",
+                    "user.name=Test",
+                    "-c",
+                    "user.email=test@example.invalid",
+                    "-c",
+                    "commit.gpgSign=false",
+                    "-c",
+                    "core.autocrlf=false",
+                    *args,
+                ],
+                cwd=self.root,
             )
+            .decode()
+            .strip()
+        )
 
+    def test_select_a_real_commit_preview_apply_and_rerun(self):
+        git = self.git
         git("init", "-q")
         git("add", "--", "translations")
         git("commit", "-qm", "base")
@@ -161,6 +166,94 @@ class Revisions(Workspace):
         self.apply()
         self.assertEqual(self.writes, [[12, 11]])
         self.assertEqual(self.remote[2]["translation"], "他人的修改")
+
+    def hide_commit(self):
+        self.hiding = True
+        self.before[2].update(translation="Test Mod", stage=1)
+        self.snapshot.write_bytes(encode(self.before))
+        self.git("init", "-q")
+        self.git("add", "translations")
+        self.git("commit", "-qm", "base")
+        self.after = [
+            self.before[0],
+            self.before[1],
+            {**self.before[2], "stage": -1},
+            row("Welcome", stage=-1),
+        ]
+        self.snapshot.write_bytes(encode(self.after))
+        self.git("commit", "-qam", "hide two")
+        self.remote[2].update(translation="", stage=0)
+
+    def test_hide_is_explicit_status_only_and_resumable(self):
+        self.hide_commit()
+        self.remote[1]["stage"] = -1
+        with patch("modzh.cli.ParaTranz", return_value=self.api):
+            self.cli("revise", "--apply")
+            self.cli("revise", "--hide")
+            result = self.data("dist/revisions.json")
+            self.assertEqual(result["planned"], 1)
+            self.assertFalse(result["verified"])
+            self.assertFalse(self.writes)
+            for _ in range(2):
+                self.cli("revise", "--hide", "--apply")
+        self.assertEqual(self.writes, [[13]])
+        self.assertTrue(self.data("dist/revisions.json")["verified"])
+        self.assertEqual([r["translation"] for r in self.remote], ["橡子", "", ""])
+        self.assertEqual([r["stage"] for r in self.remote], [5, -1, -1])
+
+    def test_hide_stops_on_live_edits_and_preserves_prior_work(self):
+        self.hide_commit()
+        for new in ({"translation": "欢迎"}, *({"stage": i} for i in [1, 2, 3, 5, 9])):
+            self.remote[1] = {**row("Welcome"), "id": 12, **new}
+            with self.subTest(new=new), self.assertRaises(Error):
+                revise(self.root, self.api, "", apply=True, hide=True)
+        self.assertFalse(self.writes)
+        self.remote[1] = {**row("Welcome"), "id": 12}
+        self.remote[2].update(translation="Test Mod", stage=1)
+
+        def race(ids):
+            ParaTranz.hide_strings(self.api, ids)
+            self.remote[1].update(translation="新译")
+
+        with (
+            patch("modzh.revise.EDIT_LIMIT", 1),
+            patch.object(self.api, "hide_strings", side_effect=race),
+            self.assertRaises(Error),
+        ):
+            revise(self.root, self.api, "", apply=True, hide=True)
+        self.assertEqual(self.writes, [[13]])
+        self.assertEqual(self.remote[2]["translation"], "Test Mod")
+        self.assertFalse(self.data("dist/revisions.json")["verified"])
+        self.remote[1].update(translation="")
+        revise(self.root, self.api, "", apply=True, hide=True)
+        self.assertEqual(self.writes, [[13], [12]])
+
+    def test_hide_requires_a_current_active_untranslated_transition(self):
+        def plan(old, new, latest):
+            return hide_changes(
+                self.folder,
+                read_rows([old], "old"),
+                read_rows([new], "new"),
+                read_rows([latest], "current"),
+            )
+
+        original = row("Welcome")
+        hidden = row("Welcome", stage=-1)
+        self.assertFalse(plan(hidden, hidden, hidden))
+        self.assertFalse(plan(original, original, hidden))
+        for old in (row("Welcome", "欢迎"), *(row("Welcome", stage=i) for i in (2, 3, 5, 9))):
+            with self.assertRaises(Error):
+                plan(old, hidden, hidden)
+        with self.assertRaises(Error):
+            plan(original, hidden, original)
+        with self.assertRaises(Error):
+            plan(original, {**hidden, "translation": "编辑"}, hidden)
+        with self.assertRaises(Error):
+            plan(row("Gone"), row("Gone", stage=-1), row("Gone", stage=-1))
+        for ids in ([], [False], [0], [2, 2], list(range(1, 1002))):
+            with self.assertRaises(Error):
+                self.api.hide_strings(ids)
+        self.assertFalse(self.writes)
 
     def test_recheck_before_next_batch_and_resume_after_interruption(self):
         def write(batch):

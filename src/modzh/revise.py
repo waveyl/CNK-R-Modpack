@@ -1,4 +1,4 @@
-"""Push only the translations changed by one reviewed Git commit."""
+"""Apply reviewed translation edits or explicit hide decisions from one Git commit."""
 
 import re
 import subprocess
@@ -8,6 +8,36 @@ from .catalog import EDITABLE_STAGES, Rows, _legacy_newlines, load_rows, match, 
 from .extract import scan
 from .files import Error, atomic_write, decode, encode, mod_dirs, output
 from .paratranz import EDIT_LIMIT, ParaTranz
+
+
+def append_note(root: Path, api: ParaTranz, note: str, *, apply=False):
+    note = note.strip()
+    if not note:
+        raise Error("项目说明不能为空")
+    before = api.description()
+    present = f"\n{note}\n" in f"\n{before}\n"
+    after = before if present else before + ("\n\n" if before else "") + note
+    path = output(root, "revisions.json")
+    report = {
+        "operation": "append-note",
+        "note": note,
+        "planned": int(not present),
+        "verified": present,
+    }
+    atomic_write(path, encode(report))
+    if present:
+        print("项目说明已包含此段，跳过")
+    elif not apply:
+        print("仅预览，拟追加一段项目说明，平台未改动")
+    else:
+        if api.description() != before:
+            raise Error("项目说明已变化，请重新预览")
+        api.request("PUT", "", json={"desc": after})
+        if api.description() != after:
+            raise Error("项目说明回读不符，请核对平台")
+        report["verified"] = True
+        atomic_write(path, encode(report))
+        print("项目说明已追加并回读核对")
 
 
 def changes(folder: Path, before: Rows, after: Rows, current: Rows) -> list[dict]:
@@ -52,7 +82,44 @@ def changes(folder: Path, before: Rows, after: Rows, current: Rows) -> list[dict
     return result
 
 
-def commit_changes(root: Path, commit: str, selected: str | None):
+def hide_changes(folder: Path, before: Rows, after: Rows, current: Rows) -> list[dict]:
+    """Only a transition to hidden is an instruction. Never infer it from matching text."""
+    catalog = match(scan(folder), current)
+    result = []
+    for key, new in after.items():
+        old = before.get(key)
+        if new["stage"] != -1 or (old and old["stage"] == -1):
+            continue
+        label = f"{folder.name} · {key}"
+        new = _legacy_newlines(new)
+        old = _legacy_newlines(old) if old else {**new, "stage": 0, "translation": ""}
+        if old["stage"] not in (0, 1) or old["translation"] not in ("", old["original"]):
+            raise Error(f"{label} 已有译文或审核标记，不能批量隐藏")
+        live = catalog.rows.get(key)
+        if (
+            not live
+            or live["stage"] != -1
+            or any(
+                old[field] != new[field] or new[field] != live[field]
+                for field in ("original", "translation")
+            )
+        ):
+            raise Error(f"{label} 已失效或原文、译文、隐藏标记有变化")
+        result.append(
+            {
+                "key": key,
+                "original": old["original"],
+                "stage": old["stage"],
+                "current": old["translation"],
+                "locations": [
+                    h.describe(folder.name, "") for h in catalog.mod.terms[catalog.terms[key]]
+                ],
+            }
+        )
+    return result
+
+
+def commit_changes(root: Path, commit: str, selected: str | None, *, hide=False):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=root)
 
@@ -87,13 +154,13 @@ def commit_changes(root: Path, commit: str, selected: str | None):
             read_rows(decode(git("show", f"{ref}:{path}"), path), path) for ref in (parent, commit)
         )
         current = load_rows(root / path, required=True)
-        edits = changes(folder, before, after, current)
+        edits = (hide_changes if hide else changes)(folder, before, after, current)
         if edits:
             files[filename] = edits
     return commit, files
 
 
-def _plan(api: ParaTranz, files: dict):
+def _plan(api: ParaTranz, files: dict, *, hide=False):
     remote = api.files()
     targets = {}
     updates = {}
@@ -121,7 +188,22 @@ def _plan(api: ParaTranz, files: dict):
             ):
                 raise Error(f"{label} 的平台 ID 或文件归属异常")
             targets[ident] = (file_id, name, key)
-            if row["original"] != edit["original"] or row["stage"] != edit["stage"]:
+            if row["original"] != edit["original"]:
+                raise Error(f"{label} 的平台原文已经变动")
+            if hide:
+                # Legacy snapshots sometimes record the original as its own translation
+                # while the platform still has a pristine, untranslated row.
+                targets[ident] += (row["translation"],)
+                if row["stage"] == -1:
+                    continue
+                if (row["stage"], row["translation"]) not in (
+                    (0, ""),
+                    (edit["stage"], edit["current"]),
+                ):
+                    raise Error(f"{label} 的平台译文或审核状态已变化，不能隐藏")
+                updates[ident] = {"id": ident, "stage": -1}
+                continue
+            if row["stage"] != edit["stage"]:
                 raise Error(f"{label} 的平台原文或审核状态已经变动")
             if row["translation"] == edit["translation"]:
                 continue
@@ -135,29 +217,39 @@ def _plan(api: ParaTranz, files: dict):
     return targets, updates
 
 
-def revise(root: Path, api: ParaTranz, commit: str, selected=None, *, apply=False):
-    sha, files = commit_changes(root, commit, selected)
-    report = {"commit": sha, "files": files, "verified": False}
+def revise(root: Path, api: ParaTranz, commit: str, selected=None, *, apply=False, hide=False):
+    sha, files = commit_changes(root, commit, selected, hide=hide)
+    operation = "hide" if hide else "translate"
+    report = {"commit": sha, "operation": operation, "files": files, "verified": False}
     path = output(root, "revisions.json")
     atomic_write(path, encode(report))
     if not files:
-        print("没有需回填的译文。新文件使用首次导入，删除或改名不操作平台。")
+        print(
+            "没有新增的隐藏标记。"
+            if hide
+            else "没有需回填的译文。新文件使用首次导入，删除或改名不操作平台。"
+        )
         return
     # Preflight every selected file before issuing any write.
-    targets, updates = _plan(api, files)
+    targets, updates = _plan(api, files, hide=hide)
     total = sum(map(len, files.values()))
-    print(f"{sha} · 共 {total} 条，已一致 {total - len(updates)} 条，待回填 {len(updates)} 条")
+    action = "隐藏" if hide else "回填"
+    print(f"{sha} · 共 {total} 条，已一致 {total - len(updates)} 条，待{action} {len(updates)} 条")
     report["planned"] = len(updates)
+    report["planned_ids"] = list(updates)
     atomic_write(path, encode(report))
     while apply and updates:
         batch = list(updates.values())[:EDIT_LIMIT]
-        api.edit_translations(batch)
+        if hide:
+            api.hide_strings([item["id"] for item in batch])
+        else:
+            api.edit_translations(batch)
         # Re-read before any subsequent batch. A rerun skips successful edits.
-        actual, remaining = _plan(api, files)
+        actual, remaining = _plan(api, files, hide=hide)
         allowed = updates.keys() - {item["id"] for item in batch}
         if actual != targets or not remaining.keys() <= allowed:
-            raise Error("回读的目标 ID 或译文不符，请重新预览")
+            raise Error("回读的目标 ID、译文或状态不符，请重新预览")
         updates = remaining
     report["verified"] = not updates
     atomic_write(path, encode(report))
-    print("已核对全部目标译文和原状态" if report["verified"] else "仅预览，平台未改动")
+    print(f"已核对全部目标词条的{action}结果" if report["verified"] else "仅预览，平台未改动")
