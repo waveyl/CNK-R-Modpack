@@ -1,0 +1,63 @@
+[
+  {
+    "id": "mon_bear",
+    "type": "MONSTER",
+    "copy-from": "mon_bear",
+    "hp": 250,
+    "attack_cost": 140,
+    "morale": 80,
+    "special_attacks": [
+      [ "EAT_FOOD", 20 ],
+      {
+        "type": "bite",
+        "cooldown": 10,
+        "move_cost": 105,
+        "damage_max_instance": [ { "damage_type": "stab", "amount": 13, "armor_penetration": 10 } ],
+        "min_mul": 0.8,
+        "max_mul": 1.1,
+        "infection_chance": 2
+      }
+    ],
+    "armor": { "bash": 12, "cut": 12, "bullet": 4, "electric": 1 }
+  },
+  {
+    "id": "mon_bear_mutant_3headed",
+    "type": "MONSTER",
+    "copy-from": "mon_bear_mutant_3headed",
+    "hp": 400,
+    "special_attacks": [
+      {
+        "type": "bite",
+        "cooldown": 5,
+        "move_cost": 40,
+        "damage_max_instance": [ { "damage_type": "stab", "amount": 9, "armor_penetration": 10 } ],
+        "min_mul": 0.8,
+        "max_mul": 1.1,
+        "infection_chance": 2
+      }
+    ]
+  },
+  {
+    "id": "mon_zombear_acidic",
+    "type": "MONSTER",
+    "copy-from": "mon_zombear_acidic",
+    "hp": 280,
+    "special_attacks": [
+      [ "ACID_BARF", 10 ],
+      { "id": "bite_grab", "move_cost": 135, "cooldown": 3, "min_mul": 0.75, "max_mul": 1.5 },
+      { "id": "scratch" }
+    ]
+  },
+  {
+    "type": "proficiency",
+    "id": "prof_wp_large_mammal",
+    "category": "prof_weakpoint",
+    "name": { "str": "Large Mammal Anatomy" },
+    "description": "You are familiar with the anatomy of large mammals and ways of putting them down easier .",
+    "required_proficiencies": [ "prof_intro_biology" ],
+    "can_learn": true,
+    "time_to_learn": "6 h",
+    "default_weakpoint_bonus": 4,
+    "default_weakpoint_penalty": -2
+  }
+]

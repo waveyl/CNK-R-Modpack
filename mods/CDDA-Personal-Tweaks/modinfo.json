@@ -1,0 +1,11 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "CDDA_personal_tweaks",
+    "name": "<color_green>My CDDA personal tweaks</color>",
+    "authors": [ "Standing-Storm" ],
+    "description": "Just a list of changes I like.",
+    "category": "misc_additions",
+    "dependencies": [ "dda", "bombastic_perks" ]
+  }
+]

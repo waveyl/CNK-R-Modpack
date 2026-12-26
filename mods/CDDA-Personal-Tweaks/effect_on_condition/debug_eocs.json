@@ -1,0 +1,14 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_DEBUG_FIX_REMOVE_ALL_WOUNDS",
+    "effect": [
+      {
+        "foreach": "ids",
+        "var": { "context_val": "id" },
+        "target": "bodypart",
+        "effect": [ { "if": { "u_has_body_part": { "context_val": "id" } }, "then": { "u_remove_all_wounds": { "context_val": "id" } } } ]
+      }
+    ]
+  }
+]

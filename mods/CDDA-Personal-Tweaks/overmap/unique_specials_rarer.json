@@ -1,0 +1,63 @@
+[
+  {
+    "type": "overmap_special",
+    "id": "Cabin_Lapin",
+    "copy-from": "Cabin_Lapin",
+    "occurrences": [ 10, 100 ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "mil_base",
+    "copy-from": "mil_base",
+    "priority": 0,
+    "occurrences": [ 3, 100 ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "irradiator",
+    "copy-from": "irradiator",
+    "occurrences": [ 8, 100 ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "hub_01",
+    "copy-from": "hub_01",
+    "priority": 0,
+    "occurrences": [ 25, 100 ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "isolated_road",
+    "copy-from": "isolated_road",
+    "priority": 0,
+    "occurrences": [ 20, 100 ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "Isherwood Farm Mutable",
+    "copy-from": "Isherwood Farm Mutable",
+    "priority": 0,
+    "occurrences": [ 15, 100 ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "New England Church Retreat",
+    "copy-from": "New England Church Retreat",
+    "priority": 0,
+    "occurrences": [ 10, 100 ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "collective center",
+    "copy-from": "collective center",
+    "priority": 0,
+    "occurrences": [ 20, 100 ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "evac_center",
+    "copy-from": "evac_center",
+    "priority": 0,
+    "occurrences": [ 50, 100 ]
+  }
+]

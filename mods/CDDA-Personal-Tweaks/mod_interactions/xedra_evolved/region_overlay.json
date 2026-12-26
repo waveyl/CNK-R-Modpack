@@ -1,0 +1,34 @@
+[
+  {
+    "type": "map_extra_collection",
+    "id": "forest_thick",
+    "copy-from": "forest_thick",
+    "extend": { "extras": [ [ "mx_bandits_ambush", 5 ], [ "mx_bandits_grave", 2 ], [ "mx_bandits_outpost", 2 ] ] }
+  },
+  {
+    "type": "map_extra_collection",
+    "id": "forest",
+    "copy-from": "forest",
+    "extend": { "extras": [ [ "mx_bandits_ambush", 5 ], [ "mx_bandits_grave", 2 ], [ "mx_bandits_outpost", 2 ] ] }
+  },
+  {
+    "type": "map_extra_collection",
+    "id": "forest_water",
+    "copy-from": "forest_water",
+    "extend": { "extras": [ [ "mx_bandits_ambush", 5 ], [ "mx_bandits_grave", 2 ], [ "mx_bandits_outpost", 2 ] ] }
+  },
+  {
+    "type": "map_extra_collection",
+    "id": "field",
+    "copy-from": "field",
+    "extend": { "extras": [ [ "mx_bandits_ambush", 10 ], [ "mx_bandits_grave", 10 ], [ "mx_bandits_outpost", 10 ] ] }
+  },
+  {
+    "type": "map_extra_collection",
+    "id": "build",
+    "copy-from": "build",
+    "extend": {
+      "extras": [ [ "mx_exocrash_1", 2 ], [ "mx_exocrash_2", 2 ], [ "mx_bandits_ambush", 10 ], [ "mx_bandits_hideout", 10 ] ]
+    }
+  }
+]
