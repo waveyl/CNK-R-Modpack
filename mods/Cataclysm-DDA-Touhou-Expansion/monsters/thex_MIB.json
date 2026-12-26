@@ -47,7 +47,7 @@
         "move_cost": 120,
         "targeting_cost": 105,
         "require_targeting_player": true,
-        "ranges": [ [ 2, 12, "BURST" ], [ 13, 18, "SEMI_AUTO" ] ]
+        "ranges": [ [ 2, 12, "DEFAULT" ], [ 13, 18, "DEFAULT" ] ]
       }
     ],
     "death_function": { "effect": { "id": "death_monster_touhou_none", "hit_self": true }, "message": "The %s dies!" },
@@ -265,7 +265,7 @@
         "move_cost": 110,
         "targeting_cost": 100,
         "require_targeting_player": true,
-        "ranges": [ [ 2, 11, "BURST" ], [ 12, 22, "SEMI_AUTO" ] ]
+        "ranges": [ [ 2, 11, "DEFAULT" ], [ 12, 22, "DEFAULT" ] ]
       }
     ],
     "flags": [ "BASHES", "CAN_OPEN_DOORS", "HEARS", "PATH_AVOID_DANGER", "PRIORITIZE_TARGETS", "SEES", "WARM" ],

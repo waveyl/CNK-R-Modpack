@@ -1,54 +1,146 @@
 [
   {
     "type": "overmap_terrain",
-    "id": [ "s_garage", "s_garage_1", "s_garage_2" ],
-    "copy-from": "generic_city_building",
-    "name": "garage",
-    "sym": "O",
-    "color": "white",
-    "extend": { "flags": [ "SOURCE_VEHICLES", "SOURCE_FABRICATION" ] },
+    "id": "s_garage",
+    "copy-from": "s_garage",
     "spawns": { "group": "GROUP_garage", "population": [ 1, 1 ], "chance": 10 }
   },
   {
     "type": "overmap_terrain",
-    "id": [ "hunter_shack", "hunter_shack_1" ],
-    "vision_levels": "isolated_building",
-    "name": "swamp shack",
-    "sym": "+",
-    "color": "i_cyan",
-    "see_cost": "high",
-    "flags": [ "SOURCE_SAFETY", "SOURCE_FOOD" ],
+    "id": "s_garage_1",
+    "copy-from": "s_garage_1",
+    "spawns": { "group": "GROUP_garage", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "s_garage_2",
+    "copy-from": "s_garage_2",
+    "spawns": { "group": "GROUP_garage", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "hunter_shack",
+    "copy-from": "hunter_shack",
     "spawns": { "group": "GROUP_hunter_shack", "population": [ 1, 1 ], "chance": 16 }
   },
   {
     "type": "overmap_terrain",
-    "id": [
-      "fort_1a",
-      "fort_2a",
-      "fort_3a",
-      "fort_4a",
-      "fort_1b",
-      "fort_2b",
-      "fort_3b",
-      "fort_4b",
-      "fort_1c",
-      "fort_2c",
-      "fort_3c",
-      "fort_4c"
-    ],
-    "copy-from": "generic_bastion_fort",
-    "flags": [ "REQUIRES_PREDECESSOR" ],
+    "id": "hunter_shack_1",
+    "copy-from": "hunter_shack_1",
+    "spawns": { "group": "GROUP_hunter_shack", "population": [ 1, 1 ], "chance": 16 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_1a",
+    "copy-from": "fort_1a",
     "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
   },
   {
     "type": "overmap_terrain",
-    "id": [ "lumbermill_0_0_ocu", "lumbermill_0_1_ocu", "lumbermill_1_0_ocu", "lumbermill_1_1_ocu" ],
-    "vision_levels": "isolated_building",
-    "name": "lumbermill",
-    "sym": "L",
-    "color": "i_green",
-    "see_cost": "high",
-    "flags": [ "SOURCE_CONSTRUCTION", "SOURCE_FABRICATION" ],
+    "id": "fort_2a",
+    "copy-from": "fort_2a",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_3a",
+    "copy-from": "fort_3a",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_4a",
+    "copy-from": "fort_4a",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_1b",
+    "copy-from": "fort_1b",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_2b",
+    "copy-from": "fort_2b",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_3b",
+    "copy-from": "fort_3b",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_4b",
+    "copy-from": "fort_4b",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_1c",
+    "copy-from": "fort_1c",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_2c",
+    "copy-from": "fort_2c",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_3c",
+    "copy-from": "fort_3c",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "fort_4c",
+    "copy-from": "fort_4c",
+    "spawns": { "group": "GROUP_fort", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "lumbermill_0_0_ocu",
+    "copy-from": "lumbermill_0_0_ocu",
     "spawns": { "group": "GROUP_lumbermill", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "lumbermill_0_1_ocu",
+    "copy-from": "lumbermill_0_1_ocu",
+    "spawns": { "group": "GROUP_lumbermill", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "lumbermill_1_0_ocu",
+    "copy-from": "lumbermill_1_0_ocu",
+    "spawns": { "group": "GROUP_lumbermill", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "lumbermill_1_1_ocu",
+    "copy-from": "lumbermill_1_1_ocu",
+    "spawns": { "group": "GROUP_lumbermill", "population": [ 1, 1 ], "chance": 10 }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "airliner_2a",
+    "copy-from": "airliner_2a",
+    "spawns": { "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_AIRPLANE", "chance": 20, "population": [ 1, 3 ] }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "airliner_2b",
+    "copy-from": "airliner_2b",
+    "spawns": { "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_AIRPLANE", "chance": 20, "population": [ 1, 3 ] }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "airliner_2c",
+    "copy-from": "airliner_2c",
+    "spawns": { "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_AIRPLANE", "chance": 20, "population": [ 1, 3 ] }
   }
 ]

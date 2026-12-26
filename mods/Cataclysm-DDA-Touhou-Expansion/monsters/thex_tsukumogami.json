@@ -381,7 +381,7 @@
     "vision_night": 24,
     "path_settings": { "max_dist": 32 },
     "anger_triggers": [ "FRIEND_DIED", "HURT", "PLAYER_CLOSE", "STALK" ],
-    "upgrades": { "half_life": 42, "into_group": "GROUP_TSUKUMOGAMI_TALKINGDOLL_UPGRADE" },
+    "upgrades": { "half_life": 168, "into_group": "GROUP_TSUKUMOGAMI_TALKINGDOLL_UPGRADE" },
     "flags": [ "HARDTOSHOOT", "HEARS", "NOGIB", "NO_BREATHE", "SEES", "SMALL_HIDER" ]
   },
   {

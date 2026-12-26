@@ -9,7 +9,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "id": "GROUP_BAR"
@@ -20,12 +20,12 @@
       {
         "monster": "mon_lallorona",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_white_lady",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Ghosts, spectres that would spawn individually in cities and towns, outside and inside buildings. NOT around forests or fields",
@@ -67,7 +67,7 @@
           2,
           3
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_chupacabra_small",
@@ -76,20 +76,18 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_enfield_horror",
         "weight": 100,
-        "starts": "2 days",
-        "conditions": [
-          "NIGHT"
-        ]
+        "starts": "8 days",
+        "conditions": [ "DAWN", "DUSK", "NIGHT" ]
       },
       {
         "monster": "mon_gevaudan",
         "weight": 100,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -99,7 +97,7 @@
       {
         "monster": "mon_jackalope",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_jinmenken",
@@ -108,7 +106,7 @@
           1,
           2
         ],
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "NIGHT",
           "DUSK"
@@ -121,7 +119,7 @@
           1,
           4
         ],
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "DAY"
@@ -134,10 +132,8 @@
           2,
           5
         ],
-        "starts": "2 days",
-        "conditions": [
-          "NIGHT"
-        ]
+        "starts": "8 days",
+        "conditions": [ "DAWN", "DUSK", "NIGHT" ]
       },
       {
         "monster": "mon_olgoi",
@@ -146,22 +142,22 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_sasquatch",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_yeti",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_mapinguari",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_LESSER",
@@ -170,7 +166,7 @@
           2,
           5
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_MEDIUM",
@@ -179,7 +175,7 @@
           1,
           4
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_HUMANOID",
@@ -188,62 +184,62 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_computer_possessed",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_computer_laptop_possessed",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_scarecrow_inactive",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_DOLLS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_AIRPLANE",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_ARMCHAIRS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_CHAIRS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_STOOLS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_TABLES",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_banshee",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_lallorona",
         "weight": 100,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -253,7 +249,7 @@
       {
         "monster": "mon_white_lady",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_skinwalker_twig",
@@ -281,7 +277,7 @@
           1,
           2
         ],
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DUSK",
           "NIGHT"
@@ -290,7 +286,7 @@
       {
         "monster": "mon_lallorona",
         "weight": 50,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -300,7 +296,7 @@
       {
         "monster": "mon_lallorona",
         "weight": 100,
-        "starts": "20 days",
+        "starts": "80 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -310,7 +306,7 @@
       {
         "monster": "mon_skinwalker_witch",
         "weight": 25,
-        "starts": "20 days",
+        "starts": "80 days",
         "conditions": [
           "DUSK",
           "NIGHT"
@@ -319,7 +315,7 @@
       {
         "monster": "mon_skinwalker_witch",
         "weight": 75,
-        "starts": "40 days",
+        "starts": "160 days",
         "conditions": [
           "DUSK",
           "NIGHT"
@@ -339,7 +335,7 @@
           1,
           2
         ],
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DUSK",
           "NIGHT"
@@ -352,7 +348,7 @@
           1,
           4
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_LESSER",
@@ -361,7 +357,7 @@
           1,
           4
         ],
-        "starts": "20 days"
+        "starts": "80 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_LESSER",
@@ -370,11 +366,12 @@
           1,
           4
         ],
-        "starts": "40 days"
+        "starts": "160 days"
       }
     ],
     "//": "Youkai that would spawn around dumpsters, trash, etc",
-    "id": "GROUP_YOUKAI_CITY_DUMPSTER"
+    "id": "GROUP_YOUKAI_CITY_DUMPSTER",
+    "default": "mon_null"
   },
   {
     "type": "monstergroup",
@@ -386,7 +383,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_chupacabra_small",
@@ -395,33 +392,29 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_enfield_horror",
         "weight": 22,
-        "starts": "2 days",
-        "conditions": [
-          "NIGHT"
-        ]
+        "starts": "8 days",
+        "conditions": [ "DAWN", "DUSK", "NIGHT" ]
       },
       {
         "monster": "mon_enfield_horror",
         "weight": 44,
-        "starts": "20 days",
-        "conditions": [
-          "NIGHT"
-        ]
+        "starts": "80 days",
+        "conditions": [ "DAWN", "DUSK", "NIGHT" ]
       },
       {
         "monster": "mon_jackalope",
         "weight": 66,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_gevaudan",
         "weight": 11,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "DUSK",
@@ -431,7 +424,7 @@
       {
         "monster": "mon_gevaudan",
         "weight": 11,
-        "starts": "20 days",
+        "starts": "80 days",
         "conditions": [
           "DAWN",
           "DUSK",
@@ -441,7 +434,7 @@
       {
         "monster": "mon_gevaudan",
         "weight": 11,
-        "starts": "40 days",
+        "starts": "160 days",
         "conditions": [
           "DAWN",
           "DUSK",
@@ -455,7 +448,7 @@
           1,
           3
         ],
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "DAY"
@@ -468,7 +461,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_sasquatch",
@@ -477,12 +470,12 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_mapinguari",
         "weight": 33,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_yeti",
@@ -491,7 +484,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_LESSER",
@@ -500,7 +493,7 @@
           2,
           5
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_LESSER",
@@ -509,41 +502,42 @@
           3,
           4
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_banshee",
         "weight": 11,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_banshee",
         "weight": 22,
-        "starts": "20 days"
+        "starts": "80 days"
       },
       {
         "monster": "mon_banshee",
         "weight": 33,
-        "starts": "40 days"
+        "starts": "160 days"
       },
       {
         "group": "GROUP_YOUKAI_SKINWALKER",
         "weight": 11,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_SKINWALKER",
         "weight": 22,
-        "starts": "20 days"
+        "starts": "80 days"
       },
       {
         "group": "GROUP_YOUKAI_SKINWALKER",
         "weight": 33,
-        "starts": "20 days"
+        "starts": "80 days"
       }
     ],
     "//": "Youkai that would spawn in forests and some fields, NOT cities or nearby human dwellings",
-    "id": "GROUP_YOUKAI_FOREST"
+    "id": "GROUP_YOUKAI_FOREST",
+    "default": "mon_null"
   },
   {
     "type": "monstergroup",
@@ -555,7 +549,7 @@
           1,
           3
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_kunekune",
@@ -564,7 +558,7 @@
           1,
           4
         ],
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "DAY"
@@ -573,12 +567,12 @@
       {
         "monster": "mon_olgoi",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_lallorona",
         "weight": 33,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -588,7 +582,7 @@
       {
         "monster": "mon_lallorona",
         "weight": 66,
-        "starts": "20 days",
+        "starts": "80 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -598,7 +592,7 @@
       {
         "monster": "mon_lallorona",
         "weight": 33,
-        "starts": "40 days",
+        "starts": "160 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -619,24 +613,22 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_chupacabra_small",
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_enfield_horror",
         "weight": 100,
-        "starts": "2 days",
-        "conditions": [
-          "NIGHT"
-        ]
+        "starts": "8 days",
+        "conditions": [ "DAWN", "DUSK", "NIGHT" ]
       },
       {
         "monster": "mon_gevaudan",
         "weight": 33,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "DUSK",
@@ -650,7 +642,7 @@
           1,
           4
         ],
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "DAY"
@@ -663,15 +655,13 @@
           2,
           5
         ],
-        "starts": "2 days",
-        "conditions": [
-          "NIGHT"
-        ]
+        "starts": "8 days",
+        "conditions": [ "DAWN", "DUSK", "NIGHT" ]
       },
       {
         "monster": "mon_sasquatch",
         "weight": 65,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DUSK",
           "NIGHT"
@@ -680,7 +670,7 @@
       {
         "monster": "mon_mapinguari",
         "weight": 65,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DUSK",
           "NIGHT"
@@ -689,7 +679,7 @@
       {
         "monster": "mon_yeti",
         "weight": 65,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DUSK",
           "NIGHT"
@@ -702,7 +692,7 @@
           2,
           5
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_MEDIUM",
@@ -711,12 +701,12 @@
           1,
           4
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_lallorona",
         "weight": 66,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -726,7 +716,7 @@
       {
         "monster": "mon_lallorona",
         "weight": 33,
-        "starts": "20 days",
+        "starts": "80 days",
         "conditions": [
           "DAWN",
           "NIGHT",
@@ -736,7 +726,7 @@
       {
         "monster": "mon_white_lady",
         "weight": 66,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Youkai that would spawn on the outskirts of cities, on towns, around lone houses, etc.",
@@ -752,7 +742,7 @@
           2,
           5
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_MEDIUM",
@@ -761,12 +751,12 @@
           1,
           4
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_HUMANOID",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "All oni enemies should go on this list, equal weight and expected base values, more for listing than for spawning purposes",
@@ -779,22 +769,22 @@
       {
         "monster": "mon_oni_lesser_1",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_oni_lesser_2",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_oni_lesser_3",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_oni_lesser_4",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Spawns only one of each, when individual lesser oni are required",
@@ -806,22 +796,22 @@
       {
         "monster": "mon_oni_medium_1",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_oni_medium_2",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_oni_medium_3",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_oni_medium_4",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "id": "GROUP_YOUKAI_ONI_MEDIUM"
@@ -832,12 +822,12 @@
       {
         "monster": "mon_oni_humanoid_1",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_oni_humanoid_2",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "id": "GROUP_YOUKAI_ONI_HUMANOID"
@@ -892,15 +882,16 @@
       {
         "monster": "mon_scarecrow_inactive",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_scarecrow_inactive",
         "weight": 33,
-        "starts": "33 days"
+        "starts": "132 days"
       }
     ],
-    "id": "GROUP_YOUKAI_SCARECROW"
+    "id": "GROUP_YOUKAI_SCARECROW",
+    "default": "mon_null"
   },
   {
     "type": "monstergroup",
@@ -908,42 +899,42 @@
       {
         "monster": "mon_computer_possessed",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_computer_laptop_possessed",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_DOLLS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_AIRPLANE",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_ARMCHAIRS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_CHAIRS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_STOOLS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_TABLES",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "All tsukumogami should go on this list, equal weight and expected base values, more for listing than for spawning purposes",
@@ -955,17 +946,17 @@
       {
         "monster": "mon_tsukumogami_talking_doll_1",
         "weight": 300,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_talking_doll_2",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_talking_doll_3",
         "weight": 100,
-        "starts": "20 days"
+        "starts": "80 days"
       }
     ],
     "id": "GROUP_YOUKAI_TSUKUMOGAMI_DOLLS"
@@ -976,7 +967,7 @@
       {
         "monster": "mon_tsukumogami_seat_airplane_1",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_seat_airplane_1",
@@ -985,7 +976,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_seat_airplane_1",
@@ -994,10 +985,11 @@
           2,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
-    "id": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_AIRPLANE"
+    "id": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_AIRPLANE",
+    "default": "mon_null"
   },
   {
     "type": "monstergroup",
@@ -1005,7 +997,7 @@
       {
         "monster": "mon_tsukumogami_armchair_1",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_armchair_1",
@@ -1014,7 +1006,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_armchair_1",
@@ -1023,7 +1015,7 @@
           2,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "id": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_ARMCHAIRS"
@@ -1034,7 +1026,7 @@
       {
         "monster": "mon_tsukumogami_seat_chair_1",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_seat_chair_1",
@@ -1043,7 +1035,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_seat_chair_1",
@@ -1052,10 +1044,11 @@
           2,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
-    "id": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_CHAIRS"
+    "id": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_CHAIRS",
+    "default": "mon_null"
   },
   {
     "type": "monstergroup",
@@ -1063,7 +1056,7 @@
       {
         "monster": "mon_tsukumogami_seat_stool_1",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_seat_stool_1",
@@ -1072,7 +1065,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_seat_stool_1",
@@ -1081,7 +1074,7 @@
           2,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "id": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_STOOLS"
@@ -1092,7 +1085,7 @@
       {
         "monster": "mon_tsukumogami_table_1",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_table_1",
@@ -1101,7 +1094,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_tsukumogami_table_1",
@@ -1110,10 +1103,11 @@
           2,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
-    "id": "GROUP_YOUKAI_TSUKUMOGAMI_TABLES"
+    "id": "GROUP_YOUKAI_TSUKUMOGAMI_TABLES",
+    "default": "mon_null"
   },
   {
     "type": "monstergroup",
@@ -1121,12 +1115,12 @@
       {
         "monster": "mon_lallorona",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_white_lady",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_chupacabra",
@@ -1135,7 +1129,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_chupacabra_small",
@@ -1144,33 +1138,29 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_enfield_horror",
         "weight": 22,
-        "starts": "2 days",
-        "conditions": [
-          "NIGHT"
-        ]
+        "starts": "8 days",
+        "conditions": [ "DAWN", "DUSK", "NIGHT" ]
       },
       {
         "monster": "mon_enfield_horror",
         "weight": 44,
-        "starts": "20 days",
-        "conditions": [
-          "NIGHT"
-        ]
+        "starts": "80 days",
+        "conditions": [ "DAWN", "DUSK", "NIGHT" ]
       },
       {
         "monster": "mon_jackalope",
         "weight": 66,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_gevaudan",
         "weight": 11,
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "DUSK",
@@ -1180,7 +1170,7 @@
       {
         "monster": "mon_gevaudan",
         "weight": 11,
-        "starts": "20 days",
+        "starts": "80 days",
         "conditions": [
           "DAWN",
           "DUSK",
@@ -1190,7 +1180,7 @@
       {
         "monster": "mon_gevaudan",
         "weight": 11,
-        "starts": "40 days",
+        "starts": "160 days",
         "conditions": [
           "DAWN",
           "DUSK",
@@ -1204,7 +1194,7 @@
           1,
           2
         ],
-        "starts": "2 days",
+        "starts": "8 days",
         "conditions": [
           "DAWN",
           "DAY"
@@ -1217,7 +1207,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_sasquatch",
@@ -1226,12 +1216,12 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_mapinguari",
         "weight": 33,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_yeti",
@@ -1240,7 +1230,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_LESSER",
@@ -1249,7 +1239,7 @@
           2,
           5
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_MEDIUM",
@@ -1258,37 +1248,37 @@
           1,
           4
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_banshee",
         "weight": 11,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_banshee",
         "weight": 22,
-        "starts": "20 days"
+        "starts": "80 days"
       },
       {
         "monster": "mon_banshee",
         "weight": 33,
-        "starts": "40 days"
+        "starts": "160 days"
       },
       {
         "group": "GROUP_YOUKAI_SKINWALKER",
         "weight": 11,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_SKINWALKER",
         "weight": 22,
-        "starts": "20 days"
+        "starts": "80 days"
       },
       {
         "group": "GROUP_YOUKAI_SKINWALKER",
         "weight": 33,
-        "starts": "20 days"
+        "starts": "80 days"
       }
     ],
     "id": "GROUP_GHOSTS_and_YOUKAI_FOREST"

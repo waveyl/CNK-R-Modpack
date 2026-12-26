@@ -29,7 +29,7 @@
     "path_settings": { "allow_climb_stairs": true, "allow_open_doors": true },
     "vision_day": 24,
     "vision_night": 12,
-    "upgrades": { "half_life": 42, "into_group": "GROUP_FAIRY_UPGRADE" },
+    "upgrades": { "half_life": 168, "into_group": "GROUP_FAIRY_UPGRADE" },
     "death_function": { "effect": { "id": "death_fairy", "hit_self": true }, "message": "pichun!" },
     "death_drops": {
       "subtype": "collection",
@@ -114,7 +114,8 @@
     "flags": [ "CLIMBS", "FLIES", "GROUP_MORALE", "HAS_MIND", "HEARS", "HIT_AND_RUN", "NOGIB", "PATH_AVOID_FIRE", "SEES", "SMALL_HIDER", "STUMBLES", "SWARMS", "WARM" ],
     "//": "Template only, slightly reduced stats relative to mon_fairy_base ",
     "//2": "Zombie as in cdda zombie, not the zombie fairies from th10",
-    "//3": "btw, and similar to all fairies below, these are merely cosplaying blob infestation, like the zombie fairies from th10 are cosplaying undeath. Or maybe not"
+    "//3": "btw, and similar to all fairies below, these are merely cosplaying blob infestation, like the zombie fairies from th10 are cosplaying undeath. Or maybe not",
+    "upgrades": false
   },
   {
     "id": "mon_fairy_blob1",
@@ -158,7 +159,8 @@
     "armor": { "bash": 1, "cut": 1, "stab": 1, "bullet": 1, "acid": 1, "biological": 1, "cold": 1, "electric": 4, "heat": 1, "soul": 4 },
     "families": [ "prof_intro_biology", "prof_physiology", "prof_wp_fairy" ],
     "flags": [ "CLIMBS", "FLIES", "GROUP_MORALE", "HAS_MIND", "HEARS", "HIT_AND_RUN", "NOGIB", "PATH_AVOID_FIRE", "SEES", "SMALL_HIDER", "SWARMS", "WARM" ],
-    "//": "Template only, slightly reduced stats relative to mon_fairy_base "
+    "//": "Template only, slightly reduced stats relative to mon_fairy_base ",
+    "upgrades": false
   },
   {
     "id": "mon_fairy_fungus1",
@@ -215,7 +217,8 @@
     "melee_damage": [ { "damage_type": "bash", "amount": 3 } ],
     "dodge": 5,
     "armor": { "bash": 1, "cut": 1, "stab": 1, "bullet": 1, "acid": 1, "biological": 1, "cold": 1, "electric": 1, "heat": 1, "soul": 4 },
-    "//": "Template only"
+    "//": "Template only",
+    "upgrades": false
   },
   {
     "id": "mon_fairy_urban1",
@@ -239,7 +242,7 @@
         "move_cost": 150,
         "targeting_cost": 150,
         "require_targeting_player": true,
-        "ranges": [ [ 2, 12, "BURST" ] ]
+        "ranges": [ [ 2, 12, "DEFAULT" ] ]
       }
     ],
 	"extend": { "flags": [ "RANGED_ATTACKER" ] },
