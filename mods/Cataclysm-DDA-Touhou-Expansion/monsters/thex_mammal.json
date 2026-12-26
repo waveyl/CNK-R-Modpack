@@ -757,7 +757,7 @@
     "delete": {
       "flags": [
         "BASHES",
-        "PUSH_MON"
+        "GROUP_BASH"
       ]
     },
     "extend": {
