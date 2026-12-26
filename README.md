@@ -20,6 +20,7 @@
 | 武道绝学·重生 | [Martial-Mastery-Reborn](mods/Martial-Mastery-Reborn/) | `perk_melee_system_northen_raider` | 游戏本体 |
 | 幸存者心声 | [Survivor_Minds](mods/Survivor_Minds/) | `survivor_minds` | 游戏本体 |
 | 后室扩展 | [Backrooms_Expanded](mods/Backrooms_Expanded/) | `backrooms_expanded` | 游戏自带的「后室」 |
+| 睡眠重生 | [Sleepscumming](mods/Sleepscumming/) | `sleepscumming` | 游戏本体 |
 
 多个版本的奥术可能共用游戏 ID `Arcana`，请只安装其中一个。
 
@@ -33,6 +34,8 @@
 
 手电筒、工作灯等强光源能灼伤笑魇，范围取决于光源种类和遮挡。手持开启的紫外线手电筒时，10 格内看得见的笑魇会受到双倍灼伤。
 
+**睡眠重生**　开局时可选永久死亡（默认）、保留物品、掉落物品或魂系惩罚，每个角色只能选一次。后三种模式从首次入睡起生效，死后在上次入睡处复活。请勿与上游任一独立版本同时启用。
+
 ### 上游仓库
 
 - [YASUYASUYASUYASU/VOICEROID-Ex_mod](https://github.com/YASUYASUYASUYASU/VOICEROID-Ex_mod)
@@ -42,3 +45,4 @@
 - [Standing-Storm/cdda-arcana-mod](https://github.com/Standing-Storm/cdda-arcana-mod)
 - [healedworrior-glitch/Martial-Mastery-Reborn](https://github.com/healedworrior-glitch/Martial-Mastery-Reborn)
 - [XbroBuildz/cdda-mods](https://github.com/XbroBuildz/cdda-mods)
+- [Standing-Storm/sleepscumming](https://github.com/Standing-Storm/sleepscumming)
