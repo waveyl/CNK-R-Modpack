@@ -1170,7 +1170,7 @@
     "triggers": [
       [
         {
-          "condition": { "math": [ "u_val('morale')", "!=", "0" ] },
+          "condition": { "math": [ "u_morale()", "!=", "0" ] },
           "msg_on": { "text": "", "rating": "mixed" }
         }
       ]
@@ -1189,7 +1189,7 @@
     "processed_eocs": [ 
       {
         "id": "KOKORO_MORALE_2_1_eoc",
-        "condition": { "math": [ "u_val('morale')", ">", "0" ] },
+        "condition": { "math": [ "u_morale()", ">", "0" ] },
         "effect": [ 
           { "u_add_morale": "morale_kokoro", "bonus": -1, "max_bonus": -200, "capped": true },
           { "math": [ "var_kokoro_instability", "+=", "1" ] },
@@ -1200,7 +1200,7 @@
       },
       {
         "id": "KOKORO_MORALE_2_2_eoc",
-        "condition": { "math": [ "u_val('morale')", "<", "0" ] },
+        "condition": { "math": [ "u_morale()", "<", "0" ] },
         "effect": [ 
           { "u_add_morale": "morale_kokoro", "bonus": 1, "max_bonus": 200, "capped": true },
           { "math": [ "var_kokoro_instability", "+=", "1" ] },
@@ -1265,7 +1265,7 @@
       }
     ],
     "cancels": [ "NOPAIN", "PAINRESIST" ],
-    "flags": [ "HEAT_IMMUNE" ],
+    "flags": [ "HEAT_IMMUNE", "TOUHOU_MOKOU" ],
     "//": "Bonus melee scales as KI_STRIKE , plus pain modifier"
   },
   {

@@ -258,7 +258,7 @@
     "effect": [
       {
         "u_location_variable": {
-          "u_val": "u_winged_loc"
+          "context_val": "u_winged_loc"
         }
       },
       {
@@ -292,7 +292,7 @@
     "effect": [
       {
         "u_location_variable": {
-          "u_val": "u_winged_loc"
+          "context_val": "u_winged_loc"
         }
       },
       {
@@ -422,7 +422,7 @@
     "effect": [
       {
         "u_location_variable": {
-          "u_val": "u_winged_loc"
+          "context_val": "u_winged_loc"
         }
       },
       {
@@ -2177,16 +2177,16 @@
       "and": [
         {
           "math": [
-            "var_melee_bash_dmg",
+            "u_touhou_melee_bash_dmg",
             ">=",
-            "var_melee_cut_dmg"
+            "u_touhou_melee_cut_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_bash_dmg",
+            "u_touhou_melee_bash_dmg",
             ">=",
-            "var_melee_stab_dmg"
+            "u_touhou_melee_stab_dmg"
           ]
         }
       ]
@@ -2215,16 +2215,16 @@
       "and": [
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_bash_dmg"
+            "u_touhou_melee_bash_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_stab_dmg"
+            "u_touhou_melee_stab_dmg"
           ]
         }
       ]
@@ -2252,16 +2252,16 @@
       "and": [
         {
           "math": [
-            "var_melee_stab_dmg",
+            "u_touhou_melee_stab_dmg",
             ">=",
-            "var_melee_bash_dmg"
+            "u_touhou_melee_bash_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_stab_dmg",
+            "u_touhou_melee_stab_dmg",
             ">=",
-            "var_melee_cut_dmg"
+            "u_touhou_melee_cut_dmg"
           ]
         }
       ]
@@ -2341,16 +2341,16 @@
       "and": [
         {
           "math": [
-            "var_melee_bash_dmg",
+            "u_touhou_melee_bash_dmg",
             ">=",
-            "var_melee_cut_dmg"
+            "u_touhou_melee_cut_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_bash_dmg",
+            "u_touhou_melee_bash_dmg",
             ">=",
-            "var_melee_stab_dmg"
+            "u_touhou_melee_stab_dmg"
           ]
         }
       ]
@@ -2378,16 +2378,16 @@
       "and": [
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_bash_dmg"
+            "u_touhou_melee_bash_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_stab_dmg"
+            "u_touhou_melee_stab_dmg"
           ]
         }
       ]
@@ -2415,16 +2415,16 @@
       "and": [
         {
           "math": [
-            "var_melee_stab_dmg",
+            "u_touhou_melee_stab_dmg",
             ">=",
-            "var_melee_bash_dmg"
+            "u_touhou_melee_bash_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_stab_dmg",
+            "u_touhou_melee_stab_dmg",
             ">=",
-            "var_melee_cut_dmg"
+            "u_touhou_melee_cut_dmg"
           ]
         }
       ]
@@ -2546,16 +2546,16 @@
       "and": [
         {
           "math": [
-            "var_melee_bash_dmg",
+            "u_touhou_melee_bash_dmg",
             ">=",
-            "var_melee_cut_dmg"
+            "u_touhou_melee_cut_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_bash_dmg",
+            "u_touhou_melee_bash_dmg",
             ">=",
-            "var_melee_stab_dmg"
+            "u_touhou_melee_stab_dmg"
           ]
         }
       ]
@@ -2590,16 +2590,16 @@
       "and": [
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_bash_dmg"
+            "u_touhou_melee_bash_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_stab_dmg"
+            "u_touhou_melee_stab_dmg"
           ]
         }
       ]
@@ -2634,16 +2634,16 @@
       "and": [
         {
           "math": [
-            "var_melee_stab_dmg",
+            "u_touhou_melee_stab_dmg",
             ">=",
-            "var_melee_bash_dmg"
+            "u_touhou_melee_bash_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_stab_dmg",
+            "u_touhou_melee_stab_dmg",
             ">=",
-            "var_melee_cut_dmg"
+            "u_touhou_melee_cut_dmg"
           ]
         }
       ]
@@ -8521,16 +8521,16 @@
       "and": [
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_bash_dmg"
+            "u_touhou_melee_bash_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_stab_dmg"
+            "u_touhou_melee_stab_dmg"
           ]
         }
       ]
@@ -8659,16 +8659,16 @@
       "and": [
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_bash_dmg"
+            "u_touhou_melee_bash_dmg"
           ]
         },
         {
           "math": [
-            "var_melee_cut_dmg",
+            "u_touhou_melee_cut_dmg",
             ">=",
-            "var_melee_stab_dmg"
+            "u_touhou_melee_stab_dmg"
           ]
         }
       ]

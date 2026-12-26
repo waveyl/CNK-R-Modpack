@@ -17,7 +17,7 @@
     "stack_size": 16,
     "damage": { "damage_type": "soul", "amount": 1 },
     "range": 1,
-    "effects": [ "FLAME", "INCENDIARY", "MAGIC_FOCUS", "NEVER_MISFIRES", "STREAM", "TRADER_AVOID", "UNBREAKABLE_MELEE" ],
+    "effects": [ "FLAME", "INCENDIARY", "MAGIC_FOCUS", "STREAM", "TRADER_AVOID", "UNBREAKABLE_MELEE" ],
     "//": "Based on diesel ",
     "//2": "1 soulshard = 10 mL and 5 g. Combining 8 = 80 mL and 40 g, which is arbitrarily as good as 1 L of diesel, energy-wise"
   }

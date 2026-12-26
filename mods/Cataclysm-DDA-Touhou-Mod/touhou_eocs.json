@@ -66,25 +66,6 @@
     ]
   },
   {
-    "id": "monster_coordinates_melee_eoc",
-    "type": "effect_on_condition",
-    "eoc_type": "EVENT",
-    "required_event": "character_melee_attacks_monster",
-    "condition": {
-      "or": [
-        { "u_has_trait": "PROF_IKU" },
-        { "u_has_trait": "PROF_KOKORO" },
-        { "u_has_trait": "PROF_KASEN" },
-        { "u_has_trait": "PROF_MEILING" },
-        { "u_has_trait": "PROF_MOKOU" },
-        { "u_has_trait": "PROF_YOUMU" }
-      ]
-    },
-    "effect": [
-      { "npc_location_variable": { "global_val": "var_target_monster_loc" } }
-    ]
-  },
-  {
     "id": "pain_removal_eoc",
     "type": "effect_on_condition",
     "recurrence": "50 seconds",
@@ -97,8 +78,32 @@
     "type": "effect_on_condition",
     "eoc_type": "EVENT",
     "required_event": "character_wields_item",
+    "effect": [ { "run_eocs": [ "touhou_refresh_weapon_damage" ] } ]
+  },
+  {
+    "id": "touhou_weapon_damage_on_load",
+    "type": "effect_on_condition",
+    "eoc_type": "EVENT",
+    "required_event": "game_load",
+    "effect": [ { "run_eocs": [ "touhou_refresh_weapon_damage" ] } ]
+  },
+  {
+    "id": "touhou_refresh_weapon_damage",
+    "type": "effect_on_condition",
+    "condition": {
+      "or": [
+        { "u_has_trait": "PROF_IKU" },
+        { "u_has_trait": "PROF_KOKORO" },
+        { "u_has_trait": "PROF_NITORI" },
+        { "u_has_trait": "PROF_YOUMU" }
+      ]
+    },
     "effect": [
-      { "set_string_var": { "context_val": "itype" }, "target_var": { "global_val": "var_wield_weapon_id" } },
+      { "math": [ "u_touhou_melee_bash_dmg", "=", "0" ] },
+      { "math": [ "u_touhou_melee_cut_dmg", "=", "0" ] },
+      { "math": [ "u_touhou_melee_stab_dmg", "=", "0" ] },
+      { "math": [ "u_touhou_melee_all_dmg", "=", "0" ] },
+      { "math": [ "u_touhou_melee_phys_dmg", "=", "0" ] },
       {
         "u_run_inv_eocs": "all",
         "search_data": [ { "wielded_only": true } ],
@@ -106,20 +111,18 @@
           {
             "id": "wield_weapon_dmg_eoc2",
             "effect": [
-              { "math": [ "var_melee_bash_dmg", "=", "n_melee_damage('bash')" ] },
-              { "math": [ "var_melee_cut_dmg", "=", "n_melee_damage('cut')" ] },
-              { "math": [ "var_melee_stab_dmg", "=", "n_melee_damage('stab')" ] },
-              { "math": [ "var_melee_all_dmg", "=", "n_melee_damage('ALL')" ] },
-              { "math": [ "var_melee_phys_dmg", "=", "var_melee_bash_dmg + var_melee_cut_dmg + var_melee_stab_dmg" ] },
-              { "math": [ "var_gun_dmg", "=", "n_gun_damage('ALL')" ] },
-              { "math": [ "var_weapon_weight_kg", "=", "( n_weight() / 1000000 )" ] }
+              { "math": [ "u_touhou_melee_bash_dmg", "=", "n_melee_damage('bash')" ] },
+              { "math": [ "u_touhou_melee_cut_dmg", "=", "n_melee_damage('cut')" ] },
+              { "math": [ "u_touhou_melee_stab_dmg", "=", "n_melee_damage('stab')" ] },
+              { "math": [ "u_touhou_melee_all_dmg", "=", "n_melee_damage('ALL')" ] },
+              { "math": [ "u_touhou_melee_phys_dmg", "=", "u_touhou_melee_bash_dmg + u_touhou_melee_cut_dmg + u_touhou_melee_stab_dmg" ] }
             ]
           }
         ]
       }
     ],
     "//": "Thank you so much andrei8l for #71234 !!!",
-    "//2": "Note: this is automatic but only detects wielding/unwielding actions, things like 'type: transform' from use_action don't update the values. If this becomes a problem update the value check every time the spell is cast by using the opens_spellbook event EOC instead"
+    "//2": "Refresh before spell calculations as well. Transforming a wielded item does not always send a wield event."
   },
   {
     "id": "iku_opens_spellbook_eoc",
@@ -128,6 +131,7 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_IKU" },
     "effect": [
+      { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
       { "math": [ "var_iku_bonus", "=", "( max( 0, u_val('dexterity') - 8 ) * 1 )" ] }
     ],
     "//": "This automatically sets the vars each time Iku opens the 'cast spell' window",
@@ -176,6 +180,7 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_KOKORO" },
     "effect": [
+      { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
       { "math": [ "var_kokoro_bonus", "=", "( max( 0, u_val('dexterity') - 8 ) * 1 )" ] },
       { "math": [ "var_kokoro_anger_mod", "=", "( 1 + var_kokoro_anger * rng( -0.2, 0.4 ) + var_kokoro_anger_boost * rng( -0.1, 0.8 ) )" ] },
       { "math": [ "var_kokoro_deter_aoe_mod", "=", "( 1 + ( var_kokoro_melancholy * ( 1/5 ) ) + ( var_kokoro_melancholy_boost * ( 1/3 ) ) )" ] },
@@ -242,6 +247,7 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_NITORI" },
     "effect": [
+      { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
       { "math": [ "var_extendo_arm_range", "=", "( u_skill('mechanics') * 1.666 - 1.666 )" ] },
       { "math": [ "var_toolswing_dmg", "=", "( (u_skill('mechanics') * 0.15 ) + 0.5 )" ] }
     ],
@@ -380,14 +386,15 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_YOUMU" },
     "effect": [
+      { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
       { "u_location_variable": { "global_val": "var_youmu_loc" }, "min_radius": 1, "max_radius": 2, "passable_only": true },
       { "math": [ "var_youmu_bonus", "=", "( max( 0, u_val('dexterity') - 8, u_val('perception') - 8 ) * 1 )" ] },
-      { "math": [ "var_slasheternal_dmg", "=", "( ( var_melee_all_dmg * ( (u_skill('cutting') * 0.0909 ) + (u_skill('dodge') * 0.0909 ) + 0.1818 ) ) / 5 )" ] },
-      { "math": [ "var_slashnether_dmg", "=", "( var_melee_all_dmg * ( (u_skill('cutting') * 0.1818 ) + (u_skill('dodge') * 0.1818 ) - 0.6363 ) )" ] },
-      { "math": [ "var_slashnether_pierce", "=", "( var_melee_all_dmg / 3 )" ] },
+      { "math": [ "var_slasheternal_dmg", "=", "( ( u_touhou_melee_all_dmg * ( (u_skill('cutting') * 0.0909 ) + (u_skill('dodge') * 0.0909 ) + 0.1818 ) ) / 5 )" ] },
+      { "math": [ "var_slashnether_dmg", "=", "( u_touhou_melee_all_dmg * ( (u_skill('cutting') * 0.1818 ) + (u_skill('dodge') * 0.1818 ) - 0.6363 ) )" ] },
+      { "math": [ "var_slashnether_pierce", "=", "( u_touhou_melee_all_dmg / 3 )" ] },
       { "math": [ "var_slashnether_range", "=", "( (u_skill('cutting') * 0.7272 ) + (u_skill('dodge') * 0.7272 ) - 2.5454 )" ] },
       { "math": [ "var_slasheternal2_dur", "=", "( (u_skill('cutting') * 1272.72 ) + (u_skill('dodge') * 1272.72 ) - 4454.54 )" ] },
-      { "math": [ "var_slashnether2_dmg", "=", "( var_melee_all_dmg / 6 )" ] }
+      { "math": [ "var_slashnether2_dmg", "=", "( u_touhou_melee_all_dmg / 6 )" ] }
     ],
     "//": "This automatically sets the vars each time Youmu opens the 'cast spell' window",
     "//2": "The var_BONUS scales with bonus DEX/PER, whatever is higher, relative to Youmu's starting stats",
@@ -685,7 +692,7 @@
             "id": "nitori_melee_attack_turret_eoc",
             "condition": { "compare_string": [ "mon_kappa_turret", { "context_val": "victim_type" } ] },
             "effect": [
-              { "math": [ "var_nitori_repair", "=", "( var_melee_phys_dmg )" ] },
+              { "math": [ "var_nitori_repair", "=", "( u_touhou_melee_phys_dmg )" ] },
               { "npc_cast_spell": { "id": "nitori_repair_spell" } }
             ]
           }

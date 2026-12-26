@@ -64,7 +64,7 @@
     "display_items": false,
     "display_field": true,
     "looks_like": "fd_fire",
-    "immunity_data": { "flags": [ "PROF_MOKOU" ] },
+    "immunity_data": { "flags": [ "TOUHOU_MOKOU" ] },
     "//": "Fire field for mokou_fujiyamakazan , closest thing to the 6 - 9 turn fire field I wanted"
   },
   {

@@ -100,7 +100,7 @@
           "f_boulder_medium", 
           "f_boulder_large" 
         ], 
-        "result": [ [ "f_rubble_rock", 6 ], [ "f_dirt", 1 ] ]
+        "result": [ [ "f_rubble_rock", 6 ], [ "f_null", 1 ] ]
       }
     ],
     "terrain": [ 
