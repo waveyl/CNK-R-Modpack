@@ -246,15 +246,6 @@
     "type": "monstergroup",
     "monsters": [
       {
-        "monster": "mon_hesperosuchus_baby"
-      }
-    ],
-    "id": "GROUP_EGG_HESPEROSUCHUS"
-  },
-  {
-    "type": "monstergroup",
-    "monsters": [
-      {
         "monster": "mon_icadyptes_chick"
       }
     ],

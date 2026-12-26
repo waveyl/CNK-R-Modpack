@@ -657,8 +657,7 @@
     "families": [
       "prof_gross_anatomy",
       "prof_intro_biology",
-      "prof_physiology",
-      "wps_humanoid_body"
+      "prof_physiology"
     ],
     "weakpoint_sets": [
       "wps_humanoid_body"

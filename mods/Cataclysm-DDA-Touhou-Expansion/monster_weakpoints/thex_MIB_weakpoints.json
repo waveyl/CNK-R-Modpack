@@ -154,7 +154,7 @@
         "coverage": 5,
         "armor_mult": { "all": 0.35 },
         "difficulty": { "melee": 2, "ranged": 3 },
-        "condition": { "u_has_any_effect": [ "frame_breakthrough" ] }
+        "condition": { "npc_has_any_effect": [ "frame_breakthrough" ] }
       },
       {
         "id": "arm",

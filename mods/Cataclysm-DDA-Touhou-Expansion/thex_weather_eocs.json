@@ -397,6 +397,7 @@
           },
           {
             "id": "night_parade_message_default_eoc",
+            "condition": { "math": [ "u_night_parade_snippet", "<=", "0" ] },
             "effect": [ 
               { "u_message": "night_parade_default_snippet", "snippet": true, "type": "mixed" },
               { "math": [ "u_night_parade_snippet", "+=", "1" ] }

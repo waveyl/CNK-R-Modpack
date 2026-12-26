@@ -134,9 +134,7 @@
         "difficulty": { "melee": 2, "ranged": 3 },
         "effects": [
           {
-            "effect": "head_cut",
             "chance": 50,
-            "permanent": true,
             "message": "The %s's head flies away!",
             "damage_required": [ 20, 100 ]
           }

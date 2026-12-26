@@ -922,39 +922,6 @@
     "type": "monstergroup",
     "monsters": [
       {
-        "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_ARMCHAIRS",
-        "pack_size": [
-          1,
-          1
-        ],
-        "weight": 33,
-        "starts": "2 days"
-      },
-      {
-        "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_CHAIRS",
-        "pack_size": [
-          2,
-          3
-        ],
-        "weight": 67,
-        "starts": "2 days"
-      },
-      {
-        "group": "GROUP_YOUKAI_TSUKUMOGAMI_TABLES",
-        "pack_size": [
-          1,
-          2
-        ],
-        "weight": 33,
-        "starts": "2 days"
-      }
-    ],
-    "id": "GROUP_school"
-  },
-  {
-    "type": "monstergroup",
-    "monsters": [
-      {
         "group": "GROUP_YOUKAI_FOREST",
         "pack_size": [
           1,

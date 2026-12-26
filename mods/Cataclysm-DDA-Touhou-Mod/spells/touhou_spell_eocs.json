@@ -535,27 +535,7 @@
     "type": "effect_on_condition",
     "effect": [
       {
-        "if": {
-          "and": [
-            { "not": { "is_weather": "sunny" } },
-            { "not": { "is_weather": "cloudy" } },
-            { "not": { "is_weather": "light_drizzle" } },
-            { "not": { "is_weather": "drizzle" } },
-            { "not": { "is_weather": "rain" } },
-            { "not": { "is_weather": "rainstorm" } },
-            { "not": { "is_weather": "thunder" } },
-            { "not": { "is_weather": "lightning" } },
-            { "not": { "is_weather": "flurries" } },
-            { "not": { "is_weather": "snowing" } },
-            { "not": { "is_weather": "snowstorm" } },
-            { "not": { "is_weather": "mist" } },
-            { "not": { "is_weather": "fog" } },
-            { "not": { "is_weather": "early_portal_storm" } },
-            { "not": { "is_weather": "portal_storm" } },
-            { "not": { "is_weather": "close_portal_storm" } },
-            { "not": { "is_weather": "distant_portal_storm" } }
-          ]
-        },
+        "if": { "is_weather": "clear" },
         "then": {
           "u_message": "It is clear.",
           "type": "good"
