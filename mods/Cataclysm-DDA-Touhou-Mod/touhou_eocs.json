@@ -735,6 +735,7 @@
                 "min_radius": 0,
                 "max_radius": 1,
                 "friendly": true,
+                "summoner_is_alpha": true,
                 "spawn_message": "The soul of your victim erupts from its corpse!",
                 "spawn_message_plural": "The souls of your victims erupts from their corpses!",
                 "target_var": { "global_val": "var_corpsecursed_loc" }
@@ -775,6 +776,7 @@
                         "min_radius": 0,
                         "max_radius": 1,
                         "friendly": true,
+                        "summoner_is_alpha": true,
                         "spawn_message": "Dark energies engulf your victim, quickly healing their wounds!",
                         "spawn_message_plural": "Dark energies engulf your victims, quickly healing their wounds!",
                         "target_var": { "global_val": "var_corpsecursed_loc" }
@@ -798,6 +800,7 @@
                                 "min_radius": 0,
                                 "max_radius": 1,
                                 "friendly": true,
+                                "summoner_is_alpha": true,
                                 "spawn_message": "Your victim warps as life leaves its body, turning into a monstrosity!",
                                 "spawn_message_plural": "Your victims warp as life leaves their bodies, turning into monstrosities!",
                                 "target_var": { "global_val": "var_corpsecursed_loc" }

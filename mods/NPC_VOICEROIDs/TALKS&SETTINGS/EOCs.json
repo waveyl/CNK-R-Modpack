@@ -22,6 +22,7 @@
     "required_event": "character_dies",
     "condition": {
       "and": [
+        "u_is_npc",
         { "compare_string": [ "yes", { "u_val": "guts_lovers" } ] },
         { "math": [ "u_counter_var_love_points_love_point", ">=", "50" ] }
       ]
