@@ -244,8 +244,7 @@ class Revisions(Workspace):
         for old in (row("Welcome", "欢迎"), *(row("Welcome", stage=i) for i in (2, 3, 5, 9))):
             with self.assertRaises(Error):
                 plan(old, hidden, hidden)
-        with self.assertRaises(Error):
-            plan(original, hidden, original)
+        self.assertFalse(plan(original, hidden, original))
         with self.assertRaises(Error):
             plan(original, {**hidden, "translation": "编辑"}, hidden)
         with self.assertRaises(Error):
@@ -253,6 +252,17 @@ class Revisions(Workspace):
         for ids in ([], [False], [0], [2, 2], list(range(1, 1002))):
             with self.assertRaises(Error):
                 self.api.hide_strings(ids)
+        self.assertFalse(self.writes)
+
+    def test_hide_reports_all_conflicts_before_writing(self):
+        self.hide_commit()
+        self.remote[2].update(stage=3, translation="保留人工译文")
+        self.remote.pop(1)
+        with self.assertRaisesRegex(Error, "2 条隐藏冲突"):
+            revise(self.root, self.api, "", apply=True, hide=True)
+        report = self.data("dist/revisions.json")
+        self.assertEqual([r["reason"] for r in report["conflicts"]], ["changed", "missing"])
+        self.assertNotIn("保留人工译文", str(report))
         self.assertFalse(self.writes)
 
     def test_recheck_before_next_batch_and_resume_after_interruption(self):

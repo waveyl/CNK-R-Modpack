@@ -96,6 +96,10 @@ def hide_changes(folder: Path, before: Rows, after: Rows, current: Rows) -> list
         if old["stage"] not in (0, 1) or old["translation"] not in ("", old["original"]):
             raise Error(f"{label} 已有译文或审核标记，不能批量隐藏")
         live = catalog.rows.get(key)
+        if live and live["stage"] != -1 and live["original"] == new["original"]:
+            # A later revision can withdraw part of a batch without touching ParaTranz.
+            print(f"跳过当前词库已撤回的隐藏标记 {label}")
+            continue
         if (
             not live
             or live["stage"] != -1
@@ -164,6 +168,7 @@ def _plan(api: ParaTranz, files: dict, *, hide=False):
     remote = api.files()
     targets = {}
     updates = {}
+    conflicts = []
     for name, edits in files.items():
         if name not in remote:
             raise Error(f"平台缺少 {name}，请先同步原文或执行首次导入")
@@ -173,6 +178,9 @@ def _plan(api: ParaTranz, files: dict, *, hide=False):
             key = edit["key"]
             label = f"{name} · {key}"
             if key not in rows:
+                if hide:
+                    conflicts.append({"file": name, "key": key, "reason": "missing"})
+                    continue
                 raise Error(f"平台缺少 {label}，请先同步原文")
             row = _legacy_newlines(rows[key])
             ident = row.get("id")
@@ -188,22 +196,33 @@ def _plan(api: ParaTranz, files: dict, *, hide=False):
             ):
                 raise Error(f"{label} 的平台 ID 或文件归属异常")
             targets[ident] = (file_id, name, key)
-            if row["original"] != edit["original"]:
-                raise Error(f"{label} 的平台原文已经变动")
             if hide:
                 # Legacy snapshots sometimes record the original as its own translation
                 # while the platform still has a pristine, untranslated row.
                 targets[ident] += (row["translation"],)
-                if row["stage"] == -1:
+                if row["original"] != edit["original"]:
+                    conflicts.append({"file": name, "key": key, "reason": "original"})
+                elif row["stage"] == -1:
                     continue
-                if (row["stage"], row["translation"]) not in (
+                elif (row["stage"], row["translation"]) not in (
                     (0, ""),
                     (edit["stage"], edit["current"]),
                 ):
-                    raise Error(f"{label} 的平台译文或审核状态已变化，不能隐藏")
-                updates[ident] = {"id": ident, "stage": -1}
+                    # Report every conflict without publishing unreviewed translations.
+                    conflicts.append(
+                        {
+                            "file": name,
+                            "key": key,
+                            "reason": "changed",
+                            "stage": row["stage"],
+                            "empty": not row["translation"],
+                            "same": row["translation"] == row["original"],
+                        }
+                    )
+                else:
+                    updates[ident] = {"id": ident, "stage": -1}
                 continue
-            if row["stage"] != edit["stage"]:
+            if row["original"] != edit["original"] or row["stage"] != edit["stage"]:
                 raise Error(f"{label} 的平台原文或审核状态已经变动")
             if row["translation"] == edit["translation"]:
                 continue
@@ -214,7 +233,7 @@ def _plan(api: ParaTranz, files: dict, *, hide=False):
                 "stage": row["stage"],
                 "translation": edit["translation"],
             }
-    return targets, updates
+    return targets, updates, conflicts
 
 
 def revise(root: Path, api: ParaTranz, commit: str, selected=None, *, apply=False, hide=False):
@@ -230,8 +249,16 @@ def revise(root: Path, api: ParaTranz, commit: str, selected=None, *, apply=Fals
             else "没有需回填的译文。新文件使用首次导入，删除或改名不操作平台。"
         )
         return
-    # Preflight every selected file before issuing any write.
-    targets, updates = _plan(api, files, hide=hide)
+
+    def preflight():
+        targets, updates, conflicts = _plan(api, files, hide=hide)
+        if conflicts:
+            report["conflicts"] = conflicts
+            atomic_write(path, encode(report))
+            raise Error(f"平台有 {len(conflicts)} 条隐藏冲突，已停止，详见 revisions.json")
+        return targets, updates
+
+    targets, updates = preflight()
     total = sum(map(len, files.values()))
     action = "隐藏" if hide else "回填"
     print(f"{sha} · 共 {total} 条，已一致 {total - len(updates)} 条，待{action} {len(updates)} 条")
@@ -245,7 +272,7 @@ def revise(root: Path, api: ParaTranz, commit: str, selected=None, *, apply=Fals
         else:
             api.edit_translations(batch)
         # Re-read before any subsequent batch. A rerun skips successful edits.
-        actual, remaining = _plan(api, files, hide=hide)
+        actual, remaining = preflight()
         allowed = updates.keys() - {item["id"] for item in batch}
         if actual != targets or not remaining.keys() <= allowed:
             raise Error("回读的目标 ID、译文或状态不符，请重新预览")
