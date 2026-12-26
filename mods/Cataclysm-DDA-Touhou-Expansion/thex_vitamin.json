@@ -7,7 +7,7 @@
     "min": 0,
     "max": 1000,
 	"excess": "hpeach_disease_satiety",
-    "disease_excess": [ [ 1, 5 ], [ 6, 12 ], [ 12, 1000 ] ],
+    "disease_excess": [ [ 2, 5 ], [ 6, 12 ], [ 13, 1000 ] ],
     "rate": "6 h",
 	"weight_per_unit": "200 g",
     "flags": [ "NO_DISPLAY" ],

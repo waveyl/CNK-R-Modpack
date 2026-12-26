@@ -112,28 +112,30 @@
   {
     "id": "eggs_reptile",
     "type": "requirement",
-    "components": [
-      [
-        [ "egg_reptile", 1 ],
-        [ "egg_anatosuchus", 1 ],
-        [ "egg_barinasuchus", 1 ],
-        [ "egg_belodon", 1 ],
-        [ "egg_boverisuchus", 1 ],
-        [ "egg_carbonemys", 1 ],
-        [ "egg_carnufex", 1 ],
-        [ "egg_erythrosuchus", 1 ],
-        [ "egg_fasolasuchus", 1 ],
-        [ "egg_hesperosuchus", 1 ],
-        [ "egg_lotosaurus", 1 ],
-        [ "egg_phytosaurus", 1 ],
-        [ "egg_prestosuchus", 1 ],
-        [ "egg_redondasaurus", 1 ],
-        [ "egg_scutosaurus", 1 ],
-        [ "egg_smilosuchus", 1 ],
-        [ "egg_typothorax", 1 ],
-        [ "egg_weigeltisaurus", 1 ]
+    "extend": {
+      "components": [
+        [
+          [ "egg_anatosuchus", 1 ],
+          [ "egg_barinasuchus", 1 ],
+          [ "egg_belodon", 1 ],
+          [ "egg_boverisuchus", 1 ],
+          [ "egg_carbonemys", 1 ],
+          [ "egg_carnufex", 1 ],
+          [ "egg_erythrosuchus", 1 ],
+          [ "egg_fasolasuchus", 1 ],
+          [ "egg_hesperosuchus", 1 ],
+          [ "egg_lotosaurus", 1 ],
+          [ "egg_phytosaurus", 1 ],
+          [ "egg_prestosuchus", 1 ],
+          [ "egg_redondasaurus", 1 ],
+          [ "egg_scutosaurus", 1 ],
+          [ "egg_smilosuchus", 1 ],
+          [ "egg_typothorax", 1 ],
+          [ "egg_weigeltisaurus", 1 ],
+          [ "egg_simosuchus", 1 ]
+        ]
       ]
-    ]
+    }
   },
   {
     "id": "eggs_misc",
@@ -225,7 +227,7 @@
     "type": "requirement",
     "components": [
       [ [ "chem_baking_soda", 1 ] ],
-      [ [ "flour_any", 3, "LIST" ] ],
+      [ [ "flour_any", 18, "LIST" ] ],
       [ [ "sugar_standard", 4, "LIST" ] ],
       [ [ "water_clean", 1 ] ]
     ]
