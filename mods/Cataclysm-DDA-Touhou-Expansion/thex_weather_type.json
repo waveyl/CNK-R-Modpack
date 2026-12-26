@@ -15,14 +15,15 @@
     "precip": "none",
     "rains": false,
     "sound_category": "cloudy",
-    "priority": 22,
+    "priority": 111,
     "condition": { 
       "and": [ 
-        { "math": [ "weather_scarlet_active", ">=", "1" ] }, 
-        { "math": [ "weather('humidity')", ">=", "40" ] }, 
-        { "math": [ "weather('pressure')", "<", "1010" ] } 
+        { "current_dimension": "default" },
+        { "math": [ "weather_scarlet_active == 1" ] },
+        { "math": [ "weather_carnian_active == 0" ] }
       ] 
-    }
+    },
+    "required_weathers": [ "cloudy" ]
   },
   {
     "id": "fog_scarlet",
@@ -40,14 +41,14 @@
     "precip": "none",
     "rains": false,
     "sound_category": "silent",
-    "priority": 22,
-    "required_weathers": [ "clear", "sunny", "mist", "mist_scarlet" ],
+    "priority": 111,
+    "required_weathers": [ "mist", "fog" ],
     "condition": {
       "and": [
-        { "math": [ "weather_scarlet_active", ">=", "1" ] },
-        { "math": [ "weather('windpower')", "<", "12" ] },
-        { "math": [ "weather('windpower')", ">", "0" ] },
-        { "math": [ "dew_point_factor(celsius(weather('temperature')))", "<=", "2.5" ] }
+        { "current_dimension": "default" },
+        { "math": [ "weather_scarlet_active == 1" ] },
+        { "math": [ "weather_carnian_active == 0" ] },
+        { "math": [ "weather('humidity') >= 90" ] }
       ]
     }
   },
@@ -67,15 +68,14 @@
     "precip": "none",
     "rains": false,
     "sound_category": "silent",
-    "priority": 22,
-    "required_weathers": [ "clear", "sunny", "fog", "fog_scarlet" ],
+    "priority": 111,
+    "required_weathers": [ "mist", "fog" ],
     "condition": {
       "and": [
-        { "math": [ "weather_scarlet_active", ">=", "1" ] },
-        { "math": [ "weather('windpower')", "<", "12" ] },
-        { "math": [ "weather('windpower')", ">", "0" ] },
-        { "math": [ "dew_point_factor(celsius(weather('temperature')))", "<=", "2.5" ] },
-        { "math": [ "weather('humidity')", "<", "90" ] }
+        { "current_dimension": "default" },
+        { "math": [ "weather_scarlet_active == 1" ] },
+        { "math": [ "weather_carnian_active == 0" ] },
+        { "math": [ "weather('humidity') < 90" ] }
       ]
     }
   },
@@ -97,17 +97,13 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.02, "color": "light_red", "sym": "," },
     "sound_category": "rainy",
-    "required_weathers": [ "light_drizzle", "drizzle" ],
-    "priority": 52,
+    "required_weathers": [ "rain" ],
+    "priority": 111,
     "condition": { 
-      "and": [ 
-        { "math": [ "weather_blood_active", ">=", "1" ] },
-        { 
-          "or": [ 
-            { "math": [ "weather('humidity')", ">=", "98" ] }, 
-            { "math": [ "weather('pressure')", "<", "993" ] } 
-          ]
-        }
+      "and": [
+        { "current_dimension": "default" },
+        { "math": [ "weather_blood_active == 1" ] },
+        { "math": [ "weather_carnian_active == 0" ] }
       ]
     }
   },
@@ -129,16 +125,12 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.01, "color": "light_blue", "sym": "." },
     "sound_category": "rainy",
-    "//required_weathers": [ "light_drizzle" ],
-    "priority": 42,
+    "priority": 112,
     "condition": { 
-      "and": [ 
-        { "math": [ "weather_carnian_active", ">=", "1" ] }, 
-        { "math": [ "weather('humidity') <= 95" ] }, 
-        { "math": [ "weather('pressure') >= 1010" ] } 
-      ] 
+      "and": [ { "current_dimension": "default" }, { "math": [ "weather_carnian_active == 1" ] } ]
     },
-    "//": "Heavier drizzle. These values should enable it to happen during otherwise 'clear' base weather, so it never stops raining during the Carnian"
+    "//": "Heavier drizzle. These values should enable it to happen during otherwise 'clear' base weather, so it never stops raining during the Carnian",
+    "required_weathers": [ "clear", "sunny", "cloudy", "mist", "fog" ]
   },
   {
     "id": "drizzle_carnian_2",
@@ -159,16 +151,12 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.01, "color": "light_blue", "sym": "." },
     "sound_category": "rainy",
-    "//required_weathers": [ "light_drizzle" ],
-    "priority": 43,
+    "priority": 112,
     "condition": { 
-      "and": [ 
-        { "math": [ "weather_carnian_active", ">=", "1" ] }, 
-        { "math": [ "weather('humidity') <= 97" ] }, 
-        { "math": [ "weather('pressure') >= 996" ] } 
-      ] 
+      "and": [ { "current_dimension": "default" }, { "math": [ "weather_carnian_active == 1" ] } ]
     },
-    "//2": "Slightly lighter rain. These values enable it to happen during base drizzle + light_drizzle , so it never stops raining during the Carnian"
+    "//2": "Slightly lighter rain. These values enable it to happen during base drizzle + light_drizzle , so it never stops raining during the Carnian",
+    "required_weathers": [ "light_drizzle", "drizzle" ]
   },
   {
     "id": "rain_carnian",
@@ -188,17 +176,12 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.02, "color": "light_blue", "sym": "," },
     "sound_category": "rainy",
-    "required_weathers": [ "light_drizzle", "drizzle", "rain", "rainstorm_carnian" ],
-    "priority": 53,
+    "required_weathers": [ "rain" ],
+    "priority": 112,
     "condition": { 
       "and": [ 
-        { "math": [ "weather_carnian_active", ">=", "1" ] }, 
-        { 
-          "or": [ 
-            { "math": [ "weather('humidity')", ">=", "98" ] }, 
-            { "math": [ "weather('pressure')", "<", "993" ] } 
-          ]
-        }
+        { "current_dimension": "default" },
+        { "math": [ "weather_carnian_active == 1" ] }
       ]
     },
     "//": "Same values as base rain",
@@ -220,13 +203,11 @@
     "dangerous": false,
     "precip": "heavy",
     "rains": true,
-    "duration_min": "2 d 23 h",
-    "duration_max": "2 d 23 h",
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.02, "color": "light_blue", "sym": "," },
     "sound_category": "rainy",
-    "priority": 999,
-    "condition": { "math": [ "weather_purifying_active", "==", "1" ] },
+    "priority": 115,
+    "condition": { "and": [ { "current_dimension": "default" }, { "math": [ "weather_purifying_active == 1" ] } ] },
     "//": "Same stats as rain "
   },
   {
@@ -247,13 +228,13 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.04, "color": "red", "sym": ";" },
     "sound_category": "rainstorm",
-    "required_weathers": [ "rain_blood" ],
-    "priority": 62,
+    "required_weathers": [ "rainstorm" ],
+    "priority": 111,
     "condition": {
       "and": [
-        { "math": [ "weather_blood_active", ">=", "1" ] },
-        { "math": [ "weather('temperature')", ">=", "from_fahrenheit( 33 )" ] },
-        { "math": [ "weather('windpower')", ">=", "15" ] }
+        { "current_dimension": "default" },
+        { "math": [ "weather_blood_active == 1" ] },
+        { "math": [ "weather_carnian_active == 0" ] }
       ]
     }
   },
@@ -275,14 +256,10 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.04, "color": "blue", "sym": ";" },
     "sound_category": "rainstorm",
-    "required_weathers": [ "rain_carnian" ],
-    "priority": 63,
+    "required_weathers": [ "rainstorm" ],
+    "priority": 112,
     "condition": {
-      "and": [
-        { "math": [ "weather_carnian_active", ">=", "1" ] },
-        { "math": [ "weather('temperature')", ">=", "from_fahrenheit( 33 )" ] },
-        { "math": [ "weather('windpower')", ">=", "15" ] }
-      ]
+      "and": [ { "current_dimension": "default" }, { "math": [ "weather_carnian_active == 1" ] } ]
     }
   },
   {
@@ -303,12 +280,13 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.02, "color": "light_red", "sym": "." },
     "sound_category": "thunder",
-    "required_weathers": [ "rain_blood", "rainstorm_blood" ],
-    "priority": 72,
+    "required_weathers": [ "thunder" ],
+    "priority": 111,
     "condition": {
       "and": [
-        { "math": [ "weather_blood_active", ">=", "1" ] },
-        { "math": [ "weather('pressure')", "<", "996" ] }
+        { "current_dimension": "default" },
+        { "math": [ "weather_blood_active == 1" ] },
+        { "math": [ "weather_carnian_active == 0" ] }
       ]
     }
   },
@@ -330,12 +308,12 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.02, "color": "light_red", "sym": "." },
     "sound_category": "thunder",
-    "required_weathers": [ "rain_carnian", "rainstorm_carnian" ],
-    "priority": 73,
+    "required_weathers": [ "thunder" ],
+    "priority": 112,
     "condition": {
       "and": [
-        { "math": [ "weather_carnian_active", ">=", "1" ] },
-        { "math": [ "weather('pressure')", "<", "996" ] }
+        { "current_dimension": "default" },
+        { "math": [ "weather_carnian_active == 1" ] }
       ]
     }
   },
@@ -357,12 +335,13 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.04, "color": "light_red", "sym": "," },
     "sound_category": "thunder",
-    "required_weathers": [ "thunder_blood" ],
-    "priority": 82,
+    "required_weathers": [ "lightning" ],
+    "priority": 111,
     "condition": {
       "and": [
-        { "math": [ "weather_blood_active", ">=", "1" ] },
-        { "math": [ "weather('pressure')", "<", "990" ] }
+        { "current_dimension": "default" },
+        { "math": [ "weather_blood_active == 1" ] },
+        { "math": [ "weather_carnian_active == 0" ] }
       ]
     }
   },
@@ -384,12 +363,12 @@
     "tiles_animation": "weather_rain_drop",
     "weather_animation": { "factor": 0.04, "color": "light_blue", "sym": "," },
     "sound_category": "thunder",
-    "required_weathers": [ "thunder_carnian" ],
-    "priority": 83,
+    "required_weathers": [ "lightning" ],
+    "priority": 112,
     "condition": {
       "and": [
-        { "math": [ "weather_carnian_active", ">=", "1" ] },
-        { "math": [ "weather('pressure')", "<", "990" ] }
+        { "current_dimension": "default" },
+        { "math": [ "weather_carnian_active == 1" ] }
       ]
     }
   },
@@ -407,12 +386,10 @@
     "dangerous": true,
     "precip": "none",
     "rains": false,
-    "required_weathers": [ "clear", "sunny", "cloudy", "cloudy_scarlet", "mist", "mist_scarlet", "fog", "fog_scarlet" ],
-    "priority": 666,
-    "condition": { "math": [ "weather_night_parade_active", ">=", "1" ] },
-    "//": "The var_ACTIVE is set at night_parade_setup_eoc ",
-    "//2": "Also, is_night doesn't seem to work as a condition. Instead, this returns TRUE after night_time starts, at 86399 (which decreases) until daylight_time re-starts at 86399",
-    "//3": "Using those vars instead of a fixed time, as night and daylight time are dynamic in cdda"
+    "required_weathers": [ "clear", "sunny", "cloudy", "mist", "fog", "cloudy_scarlet", "mist_scarlet", "fog_scarlet" ],
+    "priority": 114,
+    "condition": { "and": [ { "current_dimension": "default" }, { "math": [ "weather_night_parade_active == 1" ] } ] },
+    "//": "The event sets the active window from nightfall to dawn."
   },
   {
     "id": "silence_hour",
@@ -429,11 +406,9 @@
     "dangerous": true,
     "precip": "none",
     "rains": false,
-    "required_weathers": [ "clear", "sunny", "cloudy", "cloudy_scarlet", "mist", "mist_scarlet" ],
-    "duration_min": "1 h",
-    "duration_max": "1 h",
-    "priority": 665,
-    "condition": { "math": [ "weather_silence_hour_active", ">=", "1" ] },
+    "required_weathers": [ "clear", "sunny", "cloudy", "mist", "fog", "cloudy_scarlet", "mist_scarlet", "fog_scarlet" ],
+    "priority": 113,
+    "condition": { "and": [ { "current_dimension": "default" }, { "math": [ "weather_silence_hour_active == 1" ] } ] },
     "//WIP": "Super WIP: this should temporarily block enemy spawn and replace them for hostile special, fast ghost-like enemies, that don't attack but heavily debuff the PC"
   }
 ]
