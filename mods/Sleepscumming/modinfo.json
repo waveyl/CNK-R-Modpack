@@ -5,7 +5,7 @@
     "name": "<color_green>Sleepscumming</color>",
     "authors": [ "Standing-Storm" ],
     "description": "Don't want to start over after one mishap or keep saving and reloading by hand?  This mod offers a more interesting alternative.\nAfter your first sleep, you'll respawn where you last fell asleep.  The world won't rewind.  You can choose from three respawn modes when you start a new character.\nKeep your items — Bring your gear back with you.\nDrop your items — Leave your gear where you died.\nSoulslike penalty — Drop your gear.  Your damage and maximum HP fall by 15% until you examine your gravestone.",
-    "category": "rebalance",
+    "category": "misc_additions",
     "dependencies": [ "dda" ],
     "conflicts": [ "sleepscumming_keep_your_stuff", "sleepscumming_lose_your_stuff", "sleepscumming_soulslike_version" ]
   },

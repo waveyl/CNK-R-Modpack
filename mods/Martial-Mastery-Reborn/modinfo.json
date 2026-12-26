@@ -13,6 +13,9 @@
     "category": "misc_additions",
     "dependencies": [
       "dda"
+    ],
+    "conflicts": [
+      "perk_melee_system"
     ]
   }
 ]
