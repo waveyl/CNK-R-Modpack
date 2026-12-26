@@ -1159,7 +1159,7 @@
   "original": "A dense cloud of smoke enters your lungs.",
   "translation": "A dense cloud of smoke enters your lungs.",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "3a759e9df08996f417a66ebb5f01665a",
@@ -1386,7 +1386,7 @@
   "original": "A noticeable volume of smoke fills your lungs.",
   "translation": "A noticeable volume of smoke fills your lungs.",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "8ac3dd7ee5005f0a1cd1194a1eec2f10",
@@ -13853,7 +13853,7 @@
   "original": "You can barely see anything due to your massive eye irritation and the flood of tears streaming from them.",
   "translation": "You can barely see anything due to your massive eye irritation and the flood of tears streaming from them.",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "099e4b3f2ed12b78427281ca6510d126",
@@ -14102,7 +14102,7 @@
   "original": "You draw in a faint whiff of smoke.",
   "translation": "You draw in a faint whiff of smoke.",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "1747bb082e3b75d7a3fff205b0954574",
@@ -14617,7 +14617,7 @@
   "original": "You inhale an overwhelming volume of smoke.",
   "translation": "You inhale an overwhelming volume of smoke.",
   "context": "ID: smoke_lungs\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_lungs\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "b1408c1ba522fd9982015a561f540873",
@@ -15794,7 +15794,7 @@
   "original": "Your eyes are mildly irritated.",
   "translation": "Your eyes are mildly irritated.",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "7f954e887334c58f54a59564ac1f8459",
@@ -15808,14 +15808,14 @@
   "original": "Your eyes sting and tear from the irritation.",
   "translation": "Your eyes sting and tear from the irritation.",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "11f0d0363343ea3c49b07c94f95e8ce5",
   "original": "Your eyes sting badly and tears stream from them continuously.",
   "translation": "Your eyes sting badly and tears stream from them continuously.",
   "context": "ID: smoke_eyes\n位于 /Kenan-Structured-Modpack/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json\n类型为 effect_type\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#Cataclysm-DDA-Touhou-Mod→effect_type→smoke_eyes\n",
-  "stage": 1
+  "stage": -1
  },
  {
   "key": "924760664ee9b25f87b0ee558289cf21",

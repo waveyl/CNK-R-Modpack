@@ -1,18 +1,28 @@
 name: Apply reviewed ParaTranz translations
+run-name: ParaTranz · ${{ inputs.operation }} · ${{ inputs.apply && '执行' || '预览' }}
 
 on:
   workflow_dispatch:
     inputs:
+      operation:
+        description: '译文回填（保留状态）、按提交隐藏词条，或单独追加项目说明'
+        type: choice
+        options: [translate, hide, append-note]
+        default: translate
       commit:
-        description: '已审阅的译文提交完整 SHA，留空使用本次运行的 main 提交'
+        description: '已审阅的词库提交完整 SHA，留空使用本次运行的 main 提交'
         type: string
         default: ''
       mod:
         description: '仅处理指定 Mod 目录，留空处理该提交中的所有词库'
         type: string
         default: ''
+      note:
+        description: '仅 append-note 使用。追加到项目说明末尾，已有相同段落时跳过'
+        type: string
+        default: ''
       apply:
-        description: '回填并核对，保留原审核状态。未勾选时只预览'
+        description: '执行所选操作并回读核对。未勾选时只预览'
         type: boolean
         default: false
 
@@ -38,8 +48,10 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.14'
-      - name: Compare the selected JSON changes with live translations
+      - name: Preview or apply the selected ParaTranz operation
         env:
+          OPERATION: ${{ inputs.operation }}
+          NOTE: ${{ inputs.note }}
           COMMIT: ${{ inputs.commit }}
           MOD: ${{ inputs.mod }}
           APPLY: ${{ inputs.apply }}
@@ -47,6 +59,16 @@ jobs:
         run: |
           args=(--commit="$COMMIT")
           if [[ -n "$MOD" ]]; then args+=(--mod="$MOD"); fi
+          if [[ "$OPERATION" != append-note && -n "$NOTE" ]]; then
+            echo '::error::项目说明只能在 append-note 模式下单独追加'
+            exit 1
+          fi
+          case "$OPERATION" in
+            translate) ;;
+            hide) args+=(--hide) ;;
+            append-note) args+=(--append-note="$NOTE") ;;
+            *) exit 1 ;;
+          esac
           if [[ "$APPLY" == "true" ]]; then args+=(--apply); fi
           uv run --locked modzh revise "${args[@]}"
       - if: always()

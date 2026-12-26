@@ -20213,5 +20213,12 @@
   "translation": "终于━━━━(ﾟ∀ﾟ)━━━━!!\n这可是我的！就算是<u_name>……我、我也只会分你一口啦！",
   "context": "ID: TALK_EAT_ITEMS_+4\n位于 /Kenan-Structured-Modpack/NPC_VOICEROIDs/TALKS&SETTINGS/talk_band_eat_items.json\n类型为 talk_topic\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#NPC_VOICEROIDs→talk_topic→[3]\n",
   "stage": 5
+ },
+ {
+  "key": "cf1af347b53ad8dc3d73ada5672bee08",
+  "original": "Slot for a photograph",
+  "translation": "",
+  "context": "Mod NPC_VOICEROIDs · 4 处\nITEM · copper_locket · mods/NPC_VOICEROIDs/items.json#/17/pocket_data/0/description\nDescription of a pocket in 'copper locket'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/NPC_VOICEROIDs/items.json\nITEM · gold_locket · mods/NPC_VOICEROIDs/items.json#/18/pocket_data/0/description\nDescription of a pocket in 'gold locket'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/NPC_VOICEROIDs/items.json\nITEM · platinum_locket · mods/NPC_VOICEROIDs/items.json#/19/pocket_data/0/description\nDescription of a pocket in 'platinum locket'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/NPC_VOICEROIDs/items.json\nITEM · silver_locket · mods/NPC_VOICEROIDs/items.json#/20/pocket_data/0/description\nDescription of a pocket in 'silver locket'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/NPC_VOICEROIDs/items.json",
+  "stage": -1
  }
 ]

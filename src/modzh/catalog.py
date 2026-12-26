@@ -91,6 +91,37 @@ class Catalog:
     obsolete: list[str]
     legacy_plurals: list[tuple[str, dict, Hit]]
 
+    def base_matches(self, language):
+        """Suggest matches for human review. A gettext hit alone never changes a stage."""
+        for key, row in self.rows.items():
+            term = self.terms[key]
+            text = term.original
+            if row["stage"] not in (0, 1, -1) or row["translation"] not in ("", text):
+                continue
+            hits = self.mod.terms[term]
+            forms = sorted(self.mod.plurals.get(term, ()))
+            if any(h.plural for h in hits):
+                plural = forms[0] if forms else text
+                translated = (
+                    language.npgettext(term.scope, text, plural, 1)
+                    if term.scope
+                    else language.ngettext(text, plural, 1)
+                )
+            else:
+                translated = (
+                    language.pgettext(term.scope, text) if term.scope else language.gettext(text)
+                )
+            if translated and translated != text:
+                yield {
+                    "key": key,
+                    "original": text,
+                    "scope": term.scope,
+                    "plurals": forms,
+                    "stage": row["stage"],
+                    "base": translated,
+                    "locations": [h.describe(self.mod.name, "") for h in hits],
+                }
+
     @property
     def pending(self) -> Rows:
         return {

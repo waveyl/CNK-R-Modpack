@@ -3049,7 +3049,7 @@
     "original": "launcher",
     "translation": "launcher",
     "context": "Mod CDDA-Personal-Tweaks · 1 处\nctxt = gun_type_type\nITEM · cbm_bionic_rocket · mods/CDDA-Personal-Tweaks/items/weapons.json#/1/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/9af02ba9d1b77674046375fa764df763a5885174/mods/CDDA-Personal-Tweaks/items/weapons.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "bff3d5ca5318a5da2c7d579929ba7407",

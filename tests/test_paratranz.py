@@ -19,6 +19,33 @@ class Platform(Workspace):
         self.addCleanup(client.close)
         return ParaTranz(client, "test-token")
 
+    def test_project_note_is_independent_append_only_and_idempotent(self):
+        project = {"desc": "保留原文\n现有说明", "name": "原有名称"}
+        writes = []
+
+        def service(req):
+            self.assertEqual(req.url.path, "/api/projects/2240")
+            if req.method == "PUT":
+                change = json.loads(req.content)
+                self.assertEqual(change, {"desc": "保留原文\n现有说明\n\n补充说明"})
+                writes.append(change)
+                project.update(change)
+            return httpx.Response(200, json=project)
+
+        api = self.api(service)
+        with patch("modzh.cli.ParaTranz", return_value=api):
+            self.cli("revise", "--append-note", "补充说明")
+            self.cli("revise", "--append-note", " ", "--apply", status=1)
+            self.cli("revise", "--mod", "A", "--append-note", "补充说明", "--apply", status=1)
+            self.assertFalse(writes)
+            with patch.object(api, "description", side_effect=["旧说明", "已有修改"]):
+                self.cli("revise", "--append-note", "补充说明", "--apply", status=1)
+            self.assertFalse(writes)
+            self.cli("revise", "--append-note", "补充说明", "--apply")
+            self.cli("revise", "--append-note", "补充说明", "--apply")
+            self.assertTrue(self.data("dist/revisions.json")["verified"])
+            self.assertEqual(len(writes), 1)
+
     def test_incremental_and_idempotent(self):
         current = [row("acorn", "已经二校", stage=5, key="legacy"), row("removed", "旧", stage=9)]
         requests = []

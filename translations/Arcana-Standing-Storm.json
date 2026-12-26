@@ -35942,7 +35942,7 @@
     "original": "accessories",
     "translation": "accessories",
     "context": "Mod Arcana-Standing-Storm · 2 处\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "60acbae00e071a8c383ac7202277dd5d",
@@ -36159,7 +36159,7 @@
     "original": "barrel",
     "translation": "barrel",
     "context": "Mod Arcana-Standing-Storm · 3 处\nITEM · arcane_accelerator_railgun · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/0/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_plasma · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/1/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_nuke · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/2/location\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "4bcd40e4d1fb7371ffd7c384c07072ba",
@@ -36950,7 +36950,7 @@
     "original": "emitter",
     "translation": "emitter",
     "context": "Mod Arcana-Standing-Storm · 2 处\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "b45fed08d56ecd2d02cb658975744863",
@@ -37370,7 +37370,7 @@
     "original": "grip",
     "translation": "grip",
     "context": "Mod Arcana-Standing-Storm · 3 处\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · ethereal_hand_crossbow · mods/Arcana-Standing-Storm/items/ranged.json#/4/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/ranged.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "3fe925ded5632525f559a4c94b7e18f2",
@@ -37713,7 +37713,7 @@
     "original": "launcher",
     "translation": "launcher",
     "context": "Mod Arcana-Standing-Storm · 3 处\nctxt = gun_type_type\nITEM · arcane_accelerator_railgun · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/0/mod_targets/4\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_plasma · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/1/mod_targets/4\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_nuke · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/2/mod_targets/4\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "21e34496c0ddc24ed4352bb2f53d4013",
@@ -38000,7 +38000,7 @@
     "original": "mechanism",
     "translation": "mechanism",
     "context": "Mod Arcana-Standing-Storm · 1 处\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "543ec0f9386fc2177967d532667f76f5",
@@ -38322,7 +38322,7 @@
     "original": "pistol",
     "translation": "pistol",
     "context": "Mod Arcana-Standing-Storm · 14 处\nctxt = gun_type_type\nITEM · arcane_accelerator_railgun · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/0/mod_targets/3\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_plasma · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/1/mod_targets/3\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_nuke · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/2/mod_targets/3\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · bio_electrothermal_arc_projector_gun · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/2/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · bio_rift_focus_projector_gun · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/3/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\n另有 9 处，见本地提取报告",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "dda17077889a8e59e45aaf8b1650e10b",
@@ -38441,14 +38441,14 @@
     "original": "rail",
     "translation": "rail",
     "context": "Mod Arcana-Standing-Storm · 3 处\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · ethereal_hand_crossbow · mods/Arcana-Standing-Storm/items/ranged.json#/4/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/ranged.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "13e88822eeb5c529c37492b021d9e41e",
     "original": "rail mount",
     "translation": "rail mount",
     "context": "Mod Arcana-Standing-Storm · 1 处\nITEM · ethereal_crossbow · mods/Arcana-Standing-Storm/items/ranged.json#/3/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/ranged.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "7aa6668a50d65e6e59a9e6b72c5ab75b",
@@ -38560,7 +38560,7 @@
     "original": "rifle",
     "translation": "rifle",
     "context": "Mod Arcana-Standing-Storm · 8 处\nctxt = gun_type_type\nITEM · arcane_accelerator_railgun · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/0/mod_targets/1\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_plasma · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/1/mod_targets/1\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_nuke · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/2/mod_targets/1\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\n另有 3 处，见本地提取报告",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "666bf3dd45a850b22a24be5d044f89ec",
@@ -38945,7 +38945,7 @@
     "original": "shotgun",
     "translation": "shotgun",
     "context": "Mod Arcana-Standing-Storm · 3 处\nctxt = gun_type_type\nITEM · arcane_accelerator_railgun · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/0/mod_targets/2\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_plasma · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/1/mod_targets/2\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_nuke · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/2/mod_targets/2\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "34beda1b27a76b1a11cfa07373252afa",
@@ -38994,14 +38994,14 @@
     "original": "sights",
     "translation": "sights",
     "context": "Mod Arcana-Standing-Storm · 3 处\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/5/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · ethereal_hand_crossbow · mods/Arcana-Standing-Storm/items/ranged.json#/4/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/ranged.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "47ecbcd2ae83f2893ef000f153ee0738",
     "original": "sights mount",
     "translation": "sights mount",
     "context": "Mod Arcana-Standing-Storm · 1 处\nITEM · ethereal_crossbow · mods/Arcana-Standing-Storm/items/ranged.json#/3/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/ranged.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "92d12d77d8420aabb5b0aae5eeb8b82c",
@@ -39057,7 +39057,7 @@
     "original": "sling",
     "translation": "sling",
     "context": "Mod Arcana-Standing-Storm · 4 处\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/valid_mod_locations/5/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/6/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · ethereal_crossbow · mods/Arcana-Standing-Storm/items/ranged.json#/3/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/ranged.json\nITEM · ethereal_huge_crossbow · mods/Arcana-Standing-Storm/items/ranged.json#/5/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/ranged.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "1fc14be7e6d3e84a854f24276174f0a0",
@@ -39092,7 +39092,7 @@
     "original": "smg",
     "translation": "smg",
     "context": "Mod Arcana-Standing-Storm · 3 处\nctxt = gun_type_type\nITEM · arcane_accelerator_railgun · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/0/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_plasma · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/1/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json\nITEM · arcane_accelerator_nuke · mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json#/2/mod_targets/0\nTarget of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/gunmods.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "a0c422c0437299e436f116c37b356ad5",
@@ -39148,7 +39148,7 @@
     "original": "stock",
     "translation": "stock",
     "context": "Mod Arcana-Standing-Storm · 2 处\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/valid_mod_locations/6/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/7/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "2bbe4819cab140b3bb55ca9c9ec8eee1",
@@ -39694,14 +39694,14 @@
     "original": "underbarrel",
     "translation": "underbarrel",
     "context": "Mod Arcana-Standing-Storm · 2 处\nITEM · electrothermal_arc_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/0/valid_mod_locations/7/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json\nITEM · rift_focus_cannon · mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json#/1/valid_mod_locations/8/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/interaction_items/ranged_weapon.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "f02968c6bf2edb874db53aba6b18cefc",
     "original": "underbarrel mount",
     "translation": "underbarrel mount",
     "context": "Mod Arcana-Standing-Storm · 1 处\nITEM · ethereal_crossbow · mods/Arcana-Standing-Storm/items/ranged.json#/3/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/62338165a16fbb2f75c8b611b199501d10a9dec9/mods/Arcana-Standing-Storm/items/ranged.json",
-    "stage": 0
+    "stage": -1
   },
   {
     "key": "8dbac6432037c7721774f22337ca5acc",

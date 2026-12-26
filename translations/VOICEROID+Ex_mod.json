@@ -11182,5 +11182,82 @@
   "translation": "你要点啥嘞？（搅拌拉面）*辐射4梗",
   "context": "ID: TALK_TAKAHASHI_SAN_2\n位于 /Kenan-Structured-Modpack/VOICEROID+Ex_mod/npcs/TALK/TALK_TAKAHASHI.json\n类型为 talk_topic\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#VOICEROID+Ex_mod→talk_topic→TALK_TAKAHASHI_SAN_2\n",
   "stage": 3
+ },
+ {
+  "key": "84e566ac72432d0ae5cb02de1c27b475",
+  "original": "Turn on flashlight",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 2 处\nITEM · voiro_poipon8 · mods/VOICEROID+Ex_mod/items/tools.json#/0/use_action/7/menu_text\n'menu_text' action message of item 'ポイポン8'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/tools.json\nITEM · voiro_atomic_poipon_u92 · mods/VOICEROID+Ex_mod/items/tools.json#/9/use_action/6/menu_text\n'menu_text' action message of item 'ポイポンU92 Pro [voiro]'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/tools.json",
+  "stage": -1
+ },
+ {
+  "key": "d113897b43a4db4ded26c27eba56ea22",
+  "original": "Unpack",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 1 处\nITEM · voiro_gobag_yukari · mods/VOICEROID+Ex_mod/items/armor.json#/14/use_action/menu_text\n'menu_text' action message of item '個人用ゴーバッグ(結月ゆかり)[voiro]'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/armor.json",
+  "stage": -1
+ },
+ {
+  "key": "42af22d9351b99f9bfe25b2b433f6b8e",
+  "original": "You stop listening to music and take your earbuds out.",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 2 处\nITEM · voiro_poipon8_music · mods/VOICEROID+Ex_mod/items/tools.json#/1/use_action/1/message\n'message' action message of item 'ポイポン8(音楽)[voiro]'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/tools.json\nITEM · voiro_atomic_poipon_u92_music · mods/VOICEROID+Ex_mod/items/tools.json#/10/use_action/5/message\n'message' action message of item 'ポイポンU92 Pro (音楽)[voiro]'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/tools.json",
+  "stage": -1
+ },
+ {
+  "key": "464b656ace0f8ba7b077c68256c26730",
+  "original": "accessories",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 1 处\nITEM · Voiro_zunda_arrow · mods/VOICEROID+Ex_mod/items/weapon.json#/0/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json",
+  "stage": -1
+ },
+ {
+  "key": "dcb933391c0533ad85faa42955e4ee6b",
+  "original": "arrow rest",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 1 处\nITEM · voiro_zundamon · mods/VOICEROID+Ex_mod/items/weapon.json#/1/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json",
+  "stage": -1
+ },
+ {
+  "key": "c96a37bf35687f321708f014204f8d9d",
+  "original": "dampening",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 2 处\nITEM · Voiro_zunda_arrow · mods/VOICEROID+Ex_mod/items/weapon.json#/0/valid_mod_locations/4/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json\nITEM · voiro_zundamon · mods/VOICEROID+Ex_mod/items/weapon.json#/1/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json",
+  "stage": -1
+ },
+ {
+  "key": "7527d39b3d4eed7b530be2bf458bf4b9",
+  "original": "launcher",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 1 处\nctxt = gun_type_type\nITEM · voiro_kiritan_cannons · mods/VOICEROID+Ex_mod/items/weapon.json#/8/skill\nSkill associated with gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json",
+  "stage": -1
+ },
+ {
+  "key": "5abe8656c7d84730e58f272deca225d4",
+  "original": "sights",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 2 处\nITEM · Voiro_zunda_arrow · mods/VOICEROID+Ex_mod/items/weapon.json#/0/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json\nITEM · voiro_zundamon · mods/VOICEROID+Ex_mod/items/weapon.json#/1/valid_mod_locations/1/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json",
+  "stage": -1
+ },
+ {
+  "key": "dd5c07036f2975ff4bce568b6511d3bc",
+  "original": "single",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 1 处\nITEM · voiro_kiritan_cannons · mods/VOICEROID+Ex_mod/items/weapon.json#/8/modes/0/1\nFiring mode of gun\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json",
+  "stage": -1
+ },
+ {
+  "key": "9a1e272e1338412081943932dd51b699",
+  "original": "stabilizer",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 2 处\nITEM · Voiro_zunda_arrow · mods/VOICEROID+Ex_mod/items/weapon.json#/0/valid_mod_locations/3/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json\nITEM · voiro_zundamon · mods/VOICEROID+Ex_mod/items/weapon.json#/1/valid_mod_locations/2/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json",
+  "stage": -1
+ },
+ {
+  "key": "20eb6413f4d1a6a6c44cb374a375782c",
+  "original": "underbarrel",
+  "translation": "",
+  "context": "Mod VOICEROID+Ex_mod · 2 处\nITEM · Voiro_zunda_arrow · mods/VOICEROID+Ex_mod/items/weapon.json#/0/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json\nITEM · voiro_zundamon · mods/VOICEROID+Ex_mod/items/weapon.json#/1/valid_mod_locations/0/0\nLocation of gun mod\nhttps://github.com/waveyl/CNK-R-Modpack/blob/a0344f17645283264458503e1a9612a01da500ab/mods/VOICEROID%2BEx_mod/items/weapon.json",
+  "stage": -1
  }
 ]
