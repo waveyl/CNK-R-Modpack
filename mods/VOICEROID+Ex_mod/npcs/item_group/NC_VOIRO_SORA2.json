@@ -10,9 +10,13 @@
       { "item": "voiro_monocle_sora" },
       { "item": "voiro_suit_sora" },
       { "item": "voiro_boots_sora" },
-      { "item": "voiro_solar_sora" },
-      { "item": "mbag" },
-      { "item": "voiro_atomic_poipon_u92" }
+      { "item": "mbag" }
     ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_SORA_2_carry",
+    "subtype": "collection",
+    "entries": [ { "item": "voiro_atomic_poipon_u92" }, { "item": "voiro_solar_sora" }, { "group": "npc_misc" } ]
   }
 ]

@@ -14,9 +14,13 @@
       { "item": "voiro_hair_una" },
       { "item": "voiro_hat_una" },
       { "item": "voiro_hair_una3" },
-      { "item": "voiro_mic_una_spicy" },
-      { "item": "voiro_majorbaton" },
       { "item": "mbag" }
     ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_UNA_carry",
+    "subtype": "collection",
+    "entries": [ { "item": "voiro_mic_una_spicy" }, { "item": "voiro_majorbaton" }, { "group": "npc_misc" } ]
   }
 ]

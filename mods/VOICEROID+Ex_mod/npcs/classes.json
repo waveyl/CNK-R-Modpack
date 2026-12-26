@@ -416,6 +416,7 @@
     "copy-from": "NC_VOIRO_AI",
     "name": { "str": "音街ウナ" },
     "worn_override": "NC_UNA_worn",
+    "carry_override": "NC_UNA_carry",
     "traits": [ { "group": "BG_survival_story_RURAL" }, { "trait": "VOIRO_BODY_UNA", "prob": 100 }, { "trait": "VOIRO_BODY_UNA_SPICY", "prob": 100 },{ "group": "NPC_starting_traits_voiro" } ]
   },
   {
@@ -692,6 +693,7 @@
     "copy-from": "NC_VOIRO_AI",
     "name": { "str": "四国めたん" },
     "worn_override": "NC_METAN_worn",
+    "weapon_override": "NC_METAN_weapon",
     "traits": [ { "group": "BG_survival_story_RURAL" }, { "trait": "VOIRO_BODY_METAN", "prob": 100 },{ "group": "NPC_starting_traits_voiro" } ]
   },
   {
@@ -807,6 +809,7 @@
     "copy-from": "NC_VOIRO_AI",
     "name": { "str": "九州そら" },
     "worn_override": "NC_SORA_2_worn",
+    "carry_override": "NC_SORA_2_carry",
     "traits": [ { "group": "BG_survival_story_RURAL" }, { "trait": "VOIRO_BODY_SORA_2", "prob": 100 },{ "group": "NPC_starting_traits_voiro" } ]
   },
   {
