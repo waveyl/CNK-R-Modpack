@@ -52,21 +52,16 @@
     "id": "wings_activate_eoc",
     "type": "effect_on_condition",
     "condition": {
-      "or": [
-        { "u_has_effect": "flight_hellraven_effect" },
-        { "u_has_effect": "flight_tengucrow_effect" },
-        { "u_has_effect": "flight_vampire_effect" }
-      ]
+      "u_has_any_effect": [ "flight_hellraven_effect", "flight_tengucrow_effect", "flight_vampire_effect" ]
     },
     "effect": [ { "run_eocs": "wings_toggle_eoc" } ],
-    "false_effect": [ { "run_eocs": "wings_start_eoc" } ],
-    "//": "Use the character's actual flight effect so a flying character from an older save can still land."
+    "false_effect": [ { "run_eocs": "wings_start_eoc" } ]
   },
   {
     "id": "wings_start_eoc",
     "type": "effect_on_condition",
     "condition": { "math": [ "u_val('stamina')", ">=", "111" ] },
-    "effect": [ 
+    "effect": [
       { "u_message": "You prepare your wings to fly.", "type": "mixed" },
       { "run_eocs": [ "wings_cycle_2_eoc" ] }
     ],
@@ -78,17 +73,11 @@
     "condition": {
       "and": [
         { "math": [ "_touhou_flight_id == u_touhou_flight_id" ] },
-        {
-          "or": [
-            { "u_has_effect": "flight_hellraven_effect" },
-            { "u_has_effect": "flight_tengucrow_effect" },
-            { "u_has_effect": "flight_vampire_effect" }
-          ]
-        }
+        { "u_has_any_effect": [ "flight_hellraven_effect", "flight_tengucrow_effect", "flight_vampire_effect" ] }
       ]
     },
     "effect": [ { "run_eocs": [ "wings_cycle_2_eoc" ] } ],
-    "//": "Only the latest paid cycle can renew. An old save with no IDs starts at zero, so only its first airborne callback survives."
+    "//": "After landing and taking off again, only the latest paid cycle can renew."
   },
   {
     "id": "wings_cycle_2_eoc",
@@ -98,46 +87,13 @@
       { "math": [ "u_touhou_flight_id", "+=", "1" ] },
       { "math": [ "_touhou_flight_id", "=", "u_touhou_flight_id" ] },
       { "math": [ "u_val('stamina')", "-=", "111" ] },
-      { 
-        "run_eocs": [ 
-          {
-            "id": "wings_cycle_hellraven_eoc",
-            "condition": { "u_has_trait": "HELLRAVEN_SPECIES" },
-            "effect": [
-              { "u_add_effect": "flight_hellraven_effect", "duration": "3 s" },
-              { "run_eocs": [ "wings_cycle_1_eoc" ], "time_in_future": "2 s" }
-            ]
-          }
-        ]
-      },
-      { 
-        "run_eocs": [ 
-          {
-            "id": "wings_cycle_tengucrow_eoc",
-            "condition": { "u_has_trait": "TENGUCROW_SPECIES" },
-            "effect": [
-              { "u_add_effect": "flight_tengucrow_effect", "duration": "3 s" },
-              { "run_eocs": [ "wings_cycle_1_eoc" ], "time_in_future": "2 s" }
-            ]
-          }
-        ]
-      },
-      { 
-        "run_eocs": [ 
-          {
-            "id": "wings_cycle_vampire_eoc",
-            "condition": { "u_has_trait": "VAMPIRE_SPECIES" },
-            "effect": [
-              { "u_add_effect": "flight_vampire_effect", "duration": "3 s" },
-              { "run_eocs": [ "wings_cycle_1_eoc" ], "time_in_future": "2 s" }
-            ]
-          }
-        ]
-      }
+      { "if": { "u_has_trait": "HELLRAVEN_SPECIES" }, "then": [ { "u_add_effect": "flight_hellraven_effect", "duration": "3 s" } ] },
+      { "if": { "u_has_trait": "TENGUCROW_SPECIES" }, "then": [ { "u_add_effect": "flight_tengucrow_effect", "duration": "3 s" } ] },
+      { "if": { "u_has_trait": "VAMPIRE_SPECIES" }, "then": [ { "u_add_effect": "flight_vampire_effect", "duration": "3 s" } ] },
+      { "run_eocs": [ "wings_cycle_1_eoc" ], "time_in_future": "2 s" }
     ],
     "false_effect": [ { "run_eocs": "wings_oom_eoc" } ],
-    "//": "Repeater for each character with wings, better than repeating the whole cycles xN times",
-    "//2": "Aya used to consume 83 stamina instead of 111 per cycle, but she's already very fast, so it's just normalized to everyone else"
+    "//": "Aya used to consume 83 stamina instead of 111 per cycle, but she's already very fast, so it's just normalized to everyone else"
   },
   {
     "id": "wings_toggle_eoc",

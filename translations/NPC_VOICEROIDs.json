@@ -763,6 +763,13 @@
   "stage": 5
  },
  {
+  "key": "58c303f88bbd857f7d29f9d4359f1803",
+  "original": "<u_name>は力を振り絞って立ち上がった！",
+  "translation": "<u_name>拼尽全力，挣扎着站了起来！",
+  "context": "Mod NPC_VOICEROIDs · 1 处\neffect_on_condition · EOC_event_lovers_guts · mods/NPC_VOICEROIDs/TALKS&SETTINGS/EOCs.json#/2/effect/0/then/0/message\nMessage in 'then' statement in EoC 'EOC_event_lovers_guts'",
+  "stage": 0
+ },
+ {
   "key": "8f11851182c908984ac22de15dfbbd0d",
   "original": "<npc_name>は力を振り絞って立ち上がった！",
   "translation": "<npc_name>拼尽全力，挣扎着站了起来！",
