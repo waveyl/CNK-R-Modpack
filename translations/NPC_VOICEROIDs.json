@@ -224,6 +224,13 @@
   "stage": 5
  },
  {
+  "key": "e1053803c02aee430aa10cafb7972741",
+  "original": "&必要アイテム一覧\n充電池(小)1個\n小型液晶ディスプレイ1個\nメモリーカード1個\nマザーボード1個",
+  "translation": "&所需物品清单\n电池（轻型）1个\n小型LCD屏幕1个\n存储卡1个\n主机板1个",
+  "context": "Mod NPC_VOICEROIDs · 2 处\ntalk_topic · ['TALK_MAKING_POIPON8'] · mods/NPC_VOICEROIDs/TALKS&SETTINGS/talk_band_make_items.json#/17/dynamic_line\nNPC dialogue line\ntalk_topic · ['TALK_MAKING_POIPON_U92'] · mods/NPC_VOICEROIDs/TALKS&SETTINGS/talk_band_make_items.json#/18/dynamic_line\nNPC dialogue line",
+  "stage": 0
+ },
+ {
   "key": "4302def6863181d67efe244d92a2111c",
   "original": "(あなたを熱心に見つめる視線)\nえ、ああ…なんもないで、ただ、カッコええなぁ思て見てただけや",
   "translation": "（热切地注视着你）\n呃，啊…没什么，只是觉得“好帅啊”就盯着看了",
@@ -12686,7 +12693,7 @@
  {
   "key": "95e07a4453ded1ddf897235da364783a",
   "original": "もはや言葉は無くとも相手の考えが伝わってきます。間違いなく、生涯を共にするパートナーだと断言できます！\n全ステータス+7、移動コスト-35%、及び+好感度/50のステータスボーナス\nさらに好感度50以上で致死量のダメージを受けた時に好感度を-30して食いしばる。",
-  "translation": "无需言语，彼此心意已相通。毫无疑问，是可共度一生的伴侣！\n全属性+7，移动消耗-35%，属性额外增加好感度/50\n当好感度超过50时，在遭受致命伤害时会-30点好感度来顽强抵抗死亡。",
+  "translation": "无需言语，彼此心意已相通。毫无疑问，是可共度一生的伴侣！\n全属性+7，移动消耗-35%，属性额外增加好感度/50\n好感度不低于50时，遭受致命伤害会消耗30点好感度来顽强抵抗死亡。",
   "context": "ID: band_lv5\n位于 /Kenan-Structured-Modpack/NPC_VOICEROIDs/effects.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#NPC_VOICEROIDs→mutation→band_lv5\n",
   "stage": 5
  },
@@ -17213,6 +17220,13 @@
   "stage": 5
  },
  {
+  "key": "7f5ff40dffcc9c953c8442bd2e58149e",
+  "original": "手詰め競技用弾（100発）\nミートジャーキー30個",
+  "translation": "复装竞赛弹（100发）\n肉干30个",
+  "context": "Mod NPC_VOICEROIDs · 1 处\ntalk_topic · ['TALK_MAKING_50BMG_RELOADED'] · mods/NPC_VOICEROIDs/TALKS&SETTINGS/talk_band_make_items.json#/11/responses/3/text\nResponse to NPC dialogue",
+  "stage": 0
+ },
+ {
   "key": "30e5c8e542be5ae43ca5d579fb655ee2",
   "original": "手詰め競技用弾（25発）\nミートジャーキー10個",
   "translation": "复装竞赛弹（25发）\n肉干10个",
@@ -18085,7 +18099,7 @@
  {
   "key": "847969b1bcc50cf43d29dc59d725d9a8",
   "original": "特別強い絆で結ばれた恋人、あるいはそれ以上と言えるパートナーです！\n全ステータス+7、移動コスト-30%、及び+好感度/100のステータスボーナス、\nさらに好感度50以上で致死量のダメージを受けた時に好感度を-30して食いしばる。",
-  "translation": "结下特别的牢固羁绊的恋人，或者说超越了恋人的搭档！\n全属性+7，移动消耗-30%，属性额外增加好感度/100\n当好感度超过50时，在遭受致命伤害时会-30点好感度来顽强抵抗死亡。",
+  "translation": "结下特别的牢固羁绊的恋人，或者说超越了恋人的搭档！\n全属性+7，移动消耗-30%，属性额外增加好感度/100\n好感度不低于50时，遭受致命伤害会消耗30点好感度来顽强抵抗死亡。",
   "context": "ID: band_lv4\n位于 /Kenan-Structured-Modpack/NPC_VOICEROIDs/effects.json\n类型为 mutation\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#NPC_VOICEROIDs→mutation→band_lv4\n",
   "stage": 5
  },
@@ -19057,6 +19071,13 @@
   "translation": "情况不妙，那里有",
   "context": "ID: undefined\n位于 /Kenan-Structured-Modpack/NPC_VOICEROIDs/TALKS&SETTINGS/KIRITAN/talk_tags_kiri.json\n类型为 snippet\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#NPC_VOICEROIDs→snippet→[29]\n",
   "stage": 5
+ },
+ {
+  "key": "1e29d6803f71c86d3479f7aad1a5a158",
+  "original": "艱難辛苦を共に乗り越えた二人は、既に最高の親友と呼べる仲でしょう！。\n全ステータス+5、移動コスト-20%\nさらに好感度50以上で致死量のダメージを受けた時に好感度を-30して食いしばる。",
+  "translation": "经历过重重困难并肩作战的两人，已经称得上是最好的挚友！\n全属性+5，移动消耗-20%\n好感度不低于50时，遭受致命伤害会消耗30点好感度来顽强抵抗死亡。",
+  "context": "Mod NPC_VOICEROIDs · 1 处\nmutation · band_lv3 · mods/NPC_VOICEROIDs/effects.json#/3/description\nDescription of mutation '絆RANK 3'",
+  "stage": 0
  },
  {
   "key": "f91758339d76488ddf9873033625622b",

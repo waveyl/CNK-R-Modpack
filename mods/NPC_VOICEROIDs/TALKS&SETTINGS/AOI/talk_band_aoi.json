@@ -229,8 +229,6 @@
       },
       {
         "for_item": [
-          "sandwich_veggy_cheese",
-          "sandwich_veggy_cheese_wheat_free",
           "mre_sfettuccine",
           "jerusalem_artichoke_fruitmash",
           "gelatin_dessert_homemade",
@@ -240,7 +238,7 @@
           "soup_instant_chicken_noodle_prepared",
           "deluxe_veggy_beansnrice",
           "broth",
-          "homemade_toasterpastry"
+          "toasterpastry"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+2" }
       },
@@ -276,11 +274,7 @@
       },
       {
         "for_item": [
-          "sandwich_jam_butter",
-          "sandwich_jam_butter_wheat_free",
           "deluxe_fried_eggs",
-          "sandwich_deluxe",
-          "homemade_toasterpastry2",
           "hazelnut_cake",
           "milkshake_deluxe",
           "milkshake_deluxe_choc",

@@ -53,7 +53,7 @@
     "deactivate_condition": { "not": { "compare_string": [ "yes", { "u_val": "love_is_over_love_is_over" } ] } },
     "effect": [
       { "open_dialogue": { "topic": "TALK_CHOICE_NPC_1" } },
-      { "run_eocs": "EOC_love_is_over_infected", "time_in_future": "1 seconds" },
+      { "run_eocs": "EOC_love_is_over_infected" },
       { "u_lose_var": "love_is_over_love_is_over" }
     ]
   },
@@ -62,7 +62,7 @@
     "id": "EOC_love_is_over_infected",
     "eoc_type": "ACTIVATION",
     "effect": [
-      { "u_add_effect": "infected", "duration": 1 }
+      { "u_add_effect": "infected", "intensity": 1, "duration": "PERMANENT", "target_part": "RANDOM" }
     ]
   },
   {

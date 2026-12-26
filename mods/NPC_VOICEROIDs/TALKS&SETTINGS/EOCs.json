@@ -23,7 +23,7 @@
     "condition": {
       "and": [
         { "compare_string": [ "yes", { "u_val": "guts_lovers" } ] },
-        { "math": [ "u_counter_var_love_points_love_point", ">=", "30" ] }
+        { "math": [ "u_counter_var_love_points_love_point", ">=", "50" ] }
       ]
     },
     "effect": [
@@ -83,6 +83,7 @@
       "and": [
         { "compare_string": [ "yes", { "u_val": "band_flag_friends" } ] },
         "u_is_npc",
+        { "math": [ "_canceled == 0" ] },
         {
           "or": [
             { "compare_string": [ "ACT_GAME", { "context_val": "activity" } ] },

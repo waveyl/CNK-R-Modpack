@@ -223,7 +223,6 @@
           "chips",
           "baklava",
           "voiro_zunda",
-          "sandwich_honey",
           "nachosv"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+1" }
@@ -235,7 +234,6 @@
           "gelatin_dessert_processed",
           "nachosc",
           "powder_candy",
-          "homemade_toasterpastry",
           "toastem",
           "juice",
           "oj_fresh",

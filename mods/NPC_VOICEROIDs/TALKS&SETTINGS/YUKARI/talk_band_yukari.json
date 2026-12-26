@@ -252,8 +252,6 @@
           "coffee",
           "tea",
           "sandwich_cheese",
-          "sandwich_honey",
-          "sandwich_honey_wheat_free",
           "drink_strawberry_surprise"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+3" }

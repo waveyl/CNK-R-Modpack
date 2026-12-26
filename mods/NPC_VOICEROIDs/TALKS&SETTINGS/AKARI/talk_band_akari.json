@@ -238,8 +238,7 @@
           "meat_canned",
           "fried_brain",
           "fried_livers",
-          "meat_smoked",
-          "peppermeat"
+          "meat_smoked"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+2" }
       },

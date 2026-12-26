@@ -275,11 +275,8 @@
       },
       {
         "for_item": [
-          "sandwich_jam_butter",
-          "sandwich_jam_butter_wheat_free",
           "deluxe_fried_eggs",
           "sandwich_deluxe",
-          "homemade_toasterpastry2",
           "hazelnut_cake",
           "milkshake_deluxe",
           "milkshake_deluxe_choc",
@@ -289,7 +286,7 @@
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+5" }
       },
       {
-        "for_item": [ "sandwich_pbh", "sandwich_pbh_wheat_free", "sandwich_pbm", "sandwich_pbm_wheat_free", "hickory_nut_ambrosia" ],
+        "for_item": [ "sandwich_pbj", "sandwich_pbf", "hickory_nut_ambrosia" ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+EX" }
       }
     ],
