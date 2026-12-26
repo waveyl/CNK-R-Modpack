@@ -24,7 +24,8 @@
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ],
     "//": "The vars are set at mokou_opens_spellbook_eoc ",
-    "//2": "dmg (bonus) is ( 8 - 16 ) ± 25% variance (skill scaling only)"
+    "//2": "dmg (bonus) is ( 8 - 16 ) ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "mokou_kick_bonus2",
@@ -51,7 +52,8 @@
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ],
     "//": "The vars are set at mokou_opens_spellbook_eoc ",
-    "//2": "dmg (bonus) is ( 16 - 32 ) ± 25% variance (skill scaling only)"
+    "//2": "dmg (bonus) is ( 16 - 32 ) ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "mokou_liver_punch_bonus",
@@ -78,7 +80,8 @@
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ],
     "//": "The vars are set at mokou_opens_spellbook_eoc ",
-    "//2": "dmg (bonus) is ( 8 - 16 ) ± 25% variance (skill scaling only)"
+    "//2": "dmg (bonus) is ( 8 - 16 ) ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "mokou_punch_down_bonus",
@@ -105,7 +108,8 @@
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ],
     "//": "The vars are set at mokou_opens_spellbook_eoc ",
-    "//2": "dmg (bonus) is ( 8 - 16 ) ± 25% variance (skill scaling only)"
+    "//2": "dmg (bonus) is ( 8 - 16 ) ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "mokou_sommersault_kick_bonus",
@@ -132,7 +136,8 @@
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ],
     "//": "The vars are set at mokou_opens_spellbook_eoc ",
-    "//2": "dmg (bonus) is ( 13 - 26 ) ± 25% variance (skill scaling only)"
+    "//2": "dmg (bonus) is ( 13 - 26 ) ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "mokou_tackle_bonus",
@@ -159,7 +164,8 @@
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ],
     "//": "The vars are set at mokou_opens_spellbook_eoc ",
-    "//2": "dmg (bonus) is ( 9 - 18 ) as bonus of ~18 (min skills) ± 25% variance (skill scaling only)"
+    "//2": "dmg (bonus) is ( 9 - 18 ) as bonus of ~18 (min skills) ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "mokou_blazekick",
@@ -170,7 +176,7 @@
     "teachable": false,
     "valid_targets": [ "ally", "ground", "hostile" ],
     "effect": "attack",
-    "extra_effects": [ { "id": "mokou_blazekick2" } ],
+    "extra_effects": [ { "id": "mokou_blazekick2" }, { "id": "mokou_release_after_attack", "hit_self": true } ],
     "shape": "blast",
     "damage_type": "heat",
     "min_damage": {
@@ -439,7 +445,8 @@
     "flags": [ "IGNITE_FLAMMABLE", "NO_LEGS" ],
     "//": "dmg ( 25 - 125 ) (skill scaling only)",
     "//2": "Inspired on Hourai 'South Wind, Clear Sky -Fujiyama Volcano' ",
-    "//3": "Using fd_fire instead of the modified harmless field basically instakills normal zombies that walk into it, which is not good"
+    "//3": "Using fd_fire instead of the modified harmless field basically instakills normal zombies that walk into it, which is not good",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "mokou_resurrectionphoenix",
@@ -536,7 +543,8 @@
     "base_energy_cost": 100,
     "energy_source": "MANA",
     "flags": [ "IGNITE_FLAMMABLE", "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ],
-    "//": "Same as the tec version, castable at will by the player"
+    "//": "Same as the tec version, castable at will by the player",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "mokou_talons2",
@@ -565,6 +573,22 @@
     "energy_source": "MANA",
     "flags": [ "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ],
     "//": "The vars are set at mokou_opens_spellbook_eoc ",
-    "//2": "dmg 17 - 43 ± 25% variance (skill scaling only)"
+    "//2": "dmg 17 - 43 ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
+  },
+  {
+    "id": "mokou_release_after_attack",
+    "type": "SPELL",
+    "name": { "str": "Fire talons (tec)" },
+    "description": "Damage component for tec_mokou_talons ",
+    "spell_class": "NONE",
+    "teachable": false,
+    "valid_targets": [ "self" ],
+    "effect": "effect_on_condition",
+    "effect_str": "mokou_release_pain",
+    "shape": "blast",
+    "max_level": 1,
+    "difficulty": -11,
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ]
   }
 ]

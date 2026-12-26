@@ -10,40 +10,19 @@
   {
     "id": "mokou_stance_start_eoc",
     "type": "effect_on_condition",
-    "effect": [ 
-      { "math": [ "var_mokou_stance_lol", "=", "1" ] },
-      { 
-        "run_eocs": [ 
-          {
-            "id": "mokou_stance_set_belay_eoc",
-            "condition": {
-              "and": [
-                { "u_has_trait": "MOKOU_STANCE_RELEASE" },
-                { "math": [ "var_mokou_stance_lol", "==", "1" ] }
-              ]
-            },
-            "effect": [
-              { "u_lose_trait": "MOKOU_STANCE_RELEASE" },
-              { "u_add_trait": "MOKOU_STANCE_BELAY" },
-              { "math": [ "var_mokou_stance_lol", "=", "0" ] },
-              { "u_message": "You enter Belay stance.", "type": "mixed" }
-            ]
-          },
-          {
-            "id": "mokou_stance_set_release_eoc",
-            "condition": {
-              "and": [
-                { "u_has_trait": "MOKOU_STANCE_BELAY" },
-                { "math": [ "var_mokou_stance_lol", "==", "1" ] }
-              ]
-            },
-            "effect": [
-              { "u_lose_trait": "MOKOU_STANCE_BELAY" },
-              { "u_add_trait": "MOKOU_STANCE_RELEASE" },
-              { "math": [ "var_mokou_stance_lol", "=", "0" ] },
-              { "u_message": "You enter Release stance.", "type": "mixed" }
-            ]
-          }
+    "condition": { "u_has_trait": "MOKOU_STANCE_RELEASE" },
+    "effect": [
+      { "u_lose_trait": "MOKOU_STANCE_RELEASE" },
+      { "u_add_trait": "MOKOU_STANCE_BELAY" },
+      { "u_message": "You enter Belay stance.", "type": "mixed" }
+    ],
+    "false_effect": [
+      {
+        "if": { "u_has_trait": "MOKOU_STANCE_BELAY" },
+        "then": [
+          { "u_lose_trait": "MOKOU_STANCE_BELAY" },
+          { "u_add_trait": "MOKOU_STANCE_RELEASE" },
+          { "u_message": "You enter Release stance.", "type": "mixed" }
         ]
       }
     ]

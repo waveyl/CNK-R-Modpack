@@ -142,26 +142,9 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_dash_mokou_loc)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_dash_mokou_loc" }, "target_var": { "global_val": "var_dash_mokou_loc" } },
-          {
-            "u_cast_spell": {
-              "id": "dash_basic_levitate",
-              "hit_self": true
-            }
-          },
-          {
-            "u_cast_spell": {
-              "id": "dash_mokou3"
-            }
-          },
-          {
-            "u_cast_spell": {
-              "id": "dash_mokou2"
-            },
-            "loc": {
-              "global_val": "var_dash_mokou_loc"
-            }
-          }
+          { "u_cast_spell": { "id": "dash_basic_levitate", "hit_self": true } },
+          { "u_cast_spell": { "id": "dash_mokou3" } },
+          { "u_cast_spell": { "id": "dash_mokou2" }, "loc": { "context_val": "touhou_pick_dash_mokou_loc" } }
         ],
         "else": [ { "math": [ "u_val('stamina')", "+=", "2000" ] }, { "u_message": "Canceled" } ]
       }
@@ -197,9 +180,7 @@
     },
     "effect": [
       {
-        "u_location_variable": {
-          "global_val": "var_youmu_dash_start_loc"
-        }
+        "u_location_variable": { "context_val": "youmu_start" }
       },
       {
         "message": "Set target",
@@ -210,19 +191,11 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_dash_youmu_end_loc)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_dash_youmu_end_loc" }, "target_var": { "global_val": "var_dash_youmu_end_loc" } },
+          { "u_teleport": { "context_val": "touhou_pick_dash_youmu_end_loc" } },
+          { "u_location_variable": { "context_val": "youmu_landed" } },
           {
-            "u_teleport": {
-              "global_val": "var_dash_youmu_end_loc"
-            }
-          },
-          {
-            "u_cast_spell": {
-              "id": "dash_youmu2"
-            },
-            "loc": {
-              "global_val": "var_youmu_dash_start_loc"
-            }
+            "if": { "not": { "compare_string": [ { "context_val": "youmu_start" }, { "context_val": "youmu_landed" } ] } },
+            "then": [ { "u_cast_spell": { "id": "dash_youmu2" }, "loc": { "context_val": "youmu_start" } } ]
           }
         ],
         "else": [ { "math": [ "u_val('stamina')", "+=", "2000" ] }, { "u_message": "Canceled" } ]
@@ -3186,71 +3159,18 @@
   {
     "id": "mokou_combustion_eoc",
     "type": "effect_on_condition",
-    "effect": [
-      {
-        "run_eocs": [
-          "mokou_combustion_cycle1"
-        ]
-      }
-    ],
-    "//": "This EOC is a simplified version of utsuho_fissionaura_eoc "
+    "effect": [ { "math": [ "_mokou_waves = 5" ] }, { "run_eocs": [ "mokou_combustion_cycle1" ] } ]
   },
   {
     "id": "mokou_combustion_cycle1",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_mokou_combustion",
-        "<",
-        "5"
-      ]
-    },
     "effect": [
+      { "u_cast_spell": { "id": "mokou_combustion2" } },
+      { "math": [ "u_pain('type': 'perceived') = -2" ] },
+      { "math": [ "_mokou_waves -= 1" ] },
       {
-        "u_cast_spell": {
-          "id": "mokou_combustion2"
-        },
-        "targeted": false
-      },
-      {
-        "run_eocs": [
-          "mokou_combustion_cycle2"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_mokou_combustion",
-          "=",
-          "0"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mokou_combustion_cycle2",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "math": [
-          "var_mokou_combustion",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "math": [
-          "u_pain()",
-          "-=",
-          "2"
-        ]
-      },
-      {
-        "run_eocs": [
-          "mokou_combustion_cycle1"
-        ],
-        "time_in_future": "3 s"
+        "if": { "math": [ "_mokou_waves > 0" ] },
+        "then": [ { "run_eocs": [ "mokou_combustion_cycle1" ], "time_in_future": "3 s" } ]
       }
     ]
   },
@@ -4809,435 +4729,132 @@
   {
     "id": "seiga_shikaisenritual_eoc",
     "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_location_variable": {
-          "global_val": "var_shikaisenritual_loc"
-        }
-      },
+    "//": "The bed is reserved while the ritual is pending and stays fixed until the safeguard is spent.",
+    "condition": { "or": [ { "math": [ "has_var(u_seiga_bed)" ] }, { "u_has_effect": "seiga_shikaisen_effect" } ] },
+    "effect": [ { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (300))" ] } ],
+    "false_effect": [
       {
         "u_map_run_eocs": [
           {
             "id": "seiga_shikaisenritual_bed_eoc",
-            "effect": [
-              {
-                "math": [
-                  "var_shikaisenritual_bed_found",
-                  "=",
-                  "1"
-                ]
-              }
-            ]
+            "effect": [ { "copy_var": { "context_val": "bed_candidate" }, "target_var": { "u_val": "seiga_bed" } } ]
           }
         ],
         "condition": {
           "or": [
-            {
-              "map_furniture_id": "f_bed",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_bunkbed",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_bed_down",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_bunkbed_down",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_triple_bunkbed",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_floor_mattress",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_down_mattress",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_makeshift_bed",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            },
-            {
-              "map_furniture_id": "f_straw_bed",
-              "loc": {
-                "global_val": "var_shikaisenritual_loc"
-              }
-            }
+            { "map_furniture_id": "f_bed", "loc": { "context_val": "bed_candidate" } },
+            { "map_furniture_id": "f_bunkbed", "loc": { "context_val": "bed_candidate" } },
+            { "map_furniture_id": "f_bed_down", "loc": { "context_val": "bed_candidate" } },
+            { "map_furniture_id": "f_bunkbed_down", "loc": { "context_val": "bed_candidate" } },
+            { "map_furniture_id": "f_triple_bunkbed", "loc": { "context_val": "bed_candidate" } },
+            { "map_furniture_id": "f_floor_mattress", "loc": { "context_val": "bed_candidate" } },
+            { "map_furniture_id": "f_down_mattress", "loc": { "context_val": "bed_candidate" } },
+            { "map_furniture_id": "f_makeshift_bed", "loc": { "context_val": "bed_candidate" } },
+            { "map_furniture_id": "f_straw_bed", "loc": { "context_val": "bed_candidate" } }
           ]
         },
         "range": 1,
-        "store_coordinates_in": {
-          "global_val": "var_shikaisenritual_loc"
-        },
+        "store_coordinates_in": { "context_val": "bed_candidate" },
         "stop_at_first": true
       },
       {
-        "if": {
-          "math": [
-            "var_shikaisenritual_bed_found",
-            "==",
-            "1"
-          ]
-        },
+        "if": { "math": [ "has_var(u_seiga_bed)" ] },
         "then": [
           {
-            "math": [
-              "var_shikaisenritual_bed_found",
-              "=",
-              "0"
-            ]
-          },
-          {
-            "run_eocs": [
-              "seiga_shikaisenritual_bed_found"
-            ]
-          }
-        ],
-        "else": [
-          {
-            "math": [
-              "var_shikaisenritual_bed_found",
-              "=",
-              "0"
-            ]
-          },
-          {
-            "u_message": "There is no bed nearby to perform the ritual.",
-            "type": "mixed"
-          },
-          {
-            "math": [
-              "u_val('mana')",
-              "+=",
-              "250"
-            ]
-          }
-        ]
-      }
-    ],
-    "//": "This block is based on mikoto_wings_check_eoc , using u_map_run_eocs instead of a TRUE-FALSE u_location_variable chain (0.9.7.8e)",
-    "//2": "The ritual consists of using a bed + corpse + cover to create a checkpoint in case Seiga dies",
-    "//3": "This first block checks for a bed or something close enough at the location, then runs either EOC below"
-  },
-  {
-    "id": "seiga_shikaisenritual_bed_found",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_map_run_item_eocs": "all",
-        "search_data": [
-          {
-            "id": "corpse_generic_human"
-          },
-          {
-            "id": "corpse_generic_male"
-          },
-          {
-            "id": "corpse_generic_female"
-          }
-        ],
-        "loc": {
-          "global_val": "var_shikaisenritual_loc"
-        },
-        "min_radius": 0,
-        "max_radius": 0,
-        "true_eocs": [
-          "seiga_shikaisenritual_corpse_found"
-        ],
-        "false_eocs": [
-          {
-            "id": "seiga_shikaisenritual_corpse_none",
-            "effect": [
+            "u_map_run_item_eocs": "random",
+            "search_data": [
+              { "id": "corpse_generic_human" },
+              { "id": "corpse_generic_male" },
+              { "id": "corpse_generic_female" }
+            ],
+            "loc": { "u_val": "seiga_bed" },
+            "min_radius": 0,
+            "max_radius": 0,
+            "true_eocs": [ "seiga_shikaisenritual_corpse_found" ],
+            "false_eocs": [
               {
-                "u_message": "There is no replacement at the proper location to perform the ritual.",
-                "type": "mixed"
-              },
-              {
-                "math": [
-                  "u_val('mana')",
-                  "+=",
-                  "250"
+                "id": "seiga_shikaisenritual_corpse_none",
+                "effect": [
+                  {
+                    "u_message": "There is no replacement at the proper location to perform the ritual.",
+                    "type": "mixed"
+                  },
+                  { "u_lose_var": "seiga_bed" },
+                  { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (250))" ] }
                 ]
               }
             ]
           }
+        ],
+        "else": [
+          { "u_message": "There is no bed nearby to perform the ritual.", "type": "mixed" },
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (250))" ] }
         ]
       }
-    ],
-    "//": "This checks for a corpse at the location",
-    "//2": "All human bodies are viable as I remember reading that Taoists were able to change their phenotype at will. Also due gameplay reasons",
-    "//3": "While zombie corpses may be used, I don't know how to pull their ID, and they're too common. Also, by not adding those to the list, she's 'forced' to find a human to 'help' her with the ritual"
+    ]
   },
   {
     "id": "seiga_shikaisenritual_corpse_found",
     "type": "effect_on_condition",
     "effect": [
       {
-        "u_map_run_item_eocs": "all",
+        "u_map_run_item_eocs": "random",
         "search_data": [
-          {
-            "id": "sheet"
-          },
-          {
-            "id": "blanket"
-          },
-          {
-            "id": "down_blanket"
-          },
-          {
-            "id": "fur_blanket"
-          },
-          {
-            "id": "quilt"
-          },
-          {
-            "id": "quilt_patchwork"
-          },
-          {
-            "id": "emer_blanket"
-          },
-          {
-            "id": "grass_sheet"
-          },
-          {
-            "id": "grass_blanket"
-          }
+          { "id": "sheet" },
+          { "id": "blanket" },
+          { "id": "down_blanket" },
+          { "id": "fur_blanket" },
+          { "id": "quilt" },
+          { "id": "quilt_patchwork" },
+          { "id": "emer_blanket" },
+          { "id": "grass_sheet" },
+          { "id": "grass_blanket" }
         ],
-        "loc": {
-          "global_val": "var_shikaisenritual_loc"
-        },
+        "loc": { "u_val": "seiga_bed" },
         "min_radius": 0,
         "max_radius": 0,
-        "true_eocs": [
-          "seiga_shikaisenritual_sheet_found"
-        ],
+        "true_eocs": [ { "id": "seiga_shikaisenritual_use_cover", "effect": [ "npc_die" ] } ],
         "false_eocs": [
           {
             "id": "seiga_shikaisenritual_sheet_none",
             "effect": [
-              {
-                "u_message": "There is no proper cover for your replacement at the proper location.",
-                "type": "mixed"
-              },
-              {
-                "math": [
-                  "u_val('mana')",
-                  "+=",
-                  "250"
-                ]
-              }
+              { "u_message": "There is no proper cover for your replacement at the proper location.", "type": "mixed" },
+              { "u_lose_var": "seiga_bed" },
+              { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (250))" ] }
             ]
           }
         ]
-      }
-    ],
-    "//": "This checks for a cover at the location"
-  },
-  {
-    "id": "seiga_shikaisenritual_sheet_found",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_map_run_item_eocs": "all",
-        "search_data": [
-          {
-            "id": "corpse_generic_human"
-          },
-          {
-            "id": "corpse_generic_male"
-          },
-          {
-            "id": "corpse_generic_female"
-          },
-          {
-            "id": "sheet"
-          },
-          {
-            "id": "blanket"
-          },
-          {
-            "id": "down_blanket"
-          },
-          {
-            "id": "fur_blanket"
-          },
-          {
-            "id": "quilt"
-          },
-          {
-            "id": "quilt_patchwork"
-          },
-          {
-            "id": "emer_blanket"
-          },
-          {
-            "id": "grass_sheet"
-          },
-          {
-            "id": "grass_blanket"
-          }
-        ],
-        "loc": {
-          "global_val": "var_shikaisenritual_loc"
-        },
-        "min_radius": 0,
-        "max_radius": 0,
-        "true_eocs": [
-          {
-            "id": "seiga_shikaisenritual_success",
-            "effect": [
-              {
-                "u_message": "You begin performing the ritual\u2026",
-                "type": "mixed"
-              },
-              "npc_die",
-              {
-                "turn_cost": "5 m"
-              },
-              {
-                "u_cast_spell": {
-                  "id": "seiga_shikaisenritual2"
-                },
-                "loc": {
-                  "global_val": "var_shikaisenritual_loc"
-                }
-              },
-              {
-                "u_add_effect": "seiga_shikaisen_effect",
-                "duration": "PERMANENT"
-              },
-              {
-                "run_eocs": [
-                  {
-                    "id": "seiga_shikaisenritual_success_delay",
-                    "effect": [
-                      {
-                        "u_message": "The ritual is completed.  Your replacement is ready, in case you need it.",
-                        "type": "good"
-                      },
-                      {
-                        "u_location_variable": {
-                          "global_val": "var_seiga_revive_loc"
-                        },
-                        "furniture": "f_bed_shikaisen",
-                        "target_min_radius": 0,
-                        "target_max_radius": 1
-                      }
-                    ]
-                  }
-                ],
-                "time_in_future": "5 m"
-              }
-            ]
-          }
-        ],
-        "false_eocs": [
-          {
-            "id": "seiga_shikaisenritual_fail",
-            "effect": [
-              {
-                "u_message": "Some pieces to complete the ritual are missing.",
-                "type": "mixed"
-              },
-              {
-                "math": [
-                  "u_val('mana')",
-                  "+=",
-                  "250"
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    "//": "This is the ritual proper. It re-checks the items (to delete them via npc_die), casts the spell (-> terfurn to generate the special furniture), adds a dummy effect, and saves the special furniture location",
-    "//2": "(because I don't know how to copy coordinates directly, I use the custom bed to set coordinates independent of the furniture check above, which can be refreshed every time she casts the ritual, regardless if it fails or not)"
-  },
-  {
-    "id": "seiga_wallwalk_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      {
-        "u_choose_adjacent_highlight": { "context_val": "touhou_pick_wallwalk_loc" },
-        "message": "Select wall"
       },
       {
-        "if": { "math": [ "has_var(_touhou_pick_wallwalk_loc)" ] },
+        "if": { "math": [ "has_var(u_seiga_bed)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_wallwalk_loc" }, "target_var": { "global_val": "var_wallwalk_loc" } },
+          { "u_message": "You begin performing the ritual…", "type": "mixed" },
+          "npc_die",
+          { "turn_cost": "5 m" },
+          { "set_furniture": "f_bed_shikaisen", "location": { "u_val": "seiga_bed" }, "radius": 0 },
           {
-            "if": {
-              "map_terrain_with_flag": "WALL",
-              "loc": {
-                "global_val": "var_wallwalk_loc"
-              }
-            },
-            "then": [
+            "run_eocs": [
               {
-                "revert_location": {
-                  "global_val": "var_wallwalk_loc"
-                },
-                "time_in_future": "3 s",
-                "key": "var_wallwalk_key"
-              },
-              {
-                "u_cast_spell": {
-                  "id": "seiga_wallwalk2"
-                },
-                "loc": {
-                  "global_val": "var_wallwalk_loc"
-                }
-              },
-              {
-                "u_message": "You open a hole in the wall.",
-                "type": "mixed"
+                "id": "seiga_shikaisenritual_success_delay",
+                "effect": [
+                  { "u_add_effect": "seiga_shikaisen_effect", "duration": "PERMANENT" },
+                  {
+                    "u_message": "The ritual is completed.  Your replacement is ready, in case you need it.",
+                    "type": "good"
+                  }
+                ],
+                "condition": { "map_furniture_id": "f_bed_shikaisen", "loc": { "u_val": "seiga_bed" } },
+                "false_effect": [
+                  { "u_lose_var": "seiga_bed" },
+                  { "u_message": "Some pieces to complete the ritual are missing.", "type": "mixed" }
+                ]
               }
             ],
-            "else": [
-              {
-                "math": [
-                  "u_val('mana')",
-                  "+=",
-                  "rand(33)"
-                ]
-              },
-              {
-                "u_message": "There's no suitable wall at the location.",
-                "type": "mixed"
-              }
-            ]
+            "time_in_future": "5 m"
           }
-        ],
-        "else": [ { "math": [ "u_val('mana')", "+=", "rand(33)" ] }, { "u_message": "Canceled" } ]
+        ]
       }
-    ],
-    "//": "This asks for the player to select a location, checks if there's any wall",
-    "//2": "If that's the case, it saves the location + reverts in 3 s, then casts the ter_transform spell",
-    "//3": "This is much easier than saving the terrain ID and restoring it later (WIP spell pre-0.9.7.6)"
+    ]
   },
   {
     "id": "seiga_yoshika_summon_eoc",
@@ -5290,31 +4907,45 @@
         ]
       }
     ],
-    "false_effect": [
-      {
-        "u_message": "You move Yoshika to your side.",
-        "type": "good"
-      },
-      {
-        "u_cast_spell": {
-          "id": "seiga_yoshika_summon3"
-        },
-        "targeted": false
-      }
-    ],
-    "//": "This EOC checks if there's not a Yoshika 'nearby', if that's the case it checks for mana and spawns a mon_yoshika ",
-    "//2": "Otherwise, if there's a Yoshika nearby, it casts the tp spell (targeted to Yoshika) to teleport her"
+    "false_effect": [ { "run_eocs": [ "seiga_recall" ] } ]
   },
   {
-    "id": "seiga_yoshika_tp_eoc",
+    "id": "seiga_recall",
     "type": "effect_on_condition",
     "effect": [
+      { "u_location_variable": { "context_val": "recall_origin" } },
       {
-        "u_teleport": {
-          "global_val": "var_seiga_loc"
-        }
+        "u_map_run_eocs": [
+          "seiga_recall_found"
+        ],
+        "store_coordinates_in": { "context_val": "recall_here" },
+        "range": 3,
+        "condition": {
+          "and": [
+            { "not": { "compare_string": [ { "context_val": "recall_origin" }, { "context_val": "recall_here" } ] } },
+            { "map_is_passable": { "context_val": "recall_here" } },
+            { "not": { "map_terrain_with_flag": "NO_FLOOR", "loc": { "context_val": "recall_here" } } },
+            { "math": [ "u_monsters_nearby('location': _recall_here, 'radius': 0, 'attitude': 'both') == 0" ] },
+            { "math": [ "u_characters_nearby('location': _recall_here, 'radius': 0) == 0" ] }
+          ]
+        },
+        "stop_at_first": true
       }
     ]
+  },
+  {
+    "id": "seiga_recall_found",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_message": "You move Yoshika to your side.", "type": "good" },
+      { "u_run_monster_eocs": [ "touhou_recall_friendly" ], "mtype_ids": [ "mon_yoshika" ] }
+    ]
+  },
+  {
+    "id": "touhou_recall_friendly",
+    "type": "effect_on_condition",
+    "condition": { "math": [ "u_monsters_nearby('attitude': 'friendly', 'radius': 0) > 0" ] },
+    "effect": [ { "u_teleport": { "context_val": "recall_here" } } ]
   },
   {
     "id": "seiga_yoshika_var_eoc",
@@ -7331,20 +6962,7 @@
         ]
       }
     ],
-    "false_effect": [
-      {
-        "u_message": "You move your other half to your side.",
-        "type": "good"
-      },
-      {
-        "u_cast_spell": {
-          "id": "youmu_phantom_tp"
-        },
-        "targeted": false
-      }
-    ],
-    "//": "This EOC checks if Youmu hasn't casted a spell with her half-phantom half yet, if that's the case it checks for mana and spawns a mon_youmumyon ",
-    "//2": "Otherwise, if she has already casted her one, it casts the tp spell to teleport her"
+    "false_effect": [ { "run_eocs": [ "youmu_recall" ] } ]
   },
   {
     "id": "youmu_halfbody_eoc",
@@ -7408,28 +7026,38 @@
         ]
       }
     ],
-    "false_effect": [
+    "false_effect": [ { "run_eocs": [ "youmu_recall" ] } ]
+  },
+  {
+    "id": "youmu_recall",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_location_variable": { "context_val": "recall_origin" } },
       {
-        "u_message": "You move your other half to your side.",
-        "type": "good"
-      },
-      {
-        "u_cast_spell": {
-          "id": "youmu_phantom_tp"
+        "u_map_run_eocs": [
+          "youmu_recall_found"
+        ],
+        "store_coordinates_in": { "context_val": "recall_here" },
+        "range": 2,
+        "condition": {
+          "and": [
+            { "not": { "compare_string": [ { "context_val": "recall_origin" }, { "context_val": "recall_here" } ] } },
+            { "map_is_passable": { "context_val": "recall_here" } },
+            { "not": { "map_terrain_with_flag": "NO_FLOOR", "loc": { "context_val": "recall_here" } } },
+            { "math": [ "u_monsters_nearby('location': _recall_here, 'radius': 0, 'attitude': 'both') == 0" ] },
+            { "math": [ "u_characters_nearby('location': _recall_here, 'radius': 0) == 0" ] }
+          ]
         },
-        "targeted": false
+        "stop_at_first": true
       }
     ]
   },
   {
-    "id": "youmu_phantom_tp_eoc",
+    "id": "youmu_recall_found",
     "type": "effect_on_condition",
     "effect": [
-      {
-        "u_teleport": {
-          "global_val": "var_youmu_loc"
-        }
-      }
+      { "u_message": "You move your other half to your side.", "type": "good" },
+      { "u_run_monster_eocs": [ "touhou_recall_friendly" ], "mtype_ids": [ "mon_youmumyon", "mon_youmumyon2" ] }
     ]
   },
   {
@@ -7460,39 +7088,7 @@
         }
       ]
     },
-    "effect": [
-      {
-        "math": [
-          "u_var_insightfulsword",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "u_add_effect": "parry_effect",
-        "duration": "2 s"
-      },
-      {
-        "run_eocs": [
-          {
-            "id": "youmu_insightfulsword_timer",
-            "effect": [
-              {
-                "math": [
-                  "u_var_insightfulsword",
-                  "=",
-                  "0"
-                ]
-              },
-              {
-                "u_lose_effect": "parry_effect"
-              }
-            ]
-          }
-        ],
-        "time_in_future": "2 s"
-      }
-    ],
+    "effect": [ { "u_add_effect": "parry_effect", "duration": "2 s" } ],
     "false_effect": [
       {
         "u_message": "You need a sword to cast this.",
@@ -7544,6 +7140,27 @@
           "id": "youmu_insightfulsword2_bash"
         },
         "targeted": true
+      }
+    ]
+  },
+  {
+    "id": "youmu_parry",
+    "type": "effect_on_condition",
+    "effect": [
+      { "u_lose_effect": "parry_effect" },
+      {
+        "if": {
+          "or": [
+            { "u_has_wielded_with_weapon_category": "SHORT_SWORDS" },
+            { "u_has_wielded_with_weapon_category": "MEDIUM_SWORDS" },
+            { "u_has_wielded_with_weapon_category": "LONG_SWORDS" },
+            { "u_has_wielded_with_weapon_category": "FENCING_WEAPONRY" },
+            { "u_has_wielded_with_weapon_category": "LONG_THRUSTING_SWORDS" },
+            { "u_has_wielded_with_weapon_category": "GREAT_SWORDS" },
+            { "u_has_wielded_with_weapon_category": "BIONIC_SWORDS" }
+          ]
+        },
+        "then": [ { "run_eocs": [ "touhou_refresh_weapon_damage" ] }, { "run_eocs": [ "youmu_insightfulsword_check" ] } ]
       }
     ]
   },
@@ -7625,13 +7242,7 @@
         }
       ]
     },
-    "effect": [
-      {
-        "run_eocs": [
-          "youmu_slasheternal_check"
-        ]
-      }
-    ],
+    "effect": [ { "run_eocs": [ "youmu_sword_values" ] }, { "run_eocs": [ "youmu_slasheternal_check" ] } ],
     "false_effect": [
       {
         "u_message": "You need a sword to cast this.",
@@ -7668,34 +7279,8 @@
         }
       ]
     },
-    "effect": [
-      {
-        "u_cast_spell": {
-          "id": "youmu_slasheternal2_cut"
-        },
-        "targeted": true
-      },
-      {
-        "u_cast_spell": {
-          "id": "slasheternal2_cut_to_mon"
-        },
-        "targeted": false
-      }
-    ],
-    "false_effect": [
-      {
-        "u_cast_spell": {
-          "id": "youmu_slasheternal2_bash"
-        },
-        "targeted": true
-      },
-      {
-        "u_cast_spell": {
-          "id": "slasheternal2_bash_to_mon"
-        },
-        "targeted": false
-      }
-    ]
+    "effect": [ { "u_cast_spell": { "id": "youmu_slasheternal2_cut_cast" }, "targeted": true } ],
+    "false_effect": [ { "u_cast_spell": { "id": "youmu_slasheternal2_bash_cast" }, "targeted": true } ]
   },
   {
     "id": "youmu_slashnether_eoc",
@@ -7726,17 +7311,12 @@
       ]
     },
     "effect": [
+      { "run_eocs": [ "youmu_sword_values" ] },
       {
         "u_cast_spell": {
           "id": "youmu_slashnether2"
         },
         "targeted": true
-      },
-      {
-        "u_cast_spell": {
-          "id": "slashnether2_to_mon"
-        },
-        "targeted": false
       }
     ],
     "false_effect": [

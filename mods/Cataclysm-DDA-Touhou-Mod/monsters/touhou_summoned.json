@@ -753,12 +753,13 @@
         "cooldown": { "math": [ "2 + rand(6)" ] },
         "monster_message" : ""
       },
-      { 
+      {
         "id": "yoshika_nails_2",
-        "type": "spell", 
+        "type": "spell",
         "spell_data": { "id": "yoshika_nails2" },
         "cooldown": 2,
-        "monster_message" : ""
+        "monster_message": "",
+        "condition": { "math": [ "u_var_yoshika_cast > 0" ] }
       },
       { 
         "id": "yoshika_drain_1",
@@ -802,14 +803,14 @@
         "id": "youmumyon_slasheternal_cut",
         "type": "spell",
         "condition": { "math": [ "u_var_slasheternal_cut_cast", ">=", "1" ] },
-        "spell_data": { "id": "mon_youmumyon_slasheternal2_cut" },
+        "spell_data": { "id": "mon_youmumyon_slasheternal2_cut_cast" },
         "cooldown": 2
       },
       {
         "id": "youmumyon_slasheternal_bash",
         "type": "spell",
         "condition": { "math": [ "u_var_slasheternal_bash_cast", ">=", "1" ] },
-        "spell_data": { "id": "mon_youmumyon_slasheternal2_bash" },
+        "spell_data": { "id": "mon_youmumyon_slasheternal2_bash_cast" },
         "cooldown": 2
       },
       {

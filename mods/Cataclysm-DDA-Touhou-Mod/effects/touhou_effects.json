@@ -1270,6 +1270,17 @@
     "//": "Dummy effect, used to detect she has a double somewhere"
   },
   {
+    "id": "seiga_phasing",
+    "type": "effect_type",
+    "name": [ "Pass through wall" ],
+    "desc": [
+      "Use your <color_light_cyan>ability</color> to step through thin obstacles for 3 seconds.  Only you can pass through."
+    ],
+    "max_duration": "3 s",
+    "rating": "good",
+    "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "PHASE_DISTANCE", "add": 1 } ] } ]
+  },
+  {
     "id": "udonge_barrierwave_effect",
     "type": "effect_type",
     "name": [ "Barrier wave (effect)" ],

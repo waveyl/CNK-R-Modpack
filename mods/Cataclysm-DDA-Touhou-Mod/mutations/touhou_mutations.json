@@ -1366,17 +1366,23 @@
     "processed_eocs": [ 
       {
         "id": "MOKOU_STANCE_cooldown_eoc",
-        "condition": { "math": [ "u_pain()", "<=", "0" ] },
-        "effect": [ 
+        "condition": { "and": [ { "math": [ "u_pain() <= 0" ] }, { "math": [ "u_mokou_recovering == 0" ] } ] },
+        "effect": [
+          { "math": [ "u_mokou_recovering = 1" ] },
           {
             "run_eocs": [
               {
                 "id": "MOKOU_STANCE_reset_eoc",
-                "condition": { "u_has_trait": "MOKOU_STANCE_cooldown" },
                 "effect": [
-                  { "u_lose_trait": "MOKOU_STANCE_cooldown" },
-                  { "u_add_trait": "MOKOU_STANCE_BELAY" },
-                  { "u_message": "You have recovered from pain.  You can switch stances again.", "type": "mixed" }
+                  { "math": [ "u_mokou_recovering = 0" ] },
+                  {
+                    "if": { "and": [ { "u_has_trait": "MOKOU_STANCE_cooldown" }, { "math": [ "u_pain() <= 0" ] } ] },
+                    "then": [
+                      { "u_lose_trait": "MOKOU_STANCE_cooldown" },
+                      { "u_add_trait": "MOKOU_STANCE_BELAY" },
+                      { "u_message": "You have recovered from pain.  You can switch stances again.", "type": "mixed" }
+                    ]
+                  }
                 ]
               }
             ],

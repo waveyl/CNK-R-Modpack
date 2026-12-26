@@ -186,7 +186,7 @@
     "id": "yoshika_nails2_reduce_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "u_var_yoshika_cast", "-=", "1" ] }
+      { "math": [ "u_var_yoshika_cast = max(0, u_var_yoshika_cast - 1)" ] }
     ]
   },
   {

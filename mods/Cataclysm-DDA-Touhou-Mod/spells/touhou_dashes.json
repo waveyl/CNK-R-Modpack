@@ -346,7 +346,8 @@
     "base_energy_cost": 0,
     "energy_source": "MANA",
     "flags": [ "IGNITE_FLAMMABLE", "LOUD", "NO_HANDS", "RANDOM_DAMAGE" ],
-    "//": "dmg is ( 16 - 32 ) ± 25% variance (skill scaling only)"
+    "//": "dmg is ( 16 - 32 ) ± 25% variance (skill scaling only)",
+    "extra_effects": [ { "id": "mokou_release_after_attack", "hit_self": true } ]
   },
   {
     "id": "dash_reisen",

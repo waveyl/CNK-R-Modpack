@@ -1,5 +1,12 @@
 [
  {
+  "key": "970049dbaf317af3b95ef46ce64b0602",
+  "original": "Use your <color_light_cyan>ability</color> to step through thin obstacles for 3 seconds.  Only you can pass through.",
+  "translation": "运用你的<color_light_cyan>能力</color>，在 3 秒内穿过较薄的障碍物。只有你自己能穿过去。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\neffect_type · seiga_phasing · mods/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json#/60/desc/0\nDescription of effect 'Pass through wall'\nSPELL · seiga_wallwalk · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_seiga.json#/18/description\nDescription of spell 'Pass through wall'",
+  "stage": 0
+ },
+ {
   "key": "7215ee9c7d9dc229d2921a40e899ec5f",
   "original": " ",
   "translation": " ",
