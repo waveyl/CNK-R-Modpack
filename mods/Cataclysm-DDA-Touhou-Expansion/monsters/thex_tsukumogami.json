@@ -33,7 +33,7 @@
     "path_settings": { "max_dist": 32 },
     "grab_strength": 16,
     "special_attacks": [ 
-      [ "shock_15", { "math": [ "1 + rand(2)" ] } ], 
+      [ "shock_15", { "math": [ "3 + rand(2)" ] } ],
       { 
         "id": "mon_computer_possessed_1", 
         "type": "spell", 
@@ -76,7 +76,7 @@
       "hp": 0.5
     },
     "special_attacks": [ 
-      [ "shock_11", { "math": [ "1 + rand(2)" ] } ],
+      [ "shock_11", { "math": [ "3 + rand(2)" ] } ],
       { 
         "id": "mon_computer_laptop_possessed_1", 
         "type": "spell", 
@@ -381,7 +381,7 @@
     "vision_night": 24,
     "path_settings": { "max_dist": 32 },
     "anger_triggers": [ "FRIEND_DIED", "HURT", "PLAYER_CLOSE", "STALK" ],
-    "upgrades": { "half_life": 42, "into_group": "GROUP_TSUKUMOGAMI_TALKINGDOLL_UPGRADE" },
+    "upgrades": { "half_life": 168, "into_group": "GROUP_TSUKUMOGAMI_TALKINGDOLL_UPGRADE" },
     "flags": [ "HARDTOSHOOT", "HEARS", "NOGIB", "NO_BREATHE", "SEES", "SMALL_HIDER" ]
   },
   {

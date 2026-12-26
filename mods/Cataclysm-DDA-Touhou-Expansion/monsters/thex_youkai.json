@@ -137,7 +137,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 21,
@@ -514,7 +514,7 @@
       "weight": 2,
       "hp": 2,
       "morale": 2,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "families": [
       "prof_gross_anatomy",
@@ -693,7 +693,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 15,
@@ -923,7 +923,7 @@
       "melee_dice": 0.66,
       "melee_dice_sides": 0.66,
       "dodge": 0.75,
-      "armor": 0.5
+      "armor": { "all": 0.5 }
     },
     "upgrades": {
       "age_grow": 13,
@@ -1423,19 +1423,11 @@
       {
         "id": "mon_squonk_1",
         "type": "spell",
-        "spell_data": {
-          "id": "squonk_dissolve",
-          "hit_self": true
-        },
-        "condition": {
-          "math": [
-            "u_val('anger')",
-            ">=",
-            "4"
-          ]
-        },
+        "spell_data": { "id": "squonk_dissolve", "hit_self": true },
+        "condition": { "math": [ "u_val('anger')", ">=", "4" ] },
         "cooldown": 1,
-        "monster_message": "The %s dissolves in its own tears!"
+        "monster_message": "The %s dissolves in its own tears!",
+        "allow_no_target": true
       }
     ],
     "death_function": {

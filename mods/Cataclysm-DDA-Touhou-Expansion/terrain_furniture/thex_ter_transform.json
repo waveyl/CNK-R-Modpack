@@ -209,10 +209,7 @@
           "t_forestfloor",
           "t_moss",
           "t_underbrush",
-          "t_underbrush_harvested_spring",
-          "t_underbrush_harvested_summer",
-          "t_underbrush_harvested_autumn",
-          "t_underbrush_harvested_winter",
+          "t_underbrush_harvested",
           "t_fern",
           "t_fern_harvested",
           "t_tree_young"
@@ -233,7 +230,7 @@
     "terrain": [ 
       { 
         "valid_flags": [ "DIGGABLE", "PLOWABLE" ], 
-        "result": "t_hole" 
+        "result": "t_open_air"
       } 
     ]
   },
@@ -244,17 +241,6 @@
       {
         "valid_field": [ "fd_thex_dummy" ],
         "result": "fd_null"
-      }
-    ]
-  },
-  {
-    "id": "sunflower_spam_fur",
-    "type": "ter_furn_transform",
-    "furniture": [
-      {
-        "valid_flags": [ "DIGGABLE" ], 
-        "result": [ [ "f_sunflower", 2 ], [ "f_null", 3 ] ], 
-        "message": "Sunflowers sprout around you!" 
       }
     ]
   }

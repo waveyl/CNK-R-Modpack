@@ -42,11 +42,7 @@
         "level": 1
       }
     ],
-    "flags": [
-      "NO_RELOAD",
-      "TRADER_AVOID",
-      "UNBREAKABLE"
-    ],
+    "flags": [ "NO_RELOAD", "NO_UNLOAD", "TRADER_AVOID", "UNBREAKABLE" ],
     "subtypes": [
       "TOOL",
       "ARTIFACT"

@@ -9,7 +9,7 @@
           2,
           5
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_MEDIUM",
@@ -18,7 +18,7 @@
           2,
           4
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "id": "GROUP_YOUKAI_ONI_NONHUMANOID"
@@ -29,37 +29,37 @@
       {
         "monster": "mon_computer_possessed",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_computer_laptop_possessed",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_DOLLS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_ARMCHAIRS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_CHAIRS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_SEAT_STOOLS",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_TSUKUMOGAMI_TABLES",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "id": "GROUP_YOUKAI_TSUKUMOGAMI_COMMON"
@@ -70,17 +70,17 @@
       {
         "monster": "mon_enfield_horror",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_gevaudan",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_jackalope",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_kunekune",
@@ -89,7 +89,7 @@
           1,
           4
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_olgoi",
@@ -98,17 +98,17 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_yeti",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_mapinguari",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_LESSER",
@@ -117,7 +117,7 @@
           3,
           7
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_MEDIUM",
@@ -126,7 +126,7 @@
           2,
           5
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_ONI_HUMANOID",
@@ -135,7 +135,7 @@
           1,
           2
         ],
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_computer_possessed",
@@ -144,7 +144,7 @@
           3
         ],
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_computer_laptop_possessed",
@@ -153,17 +153,17 @@
           3
         ],
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_lallorona",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_white_lady",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_YOUKAI_SKINWALKER",

@@ -246,15 +246,6 @@
     "type": "monstergroup",
     "monsters": [
       {
-        "monster": "mon_hesperosuchus_baby"
-      }
-    ],
-    "id": "GROUP_EGG_HESPEROSUCHUS"
-  },
-  {
-    "type": "monstergroup",
-    "monsters": [
-      {
         "monster": "mon_icadyptes_chick"
       }
     ],
@@ -316,28 +307,16 @@
   },
   {
     "type": "monstergroup",
-    "monsters": [
-      {
-        "monster": "mon_cleoniceras"
-      },
-      {
-        "monster": "mon_endoceras"
-      },
-      {
-        "monster": "mon_parapuzosia"
-      }
-    ],
+    "monsters": [ { "monster": "mon_endoceras_baby" }, { "monster": "mon_parapuzosia_baby" } ],
     "id": "GROUP_EGG_MOLLUSK_LARGE"
   },
   {
     "type": "monstergroup",
     "monsters": [
-      {
-        "monster": "mon_agoniatites_baby"
-      },
-      {
-        "monster": "mon_michelinoceras"
-      }
+      { "monster": "mon_agoniatites_baby" },
+      { "monster": "mon_cleoniceras_baby" },
+      { "monster": "mon_michelinoceras_baby" },
+      { "monster": "mon_paracoroniceras_baby" }
     ],
     "id": "GROUP_EGG_MOLLUSK_SMALL"
   },
@@ -453,7 +432,7 @@
     "type": "monstergroup",
     "monsters": [
       {
-        "monster": "mon_smilosuchus_baby"
+        "monster": "mon_simosuchus_baby"
       }
     ],
     "id": "GROUP_EGG_SIMOSUCHUS"

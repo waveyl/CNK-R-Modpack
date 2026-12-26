@@ -39,7 +39,7 @@
         "Ŗ": [ { "item": "compbow" }, { "item": "arrow_cf", "amount": 12 }, { "item": "quiver" } ]
       },
       "items": {
-        "6": { "item": "chris_body", "chance": 100 },
+        "6": { "item": "npc_voiro_cabin_body", "chance": 100 },
         "Ŕ": { "item": "stash_wood", "chance": 100, "repeat": [ 2, 4 ] },
         "$": { "item": "used_1st_aid", "chance": 100 },
         "ť": { "item": "ammo_can_shot_part", "chance": 100 }
@@ -61,7 +61,7 @@
     }
   },
   {
-    "id": "chris_body",
+    "id": "npc_voiro_cabin_body",
     "type": "item_group",
     "subtype": "collection",
     "entries": [ { "item": "ax" }, { "item": "corpse_gunned", "damage": 4 } ]

@@ -62,7 +62,7 @@
     "type": "ter_furn_transform",
     "furniture": [
       {
-        "valid_furniture": [ "f_keystone", "f_keystone_pillar", "f_rubble" ], 
+        "valid_furniture": [ "f_keystone", "f_keystone_pillar" ],
         "result": "f_null", 
         "message": "The earth obeys your command." 
       }
@@ -72,11 +72,7 @@
     "id": "keystone_crash_fur",
     "type": "ter_furn_transform",
     "furniture": [
-      {
-        "valid_flags": [ "DIGGABLE", "EASY_DECONSTRUCT", "FLAMMABLE", "FLAMMABLE_ASH", "FLAMMABLE_HARD", "MINEABLE", "TRANSPARENT" ], 
-        "result": "f_keystone", 
-        "message": "A keystone materializes and crashes down!" 
-      }
+      { "result": "f_keystone", "message": "A keystone materializes and crashes down!", "valid_furniture": [ "f_null" ] }
     ]
   },
   {
@@ -84,9 +80,9 @@
     "type": "ter_furn_transform",
     "furniture": [
       {
-        "valid_flags": [ "DIGGABLE", "EASY_DECONSTRUCT", "FLAMMABLE", "FLAMMABLE_ASH", "FLAMMABLE_HARD", "MINEABLE", "TRANSPARENT" ], 
-        "result": "f_keystone_pillar", 
-        "message": "A pillar keystone materializes and comes from the ground!" 
+        "result": "f_keystone_pillar",
+        "message": "A pillar keystone materializes and comes from the ground!",
+        "valid_furniture": [ "f_null" ]
       }
     ]
   },
@@ -100,7 +96,7 @@
           "f_boulder_medium", 
           "f_boulder_large" 
         ], 
-        "result": [ [ "f_rubble_rock", 6 ], [ "f_dirt", 1 ] ]
+        "result": [ [ "f_rubble_rock", 6 ], [ "f_null", 1 ] ]
       }
     ],
     "terrain": [ 
@@ -111,37 +107,6 @@
       { 
         "valid_flags": [ "MINEABLE" ],
         "result": [ [ "t_rock_floor", 6 ], [ "t_rockyobstacle", 1 ] ]
-      }
-    ]
-  },
-  {
-    "id": "seiga_shikaisenritual_fur",
-    "type": "ter_furn_transform",
-    "furniture": [
-      {
-        "valid_furniture": [ "f_bed", "f_bunkbed", "f_bed_down", "f_bunkbed_down", "f_triple_bunkbed", "f_floor_mattress", "f_down_mattress", "f_makeshift_bed", "f_straw_bed" ], 
-        "result": "f_bed_shikaisen"
-      }
-    ]
-  },
-  {
-    "id": "seiga_shikaisenritual_destroy_fur",
-    "type": "ter_furn_transform",
-    "furniture": [
-      {
-        "valid_furniture": [ "f_bed_shikaisen" ], 
-        "result": "f_null"
-      }
-    ]
-  },
-  {
-    "id": "seiga_wallwalk_ter",
-    "type": "ter_furn_transform",
-    "terrain": [
-      { 
-        "valid_flags": [ "WALL" ],
-        "result": "t_wall_hole",
-        "message": "You open a hole in the wall."
       }
     ]
   },

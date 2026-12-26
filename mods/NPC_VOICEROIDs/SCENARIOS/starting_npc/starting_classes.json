@@ -85,7 +85,7 @@
     "snip_give_weapon_weak": "<snip_give_weapon_weak_akane>",
     "snip_heal_player": "<snip_heal_player_akane>",
     "snip_pulp_zombie": "<snip_pulp_zombie_akane>",
-    "snip_radakanetion_sickness": "<snip_radakanetion_sickness_akane>",
+    "snip_radiation_sickness": "<snip_radakanetion_sickness_akane>",
     "snip_wear": "<snip_wear_akane>"
   },
   {
@@ -174,7 +174,7 @@
     "snip_give_weapon_weak": "<snip_give_weapon_weak_akari>",
     "snip_heal_player": "<snip_heal_player_akari>",
     "snip_pulp_zombie": "<snip_pulp_zombie_akari>",
-    "snip_radakarition_sickness": "<snip_radakarition_sickness_akari>",
+    "snip_radiation_sickness": "<snip_radakarition_sickness_akari>",
     "snip_wear": "<snip_wear_akari>"
   },
   {
@@ -263,7 +263,7 @@
     "snip_give_weapon_weak": "<snip_give_weapon_weak_aoi>",
     "snip_heal_player": "<snip_heal_player_aoi>",
     "snip_pulp_zombie": "<snip_pulp_zombie_aoi>",
-    "snip_radaoition_sickness": "<snip_radaoition_sickness_aoi>",
+    "snip_radiation_sickness": "<snip_radaoition_sickness_aoi>",
     "snip_wear": "<snip_wear_aoi>"
   },
   {
@@ -619,7 +619,7 @@
     "snip_give_weapon_weak": "<snip_give_weapon_weak_Yukari>",
     "snip_heal_player": "<snip_heal_player_Yukari>",
     "snip_pulp_zombie": "<snip_pulp_zombie_Yukari>",
-    "snip_radyukarition_sickness": "<snip_radyukarition_sickness_Yukari>",
+    "snip_radiation_sickness": "<snip_radyukarition_sickness_Yukari>",
     "snip_wear": "<snip_wear_Yukari>"
   }
 ]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "TALK_EAT_ITEM_TUMUGI",
+    "type": "talk_topic",
+    "repeat_responses": [
+      { "for_item": [ "thex_paella_valenciana" ], "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+5" } }
+    ],
+    "responses": []
+  }
+]

@@ -5,19 +5,32 @@
     "eoc_type": "EVENT",
     "required_event": "character_falls_asleep",
     "effect": [
-      { "math": [ "var_baku_plushie_active", "=", "1" ] },
-      { "u_location_variable": { "global_val": "var_baku_plushie" } }
+      { "u_location_variable": { "u_val": "baku_plushie" } },
+      { "dimension_name": { "u_val": "baku_dimension" } }
     ]
   },
   {
     "id": "baku_plushie_return_eoc",
     "type": "effect_on_condition",
-    "condition": { "math": [ "var_baku_plushie_active", ">=", "1" ] },
-    "effect": [ 
-      { "math": [ "var_baku_plushie_active", "=", "0" ] },
-      { "u_teleport": { "global_val": "var_baku_plushie" } },
-      { "u_message": "You just… woke up?", "type": "mixed" }
+    "effect": [
+      { "u_teleport": { "u_val": "baku_plushie" } },
+      {
+        "if": { "math": [ "distance('u', u_baku_plushie) == 0" ] },
+        "then": [
+          { "math": [ "n_val('power') -= 1" ] },
+          { "u_lose_var": "baku_plushie" },
+          { "u_lose_var": "baku_dimension" },
+          { "u_message": "You just… woke up?", "type": "mixed" }
+        ]
+      }
     ],
+    "condition": {
+      "and": [
+        { "math": [ "has_var(u_baku_plushie)" ] },
+        { "current_dimension": { "u_val": "baku_dimension" } },
+        { "math": [ "distance('u', u_baku_plushie) > 0" ] }
+      ]
+    },
     "false_effect": [ 
       { "u_message": "Something's missing… You may want to count sheep again.", "type": "mixed" }
     ]
@@ -26,7 +39,16 @@
     "id": "history_book_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "var_history_book_int", "=", "max( 0, 9 - ( u_val('intelligence_base') + u_val('intelligence_bonus') ) )" ] },
+      { "math": [ "n_val('power') -= 1" ] },
+      {
+        "if": { "not": { "u_has_effect": "history_book_effect" } },
+        "then": [ { "math": [ "u_var_history_book_int = 0" ] } ]
+      },
+      {
+        "math": [
+          "u_var_history_book_int = max(0, 9 - u_val('intelligence_base') - u_val('intelligence_bonus') + u_var_history_book_int)"
+        ]
+      },
       { "u_add_effect": "history_book_effect", "duration": "24 h" }
     ]
   },
@@ -43,7 +65,7 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_lavender_grimoire_loc)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_lavender_grimoire_loc" }, "target_var": { "global_val": "var_lavender_grimoire_loc" } },
+          { "math": [ "n_val('power') -= 1" ] },
           { "run_eocs": [ "lavender_grimoire_cast_eoc" ] }
         ],
         "else": { "u_message": "Canceled" }
@@ -55,79 +77,120 @@
     "id": "lavender_grimoire_cast_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "var_lavender_grimoire", "=", "rand(12) + 1" ] },
       {
-        "switch": { "math": [ "var_lavender_grimoire" ] },
+        "switch": { "math": [ "rand(11) + 1" ] },
         "cases": [
-          { 
-            "case": 1, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_laser" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 1,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_laser" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "The book shoots a laser!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 2, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_laser_fat" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 2,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_laser_fat" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "The book shoots a laser!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 3, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_firebolt" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 3,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_firebolt" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "The book shoots a fire bolt!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 4, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_firebolt_big" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 4,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_firebolt_big" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "The book shoots a fire bolt!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 5, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_fireball" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 5,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_fireball" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "The book shoots a fire ball!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 6, "effect": [ 
+          {
+            "case": 6,
+            "effect": [
               { "u_add_effect": "lavender_grimoire_bubble_effect", "duration": "10 m" },
               { "u_message": "", "type": "mixed" }
             ]
           },
-          { 
-            "case": 7, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_waterjet" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 7,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_waterjet" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "The book shoots a water jet!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 8, "effect": [ 
+          {
+            "case": 8,
+            "effect": [
               { "u_add_effect": "lavender_grimoire_airbarrier_effect", "duration": "10 m" },
               { "u_message": "", "type": "mixed" }
             ]
           },
-          { 
-            "case": 9, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_airpush" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 9,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_airpush" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "A strong gust shoots forward!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 10, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_crystalshard" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 10,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_crystalshard" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "Crystal shards materialize and fly in front of you!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 11, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_bullet" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 11,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_bullet" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "The book shoots a bullet!", "type": "mixed" }
             ]
           },
-          { 
-            "case": 12, "effect": [ 
-              { "u_cast_spell": { "id": "lavender_grimoire_saw" }, "loc": { "global_val": "var_lavender_grimoire_loc" } },
+          {
+            "case": 12,
+            "effect": [
+              {
+                "u_cast_spell": { "id": "lavender_grimoire_saw" },
+                "loc": { "context_val": "touhou_pick_lavender_grimoire_loc" }
+              },
               { "u_message": "A saw blade materializes and shoots forward!", "type": "mixed" }
             ]
           }
@@ -188,31 +251,43 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_mini_hakkero_replica_loc)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }, "target_var": { "global_val": "var_mini_hakkero_replica_loc" } },
-          { "math": [ "var_mini_hakkero_replica_rand", "=", "rand(19) + 1" ] },
+          { "math": [ "n_val('power') -= 1" ] },
           {
-            "switch": { "math": [ "var_mini_hakkero_replica_rand" ] },
+            "switch": { "math": [ "rand(19) + 1" ] },
             "cases": [
               {
-                "case": 0, "effect": [
-                  { "u_cast_spell": { "id": "mspark_electric" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
+                "case": 0,
+                "effect": [
+                  {
+                    "u_cast_spell": { "id": "mspark_electric" },
+                    "loc": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
+                  },
                   { "u_message": "The mini hakkero shoots a master spark replica!", "type": "mixed" }
                 ]
               },
               {
-                "case": 16, "effect": [
-                  { "u_cast_spell": { "id": "mspark_cold" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
+                "case": 16,
+                "effect": [
+                  {
+                    "u_cast_spell": { "id": "mspark_cold" },
+                    "loc": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
+                  },
                   { "u_message": "The mini hakkero shoots a cold spark!", "type": "mixed" }
                 ]
               },
               {
-                "case": 18, "effect": [
-                  { "u_cast_spell": { "id": "minispark_replica" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
+                "case": 18,
+                "effect": [
+                  {
+                    "u_cast_spell": { "id": "minispark_replica" },
+                    "loc": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
+                  },
                   { "u_message": "The mini hakkero fizzles, and shoots…  a strong light.", "type": "mixed" }
                 ]
               },
               {
-                "case": 20, "effect": [
+                "case": 20,
+                "effect": [
                   { "u_cast_spell": { "id": "mspark_misfire" } },
                   { "u_message": "The mini hakkero fizzles.", "type": "mixed" }
                 ]
@@ -232,38 +307,50 @@
     "effect": [
       {
         "message": "Select target",
-        "range": 32,
+        "range": 24,
         "u_query_tile": "line_of_sight",
         "target_var": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
       },
       {
         "if": { "math": [ "has_var(_touhou_pick_mini_hakkero_replica_loc)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }, "target_var": { "global_val": "var_mini_hakkero_replica_loc" } },
-          { "math": [ "var_mini_hakkero_replica_rand", "=", "rand(19) + 1" ] },
+          { "math": [ "n_val('power') -= 1" ] },
           {
-            "switch": { "math": [ "var_mini_hakkero_replica_rand" ] },
+            "switch": { "math": [ "rand(19) + 1" ] },
             "cases": [
               {
-                "case": 0, "effect": [
-                  { "u_cast_spell": { "id": "mmissile_electric" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
+                "case": 0,
+                "effect": [
+                  {
+                    "u_cast_spell": { "id": "mmissile_electric" },
+                    "loc": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
+                  },
                   { "u_message": "The mini hakkero shoots electric missiles!", "type": "mixed" }
                 ]
               },
               {
-                "case": 16, "effect": [
-                  { "u_cast_spell": { "id": "mmissile_flame" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
+                "case": 14,
+                "effect": [
+                  {
+                    "u_cast_spell": { "id": "mmissile_flame" },
+                    "loc": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
+                  },
                   { "u_message": "The mini hakkero shoots fire missiles!", "type": "mixed" }
                 ]
               },
               {
-                "case": 18, "effect": [
-                  { "u_cast_spell": { "id": "mmissile_cold" }, "loc": { "global_val": "var_mini_hakkero_replica_loc" } },
+                "case": 17,
+                "effect": [
+                  {
+                    "u_cast_spell": { "id": "mmissile_cold" },
+                    "loc": { "context_val": "touhou_pick_mini_hakkero_replica_loc" }
+                  },
                   { "u_message": "The mini hakkero shoots ice missiles!", "type": "mixed" }
                 ]
               },
               {
-                "case": 19, "effect": [
+                "case": 19,
+                "effect": [
                   { "u_cast_spell": { "id": "mmissile_misfire" } },
                   { "u_message": "The mini hakkero shoots… little trees?", "type": "mixed" }
                 ]
@@ -322,12 +409,12 @@
     "type": "effect_on_condition",
     "condition": { "u_has_trait": "point_life_fragment_mut" },
     "effect": [
-      { "math": [ "var_point_life_fragment", "+=", "30" ] },
+      { "math": [ "u_var_point_life_fragment", "+=", "30" ] },
       { "u_consume_item": "point_life_fragment", "count": 1 },
       { "u_message": "Your HP has increased.", "type": "good" }
     ],
     "false_effect": [ 
-      { "math": [ "var_point_life_fragment", "+=", "30" ] },
+      { "math": [ "u_var_point_life_fragment", "+=", "30" ] },
       { "u_consume_item": "point_life_fragment", "count": 1 },
       { "u_add_trait": "point_life_fragment_mut" },
       { "u_message": "Your HP has increased.", "type": "good" }
@@ -337,67 +424,74 @@
     "id": "possessed_trumpet_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "var_posessed_trumpet_stat", "=", "rand(8) + 1" ] },
-      { "math": [ "var_posessed_trumpet_dex", "=", "0" ] },
-      { "math": [ "var_posessed_trumpet_int", "=", "0" ] },
-      { "math": [ "var_posessed_trumpet_per", "=", "0" ] },
-      { "math": [ "var_posessed_trumpet_str", "=", "0" ] },
-      { "math": [ "var_posessed_trumpet_morale", "=", "rand(4) + 1" ] },
+      { "math": [ "n_val('power') -= 1" ] },
+      { "math": [ "u_var_posessed_trumpet_dex", "=", "0" ] },
+      { "math": [ "u_var_posessed_trumpet_int", "=", "0" ] },
+      { "math": [ "u_var_posessed_trumpet_per", "=", "0" ] },
+      { "math": [ "u_var_posessed_trumpet_str", "=", "0" ] },
       {
-        "switch": { "math": [ "var_posessed_trumpet_stat" ] },
+        "switch": { "math": [ "rand(7) + 1" ] },
         "cases": [
-          { 
-            "case": 1, "effect": [ 
-              { "math": [ "var_posessed_trumpet_dex", "=", "1 + rand(2)" ] },
+          {
+            "case": 1,
+            "effect": [
+              { "math": [ "u_var_posessed_trumpet_dex", "=", "1 + rand(2)" ] },
               { "u_add_effect": "possessed_trumpet_stat_effect", "duration": "12 h" },
               { "u_message": "You feel more dextrous!", "type": "good" }
             ]
           },
-          { 
-            "case": 2, "effect": [ 
-              { "math": [ "var_posessed_trumpet_dex", "=", " - ( 1 + rand(2) )" ] },
+          {
+            "case": 2,
+            "effect": [
+              { "math": [ "u_var_posessed_trumpet_dex", "=", " - ( 1 + rand(2) )" ] },
               { "u_add_effect": "possessed_trumpet_stat_effect", "duration": "12 h" },
               { "u_message": "You feel sluggish…", "type": "bad" }
             ]
           },
-          { 
-            "case": 3, "effect": [ 
-              { "math": [ "var_posessed_trumpet_int", "=", "1 + rand(2)" ] },
+          {
+            "case": 3,
+            "effect": [
+              { "math": [ "u_var_posessed_trumpet_int", "=", "1 + rand(2)" ] },
               { "u_add_effect": "possessed_trumpet_stat_effect", "duration": "12 h" },
               { "u_message": "Your head feels clear!", "type": "good" }
             ]
           },
-          { 
-            "case": 4, "effect": [ 
-              { "math": [ "var_posessed_trumpet_int", "=", " - ( 1 + rand(2) )" ] },
+          {
+            "case": 4,
+            "effect": [
+              { "math": [ "u_var_posessed_trumpet_int", "=", " - ( 1 + rand(2) )" ] },
               { "u_add_effect": "possessed_trumpet_stat_effect", "duration": "12 h" },
-              { "u_message": "You feel smarter!", "type": "good" }
+              { "u_message": "Your thoughts feel muddled.", "type": "bad" }
             ]
           },
-          { 
-            "case": 5, "effect": [ 
-              { "math": [ "var_posessed_trumpet_per", "=", "1 + rand(2)" ] },
+          {
+            "case": 5,
+            "effect": [
+              { "math": [ "u_var_posessed_trumpet_per", "=", "1 + rand(2)" ] },
               { "u_add_effect": "possessed_trumpet_stat_effect", "duration": "12 h" },
               { "u_message": "You feel more sensitive to your surroundings.", "type": "good" }
             ]
           },
-          { 
-            "case": 6, "effect": [ 
-              { "math": [ "var_posessed_trumpet_per", "=", " - ( 1 + rand(2) )" ] },
+          {
+            "case": 6,
+            "effect": [
+              { "math": [ "u_var_posessed_trumpet_per", "=", " - ( 1 + rand(2) )" ] },
               { "u_add_effect": "possessed_trumpet_stat_effect", "duration": "12 h" },
               { "u_message": "You feel numb, deafened.", "type": "bad" }
             ]
           },
-          { 
-            "case": 7, "effect": [ 
-              { "math": [ "var_posessed_trumpet_str", "=", "1 + rand(2)" ] },
+          {
+            "case": 7,
+            "effect": [
+              { "math": [ "u_var_posessed_trumpet_str", "=", "1 + rand(2)" ] },
               { "u_add_effect": "possessed_trumpet_stat_effect", "duration": "12 h" },
-              { "u_message": "You feel stronger!", "type": "bad" }
+              { "u_message": "You feel stronger!", "type": "good" }
             ]
           },
-          { 
-            "case": 8, "effect": [ 
-              { "math": [ "var_posessed_trumpet_str", "=", " - ( 1 + rand(2) )" ] },
+          {
+            "case": 8,
+            "effect": [
+              { "math": [ "u_var_posessed_trumpet_str", "=", " - ( 1 + rand(2) )" ] },
               { "u_add_effect": "possessed_trumpet_stat_effect", "duration": "12 h" },
               { "u_message": "You feel weaker.", "type": "bad" }
             ]
@@ -405,28 +499,32 @@
         ]
       },
       {
-        "switch": { "math": [ "var_posessed_trumpet_morale" ] },
+        "switch": { "math": [ "rand(3) + 1" ] },
         "cases": [
-          { 
-            "case": 1, "effect": [ 
+          {
+            "case": 1,
+            "effect": [
               { "math": [ "var_posessed_trumpet_morale_bonus", "=", "11 + rand(6)" ] },
               { "u_cast_spell": { "id": "possessed_trumpet_morale_spell" } }
             ]
           },
-          { 
-            "case": 2, "effect": [ 
+          {
+            "case": 2,
+            "effect": [
               { "math": [ "var_posessed_trumpet_morale_bonus", "=", " - ( 11 + rand(6) )" ] },
               { "u_cast_spell": { "id": "possessed_trumpet_morale_spell" } }
             ]
           },
-          { 
-            "case": 3, "effect": [ 
+          {
+            "case": 3,
+            "effect": [
               { "math": [ "var_posessed_trumpet_morale_bonus", "=", "22 + rand(11)" ] },
               { "u_cast_spell": { "id": "possessed_trumpet_morale_spell" } }
             ]
           },
-          { 
-            "case": 4, "effect": [ 
+          {
+            "case": 4,
+            "effect": [
               { "math": [ "var_posessed_trumpet_morale_bonus", "=", " - ( 22 + rand(11) )" ] },
               { "u_cast_spell": { "id": "possessed_trumpet_morale_spell" } }
             ]
@@ -439,54 +537,33 @@
   {
     "id": "thorny_box_eoc",
     "type": "effect_on_condition",
-    "condition": { "not": { "u_has_trait": "PROF_KASEN" } },
     "effect": [
-      { "u_add_effect": "thorny_box_effect", "duration": "1440 m" },
-      { "math": [ "u_var_thorny_box", "+=", "1" ] },
-      { "math": [ "u_var_thorny_box_timer", "+=", "24 + rand(48)" ] }, 
-      { "run_eocs": [ "thorny_box_timer_eoc" ] },
+      { "math": [ "n_val('power') -= 1" ] },
+      { "u_add_effect": "thorny_box_effect", "duration": "24 h" },
+      {
+        "if": { "not": { "u_has_trait": "PROF_KASEN" } },
+        "then": [
+          {
+            "if": { "u_has_effect": "thorny_box_demerit_effect" },
+            "then": [ { "math": [ "u_var_thorny_box += 1" ] } ],
+            "else": [ { "math": [ "u_var_thorny_box = 1" ] } ]
+          },
+          { "u_add_effect": "thorny_box_demerit_effect", "duration": { "math": [ "(24 + rand(48)) * 3600" ] } }
+        ]
+      },
       { "u_message": "You drink from the box.", "type": "mixed" }
-    ],
-    "false_effect": [ 
-      { "u_add_effect": "thorny_box_effect", "duration": "1440 m" },
-      { "u_message": "You drink from the box.", "type": "mixed" }
-    ],
-    "//": "First checks if whoever drinks it is not Kasen. Then it adds the healing effect for 24 h, adds var_DRANK and the var_TIMER for ~48 h on average, and runs the timer EOC below",
-    "//2": "This allows the demerit to stack if the box is continuously drank from, otherwise the duration just refreshes",
-    "//3": "If it was Kasen who drank from the box, it just adds the positive effect. Because well, she's..."
-  },
-  {
-    "id": "thorny_box_timer_eoc",
-    "type": "effect_on_condition",
-    "condition": { "math": [ "u_var_thorny_box_timer", ">=", "1" ] },
-    "effect": [
-      { "u_add_effect": "thorny_box_demerit_effect", "duration": "2880 m" },
-      { "run_eocs": [ "thorny_box_timer2_eoc" ], "time_in_future": "60 m" }
-    ],
-    "false_effect": [ 
-      { "math": [ "u_var_thorny_box", "=", "0" ] },
-      { "u_lose_effect": "thorny_box_demerit_effect" }
-    ],
-    "//": "This runs as long as there's var_TIMER. It adds the demerit effect with at least x2 duration of the healing effect, and queues the var_TIMER -1 EOC below every 1 h"
-  },
-  {
-    "id": "thorny_box_timer2_eoc",
-    "type": "effect_on_condition",
-    "effect": [
-      { "math": [ "u_var_thorny_box_timer", "-=", "1" ] },
-      { "run_eocs": [ "thorny_box_timer_eoc" ] }
     ]
   },
   {
     "id": "wind_blessing_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "var_wind_blessing_dex", "=", "rand(6)" ] },
-      { "math": [ "var_wind_blessing_int", "=", "rand(6)" ] },
-      { "math": [ "var_wind_blessing_per", "=", "rand(6)" ] },
-      { "math": [ "var_wind_blessing_str", "=", "rand(6)" ] },
-      { "run_eocs": [ "wind_blessing_eoc" ], "time_in_future": "30 m" }
+      { "math": [ "u_var_wind_blessing_dex", "=", "rand(6)" ] },
+      { "math": [ "u_var_wind_blessing_int", "=", "rand(6)" ] },
+      { "math": [ "u_var_wind_blessing_per", "=", "rand(6)" ] },
+      { "math": [ "u_var_wind_blessing_str", "=", "rand(6)" ] }
     ],
-    "//note": "Adding a condition doesn't work as it never returns TRUE. Other than that, this grants the random stats every 30 min or so. The condition is required only to disable it from self-queueing all the time"
+    "recurrence": "30 m",
+    "condition": { "u_is_wearing": "wind_priestess_charm" }
   }
 ]

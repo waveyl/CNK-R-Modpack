@@ -5,7 +5,7 @@
     "name": { "str": "Hell wave cannon (add var)" },
     "description": "This adds the condition for mon_utsuho_minisun to cast their version of the spell",
     "spell_class": "NONE",
-    "valid_targets": [ "ally", "hostile" ],
+    "valid_targets": [ "ally" ],
     "targeted_monster_ids": [ "mon_utsuho_minisun" ],
     "effect": "effect_on_condition",
     "effect_str": "hellcannon_to_mon_eoc",
@@ -22,9 +22,7 @@
   {
     "id": "hellcannon_to_mon_eoc",
     "type": "effect_on_condition",
-    "effect": [
-      { "math": [ "u_var_hellcannon_cast", "+=", "1" ] }
-    ]
+    "effect": [ { "math": [ "u_var_hellcannon_cast += 1" ] }, { "math": [ "u_hellcannon_dodge = n_skill('dodge')" ] } ]
   },
   {
     "id": "hellcannon_to_mon_unc",
@@ -32,7 +30,7 @@
     "name": { "str": "Hell wave cannon (add var) (uncontrollable)" },
     "description": "This adds the condition for mon_utsuho_minisun to cast the uncontrollable version of the spell",
     "spell_class": "NONE",
-    "valid_targets": [ "ally", "hostile" ],
+    "valid_targets": [ "ally" ],
     "targeted_monster_ids": [ "mon_utsuho_minisun" ],
     "effect": "effect_on_condition",
     "effect_str": "hellcannon_to_mon_unc_eoc",
@@ -50,7 +48,8 @@
     "id": "hellcannon_to_mon_unc_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "u_var_hellcannon_unc_cast", "+=", "1" ] }
+      { "math": [ "u_var_hellcannon_unc_cast += 1" ] },
+      { "math": [ "u_hellcannon_unc_dodge = n_skill('dodge')" ] }
     ]
   },
   {
@@ -64,9 +63,9 @@
     "extra_effects": [ { "id": "mon_msun_hellcannon_reduce", "hit_self": true } ],
     "shape": "line",
     "damage_type": "heat",
-    "min_damage": { "math": [ "var_hellcannon_dmg" ] },
+    "min_damage": { "math": [ "( u_hellcannon_dodge * 33 - 33 )" ] },
     "max_damage": 297,
-    "min_range": { "math": [ "var_hellcannon_range" ] },
+    "min_range": { "math": [ "( u_hellcannon_dodge * 1.5 + 6 )" ] },
     "max_range": 24,
     "field_id": "fd_laser",
     "field_chance": 1,
@@ -77,8 +76,7 @@
     "base_casting_time": 100,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS" ],
-    "//": "The vars are set at utsuho_opens_spellbook_eoc "
+    "flags": [ "NO_HANDS", "NO_LEGS" ]
   },
   {
     "id": "mon_msun_hellcannon2_unc",
@@ -88,12 +86,12 @@
     "spell_class": "NONE",
     "valid_targets": [ "hostile" ],
     "effect": "attack",
-    "extra_effects": [ { "id": "mon_msun_hellcannon_reduce", "hit_self": true } ],
+    "extra_effects": [ { "id": "mon_msun_hellcannon_reduce_unc", "hit_self": true } ],
     "shape": "line",
     "damage_type": "heat",
     "min_damage": 1,
-    "max_damage": { "math": [ "var_hellcannon_dmg" ] },
-    "min_range": { "math": [ "var_hellcannon_range" ] },
+    "max_damage": { "math": [ "( u_hellcannon_unc_dodge * 33 - 33 )" ] },
+    "min_range": { "math": [ "( u_hellcannon_unc_dodge * 1.5 + 6 )" ] },
     "max_range": 24,
     "field_id": "fd_laser",
     "field_chance": 1,
@@ -110,7 +108,7 @@
     "id": "mon_msun_hellcannon_reduce",
     "type": "SPELL",
     "name": { "str": "Hell wave cannon (minisun) (reduce EOC)" },
-    "description": "Forces the target to run the EOC, which reduces u_var_hellcannon_unc_cast to (their) self",
+    "description": "Use one matching Black Sun command.",
     "spell_class": "NONE",
     "valid_targets": [ "self" ],
     "effect": "effect_on_condition",
@@ -125,11 +123,19 @@
     "flags": [ "NO_EXPLOSION_SFX", "NO_FAIL", "NO_HANDS", "NO_LEGS", "NO_PROJECTILE" ]
   },
   {
+    "id": "mon_msun_hellcannon_reduce_unc",
+    "type": "SPELL",
+    "copy-from": "mon_msun_hellcannon_reduce",
+    "effect_str": "mon_msun_hellcannon_reduce_unc_eoc"
+  },
+  {
     "id": "mon_msun_hellcannon_reduce_eoc",
     "type": "effect_on_condition",
-    "effect": [
-      { "math": [ "u_var_hellcannon_cast", "-=", "1" ] },
-      { "math": [ "u_var_hellcannon_unc_cast", "-=", "1" ] }
-    ]
+    "effect": [ { "math": [ "u_var_hellcannon_cast = max(0, u_var_hellcannon_cast - 1)" ] } ]
+  },
+  {
+    "id": "mon_msun_hellcannon_reduce_unc_eoc",
+    "type": "effect_on_condition",
+    "effect": [ { "math": [ "u_var_hellcannon_unc_cast = max(0, u_var_hellcannon_unc_cast - 1)" ] } ]
   }
 ]

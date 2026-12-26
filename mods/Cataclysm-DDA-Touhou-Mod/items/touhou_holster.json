@@ -196,7 +196,7 @@
       {
         "pocket_type": "CONTAINER",
         "max_contains_volume": "700 ml",
-        "max_contains_weight": "1000 g",
+        "max_contains_weight": "1030 g",
         "max_item_length": "15 cm",
         "holster": true,
         "moves": 200

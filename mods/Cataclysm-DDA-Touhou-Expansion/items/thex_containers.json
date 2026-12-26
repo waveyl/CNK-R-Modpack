@@ -129,14 +129,14 @@
     "pocket_data": [
       {
         "pocket_type": "CONTAINER",
-        "rigid": true,
-        "max_contains_volume": "150 L",
-        "max_contains_weight": "150 kg",
-        "max_item_length": "300 cm"
+        "holster": true,
+        "max_contains_volume": "4 L",
+        "max_contains_weight": "5 kg",
+        "max_item_length": "105 cm"
       }
     ],
     "flags": [
-      "TARDIS"
+      "NO_RELOAD"
     ],
     "//": "This should be destroyed after looting, or be rendered unusable, or become super heavy so it's basically useless",
     "subtypes": [

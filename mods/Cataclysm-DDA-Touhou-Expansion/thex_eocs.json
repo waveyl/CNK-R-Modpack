@@ -2,96 +2,41 @@
   {
     "id": "thex_everything_eoc",
     "type": "effect_on_condition",
-    "effect": [
-      { "run_eocs": [ "daily_randomization_eoc" ] },
-      { "run_eocs": [ "impurity_start_eoc" ] },
-      { "run_eocs": [ "wind_blessing_eoc" ] }
-    ]
+    "effect": [ { "run_eocs": [ "daily_randomization_eoc" ] }, { "run_eocs": [ "impurity_start_eoc" ] } ]
   },
   {
     "id": "daily_randomization_eoc",
     "type": "effect_on_condition",
+    "global": true,
+    "condition": {
+      "and": [ { "not": { "mod_is_loaded": "backrooms" } }, { "not": { "mod_is_loaded": "aftershock_exoplanet" } } ]
+    },
     "effect": [
       {
-        "run_eocs": [
+        "if": { "current_dimension": "default" },
+        "then": [
           {
-            "id": "thex_event_night_parade_eoc",
-            "condition": { "x_in_y_chance": { "x": 1, "y": 11 } },
-            "effect": [ { "run_eocs": [ "thex_event_night_parade_queue_eoc" ] } ]
+            "if": {
+              "and": [ { "not": { "mod_is_loaded": "classic_zombies" } }, { "x_in_y_chance": { "x": 1, "y": 11 } } ]
+            },
+            "then": [
+              {
+                "run_eocs": [ "thex_event_night_parade_check_eoc" ],
+                "time_in_future": { "math": [ "time_until('night_time')" ] }
+              }
+            ]
           },
           {
-            "id": "thex_event_silence_hour_eoc",
-            "condition": { "x_in_y_chance": { "x": 1, "y": 11 } },
-            "effect": [ { "run_eocs": [ "thex_event_silence_hour_queue_eoc" ] } ]
+            "if": { "x_in_y_chance": { "x": 1, "y": 11 } },
+            "then": [
+              { "run_eocs": [ "thex_event_silence_hour_check_eoc" ], "time_in_future": { "math": [ "rand(86399)" ] } }
+            ]
           }
         ]
       },
       { "run_eocs": [ "daily_randomization_eoc" ], "time_in_future": { "math": [ "86400 - time_since('midnight', 'unit': 'seconds')" ] } }
     ],
-    "//": "Re-rolls daily at 00:00:00, for use in custom events",
-    "//2": "tl;dr this checks the event's chance every day -> runs EVENT_queue (at event-specific queued time) -> runs EVENT_check (if event conditions are adequate) -> sets var_EVENT_active which is used at each weather_type -> runs EVENT_disable to reset related vars -> runs EVENT_cd to set a cooldown (if necessary, to prevent repeating the event the following day)",
-    "//3": "Some weather/events start past X days, for either lore reasons or due no reason",
-    "//4": "The EVENT_queue EOCs (and everything downstream of that) are at thex_weather_eocs.json ",
-    "//5": "Custom weather is handled automatically by the recurring thex_weather_and_event_check_eoc ",
-    "//WIP": "Confirm the daily_randomization_eoc won't break !!!"
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_PORTAL_STORM_WARN_OR_CAUSE_RECURRING",
-    "recurrence": [ { "global_val": "ps_min_woc", "default": "5 days" }, { "global_val": "ps_max_woc", "default": "18 days" } ],
-    "global": true,
-    "condition": {
-      "and": [
-        { "not": { "is_weather": "cloudy_scarlet" } },
-        { "not": { "is_weather": "fog_scarlet" } },
-        { "not": { "is_weather": "mist_scarlet" } },
-        { "not": { "is_weather": "rain_blood" } },
-        { "not": { "is_weather": "drizzle_carnian_1" } },
-        { "not": { "is_weather": "drizzle_carnian_2" } },
-        { "not": { "is_weather": "rain_carnian" } },
-        { "not": { "is_weather": "rain_purifying" } },
-        { "not": { "is_weather": "rainstorm_blood" } },
-        { "not": { "is_weather": "rainstorm_carnian" } },
-        { "not": { "is_weather": "thunder_blood" } },
-        { "not": { "is_weather": "thunder_carnian" } },
-        { "not": { "is_weather": "lightning_blood" } },
-        { "not": { "is_weather": "lightning_carnian" } },
-        { "not": { "is_weather": "night_parade" } },
-        { "not": { "is_weather": "silence_hour" } }
-      ]
-    },
-    "effect": { "run_eocs": "EOC_CAUSE_EARLY_PORTAL_STORM" },
-    "false_effect": [ { "run_eocs": [ "EOC_CAUSE_EARLY_PORTAL_STORM_retry" ], "time_in_future": "6 h" } ],
-    "//IMPORTANT": "This blocks portal storms if a custom weather is running",
-    "//IMPORTANT2": "Otherwise, it runs the false_effect, which tries again 6 h later, and keeps queueing until it succeeds",
-    "//mod_interactions": "Some mainlined mods disable portal storms by default, this is handled by the mod_interactions folder"
-  },
-  {
-    "id": "EOC_CAUSE_EARLY_PORTAL_STORM_retry",
-    "type": "effect_on_condition",
-    "global": true,
-    "condition": {
-      "and": [
-        { "not": { "is_weather": "cloudy_scarlet" } },
-        { "not": { "is_weather": "fog_scarlet" } },
-        { "not": { "is_weather": "mist_scarlet" } },
-        { "not": { "is_weather": "rain_blood" } },
-        { "not": { "is_weather": "drizzle_carnian_1" } },
-        { "not": { "is_weather": "drizzle_carnian_2" } },
-        { "not": { "is_weather": "rain_carnian" } },
-        { "not": { "is_weather": "rain_purifying" } },
-        { "not": { "is_weather": "rainstorm_blood" } },
-        { "not": { "is_weather": "rainstorm_carnian" } },
-        { "not": { "is_weather": "thunder_blood" } },
-        { "not": { "is_weather": "thunder_carnian" } },
-        { "not": { "is_weather": "lightning_blood" } },
-        { "not": { "is_weather": "lightning_carnian" } },
-        { "not": { "is_weather": "night_parade" } },
-        { "not": { "is_weather": "silence_hour" } }
-      ]
-    },
-    "effect": { "run_eocs": "EOC_CAUSE_EARLY_PORTAL_STORM" },
-    "false_effect": [ { "run_eocs": [ "EOC_CAUSE_EARLY_PORTAL_STORM_retry" ], "time_in_future": "6 h" } ]
+    "//": "Started only by the expansion scenario. Keep the midnight timer running while away."
   },
   {
     "id": "gevaudan_attacked_melee_eoc",
@@ -105,29 +50,7 @@
       ]
     },
     "effect": [ 
-      { "npc_location_variable": { "global_val": "var_gevaudan_loc" } },
-      { "run_eocs": "gevaudan_attacked_check_eoc", "beta_loc": { "global_val": "var_gevaudan_loc" } }
-    ],
-    "//note": "I don't know how to track the dmg mon_gevaudan receives with silver-based materials",
-    "//2": "This alternative instead prevents it from self-healing if damaged by a silver-based weapon",
-    "//3": "Probably keep still after I figure out",
-    "//WIP": "Do note that while the beta_talker is detected (because the run_eoc_with is true), the CHECK_eoc cannot be used with npc_cast_spell "
-  },
-  {
-    "id": "gevaudan_attacked_ranged_eoc",
-    "type": "effect_on_condition",
-    "eoc_type": "EVENT",
-    "required_event": "character_ranged_attacks_character",
-    "condition": { "compare_string": [ "mon_gevaudan", { "context_val": "victim_type" } ] },
-    "effect": [ 
-      { "npc_location_variable": { "global_val": "var_gevaudan_loc" } },
-      { "run_eocs": "gevaudan_attacked_check_eoc", "beta_loc": { "global_val": "var_gevaudan_loc" } }
-    ]
-  },
-  {
-    "id": "gevaudan_attacked_check_eoc",
-    "type": "effect_on_condition",
-    "effect": [
+      { "npc_location_variable": { "context_val": "gevaudan_loc" } },
       {
         "u_run_inv_eocs": "all",
         "search_data": [ { "material": "silver", "wielded_only": true } ],
@@ -135,12 +58,31 @@
           {
             "id": "gevaudan_attacked_silver",
             "effect": [
-              { "u_cast_spell": { "id": "gevaudan_attacked_silver_spell" }, "loc": { "global_val": "var_gevaudan_loc" } }
+              { "u_cast_spell": { "id": "gevaudan_attacked_silver_spell" }, "loc": { "context_val": "gevaudan_loc" } }
             ]
           }
         ]
       }
     ]
+  },
+  {
+    "id": "gevaudan_attacked_ranged_eoc",
+    "type": "effect_on_condition",
+    "eoc_type": "EVENT",
+    "required_event": "character_ranged_attacks_monster",
+    "condition": {
+      "and": [
+        { "compare_string": [ "mon_gevaudan", { "context_val": "victim_type" } ] },
+        {
+          "or": [
+            { "compare_string": [ "silver_knife", { "context_val": "ammo" } ] },
+            { "compare_string": [ "sakuya_knife", { "context_val": "ammo" } ] },
+            { "compare_string": [ "alternate_knife_knife", { "context_val": "ammo" } ] }
+          ]
+        }
+      ]
+    },
+    "effect": [ { "npc_add_effect": "gevaudan_noregen", "duration": "31 s" } ]
   },
   {
     "id": "gevaudan_attacked_silver_spell",
@@ -168,7 +110,7 @@
         "run_eocs": [
           {
             "id": "impurity_extremelylow",
-            "condition": { "math": [ "u_vitamin('impurity')", "<", "0" ] },
+            "condition": { "math": [ "u_vitamin('impurity')", "<=", "0" ] },
             "effect": [ { "math": [ "u_var_impurity", "=", "0" ] } ]
           },
           {
@@ -299,7 +241,7 @@
       ]
     },
     "effect": [
-      { "npc_location_variable": { "global_val": "var_kill_drops_loc" } },
+      { "npc_location_variable": { "context_val": "var_kill_drops_loc" } },
       { "map_spawn_item": "thex_drops_placeholder", "loc": { "context_val": "var_kill_drops_loc" }, "use_item_group": true },
       { "message": "<color_light_cyan>!</color>" }
     ]

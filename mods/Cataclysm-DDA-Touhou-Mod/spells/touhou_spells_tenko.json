@@ -9,8 +9,8 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( (u_skill('melee') * 10 ) + var_tenko_bonus - 44 )" ] },
-    "max_damage": { "math": [ "( (u_skill('melee') * 10 ) + var_tenko_bonus - 44 )" ] },
+    "min_damage": { "math": [ "( (u_skill('melee') * 10 ) + max( 0, u_val('strength') - 8 ) - 44 )" ] },
+    "max_damage": { "math": [ "( (u_skill('melee') * 10 ) + max( 0, u_val('strength') - 8 ) - 44 )" ] },
     "min_range": 0,
     "max_range": 0,
     "min_aoe": 2,
@@ -61,7 +61,15 @@
     "energy_source": "MANA",
     "flags": [ "NO_LEGS", "RANDOM_DURATION" ],
     "//": "Shouldn't hit flying targets or be activated without ground",
-    "//2": "min dmg 15, min aoe 4, min dur 200 - 500"
+    "//2": "min dmg 15, min aoe 4, min dur 200 - 500",
+    "caster_condition": {
+      "and": [
+        { "and": [ { "not": { "u_has_flag": "LEVITATION" } }, { "not": { "u_has_flag": "CLIMB_FLYING" } } ] },
+        { "not": { "u_is_on_terrain_with_flag": "NO_FLOOR" } }
+      ]
+    },
+    "caster_condition_fail_message": "You need to be standing on solid ground.",
+    "target_condition": { "test_eoc": "tenko_ground_target" }
   },
   {
     "id": "tenko_earthquake2",
@@ -89,7 +97,7 @@
     "id": "tenko_keystonedismiss",
     "type": "SPELL",
     "name": { "str": "Dismiss <color_dark_gray>keystones</color>" },
-    "description": "Dismiss all summoned <color_dark_gray>keystones</color> and rubble.",
+    "description": "Dismiss nearby summoned <color_dark_gray>keystones</color>.",
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ground", "item", "self" ],
@@ -103,8 +111,7 @@
     "base_casting_time": 150,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "IGNORE_WALLS", "NO_HANDS", "NO_LEGS", "NO_PROJECTILE" ],
-    "//": "This can be replaced by EOCs automatically disabling the summoned terrain... eventually"
+    "flags": [ "IGNORE_WALLS", "NO_HANDS", "NO_LEGS", "NO_PROJECTILE" ]
   },
   {
     "id": "tenko_keystonecrash",
@@ -151,8 +158,6 @@
     "max_range": 6,
     "min_aoe": 2,
     "max_aoe": 2,
-    "min_duration": { "math": [ "( (u_skill('melee') * 750 ) - 3500 )" ] },
-    "max_duration": 4000,
     "field_id": "fd_rubble2",
     "field_chance": 2,
     "min_field_intensity": 1,
@@ -162,8 +167,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ],
-    "//": "min dmg 15, min dur 1000"
+    "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ]
   },
   {
     "id": "tenko_keystonecrash3",
@@ -221,15 +225,12 @@
     "shape": "blast",
     "min_range": 4,
     "max_range": 4,
-    "min_duration": { "math": [ "( (u_skill('melee') * 600 ) - 1200 )" ] },
-    "max_duration": 4800,
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_EXPLOSION_SFX", "NO_LEGS", "NO_PROJECTILE" ],
-    "//": "min dur 2400"
+    "flags": [ "NO_EXPLOSION_SFX", "NO_LEGS", "NO_PROJECTILE" ]
   },
   {
     "id": "tenko_keystonefloating",
@@ -259,7 +260,7 @@
     "id": "tenko_keystonepillar",
     "type": "SPELL",
     "name": { "str": "Pillar of earthen punishment" },
-    "description": "Draw a nearby <color_dark_gray>keystone</color> from underground, acting as a temporary, solid wall.",
+    "description": "Draw a nearby <color_dark_gray>keystone</color> from underground to form a solid wall.  It remains until destroyed or dismissed.",
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ground", "hostile" ],
@@ -269,16 +270,13 @@
     "shape": "blast",
     "min_range": 4,
     "max_range": 4,
-    "min_duration": { "math": [ "( (u_skill('melee') * 600 ) - 1200 )" ] },
-    "max_duration": 4800,
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 100,
     "base_energy_cost": 100,
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE" ],
-    "//": "Based on Pillars of Divine Punishment, but the keystone comes from the ground instead of the sky",
-    "//2": "min dur 2400"
+    "//": "Based on Pillars of Divine Punishment, but the keystone comes from the ground instead of the sky"
   },
   {
     "id": "tenko_keystonepillar2",
@@ -368,7 +366,15 @@
     "flags": [ "NO_LEGS", "SOMATIC" ],
     "//": "Shouldn't hit flying targets or be activated without ground. Should also be a line centered on Tenko, instead of starting from her position",
     "//2": "min dmg 31, min range 5",
-    "//note": "Tried to set an eoc to cast the spell at the location, and multiply the coordinates by -1 so it could cast the other side, but it didn't work as location variables can't be used with math"
+    "//note": "Tried to set an eoc to cast the spell at the location, and multiply the coordinates by -1 so it could cast the other side, but it didn't work as location variables can't be used with math",
+    "caster_condition": {
+      "and": [
+        { "and": [ { "not": { "u_has_flag": "LEVITATION" } }, { "not": { "u_has_flag": "CLIMB_FLYING" } } ] },
+        { "not": { "u_is_on_terrain_with_flag": "NO_FLOOR" } }
+      ]
+    },
+    "caster_condition_fail_message": "You need to be standing on solid ground.",
+    "target_condition": { "test_eoc": "tenko_ground_target" }
   },
   {
     "id": "tenko_unletting_soil2",
@@ -393,7 +399,8 @@
     "base_energy_cost": 0,
     "energy_source": "MANA",
     "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "SILENT" ],
-    "//2": "min range 5"
+    "//2": "min range 5",
+    "target_condition": { "test_eoc": "tenko_ground_target" }
   },
   {
     "id": "tenko_unletting_soil3",
@@ -417,7 +424,8 @@
     "base_energy_cost": 0,
     "energy_source": "MANA",
     "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "SILENT" ],
-    "//2": "min dmg 2, min range 5"
+    "//2": "min dmg 2, min range 5",
+    "target_condition": { "test_eoc": "tenko_ground_target" }
   },
   {
     "id": "tenko_unletting_soil4",

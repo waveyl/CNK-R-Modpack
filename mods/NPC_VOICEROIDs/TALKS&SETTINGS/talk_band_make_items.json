@@ -187,7 +187,7 @@
         "text": "手詰めJHP弾（50発）\n煮沸簡易包帯5個",
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mm", "count": 50 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mm", "count": 50 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 5 },
           { "u_add_effect": "band_collecting", "duration": "10 hours" }
         ]
@@ -197,7 +197,7 @@
         "condition": { "u_has_items": { "item": "bandages_makeshift_boiled", "count": 10 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mm", "count": 100 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mm", "count": 100 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 10 },
           { "u_add_effect": "band_collecting", "duration": "15 hours" }
         ]
@@ -207,7 +207,7 @@
         "condition": { "u_has_items": { "item": "bandages_makeshift_boiled", "count": 15 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mm", "count": 150 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mm", "count": 150 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 15 },
           { "u_add_effect": "band_collecting", "duration": "20 hours" }
         ]
@@ -327,7 +327,7 @@
         "text": "手詰め+P弾（50発）\n煮沸簡易包帯5個",
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mmP", "count": 1 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mmP", "count": 50 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 5 },
           { "u_add_effect": "band_collecting", "duration": "10 hours" }
         ]
@@ -337,7 +337,7 @@
         "condition": { "u_has_items": { "item": "bandages_makeshift_boiled", "count": 10 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mmP", "count": 100 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mmP", "count": 100 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 10 },
           { "u_add_effect": "band_collecting", "duration": "15 hours" }
         ]
@@ -347,7 +347,7 @@
         "condition": { "u_has_items": { "item": "bandages_makeshift_boiled", "count": 15 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mmP", "count": 150 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mmP", "count": 150 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 15 },
           { "u_add_effect": "band_collecting", "duration": "20 hours" }
         ]
@@ -397,7 +397,7 @@
         "text": "手詰め+P+弾（50発）\n煮沸簡易包帯5個",
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mmP2", "count": 50 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mmP2", "count": 50 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 5 },
           { "u_add_effect": "band_collecting", "duration": "10 hours" }
         ]
@@ -407,7 +407,7 @@
         "condition": { "u_has_items": { "item": "bandages_makeshift_boiled", "count": 10 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mmP2", "count": 100 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mmP2", "count": 100 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 10 },
           { "u_add_effect": "band_collecting", "duration": "15 hours" }
         ]
@@ -417,7 +417,7 @@
         "condition": { "u_has_items": { "item": "bandages_makeshift_boiled", "count": 15 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_9mmP2", "count": 150 },
+          { "u_spawn_item": "npc_voiro_reloaded_9mmP2", "count": 150 },
           { "u_consume_item": "bandages_makeshift_boiled", "count": 15 },
           { "u_add_effect": "band_collecting", "duration": "20 hours" }
         ]
@@ -509,7 +509,7 @@
         "text": "手詰め5.56mm/NATO弾（25発）\nガマの粘液5個",
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_556", "count": 25 },
+          { "u_spawn_item": "npc_voiro_reloaded_556", "count": 25 },
           { "u_consume_item": "cattail_jelly", "count": 5 },
           { "u_add_effect": "band_collecting", "duration": "10 hours" }
         ]
@@ -519,7 +519,7 @@
         "condition": { "u_has_items": { "item": "cattail_jelly", "count": 10 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_556", "count": 50 },
+          { "u_spawn_item": "npc_voiro_reloaded_556", "count": 50 },
           { "u_consume_item": "cattail_jelly", "count": 10 },
           { "u_add_effect": "band_collecting", "duration": "15 hours" }
         ]
@@ -529,7 +529,7 @@
         "condition": { "u_has_items": { "item": "cattail_jelly", "count": 15 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_556", "count": 100 },
+          { "u_spawn_item": "npc_voiro_reloaded_556", "count": 100 },
           { "u_consume_item": "cattail_jelly", "count": 15 },
           { "u_add_effect": "band_collecting", "duration": "20 hours" }
         ]
@@ -579,7 +579,7 @@
         "text": "手詰め曳光弾（25発）\nガマの粘液5個",
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_556_incendiary", "count": 25 },
+          { "u_spawn_item": "npc_voiro_reloaded_556_incendiary", "count": 25 },
           { "u_consume_item": "cattail_jelly", "count": 5 },
           { "u_add_effect": "band_collecting", "duration": "10 hours" }
         ]
@@ -589,7 +589,7 @@
         "condition": { "u_has_items": { "item": "cattail_jelly", "count": 10 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_556_incendiary", "count": 50 },
+          { "u_spawn_item": "npc_voiro_reloaded_556_incendiary", "count": 50 },
           { "u_consume_item": "cattail_jelly", "count": 10 },
           { "u_add_effect": "band_collecting", "duration": "15 hours" }
         ]
@@ -599,7 +599,7 @@
         "condition": { "u_has_items": { "item": "cattail_jelly", "count": 15 } },
         "topic": "TALK_DONE",
         "effect": [
-          { "u_spawn_item": "reloaded_556_incendiary", "count": 100 },
+          { "u_spawn_item": "npc_voiro_reloaded_556_incendiary", "count": 100 },
           { "u_consume_item": "cattail_jelly", "count": 15 },
           { "u_add_effect": "band_collecting", "duration": "20 hours" }
         ]
@@ -709,12 +709,12 @@
         ]
       },
       {
-        "text": "手詰め競技用弾（100発）\nミートジャーキー15個",
-        "condition": { "u_has_items": { "item": "jerky", "count": 15 } },
+        "text": "手詰め競技用弾（100発）\nミートジャーキー30個",
+        "condition": { "u_has_items": { "item": "jerky", "count": 30 } },
         "topic": "TALK_DONE",
         "effect": [
           { "u_spawn_item": "reloaded_50bmg", "count": 100 },
-          { "u_consume_item": "jerky", "count": 15 },
+          { "u_consume_item": "jerky", "count": 30 },
           { "u_add_effect": "band_collecting", "duration": "20 hours" }
         ]
       }
@@ -840,7 +840,7 @@
       },
       {
         "text": "手詰め曳光弾（50発）\nミートジャーキー10個",
-        "condition": { "u_has_items": { "item": "bandages_makeshift_boiled", "count": 10 } },
+        "condition": { "u_has_items": { "item": "jerky", "count": 10 } },
         "topic": "TALK_DONE",
         "effect": [
           { "u_spawn_item": "reloaded_50_incendiary", "count": 50 },
@@ -1017,14 +1017,14 @@
   {
     "id": [ "TALK_MAKING_POIPON8" ],
     "type": "talk_topic",
-    "dynamic_line": "&必要アイテム一覧\nアルミニウム屑1個\n充電池(小/高容量)1個\n小型液晶ディスプレイ1個\nSDメモリーカード1個\nマザーボード1個",
+    "dynamic_line": "&必要アイテム一覧\n充電池(小)1個\n小型液晶ディスプレイ1個\nメモリーカード1個\nマザーボード1個",
     "responses": [
       {
         "topic": "TALK_DONE",
         "text": "作ってもらう",
         "condition": {
           "and": [
-            { "u_has_items": { "item": "light_plus_battery_cell", "count": 1 } },
+            { "u_has_items": { "item": "light_cell_rechargeable", "count": 1 } },
             { "u_has_items": { "item": "small_lcd_screen", "count": 1 } },
             { "u_has_items": { "item": "memory_card", "count": 1 } },
             { "u_has_items": { "item": "processor", "count": 1 } }
@@ -1032,7 +1032,7 @@
         },
         "effect": [
           { "u_spawn_item": "voiro_poipon8", "count": 1 },
-          { "u_consume_item": "light_plus_battery_cell", "count": 1 },
+          { "u_consume_item": "light_cell_rechargeable", "count": 1 },
           { "u_consume_item": "small_lcd_screen", "count": 1 },
           { "u_consume_item": "memory_card", "count": 1 },
           { "u_consume_item": "processor", "count": 1 }
@@ -1044,14 +1044,14 @@
   {
     "id": [ "TALK_MAKING_POIPON_U92" ],
     "type": "talk_topic",
-    "dynamic_line": "&必要アイテム一覧\nアルミニウム屑1個\n充電池(小/高容量)1個\n小型液晶ディスプレイ1個\nSDメモリーカード1個\nマザーボード1個",
+    "dynamic_line": "&必要アイテム一覧\n充電池(小)1個\n小型液晶ディスプレイ1個\nメモリーカード1個\nマザーボード1個",
     "responses": [
       {
         "topic": "TALK_DONE",
         "text": "作ってもらう",
         "condition": {
           "and": [
-            { "u_has_items": { "item": "light_plus_battery_cell", "count": 1 } },
+            { "u_has_items": { "item": "light_cell_rechargeable", "count": 1 } },
             { "u_has_items": { "item": "small_lcd_screen", "count": 1 } },
             { "u_has_items": { "item": "memory_card", "count": 1 } },
             { "u_has_items": { "item": "processor", "count": 1 } }
@@ -1059,7 +1059,7 @@
         },
         "effect": [
           { "u_spawn_item": "voiro_atomic_poipon_u92", "count": 1 },
-          { "u_consume_item": "light_plus_battery_cell", "count": 1 },
+          { "u_consume_item": "light_cell_rechargeable", "count": 1 },
           { "u_consume_item": "small_lcd_screen", "count": 1 },
           { "u_consume_item": "memory_card", "count": 1 },
           { "u_consume_item": "processor", "count": 1 }

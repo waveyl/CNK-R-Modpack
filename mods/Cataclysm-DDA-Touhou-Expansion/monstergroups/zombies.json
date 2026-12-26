@@ -5,7 +5,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 75,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -15,27 +15,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 15,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 75,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 15,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 30,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -47,7 +47,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 75,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -57,27 +57,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 15,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 75,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 15,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 45,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -89,7 +89,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 75,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -99,27 +99,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 15,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 75,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 15,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 30,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -131,7 +131,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 25,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -141,27 +141,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 5,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 10,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 5,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 10,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -173,7 +173,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 750,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -183,27 +183,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 250,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 750,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 250,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 750,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -215,7 +215,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 75,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -225,27 +225,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 25,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 75,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 25,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 75,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -259,7 +259,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -269,27 +269,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 50,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 5,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 50,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 5,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//2": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -308,7 +308,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -318,27 +318,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 80,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 220,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 80,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 220,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//2": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -352,12 +352,12 @@
       {
         "monster": "mon_fairy_urban1",
         "weight": 70,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_fairy_urban1",
         "weight": 140,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//2": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -371,12 +371,12 @@
       {
         "monster": "mon_fairy_urban1",
         "weight": 70,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_fairy_urban1",
         "weight": 140,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//2": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -389,22 +389,22 @@
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 80,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 240,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 160,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 80,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//2": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -417,22 +417,22 @@
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 45,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 90,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 45,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 90,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -445,7 +445,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -455,27 +455,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 200,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 300,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//2": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -487,12 +487,12 @@
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 300,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -504,12 +504,12 @@
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 400,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -521,12 +521,12 @@
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 400,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -539,12 +539,12 @@
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 50,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 200,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -571,7 +571,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 250,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -581,17 +581,17 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 50,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 200,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -603,7 +603,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -613,27 +613,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 400,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 200,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 400,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -669,7 +669,7 @@
       {
         "group": "GROUP_FAIRY",
         "weight": 150,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY",
@@ -679,27 +679,27 @@
           3
         ],
         "cost_multiplier": 3,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 50,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_BLOB",
         "weight": 150,
-        "starts": "35 days"
+        "starts": "140 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 100,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 50,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//2": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -712,12 +712,12 @@
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 150,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "group": "GROUP_FAIRY_URBAN",
         "weight": 450,
-        "starts": "35 days"
+        "starts": "140 days"
       }
     ],
     "//2": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",
@@ -729,12 +729,12 @@
       {
         "monster": "mon_fairy_urban4",
         "weight": 50,
-        "starts": "2 days"
+        "starts": "8 days"
       },
       {
         "monster": "mon_fairy_urban4",
         "weight": 150,
-        "starts": "2 days"
+        "starts": "8 days"
       }
     ],
     "//": "Currently monstergroups extend by default instead of replacing (discussion at #68032), so this adds those monsters instead of replacing the whole list",

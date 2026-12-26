@@ -28,9 +28,6 @@
     "ammo": [
       "9mm"
     ],
-    "ammo_effects": [
-      "NEVER_MISFIRES"
-    ],
     "skill": "pistol",
     "reload_noise_volume": 10,
     "blackpowder_tolerance": 48,

@@ -1,5 +1,19 @@
 [
  {
+  "key": "86e238f3e3a6946ac00ead44d6935500",
+  "original": "Valencian seafood paella",
+  "translation": "巴伦西亚海鲜大锅饭",
+  "context": "Mod Cataclysm-DDA-Touhou-Expansion · 1 处\nITEM · thex_paella_valenciana · mods/Cataclysm-DDA-Touhou-Expansion/items/comestibles/thex_dishes.json#/18/name/str_sp\nComestible name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/ebdff0fbf3acb57cfa41fc0fc0b7e8776f34bdef/mods/Cataclysm-DDA-Touhou-Expansion/items/comestibles/thex_dishes.json",
+  "stage": 0
+ },
+ {
+  "key": "163ea00b4ec307534e6e9ee295dd4c9c",
+  "original": "Your thoughts feel muddled.",
+  "translation": "你觉得思绪有些混乱。",
+  "context": "Mod Cataclysm-DDA-Touhou-Expansion · 1 处\neffect_on_condition · possessed_trumpet_eoc · mods/Cataclysm-DDA-Touhou-Expansion/items/magic/thex_magic_item_eocs.json#/13/effect/5/cases/3/effect/2/u_message\nPlayer message in 'switch' statement in EoC 'possessed_trumpet_eoc'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/ebdff0fbf3acb57cfa41fc0fc0b7e8776f34bdef/mods/Cataclysm-DDA-Touhou-Expansion/items/magic/thex_magic_item_eocs.json",
+  "stage": 0
+ },
+ {
   "key": "7215ee9c7d9dc229d2921a40e899ec5f",
   "original": " ",
   "translation": " ",

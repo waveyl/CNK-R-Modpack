@@ -1,20 +1,22 @@
 [
   {
-    "id": "human",
-    "//": "a monstrous horror, probably the most destructive entity you will ever see",
-    "type": "harvest",
-    "copy-from": "human",
-    "entries": [
-      { "drop": "touhou_human_eggs", "type": "wicked", "base_num": [ 0, 1 ] }
-    ]
-  },
-  {
-    "id": "zombie_humanoid",
-    "//": "your bog standard zombie",
-    "type": "harvest",
-    "copy-from": "zombie_humanoid",
-    "entries": [
-      { "drop": "touhou_human_eggs", "type": "wicked", "base_num": [ 0, 1 ] }
-    ]
+    "type": "effect_on_condition",
+    "id": "seiga_dissect_human_eggs",
+    "eoc_type": "EVENT",
+    "required_event": "character_butchered_corpse",
+    "condition": {
+      "and": [
+        { "u_has_trait": "PROF_SEIGA" },
+        { "compare_string": [ "ACT_DISSECT", { "context_val": "butcher_type" } ] },
+        {
+          "or": [
+            { "compare_string": [ "mon_human", { "context_val": "monster_id" } ] },
+            { "compare_string": [ "mon_zombie", { "context_val": "monster_id" } ] }
+          ]
+        },
+        { "one_in_chance": 2 }
+      ]
+    },
+    "effect": [ { "map_spawn_item": "human_egg", "count": 20 } ]
   }
 ]

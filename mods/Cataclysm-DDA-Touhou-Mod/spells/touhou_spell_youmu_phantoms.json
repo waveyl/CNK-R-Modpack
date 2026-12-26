@@ -5,7 +5,7 @@
     "name": { "str": "Slash of the eternal future (cut) (add var)" },
     "description": "This adds the condition for mon_youmumyon to cast their version of the spell",
     "spell_class": "NONE",
-    "valid_targets": [ "ally", "hostile" ],
+    "valid_targets": [ "ally" ],
     "targeted_monster_ids": [ "mon_youmumyon", "mon_youmumyon2" ],
     "effect": "effect_on_condition",
     "effect_str": "slasheternal2_cut_to_mon_eoc",
@@ -23,7 +23,9 @@
     "id": "slasheternal2_cut_to_mon_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "u_var_slasheternal_cut_cast", "+=", "1" ] }
+      { "math": [ "u_var_slasheternal_cut_cast", "+=", "1" ] },
+      { "math": [ "u_myon_cut_dmg = n_slasheternal_dmg" ] },
+      { "math": [ "u_myon_cut_dur = n_slasheternal2_dur" ] }
     ]
   },
   {
@@ -32,7 +34,7 @@
     "name": { "str": "Slash of the eternal future (bash) (add var)" },
     "description": "This adds the condition for mon_youmumyon to cast the uncontrollable version of the spell",
     "spell_class": "NONE",
-    "valid_targets": [ "ally", "hostile" ],
+    "valid_targets": [ "ally" ],
     "targeted_monster_ids": [ "mon_youmumyon", "mon_youmumyon2" ],
     "effect": "effect_on_condition",
     "effect_str": "slasheternal2_bash_to_mon_eoc",
@@ -50,7 +52,9 @@
     "id": "slasheternal2_bash_to_mon_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "u_var_slasheternal_bash_cast", "+=", "1" ] }
+      { "math": [ "u_var_slasheternal_bash_cast", "+=", "1" ] },
+      { "math": [ "u_myon_bash_dmg = n_slasheternal_dmg" ] },
+      { "math": [ "u_myon_bash_dur = n_slasheternal2_dur" ] }
     ]
   },
   {
@@ -61,7 +65,7 @@
     "spell_class": "NONE",
     "valid_targets": [ "ground", "hostile" ],
     "effect": "attack",
-    "extra_effects": [ { "id": "mon_youmumyon_slasheternal3_cut" }, { "id": "youmu_slasheternal4" }, { "id": "mon_youmumyon_slasheternal_reduce", "hit_self": true } ],
+    "extra_effects": [ { "id": "mon_youmumyon_slasheternal3_cut" } ],
     "shape": "cone",
     "min_damage": 3,
     "max_damage": 7,
@@ -77,6 +81,16 @@
     "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "SILENT", "SOMATIC", "WONDER" ]
   },
   {
+    "id": "mon_youmumyon_slasheternal2_cut_cast",
+    "type": "SPELL",
+    "copy-from": "youmu_slasheternal4",
+    "name": { "str": "Slash of the eternal future (cut)" },
+    "description": "Replica of youmu_slasheternal2_cut casted by mon_youmumyon ",
+    "valid_targets": [ "ground", "hostile" ],
+    "extra_effects": [ { "id": "mon_youmumyon_slasheternal2_cut" }, { "id": "myon_spend_cut", "hit_self": true } ],
+    "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "SILENT", "EXTRA_EFFECTS_FIRST" ]
+  },
+  {
     "id": "mon_youmumyon_slasheternal3_cut",
     "type": "SPELL",
     "name": { "str": "Slash of the eternal future (cut) (slashes)" },
@@ -86,8 +100,8 @@
     "effect": "attack",
     "shape": "cone",
     "damage_type": "cut",
-    "min_damage": { "math": [ "( var_slasheternal_dmg * 0.9 )" ] },
-    "max_damage": { "math": [ "( var_slasheternal_dmg * 1.1 )" ] },
+    "min_damage": { "math": [ "( u_myon_cut_dmg * 0.9 )" ] },
+    "max_damage": { "math": [ "( u_myon_cut_dmg * 1.1 )" ] },
     "min_pierce": 2,
     "max_pierce": 2,
     "min_range": 3,
@@ -100,8 +114,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ],
-    "//": "The vars are refreshed and set by youmu_opens_spellbook_eoc every time Youmu opens the window to cast spells"
+    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ]
   },
   {
     "id": "mon_youmumyon_slasheternal2_bash",
@@ -111,7 +124,7 @@
     "spell_class": "NONE",
     "valid_targets": [ "ground", "hostile" ],
     "effect": "attack",
-    "extra_effects": [ { "id": "mon_youmumyon_slasheternal3_bash" }, { "id": "youmu_slasheternal4" }, { "id": "mon_youmumyon_slasheternal_reduce", "hit_self": true } ],
+    "extra_effects": [ { "id": "mon_youmumyon_slasheternal3_bash" } ],
     "shape": "cone",
     "min_damage": 3,
     "max_damage": 7,
@@ -127,6 +140,16 @@
     "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "SILENT", "SOMATIC", "WONDER" ]
   },
   {
+    "id": "mon_youmumyon_slasheternal2_bash_cast",
+    "type": "SPELL",
+    "copy-from": "youmu_slasheternal4",
+    "name": { "str": "Slash of the eternal future (bash)" },
+    "description": "Replica of youmu_slasheternal2_bash casted by mon_youmumyon ",
+    "valid_targets": [ "ground", "hostile" ],
+    "extra_effects": [ { "id": "mon_youmumyon_slasheternal2_bash" }, { "id": "myon_spend_bash", "hit_self": true } ],
+    "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "SILENT", "EXTRA_EFFECTS_FIRST" ]
+  },
+  {
     "id": "mon_youmumyon_slasheternal3_bash",
     "type": "SPELL",
     "name": { "str": "Slash of the eternal future (bash) (slashes)" },
@@ -136,8 +159,8 @@
     "effect": "attack",
     "shape": "cone",
     "damage_type": "bash",
-    "min_damage": { "math": [ "( var_slasheternal_dmg * 0.9 )" ] },
-    "max_damage": { "math": [ "( var_slasheternal_dmg * 1.1 )" ] },
+    "min_damage": { "math": [ "( u_myon_bash_dmg * 0.9 )" ] },
+    "max_damage": { "math": [ "( u_myon_bash_dmg * 1.1 )" ] },
     "min_range": 3,
     "max_range": 3,
     "min_aoe": 90,
@@ -148,8 +171,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ],
-    "//": "The vars are refreshed and set by youmu_opens_spellbook_eoc every time Youmu opens the window to cast spells"
+    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ]
   },
   {
     "id": "mon_youmumyon_slasheternal_reduce",
@@ -170,12 +192,55 @@
     "flags": [ "NO_EXPLOSION_SFX", "NO_FAIL", "NO_HANDS", "NO_LEGS", "NO_PROJECTILE" ]
   },
   {
+    "id": "myon_spend_bash",
+    "type": "SPELL",
+    "name": { "str": "Slash of the eternal future (reduce EOC)" },
+    "description": "Forces the target to run the EOC, which reduces u_var_slasheternal_ to (their) self",
+    "spell_class": "NONE",
+    "teachable": false,
+    "valid_targets": [ "self" ],
+    "effect": "effect_on_condition",
+    "effect_str": "myon_spend_bash_eoc",
+    "shape": "blast",
+    "max_level": 1,
+    "difficulty": -11,
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ]
+  },
+  {
+    "id": "myon_spend_cut",
+    "type": "SPELL",
+    "name": { "str": "Slash of the eternal future (reduce EOC)" },
+    "description": "Forces the target to run the EOC, which reduces u_var_slasheternal_ to (their) self",
+    "spell_class": "NONE",
+    "teachable": false,
+    "valid_targets": [ "self" ],
+    "effect": "effect_on_condition",
+    "effect_str": "myon_spend_cut_eoc",
+    "shape": "blast",
+    "max_level": 1,
+    "difficulty": -11,
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ]
+  },
+  {
     "id": "mon_youmumyon_slasheternal_reduce_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "u_var_slasheternal_cut_cast", "-=", "1" ] },
-      { "math": [ "u_var_slasheternal_bash_cast", "-=", "1" ] }
+      {
+        "if": { "math": [ "u_var_slasheternal_cut_cast > 0" ] },
+        "then": [ { "math": [ "u_var_slasheternal_cut_cast = max(0, u_var_slasheternal_cut_cast - 1)" ] } ],
+        "else": [ { "math": [ "u_var_slasheternal_bash_cast = max(0, u_var_slasheternal_bash_cast - 1)" ] } ]
+      }
     ]
+  },
+  {
+    "id": "myon_spend_bash_eoc",
+    "type": "effect_on_condition",
+    "effect": [ { "math": [ "u_var_slasheternal_bash_cast = max(0, u_var_slasheternal_bash_cast - 1)" ] } ]
+  },
+  {
+    "id": "myon_spend_cut_eoc",
+    "type": "effect_on_condition",
+    "effect": [ { "math": [ "u_var_slasheternal_cut_cast = max(0, u_var_slasheternal_cut_cast - 1)" ] } ]
   },
   {
     "id": "slashnether2_to_mon",
@@ -183,7 +248,7 @@
     "name": { "str": "Slash of nether meditation (add var)" },
     "description": "This adds the condition for mon_youmumyon to cast their version of the spell",
     "spell_class": "NONE",
-    "valid_targets": [ "ally", "hostile" ],
+    "valid_targets": [ "ally" ],
     "targeted_monster_ids": [ "mon_youmumyon", "mon_youmumyon2" ],
     "effect": "effect_on_condition",
     "effect_str": "slashnether2_to_mon_eoc",
@@ -201,7 +266,11 @@
     "id": "slashnether2_to_mon_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "u_var_slashnether_cast", "+=", "1" ] }
+      { "math": [ "u_var_slashnether_cast", "+=", "1" ] },
+      { "math": [ "u_slashnether_dmg = n_slashnether_dmg" ] },
+      { "math": [ "u_slashnether_pierce = n_slashnether_pierce" ] },
+      { "math": [ "u_slashnether_range = n_slashnether_range" ] },
+      { "math": [ "u_slashnether2_dmg = n_slashnether2_dmg" ] }
     ]
   },
   {
@@ -215,19 +284,18 @@
     "extra_effects": [ { "id": "youmu_slashnether3" }, { "id": "mon_youmumyon_slashnether_reduce", "hit_self": true } ],
     "shape": "line",
     "damage_type": "cut",
-    "min_damage": { "math": [ "( var_slashnether_dmg * 0.9 )" ] },
-    "max_damage": { "math": [ "( var_slashnether_dmg * 1.1 )" ] },
-    "min_pierce": { "math": [ "var_slashnether_pierce" ] },
-    "max_pierce": { "math": [ "var_slashnether_pierce" ] },
-    "min_range": { "math": [ "var_slashnether_range" ] },
+    "min_damage": { "math": [ "( u_slashnether_dmg * 0.9 )" ] },
+    "max_damage": { "math": [ "( u_slashnether_dmg * 1.1 )" ] },
+    "min_pierce": { "math": [ "u_slashnether_pierce" ] },
+    "max_pierce": { "math": [ "u_slashnether_pierce" ] },
+    "min_range": { "math": [ "u_slashnether_range" ] },
     "max_range": 12,
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ],
-    "//": "The vars are refreshed and set by youmu_opens_spellbook_eoc every time Youmu opens the window to cast spells"
+    "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ]
   },
   {
     "id": "mon_youmumyon_slashnether_reduce",
@@ -251,7 +319,7 @@
     "id": "mon_youmumyon_slashnether_reduce_eoc",
     "type": "effect_on_condition",
     "effect": [
-      { "math": [ "u_var_slashnether_cast", "-=", "1" ] }
+      { "math": [ "u_var_slashnether_cast = max(0, u_var_slashnether_cast - 1)" ] }
     ]
   },
   {
@@ -266,8 +334,8 @@
     "extra_effects": [ { "id": "mon_youmumyon_slasheternal_reduce", "hit_self": true } ],
     "shape": "blast",
     "damage_type": "pure",
-    "min_duration": { "math": [ "var_slasheternal2_dur" ] },
-    "max_duration": { "math": [ "var_slasheternal2_dur" ] },
+    "min_duration": { "math": [ "u_var_slasheternal_cut_cast > 0 ? u_myon_cut_dur : u_myon_bash_dur" ] },
+    "max_duration": { "math": [ "u_var_slasheternal_cut_cast > 0 ? u_myon_cut_dur : u_myon_bash_dur" ] },
     "min_aoe": 7,
     "max_aoe": 7,
     "max_level": 1,
@@ -275,8 +343,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "IGNORE_WALLS", "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS" ],
-    "//": "The vars are refreshed and set by youmu_opens_spellbook_eoc every time Youmu opens the window to cast spells"
+    "flags": [ "IGNORE_WALLS", "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS" ]
   },
   {
     "id": "mon_youmumyon2_slashnether2",
@@ -289,8 +356,8 @@
     "extra_effects": [ { "id": "mon_youmumyon2_slashnether2_reduce", "hit_self": true } ],
     "shape": "line",
     "damage_type": "cold",
-    "min_damage": { "math": [ "( var_slashnether2_dmg * 0.8 )" ] },
-    "max_damage": { "math": [ "( var_slashnether2_dmg * 1 )" ] },
+    "min_damage": { "math": [ "( u_slashnether2_dmg * 0.8 )" ] },
+    "max_damage": { "math": [ "( u_slashnether2_dmg * 1 )" ] },
     "min_pierce": 2,
     "max_pierce": 2,
     "min_range": 12,
@@ -325,7 +392,7 @@
     "type": "effect_on_condition",
     "condition": { "math": [ "0", "==", "rand(6)" ] },
     "effect": [
-      { "math": [ "u_var_slashnether_cast", "-=", "1" ] }
+      { "math": [ "u_var_slashnether_cast = max(0, u_var_slashnether_cast - 1)" ] }
     ]
   }
 ]

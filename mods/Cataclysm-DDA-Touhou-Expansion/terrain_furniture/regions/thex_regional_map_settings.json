@@ -97,5 +97,11 @@
         [ "t_tree_psaronius", 12 ]
       ]
     }
+  },
+  {
+    "type": "region_terrain_furniture",
+    "id": "default_f_region_flower",
+    "copy-from": "default_f_region_flower",
+    "extend": { "replace_with_furniture": [ [ "f_silphium", 5 ] ] }
   }
 ]

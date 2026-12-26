@@ -5,7 +5,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "mutant_human_blood",
     "name": { "str_sp": "mutant human blood" },
-    "vitamins": [ [ "hblood_vitamin", 30 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 30 ] ] }
   },
   {
     "type": "ITEM",
@@ -13,10 +13,10 @@
     "id": "blood",
     "name": { "str_sp": "blood" },
     "copy-from": "blood",
-    "vitamins": [ [ "hblood_vitamin", 120 ] ],
+    "extend": { "vitamins": [ [ "hblood_vitamin", 120 ] ] },
     "//": "Consuming one unit of blood sates for 1.66 days",
     "//2": "All the other values are relative to this and 72, which is the vitamin decay per day",
-    "//3": "Vitamins are similar to monstergroups in that they extend, not replace, by default. So this *adds* hblood_vitamin to the mutant_human_blood item",
+    "//3": "Extend the vitamin map to keep the base nutrients, allergens and toxins alongside the blood counter.",
     "//4": "Also, vitamins take some time to digest, so eating these don't immediately raises the vitamin value until after ~30 min or so"
   },
   {
@@ -25,7 +25,7 @@
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "name": { "str": "human stomach" },
-    "vitamins": [ [ "hblood_vitamin", 48 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 48 ] ] }
   },
   {
     "id": "human_fat",
@@ -33,7 +33,7 @@
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "name": { "str": "chunk of human fat", "str_pl": "chunks of human fat" },
-    "vitamins": [ [ "hblood_vitamin", 6 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 6 ] ] }
   },
   {
     "type": "ITEM",
@@ -41,7 +41,7 @@
     "id": "human_tallow",
     "name": { "str_sp": "human tallow" },
     "copy-from": "human_tallow",
-    "vitamins": [ [ "hblood_vitamin", 6 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 6 ] ] }
   },
   {
     "id": "human_flesh",
@@ -49,7 +49,7 @@
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "name": { "str_sp": "human flesh" },
-    "vitamins": [ [ "hblood_vitamin", 48 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 48 ] ] }
   },
   {
     "id": "human_meat_scrap",
@@ -57,7 +57,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "human_meat_scrap",
     "name": { "str": "scrap of human flesh", "str_pl": "scraps of human flesh" },
-    "vitamins": [ [ "hblood_vitamin", 4 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 4 ] ] }
   },
   {
     "id": "mutant_human_flesh",
@@ -65,7 +65,7 @@
     "type": "ITEM",
     "subtypes": [ "COMESTIBLE" ],
     "name": { "str_sp": "mutant humanoid meat" },
-    "vitamins": [ [ "hblood_vitamin", 12 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 12 ] ] }
   },
   {
     "id": "human_lung",
@@ -73,7 +73,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "human_lung",
     "name": { "str": "piece of raw human lung", "str_pl": "pieces of raw human lung" },
-    "vitamins": [ [ "hblood_vitamin", 48 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 48 ] ] }
   },
   {
     "id": "human_liver",
@@ -81,7 +81,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "human_liver",
     "name": { "str_sp": "raw human liver" },
-    "vitamins": [ [ "hblood_vitamin", 54 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 54 ] ] }
   },
   {
     "id": "human_marrow",
@@ -89,7 +89,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "human_marrow",
     "name": { "str_sp": "human bone marrow" },
-    "vitamins": [ [ "hblood_vitamin", 36 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 36 ] ] }
   },
   {
     "id": "mutant_human_marrow",
@@ -97,7 +97,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "mutant_human_marrow",
     "name": { "str_sp": "mutant human bone marrow" },
-    "vitamins": [ [ "hblood_vitamin", 9 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 9 ] ] }
   },
   {
     "id": "human_brain",
@@ -105,7 +105,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "human_brain",
     "name": { "str_sp": "raw human brains" },
-    "vitamins": [ [ "hblood_vitamin", 48 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 48 ] ] }
   },
   {
     "id": "human_kidney",
@@ -113,7 +113,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "human_kidney",
     "name": { "str_sp": "raw human kidney" },
-    "vitamins": [ [ "hblood_vitamin", 48 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 48 ] ] }
   },
   {
     "id": "human_sweetbread",
@@ -121,7 +121,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "human_sweetbread",
     "name": { "str_sp": "raw human sweetbread" },
-    "vitamins": [ [ "hblood_vitamin", 48 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 48 ] ] }
   },
   {
     "id": "mutant_human_fat",
@@ -129,7 +129,7 @@
     "subtypes": [ "COMESTIBLE" ],
     "copy-from": "mutant_human_fat",
     "name": { "str": "chunk of mutant humanoid fat", "str_pl": "chunks of mutant humanoid fat" },
-    "vitamins": [ [ "hblood_vitamin", 1 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 1 ] ] }
   },
   {
     "type": "ITEM",
@@ -137,7 +137,7 @@
     "id": "mutant_human_tallow",
     "name": { "str_sp": "mutant humanoid tallow" },
     "copy-from": "mutant_human_tallow",
-    "vitamins": [ [ "hblood_vitamin", 1 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 1 ] ] }
   },
   {
     "type": "ITEM",
@@ -145,7 +145,7 @@
     "id": "hstomach_boiled",
     "copy-from": "hstomach_boiled",
     "name": { "str": "boiled large human stomach" },
-    "vitamins": [ [ "hblood_vitamin", 48 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 48 ] ] }
   },
   {
     "type": "ITEM",
@@ -153,7 +153,7 @@
     "id": "small_hstomach_boiled",
     "copy-from": "small_hstomach_boiled",
     "name": { "str": "boiled human stomach" },
-    "vitamins": [ [ "hblood_vitamin", 24 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 24 ] ] }
   },
   {
     "type": "ITEM",
@@ -161,7 +161,7 @@
     "id": "raw_hleather",
     "copy-from": "raw_hleather",
     "name": { "str_sp": "raw human skin" },
-    "vitamins": [ [ "hblood_vitamin", 6 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 6 ] ] }
   },
   {
     "type": "ITEM",
@@ -169,6 +169,6 @@
     "id": "raw_hfur",
     "copy-from": "raw_hfur",
     "name": { "str_sp": "raw human pelt" },
-    "vitamins": [ [ "hblood_vitamin", 2 ] ]
+    "extend": { "vitamins": [ [ "hblood_vitamin", 2 ] ] }
   }
 ]

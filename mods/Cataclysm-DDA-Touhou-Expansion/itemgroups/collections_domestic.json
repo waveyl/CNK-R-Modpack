@@ -8,11 +8,12 @@
     "extend": {
       "entries": [
         { "item": "bloomers", "prob": 5 },
-        { "item": "cheongsam", "prob": 5 },
+        { "item": "cheongsam_touhou", "prob": 5 },
         { "item": "cheongsam_medium", "prob": 5 },
         { "item": "cheongsam_short", "prob": 5 },
         { "item": "socks_long", "prob": 35 }
       ]
-    }
+    },
+    "copy-from": "bedroom"
   }
 ]

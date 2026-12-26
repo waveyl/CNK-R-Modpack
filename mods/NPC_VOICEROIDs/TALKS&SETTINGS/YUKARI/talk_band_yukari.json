@@ -231,7 +231,6 @@
       {
         "for_item": [
           "sandwich_fairy",
-          "sandwich_fairy_wheat_free",
           "foodplace_snack_bar",
           "banana",
           "icecream_fruit",
@@ -245,7 +244,7 @@
       },
       {
         "for_item": [
-          "toastem4",
+          "toastem",
           "foodplace_food",
           "pie",
           "foie_gras",
@@ -253,9 +252,6 @@
           "coffee",
           "tea",
           "sandwich_cheese",
-          "sandwich_cheese_wheat_free",
-          "sandwich_honey",
-          "sandwich_honey_wheat_free",
           "drink_strawberry_surprise"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+3" }
@@ -286,8 +282,7 @@
           "fruit_pancakes",
           "tea_fruit",
           "hot_chocolate",
-          "deluxe_cheeseburger",
-          "deluxe_cheeseburger_wheat_free"
+          "deluxe_cheeseburger"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+5" }
       },

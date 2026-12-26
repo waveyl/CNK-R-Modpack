@@ -5,7 +5,7 @@
     "category": "other",
     "name": { "str": "black strip" },
     "description": "A black colored strip of cloth.",
-    "weight": "19 mg",
+    "weight": "19 g",
     "volume": "12 ml",
     "//": "Density of 1.55 grams per mL",
     "longest_side": "30 cm",

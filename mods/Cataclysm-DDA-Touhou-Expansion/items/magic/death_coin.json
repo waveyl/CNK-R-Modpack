@@ -8,7 +8,7 @@
     "description": "A circle of metal, the size of a coin.  Touching it makes you want to procrastinate.",
     "volume": "1 ml",
     "weight": "8 g",
-    "longest_side": "30 cm",
+    "longest_side": "30 mm",
     "price_postapoc": "25000 cent",
     "to_hit": {
       "balance": "neutral",

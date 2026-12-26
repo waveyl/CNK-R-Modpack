@@ -11,7 +11,7 @@
     "effect_str": "utsuho_blacksun_eoc",
     "shape": "blast",
     "max_level": 1,
-    "min_duration": { "math": [ "var_blacksun_dur" ] },
+    "min_duration": { "math": [ "( (u_skill('dodge') * 1500 ) + 9000 )" ] },
     "max_duration": 24000,
     "difficulty": -12,
     "base_casting_time": 200,
@@ -31,7 +31,7 @@
     "shape": "blast",
     "min_damage": 1,
     "max_damage": 1,
-    "min_duration": { "math": [ "var_blacksun_dur" ] },
+    "min_duration": { "math": [ "( (u_skill('dodge') * 1500 ) + 9000 )" ] },
     "max_duration": 24000,
     "min_aoe": 4,
     "max_aoe": 4,
@@ -40,8 +40,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS" ],
-    "//": "The vars are set at utsuho_opens_spellbook_eoc "
+    "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS" ]
   },
   {
     "id": "utsuho_blacksun2_unc",
@@ -55,8 +54,8 @@
     "shape": "blast",
     "min_damage": 1,
     "max_damage": 1,
-    "min_duration": { "math": [ "( var_blacksun_dur * 0.25 )" ] },
-    "max_duration": { "math": [ "( var_blacksun_dur * 2 )" ] },
+    "min_duration": { "math": [ "( ( (u_skill('dodge') * 1500 ) + 9000 ) * 0.25 )" ] },
+    "max_duration": { "math": [ "( ( (u_skill('dodge') * 1500 ) + 9000 ) * 2 )" ] },
     "min_aoe": 4,
     "max_aoe": 4,
     "max_level": 1,
@@ -83,8 +82,7 @@
     "base_energy_cost": 50,
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE" ],
-    "//": "She regains rand(50) mana if she casts this without the third rod",
-    "//note": "The fd_clairvoyant2 needs to be seen through walls for this to be fully functional"
+    "//": "She regains rand(50) mana if she casts this without the third rod"
   },
   {
     "id": "utsuho_detectrad2",
@@ -100,7 +98,7 @@
     "max_level": 1,
     "min_aoe": 32,
     "max_aoe": 32,
-    "field_id": "fd_clairvoyant2",
+    "field_id": "fd_clairvoyant",
     "field_chance": 1,
     "min_field_intensity": 1,
     "max_field_intensity": 1,
@@ -125,7 +123,7 @@
     "max_level": 1,
     "difficulty": -12,
     "base_casting_time": 100,
-    "base_energy_cost": 66,
+    "base_energy_cost": { "math": [ "u_fission_active == 1 ? 0 : 66" ] },
     "//costs": "OLD: 200 and 166",
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE" ],
@@ -142,8 +140,8 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "heat",
-    "min_damage": { "math": [ "var_fissionaura_dmg" ] },
-    "max_damage": { "math": [ "var_fissionaura_dmg" ] },
+    "min_damage": { "math": [ "( (u_skill('dodge') * 1.75 ) + 3.5 )" ] },
+    "max_damage": { "math": [ "( (u_skill('dodge') * 1.75 ) + 3.5 )" ] },
     "min_pierce": { "math": [ "( (u_skill('dodge') * 0.625 ) - 0.25 )" ] },
     "max_pierce": 6,
     "min_aoe": 4,
@@ -153,8 +151,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_LEGS", "SOMATIC" ],
-    "//": "The vars are set at utsuho_opens_spellbook_eoc . min pierce 1; dmg every 3 s"
+    "flags": [ "NO_LEGS", "SOMATIC" ]
   },
   {
     "id": "utsuho_fissionaura2_unc",
@@ -167,7 +164,7 @@
     "shape": "blast",
     "damage_type": "heat",
     "min_damage": 0,
-    "max_damage": { "math": [ "( var_fissionaura_dmg * 2 )" ] },
+    "max_damage": { "math": [ "( ( (u_skill('dodge') * 1.75 ) + 3.5 ) * 2 )" ] },
     "min_aoe": 1,
     "max_aoe": 7,
     "max_level": 1,
@@ -176,7 +173,7 @@
     "base_energy_cost": 0,
     "energy_source": "MANA",
     "flags": [ "NO_LEGS", "SOMATIC", "RANDOM_AOE", "RANDOM_DAMAGE" ],
-    "//": "It also costs more mana per cycle, and cycles randomly (see utsuho_fissionaura_cycle1_unc )"
+    "//": "An uncontrolled pulse prepays 11 to 17 mana for the next pulse in 2 to 4 seconds."
   },
   {
     "id": "utsuho_groundmelt",
@@ -239,6 +236,21 @@
     "//": "The mechanism on how mon_utsuho_minisun duplicate the spell, the spell data, and so on are present at touhou_utsuho_hellcannon.json "
   },
   {
+    "id": "utsuho_hellcannon_pay",
+    "type": "SPELL",
+    "name": { "str": "<color_yellow>Hell Wave Cannon</color>" },
+    "description": "Shoot a beam of solar energy, dealing damage to any affected enemy in the path.",
+    "spell_class": "NONE",
+    "teachable": false,
+    "valid_targets": [ "self" ],
+    "effect": "effect_on_condition",
+    "effect_str": "utsuho_hellcannon_pay_eoc",
+    "shape": "blast",
+    "max_level": 1,
+    "difficulty": -11,
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ]
+  },
+  {
     "id": "utsuho_hellcannon2",
     "type": "SPELL",
     "name": { "str": "<color_yellow>Hell Wave Cannon</color>" },
@@ -248,9 +260,9 @@
     "effect": "attack",
     "shape": "line",
     "damage_type": "heat",
-    "min_damage": { "math": [ "var_hellcannon_dmg" ] },
+    "min_damage": { "math": [ "( (u_skill('dodge') * 33 ) - 33 )" ] },
     "max_damage": 297,
-    "min_range": { "math": [ "var_hellcannon_range" ] },
+    "min_range": { "math": [ "( (u_skill('dodge') * 1.5 ) + 6 )" ] },
     "max_range": 24,
     "field_id": "fd_laser",
     "field_chance": 1,
@@ -263,7 +275,7 @@
     "energy_source": "MANA",
     "flags": [ "NO_HANDS", "NO_LEGS" ],
     "//note": "This spell should have its range set to maximum, stopping only with walls or obstacles, going past any enemy targeted closer than its max range",
-    "//": "The vars are set at utsuho_opens_spellbook_eoc "
+    "extra_effects": [ { "id": "hellcannon_to_mon", "hit_self": true } ]
   },
   {
     "id": "utsuho_hellcannon2_unc",
@@ -276,8 +288,8 @@
     "shape": "line",
     "damage_type": "heat",
     "min_damage": 0,
-    "max_damage": { "math": [ "( var_hellcannon_dmg * 2 )" ] },
-    "min_range": { "math": [ "var_hellcannon_range" ] },
+    "max_damage": { "math": [ "( ( (u_skill('dodge') * 33 ) - 33 ) * 2 )" ] },
+    "min_range": { "math": [ "( (u_skill('dodge') * 1.5 ) + 6 )" ] },
     "max_range": 24,
     "field_id": "fd_laser",
     "field_chance": 1,
@@ -288,7 +300,11 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE" ]
+    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "EXTRA_EFFECTS_FIRST" ],
+    "extra_effects": [
+      { "id": "utsuho_hellcannon_pay", "hit_self": true },
+      { "id": "hellcannon_to_mon_unc", "hit_self": true }
+    ]
   },
   {
     "id": "utsuho_nuke",
@@ -320,7 +336,7 @@
     "extra_effects": [ { "id": "utsuho_nuke3" }, { "id": "utsuho_nuke3_2" } ],
     "shape": "blast",
     "damage_type": "pure",
-    "min_damage": { "math": [ "var_utsuho_nuke" ] },
+    "min_damage": { "math": [ "u_nuke_power" ] },
     "max_damage": 420,
     "min_range": 32,
     "max_range": 32,
@@ -334,8 +350,7 @@
     "base_energy_cost": 0,
     "energy_source": "MANA",
     "flags": [ "CONCENTRATE", "NO_EXPLOSION_SFX", "LOUD" ],
-    "//": "The destructive effect is diminished only by the fact I don't know how to automatically center the camera on the aoe",
-    "//2": "The vars are set at utsuho_opens_spellbook_eoc "
+    "//": "The destructive effect is diminished only by the fact I don't know how to automatically center the camera on the aoe"
   },
   {
     "id": "utsuho_nuke3_2",
@@ -367,7 +382,7 @@
     "extra_effects": [ { "id": "utsuho_nuke4" } ],
     "shape": "blast",
     "damage_type": "heat",
-    "min_damage": { "math": [ "var_utsuho_nuke" ] },
+    "min_damage": { "math": [ "u_nuke_power" ] },
     "max_damage": 420,
     "min_range": 32,
     "max_range": 32,
@@ -397,7 +412,7 @@
     ],
     "shape": "blast",
     "damage_type": "bash",
-    "min_damage": { "math": [ "var_utsuho_nuke" ] },
+    "min_damage": { "math": [ "u_nuke_power" ] },
     "max_damage": 420,
     "min_range": 32,
     "max_range": 32,
@@ -421,7 +436,7 @@
     "effect": "bash",
     "shape": "blast",
     "damage_type": "bash",
-    "min_damage": { "math": [ "var_utsuho_nuke" ] },
+    "min_damage": { "math": [ "u_nuke_power" ] },
     "max_damage": 420,
     "min_range": 32,
     "max_range": 32,
@@ -466,9 +481,9 @@
     "extra_effects": [ { "id": "utsuho_ugeyser3" } ],
     "shape": "blast",
     "damage_type": "heat",
-    "min_damage": { "math": [ "var_ugeyser_dmg" ] },
+    "min_damage": { "math": [ "( (u_geyser_dodge * 5.625 ) + 18.75 )" ] },
     "max_damage": 75,
-    "min_pierce": { "math": [ "var_ugeyser_pierce" ] },
+    "min_pierce": { "math": [ "( (u_geyser_dodge * 1.5 ) + 4 )" ] },
     "max_pierce": 19,
     "min_range": 8,
     "max_range": 8,
@@ -483,8 +498,7 @@
     "base_casting_time": 0,
     "base_energy_cost": 0,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ],
-    "//": "The vars are set at utsuho_opens_spellbook_eoc . The pierce exists to emulate steam and rock dmg. No friendly fire because"
+    "flags": [ "NO_HANDS", "NO_LEGS", "SOMATIC" ]
   },
   {
     "id": "utsuho_ugeyser2_unc",
@@ -498,9 +512,9 @@
     "shape": "blast",
     "damage_type": "heat",
     "min_damage": 1,
-    "max_damage": { "math": [ "( var_ugeyser_dmg * 2 )" ] },
-    "min_pierce": { "math": [ "( var_ugeyser_pierce / 2 )" ] },
-    "max_pierce": { "math": [ "( var_ugeyser_pierce / 2 )" ] },
+    "max_damage": { "math": [ "( ( (u_geyser_dodge * 5.625 ) + 18.75 ) * 2 )" ] },
+    "min_pierce": { "math": [ "( ( (u_geyser_dodge * 1.5 ) + 4 ) / 2 )" ] },
+    "max_pierce": { "math": [ "( ( (u_geyser_dodge * 1.5 ) + 4 ) / 2 )" ] },
     "min_range": 8,
     "max_range": 8,
     "min_aoe": 1,
@@ -550,7 +564,7 @@
     "effect": "directed_push",
     "shape": "blast",
     "damage_type": "pure",
-    "min_damage": { "math": [ "( (u_skill('dodge') * 0.5 ) + 1 )" ] },
+    "min_damage": { "math": [ "u_geyser_dodge * 0.5 + 1" ] },
     "max_damage": 6,
     "min_aoe": 2,
     "max_aoe": 2,

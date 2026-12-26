@@ -27,7 +27,7 @@
     "teachable": false,
     "valid_targets": [ "ally", "self" ],
     "effect": "attack",
-    "extra_effects": [ { "id": "reisen_optimism2" }, { "id": "reisen_optimism3" } ],
+    "extra_effects": [ { "id": "reisen_optimism2" }, { "id": "reisen_balance_self" } ],
     "shape": "blast",
     "damage_type": "pure",
     "min_damage": -9,
@@ -86,6 +86,21 @@
     "flags": [ "CONCENTRATE", "NO_EXPLOSION_SFX", "NO_LEGS", "SOMATIC" ]
   },
   {
+    "id": "reisen_balance_self",
+    "type": "SPELL",
+    "name": { "str": "Optimism (limb dmg balance)" },
+    "description": "Limb damage balancing component for reisen_optimism ",
+    "spell_class": "NONE",
+    "teachable": false,
+    "valid_targets": [ "self" ],
+    "effect": "effect_on_condition",
+    "effect_str": "reisen_balance_self_eoc",
+    "shape": "blast",
+    "max_level": 1,
+    "difficulty": -11,
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ]
+  },
+  {
     "id": "reisen_probabilitynoise",
     "type": "SPELL",
     "name": { "str": "Probability noise" },
@@ -117,8 +132,8 @@
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "ally", "hostile", "self" ],
-    "effect": "attack",
-    "extra_effects": [ { "id": "reisen_uncertaintybox2" } ],
+    "effect": "effect_on_condition",
+    "extra_effects": [ { "id": "reisen_box_release", "hit_self": true } ],
     "shape": "blast",
     "min_range": { "math": [ "( u_skill('dodge') * 0.625 + 2.75 )" ] },
     "max_range": 9,
@@ -129,8 +144,9 @@
     "base_casting_time": 150,
     "base_energy_cost": 200,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT", "UNSAFE_TELEPORT" ],
-    "//": "min range 4"
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ],
+    "//": "min range 4",
+    "effect_str": "reisen_box_mark"
   },
   {
     "id": "reisen_uncertaintybox2",
@@ -141,7 +157,7 @@
     "valid_targets": [ "ally", "hostile", "self" ],
     "effect": "short_range_teleport",
     "shape": "blast",
-    "min_range": { "math": [ "( u_skill('dodge') * 3.5 - 3 )" ] },
+    "min_range": { "math": [ "u_reisen_box_distance" ] },
     "max_range": 32,
     "min_aoe": 2,
     "max_aoe": 2,
@@ -152,5 +168,20 @@
     "energy_source": "MANA",
     "flags": [ "NO_EXPLOSION_SFX", "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "UNSAFE_TELEPORT" ],
     "//": "min range 4"
+  },
+  {
+    "id": "reisen_box_release",
+    "type": "SPELL",
+    "name": { "str": "Uncertainty box" },
+    "description": "Teleport-far-away component for reisen_uncertaintybox ",
+    "spell_class": "NONE",
+    "teachable": false,
+    "valid_targets": [ "self" ],
+    "effect": "effect_on_condition",
+    "effect_str": "reisen_box_release_eoc",
+    "shape": "blast",
+    "max_level": 1,
+    "difficulty": -11,
+    "flags": [ "NO_HANDS", "NO_LEGS", "NO_PROJECTILE", "SILENT" ]
   }
 ]

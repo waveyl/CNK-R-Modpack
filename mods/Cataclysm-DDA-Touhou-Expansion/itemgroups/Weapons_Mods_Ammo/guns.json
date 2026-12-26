@@ -14,7 +14,7 @@
     "subtype": "distribution",
     "//": "Empty and reasonably common pistols found exclusively in gun stores.",
     "copy-from": "guns_pistol_common_display",
-    "extend": { "items": [ { "group": "nested_thompson_contender", "prob": 16 } ] },
+    "extend": { "items": [ { "item": "thompson_contender", "prob": 16 } ] },
     "//2": "Total weight 267 / 17 ~ 16"
   },
   {
@@ -23,7 +23,7 @@
     "id": "guns_pistol_hunting_display",
     "//": "Empty high-caliber pistols and revolvers found within hunting supply stores and related locations.",
     "copy-from": "guns_pistol_hunting_display",
-    "extend": { "items": [ { "group": "nested_thompson_contender", "prob": 13 } ] },
+    "extend": { "items": [ { "item": "thompson_contender", "prob": 13 } ] },
     "//2": "Total weight 106 / 8 ~ 13"
   },
   {
@@ -89,9 +89,9 @@
     "copy-from": "guns_rifle_common_display",
     "extend": {
       "items": [
-        { "group": "nested_kar98", "prob": 190 }, 
-        { "group": "nested_sig550", "prob": 190 }, 
-        { "group": "nested_spanish_m1893", "prob": 190 } 
+        { "item": "kar98", "prob": 190 },
+        { "item": "sig550", "prob": 190 },
+        { "item": "spanish_m1893", "prob": 190 }
       ]
     },
     "//3": "Total weight 4380 / 23 ~ 190"
@@ -165,12 +165,12 @@
     "copy-from": "guns_rifle_hunting_display",
     "extend": {
       "items": [
-        { "group": "nested_johnson_m1941", "prob": 72 },
-        { "group": "nested_kar98", "prob": 72 },
-        { "group": "nested_mondragon_m1908", "prob": 72 },
-        { "group": "nested_ots48", "prob": 72 },
-        { "group": "nested_spanish_m1893", "prob": 72 },
-        { "group": "nested_svt", "prob": 72 }
+        { "item": "johnson_m1941", "prob": 72 },
+        { "item": "kar98", "prob": 72 },
+        { "item": "mondragon_m1908", "prob": 72 },
+        { "item": "ots48", "prob": 72 },
+        { "item": "spanish_m1893", "prob": 72 },
+        { "group": "nested_svt_gun_only", "prob": 72 }
       ]
     },
     "//3": "Total weight 1083 / 15 ~ 72"

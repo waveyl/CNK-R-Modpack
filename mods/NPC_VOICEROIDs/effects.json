@@ -43,7 +43,7 @@
     "type": "mutation",
     "id": "band_lv3",
     "name": "絆RANK 3",
-    "description": "艱難辛苦を共に乗り越えた二人は、既に最高の親友と呼べる仲でしょう！。\n全ステータス+5、移動コスト-20%、及び+好感度/50のステータスボーナス\nさらに好感度50以上で致死量のダメージを受けた時に好感度を-30して食いしばる。",
+    "description": "艱難辛苦を共に乗り越えた二人は、既に最高の親友と呼べる仲でしょう！。\n全ステータス+5、移動コスト-20%\nさらに好感度50以上で致死量のダメージを受けた時に好感度を-30して食いしばる。",
     "points": 0,
     "starting_trait": false,
     "valid": false,
@@ -105,7 +105,8 @@
     "name": { "str": "仲間の助力" },
     "points": 0,
     "description": "仲間の助力により製作効率が上がっています。製作速度が+100%上昇します。",
-    "enchantments": [ { "values": [ { "value": "CRAFTING_SPEED_MULTIPLIER", "multiply": 1 } ] } ]
+    "enchantments": [ { "values": [ { "value": "CRAFTING_SPEED_MULTIPLIER", "multiply": 1 } ] } ],
+    "valid": false
   },
   {
     "type": "effect_type",

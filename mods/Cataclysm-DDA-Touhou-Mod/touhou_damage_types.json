@@ -25,96 +25,37 @@
   {
     "id": "soul_dmg_check_eoc",
     "type": "effect_on_condition",
+    "//": "The damage type runs after armor but before HP loss. Only a sourced hit will deliver the target to monster_takes_damage.",
+    "condition": {
+      "and": [
+        "u_exists",
+        "npc_is_monster",
+        { "math": [ "_damage_taken >= 1" ] },
+        { "or": [ { "npc_has_flag": "SOULDMG_EXTRA" }, { "npc_has_flag": "SOUL_XDIMEN" } ] }
+      ]
+    },
+    "effect": [ { "math": [ "n_touhou_soul_pending", "=", "floor(_damage_taken)" ] } ]
+  },
+  {
+    "id": "touhou_soul_damage_adjust",
+    "type": "effect_on_condition",
+    "eoc_type": "EVENT",
+    "required_event": "monster_takes_damage",
+    "//": "The injured monster is now the first talker. Cap the soul adjustment at the damage actually dealt, then consume it once.",
+    "condition": { "and": [ "u_is_monster", "npc_exists", { "math": [ "u_touhou_soul_pending > 0" ] } ] },
     "effect": [
+      { "math": [ "_soul_base", "=", "max(0, min(u_touhou_soul_pending, _damage))" ] },
+      { "u_lose_var": "touhou_soul_pending" },
       {
-        "run_eocs": [
+        "if": { "math": [ "_soul_base > 0" ] },
+        "then": [
           {
-            "id": "soul_dmg_check_monster_eoc",
-            "condition": "npc_is_monster",
-            "effect": [ 
-              {
-                "run_eocs": [
-                  {
-                    "id": "soul_dmg_bonus_monster",
-                    "condition": {
-                      "and": [ 
-                        { "npc_has_flag": "SOULDMG_EXTRA" },
-                        { "math": [ "_total_damage", ">", "0" ] }
-                      ]
-                    },
-                    "effect": [ 
-                      { "math": [ "var_soul_dmg", "=", "( _total_damage * rng( 1.8, 2.2 ) )" ] },
-                      { "math": [ "n_hp('ALL')", "-=", "var_soul_dmg" ] }
-                    ]
-                  },
-                  {
-                    "id": "soul_dmg_rnd_monster",
-                    "condition": {
-                      "and": [ 
-                        { "npc_has_flag": "SOUL_XDIMEN" },
-                        { "math": [ "_total_damage", ">", "0" ] }
-                      ]
-                    },
-                    "effect": [ 
-                      { "math": [ "var_soul_dmg", "=", " - ( _total_damage * rng( 0.2, 0.8 ) )" ] },
-                      { "math": [ "n_hp('ALL')", "-=", "var_soul_dmg" ] }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "soul_dmg_check_character_eoc",
-            "condition": "npc_is_character",
-            "effect": [ 
-              {
-                "run_eocs": [
-                  {
-                    "id": "soul_dmg_bonus_character",
-                    "condition": { 
-                      "and": [ 
-                        { "math": [ "_total_damage", ">", "0" ] }, 
-                        { 
-                          "or": [ 
-                            { "npc_has_flag": "SOULDMG_EXTRA" }, 
-                            { "npc_has_trait": "MENREIKI_SPECIES" }, 
-                            { "npc_has_trait": "OARFISH_SPECIES" }, 
-                            { "npc_has_trait": "YOUKAI_SPECIES" }, 
-                            { "npc_has_trait": "VAMPIRE_SPECIES" }, 
-                            { "npc_has_trait": "YOUKAI_CONSTITUTION" } 
-                          ]
-                        }
-                      ]
-                    },
-                    "effect": [ 
-                      { "math": [ "var_soul_dmg", "=", "( _total_damage * rng( 1.8, 2.2 ) )" ] },
-                      { "math": [ "n_hp('ALL_MAJOR')", "-=", "var_soul_dmg" ] }
-                    ]
-                  },
-                  {
-                    "id": "soul_dmg_rnd_character",
-                    "condition": {
-                      "and": [ 
-                        { "npc_has_flag": "SOUL_XDIMEN" },
-                        { "math": [ "_total_damage", ">", "0" ] }
-                      ]
-                    },
-                    "effect": [ 
-                      { "math": [ "var_soul_dmg", "=", " - ( _total_damage * rng( 0.2, 0.8 ) )" ] },
-                      { "math": [ "n_hp('ALL_MAJOR')", "-=", "var_soul_dmg" ] }
-                    ]
-                  }
-                ]
-              }
-            ]
+            "if": { "u_has_flag": "SOULDMG_EXTRA" },
+            "then": [ { "math": [ "u_hp('ALL')", "-=", "round(_soul_base * rng(0.8, 1.2))" ] } ],
+            "else": [ { "math": [ "u_hp('ALL')", "+=", "round(_soul_base * rng(0.2, 0.8))" ] } ]
           }
         ]
       }
-    ],
-    "//": "This EOC runs every time soul dmg is dealt. It checks if the target is a monster or character, then checks if it receives bonus or reduced dmg, according to their flags",
-    "//2": "The target's hp is then re-adjusted. No spells required",
-    "//note": "As _total_damage is already applied when the event_EOC is running, not at the same time, dmg already taken cannot be adjusted",
-    "//note2": "A workaround is to instead add *negative* dmg, so the target is healed a % of the total dmg done"
+    ]
   }
 ]

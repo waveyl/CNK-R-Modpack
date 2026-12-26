@@ -56,8 +56,7 @@
     "range": 110,
     "recoil": 65000,
     "effects": [
-      "COOKOFF",
-      "NEVER_MISFIRES"
+      "COOKOFF"
     ],
     "flags": [
       "IRREPLACEABLE_CONSUMABLE"
@@ -90,7 +89,9 @@
     },
     "subtypes": [
       "AMMO"
-    ]
+    ],
+    "extend": { "effects": [ "RECYCLED" ] },
+    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
   },
   {
     "id": "reloaded_20mm_v",
@@ -116,7 +117,9 @@
     },
     "subtypes": [
       "AMMO"
-    ]
+    ],
+    "extend": { "effects": [ "RECYCLED" ] },
+    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
   },
   {
     "id": "bp_20mm50",
@@ -143,9 +146,6 @@
       ]
     },
     "delete": {
-      "effects": [
-        "NEVER_MISFIRES"
-      ],
       "flags": [
         "IRREPLACEABLE_CONSUMABLE"
       ]
@@ -179,9 +179,6 @@
       ]
     },
     "delete": {
-      "effects": [
-        "NEVER_MISFIRES"
-      ],
       "flags": [
         "IRREPLACEABLE_CONSUMABLE"
       ]

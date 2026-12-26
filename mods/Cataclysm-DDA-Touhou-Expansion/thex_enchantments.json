@@ -44,7 +44,8 @@
       { "value": "PERCEPTION", "multiply": -0.05 },
       { "value": "ATTACK_SPEED", "multiply": -0.1 },
       { "value": "MOVE_COST", "multiply": -0.05 }
-    ]
+    ],
+    "has": "WIELD"
   },
   {
     "id": "ench_lampad_torch_lit",
@@ -67,7 +68,8 @@
       "effects": [
         { "spell_effects": [ { "id": "lampad_insanity" } ], "frequency": "30 s" }
       ]
-    }
+    },
+    "has": "WIELD"
   },
   {
     "id": "ench_lucky_charm",
@@ -117,10 +119,11 @@
     "description": "You feel precise.",
     "condition": "ALWAYS",
     "values": [ 
-      { "value": "WEAPON_DISPERSION", "multiply": -0.9 },
+      { "value": "WEAPON_DISPERSION", "add": -0.4 },
       { "value": "RECOIL_MODIFIER", "multiply": -0.1 }
     ],
-    "//": "Tried to add a flat add -90 value, but the dispersion while shooting is worse when the item is in the inventory"
+    "//": "Tried to add a flat add -90 value, but the dispersion while shooting is worse when the item is in the inventory",
+    "has": "WORN"
   },
   {
     "id": "ench_skinwalker_pelt",
@@ -160,7 +163,7 @@
     "type": "enchantment",
     "name": { "str": "Element of surprise" },
     "description": "You feel mischievous.",
-    "has": "HELD",
+    "has": "WIELD",
     "condition": "ALWAYS",
     "values": [ 
       { "value": "ATTACK_NOISE", "multiply": -0.66 },
@@ -178,10 +181,10 @@
     "has": "WORN",
     "condition": "ALWAYS",
     "values": [ 
-      { "value": "DEXTERITY", "add": { "math": [ "1 + var_wind_blessing_dex " ] } },
-      { "value": "INTELLIGENCE", "add": { "math": [ "1 + var_wind_blessing_int " ] } },
-      { "value": "PERCEPTION", "add": { "math": [ "1 + var_wind_blessing_per " ] } },
-      { "value": "STRENGTH", "add": { "math": [ "1 + var_wind_blessing_str " ] } }
+      { "value": "DEXTERITY", "add": { "math": [ "1 + u_var_wind_blessing_dex " ] } },
+      { "value": "INTELLIGENCE", "add": { "math": [ "1 + u_var_wind_blessing_int " ] } },
+      { "value": "PERCEPTION", "add": { "math": [ "1 + u_var_wind_blessing_per " ] } },
+      { "value": "STRENGTH", "add": { "math": [ "1 + u_var_wind_blessing_str " ] } }
     ]
   }
 ]

@@ -3,13 +3,7 @@
     "type": "item_group",
     "id": "charged_voiro_poipon8",
     "subtype": "collection",
-    "entries": [ { "item": "voiro_poipon8", "ammo-item": "battery", "charges": 56 } ]
-  },
-  {
-    "type": "item_group",
-    "id": "charged_smart_phone",
-    "subtype": "collection",
-    "entries": [ { "item": "smart_phone", "ammo-item": "battery", "charges": 56 } ]
+    "entries": [ { "item": "voiro_poipon8", "ammo-item": "battery", "charges": 50 } ]
   },
   {
     "type": "item_group",
@@ -179,7 +173,7 @@
           "water_clean"
         ],
         "entries": [
-          { "group": "charged_cell_phone" }, { "item": "irradiated_tomato", "count": 2 },
+          { "group": "charged_cell_phone" }, { "item": "tomato", "count": 2, "custom-flags": [ "IRRADIATED" ] },
           { "item": "portable_game", "charges": 48  }
         ]
       }
@@ -986,11 +980,11 @@
           "wristwatch"
         ],
         "entries": [
-          { "item": "combatsaw_off", "charges": 450, "custom-flags": [ "no_auto_equip" ] },
+          { "item": "chainsaw_off", "charges": 450, "custom-flags": [ "no_auto_equip" ] },
           { "item": "usp_45", "ammo-item": "45_acp", "charges": 12, "container-item": "holster" },
           { "item": "legpouch_large", "contents-group": "army_mags_usp45" },
           { "item": "m14mag", "ammo-item": "762_51", "charges": 20, "container-item": "chestrig" },
-          { "item": "M24", "ammo-item": "762_51", "charges": 20, "container-item": "survivor_vest" }
+          { "item": "M24", "ammo-item": "762_51", "charges": 5, "container-item": "survivor_vest" }
         ]
       }
     }
@@ -1255,7 +1249,6 @@
           "panties",
           "bra",
           "voiro_headring_sora",
-          "voiro_monocle_sora",
           "voiro_suit_sora",
           "voiro_boots_sora",
           "voiro_solar_sora",
@@ -1265,7 +1258,7 @@
         "entries": [
           { "group": "charged_cell_phone" },
           { "item" : "jumper_cable" },
-          { "item" : "voiro_monocle_sora", "ammo-item": "battery", "charges": 50 }
+          { "item" : "voiro_monocle_sora", "ammo-item": "battery", "charges": 16 }
         ]
       }
     }

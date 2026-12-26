@@ -155,6 +155,6 @@
     "type": "item_group",
     "id": "tohoku_wield",
     "subtype": "collection",
-    "entries": [ { "item": "knife_vegetable_cleaver" } ]
+    "entries": [ { "item": "knife_cleaver", "variant": "knife_vegetable_cleaver" } ]
   }
 ]
