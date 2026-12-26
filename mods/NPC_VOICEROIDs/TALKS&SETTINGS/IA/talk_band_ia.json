@@ -224,7 +224,6 @@
           "buttercream",
           "maple_candy",
           "sandwich_sauce",
-          "sandwich_sauce_wheat_free",
           "onion_rings"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+1" }
@@ -255,7 +254,7 @@
           "almond_milk",
           "cranberry_juice",
           "lemonade",
-          "milk_coffee_sweeteeened"
+          "milk_coffee_sweetened"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+3" }
       },
@@ -280,13 +279,12 @@
           "sandwich_jam_butter_wheat_free",
           "deluxe_fried_eggs",
           "sandwich_deluxe",
-          "sandwich_deluxe_wheat_free",
           "homemade_toasterpastry2",
           "hazelnut_cake",
           "milkshake_deluxe",
           "milkshake_deluxe_choc",
           "hot_chocolate",
-          "chocdrink"
+          "choc_drink"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+5" }
       },

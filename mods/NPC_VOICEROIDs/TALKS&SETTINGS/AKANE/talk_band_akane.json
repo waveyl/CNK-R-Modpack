@@ -250,7 +250,7 @@
           "lobster_cakes",
           "soup_lobsterstew",
           "fish_smoked",
-          "tuna_noodle_casserrrole",
+          "tuna_noodle_casserole",
           "soup_fish",
           "soup_meat",
           "milk_tea_sweetened",
@@ -270,7 +270,6 @@
           "herbal_tea",
           "spaghetti_bolognese",
           "cheeseburger",
-          "cheeseburger_wheat_free",
           "hot_chocolate",
           "milk_choc"
         ],
@@ -287,7 +286,6 @@
           "amatriciana_pasta",
           "pasta_carbonara",
           "sandwich_reuben",
-          "sandwich_reuben_wheat_free",
           "soup_cullenskink"
         ],
         "response": { "text": "<topic_item>", "topic": "TALK_EAT_ITEMS_+5" }

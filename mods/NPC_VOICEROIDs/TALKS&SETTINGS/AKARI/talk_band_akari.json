@@ -231,9 +231,7 @@
       {
         "for_item": [
           "hamburger",
-          "hamburger_wheat_free",
           "chilidogs",
-          "chilidogs_wheat_free",
           "soup_chicken",
           "chili",
           "cracklins",
@@ -264,7 +262,6 @@
         "for_item": [
           "pizza_meat",
           "hotdogs_newyork",
-          "hotdogs_newyork_wheat_free",
           "cooked_dinner",
           "currywurst",
           "sausage",
@@ -284,8 +281,7 @@
           "fchicken",
           "mre_hashbrownbacon",
           "deluxe_cheeseburger",
-          "deluxe_cheeseburger_wheat_free",
-          "sandwich_deluxe_wheat_free",
+          "sandwich_deluxe",
           "bacon",
           "milk_coffee_sweetened",
           "protein_smoothie"

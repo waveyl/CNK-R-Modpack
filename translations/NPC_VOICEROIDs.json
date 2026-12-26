@@ -560,6 +560,20 @@
   "stage": 5
  },
  {
+  "key": "1bda766af5c1162215a71569e19b1b9f",
+  "original": "5.56x45mm NATO M855, reloaded",
+  "translation": "5.56x45mm NATO M855 弹（复装）",
+  "context": "Mod NPC_VOICEROIDs · 1 处\nITEM · npc_voiro_reloaded_556 · mods/NPC_VOICEROIDs/ammo.json#/3/name/str_sp\nAmmunition name",
+  "stage": 0
+ },
+ {
+  "key": "ec43a45b89753ced92276f9b326c8172",
+  "original": "5.56x45mm NATO tracer, reloaded",
+  "translation": "5.56x45mm NATO 曳光弹（复装）",
+  "context": "Mod NPC_VOICEROIDs · 1 处\nITEM · npc_voiro_reloaded_556_incendiary · mods/NPC_VOICEROIDs/ammo.json#/4/name/str_sp\nAmmunition name",
+  "stage": 0
+ },
+ {
   "key": "efe9b88d320c847d1ab67bc96b6629bd",
   "original": "5体のゾンビを倒してください。",
   "translation": "请消灭5只丧尸。",
@@ -635,6 +649,27 @@
   "translation": "制作9mm子弹\n（需要：简易绷带（煮沸）5个以上）",
   "context": "ID: TALK_MAKING_BULLET\n位于 /Kenan-Structured-Modpack/NPC_VOICEROIDs/TALKS&SETTINGS/talk_band_make_items.json\n类型为 talk_topic\n\nWIKI:\nhttps://onetwo.ren/CDDA-Kenan-Modpack-Chinese/#NPC_VOICEROIDs→talk_topic→[1]\n",
   "stage": 5
+ },
+ {
+  "key": "9508c3f8035d1a065ea8f812517febec",
+  "original": "9x19mm +P+, reloaded",
+  "translation": "9x19mm +P+弹（复装）",
+  "context": "Mod NPC_VOICEROIDs · 1 处\nITEM · npc_voiro_reloaded_9mmP2 · mods/NPC_VOICEROIDs/ammo.json#/2/name/str_sp\nAmmunition name",
+  "stage": 0
+ },
+ {
+  "key": "99f25c0ee2aff34e0e39909d7bf3d4fa",
+  "original": "9x19mm +P, reloaded",
+  "translation": "9x19mm +P弹（复装）",
+  "context": "Mod NPC_VOICEROIDs · 1 处\nITEM · npc_voiro_reloaded_9mmP · mods/NPC_VOICEROIDs/ammo.json#/1/name/str_sp\nAmmunition name",
+  "stage": 0
+ },
+ {
+  "key": "3be4affd1c7e52cdcc2696048db0e5b3",
+  "original": "9x19mm JHP, reloaded",
+  "translation": "9x19mm 空尖弹（复装）",
+  "context": "Mod NPC_VOICEROIDs · 1 处\nITEM · npc_voiro_reloaded_9mm · mods/NPC_VOICEROIDs/ammo.json#/0/name/str_sp\nAmmunition name",
+  "stage": 0
  },
  {
   "key": "8edc9f9c3f918eca0f83fbe8326aa9d9",
