@@ -1,5 +1,19 @@
 [
  {
+  "key": "acc26172dd3a579ea1105bbdb2077b42",
+  "original": "Concentrate to control your blood pressure and suppress blood loss for 10 minutes.  Your wounds still need treatment.",
+  "translation": "凝神控制血压，抑制失血，持续 10 分钟。伤口仍需处理。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · meiling_bloodfm · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_meiling.json#/0/description\nDescription of spell 'Blood flow manipulation'",
+  "stage": 0
+ },
+ {
+  "key": "1caf45adffe8e4edc5c491a9c3844545",
+  "original": "Your blood loss is suppressed, but your wounds still need treatment.",
+  "translation": "失血已受到抑制，但伤口仍需处理。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\neffect_type · meiling_bloodfm_effect · mods/Cataclysm-DDA-Touhou-Mod/effects/touhou_effects.json#/40/desc/0\nDescription of effect 'Blood flow manipulation'",
+  "stage": 0
+ },
+ {
   "key": "970049dbaf317af3b95ef46ce64b0602",
   "original": "Use your <color_light_cyan>ability</color> to step through thin obstacles for 3 seconds.  Only you can pass through.",
   "translation": "运用你的<color_light_cyan>能力</color>，在 3 秒内穿过较薄的障碍物。只有你自己能穿过去。",

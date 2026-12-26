@@ -899,7 +899,19 @@
           { "u_message": "You turn around and attack the <npc_name> while moving backwards!", "type": "good" },
           { "npc_message": "<npc_name> turns around and attacks %s while moving backwards!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
-          { "u_cast_spell": { "id": "kokoro_switch" }, "loc": { "context_val": "touhou_technique_target" } }
+          {
+            "if": "npc_is_alive",
+            "then": [
+              { "u_cast_spell": { "id": "kokoro_switch2" }, "loc": { "context_val": "touhou_technique_target" } },
+              {
+                "if": "npc_is_alive",
+                "then": [
+                  { "npc_location_variable": { "context_val": "touhou_technique_target" } },
+                  { "u_cast_spell": { "id": "kokoro_switch" }, "loc": { "context_val": "touhou_technique_target" } }
+                ]
+              }
+            ]
+          }
         ]
       }
     ],

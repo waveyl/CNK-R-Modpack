@@ -3,16 +3,13 @@
     "id": "meiling_bloodfm",
     "type": "SPELL",
     "name": { "str": "Blood flow manipulation" },
-    "description": "Concentrate to manipulate your blood pressure, stopping bleeding wounds.",
+    "description": "Concentrate to control your blood pressure and suppress blood loss for 10 minutes.  Your wounds still need treatment.",
     "spell_class": "NONE",
     "teachable": false,
     "valid_targets": [ "self" ],
-    "effect": "remove_effect",
-    "effect_str": "bleed",
+    "effect": "effect_on_condition",
+    "effect_str": "meiling_bloodfm_eoc",
     "shape": "blast",
-    "damage_type": "pure",
-    "min_damage": 1,
-    "max_damage": 1,
     "max_level": 1,
     "difficulty": -11,
     "base_casting_time": 366,
@@ -137,7 +134,7 @@
     "name": { "str": "Qi heal" },
     "description": "Focus your qi on yourself or a friendly target, <color_light_green>healing</color> over time.",
     "spell_class": "NONE",
-    "valid_targets": [ "self" ],
+    "valid_targets": [ "self", "ally" ],
     "affected_body_parts": [ "arm_l", "arm_r", "head", "leg_l", "leg_r", "torso" ],
     "effect": "attack",
     "effect_str": "meiling_qiheal_effect",
@@ -154,7 +151,8 @@
     "flags": [ "CONCENTRATE", "NO_LEGS", "SOMATIC" ],
     "//": "Adds the heal effect, which intermitently casts the spell below (each 1 s)",
     "//2": "Formula tl;dr it picks the larger value between (melee or unarmed) + athletics + firstaid, and uses it to calculate the duration",
-    "//3": "min dur 700"
+    "//3": "min dur 700",
+    "target_condition": "npc_is_character"
   },
   {
     "id": "meiling_qiheal2",
@@ -204,7 +202,7 @@
     "base_casting_time": 85,
     "base_energy_cost": 125,
     "energy_source": "MANA",
-    "flags": [ "NO_LEGS", "NO_PROJECTILE", "SOMATIC" ],
+    "flags": [ "NO_LEGS", "NO_PROJECTILE", "SOMATIC", "RANDOM_DAMAGE" ],
     "//": "dmg 27 - 108 (skill scaling only)"
   },
   {

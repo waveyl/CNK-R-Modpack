@@ -548,12 +548,8 @@
     "ondodge_eocs": [
       {
         "id": "buff_meiling_ondodge_eoc",
-        "condition": { "math": [ "u_var_mountainbreak", ">", "0" ] },
-        "effect": [
-          { "u_lose_effect": "parry_effect" },
-          { "math": [ "u_var_mountainbreak", "=", "0" ] },
-          { "u_cast_spell": { "id": "meiling_mountainbreak2" } }
-        ]
+        "condition": { "u_has_effect": "parry_effect" },
+        "effect": [ { "run_eocs": [ "meiling_mountainbreak_counter" ] } ]
       }
     ],
     "//2": "This eoc runs when she dodges and detects the u_CASTED_PARRY var. Has the same effects as meiling_mountainbreak_hit_eoc , which is the parry eoc",

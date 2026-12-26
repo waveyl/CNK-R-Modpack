@@ -41,5 +41,11 @@
     "type": "jmath_function",
     "num_args": 0,
     "return": "max(4, 17.5 - (u_skill('stabbing') + u_skill('dodge')) / 2)"
+  },
+  {
+    "id": "kokoro_naginata_duration",
+    "type": "jmath_function",
+    "num_args": 0,
+    "return": "(min(2400, (u_skill('stabbing') + u_skill('melee')) * 112.5 + 150) * (1 + u_kokoro_melancholy / 3))"
   }
 ]

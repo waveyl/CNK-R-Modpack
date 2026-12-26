@@ -473,13 +473,17 @@
   {
     "id": "iku_batteryrestore_eoc",
     "type": "effect_on_condition",
+    "//": "Charge wielded, rechargeable batteries only. Deployed solar panels also have RECHARGE and use the vehicle parts category.",
     "effect": [
       {
         "u_run_inv_eocs": "all",
         "search_data": [
           {
+            "wielded_only": true,
+            "category": [ "tool_magazine", "veh_parts" ],
+            "flags": "RECHARGE",
             "uses_energy": true,
-            "wielded_only": true
+            "id_blacklist": [ "folding_solar_panel_deployed", "folding_solar_panel_v2_deployed" ]
           }
         ],
         "true_eocs": [
@@ -493,23 +497,20 @@
               ]
             },
             "effect": [
+              { "math": [ "_charge = n_val('power')" ] },
               {
-                "math": [
-                  "var_batteryrestore_recharge",
-                  "=",
-                  "( n_val('power_max') - n_val('power') )"
-                ]
-              },
-              {
-                "math": [
-                  "n_val('power')",
-                  "+=",
-                  "var_batteryrestore_recharge"
-                ]
-              },
-              {
-                "u_message": "You recharge the battery.",
-                "type": "mixed"
+                "if": { "math": [ "u_val('mana') >= ceil((n_val('power_max') - _charge) / 2)" ] },
+                "then": [
+                  { "math": [ "n_val('power') = n_val('power_max')" ] },
+                  {
+                    "if": { "math": [ "n_val('power') > _charge" ] },
+                    "then": [
+                      { "math": [ "u_val('mana') -= ceil((n_val('power') - _charge) / 2)" ] },
+                      { "u_message": "You recharge the battery.", "type": "mixed" }
+                    ]
+                  }
+                ],
+                "else": [ { "u_message": "You don't have enough mana.", "type": "mixed" } ]
               }
             ],
             "false_effect": [
@@ -532,10 +533,7 @@
           }
         ]
       }
-    ],
-    "//": "This checks if Iku is wielding a battery, and if so runs the EOCs below, which detect which kind of battery she has and 'recharges' it, draining proportional mana",
-    "//2": "As u_consume_item with a negative charge value just destroys the item, the trick is to destroy + create a new battery, which thankfully spawns with full charge, else the spell wouldn't work",
-    "//3": "Simplified with #74748, last old version that replaced the item and required IDs at 0.9.7.8e"
+    ]
   },
   {
     "id": "iku_readweather_eoc",
@@ -544,86 +542,23 @@
       {
         "if": {
           "and": [
-            {
-              "not": {
-                "is_weather": "sunny"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "cloudy"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "light_drizzle"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "drizzle"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "rain"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "rainstorm"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "thunder"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "lightning"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "flurries"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "snowstorm"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "mist"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "fog"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "early_portal_storm"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "portal_storm"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "close_portal_storm"
-              }
-            },
-            {
-              "not": {
-                "is_weather": "distant_portal_storm"
-              }
-            }
+            { "not": { "is_weather": "sunny" } },
+            { "not": { "is_weather": "cloudy" } },
+            { "not": { "is_weather": "light_drizzle" } },
+            { "not": { "is_weather": "drizzle" } },
+            { "not": { "is_weather": "rain" } },
+            { "not": { "is_weather": "rainstorm" } },
+            { "not": { "is_weather": "thunder" } },
+            { "not": { "is_weather": "lightning" } },
+            { "not": { "is_weather": "flurries" } },
+            { "not": { "is_weather": "snowing" } },
+            { "not": { "is_weather": "snowstorm" } },
+            { "not": { "is_weather": "mist" } },
+            { "not": { "is_weather": "fog" } },
+            { "not": { "is_weather": "early_portal_storm" } },
+            { "not": { "is_weather": "portal_storm" } },
+            { "not": { "is_weather": "close_portal_storm" } },
+            { "not": { "is_weather": "distant_portal_storm" } }
           ]
         },
         "then": {
@@ -2070,13 +2005,7 @@
         }
       ]
     },
-    "effect": [
-      {
-        "run_eocs": [
-          "kokoro_backsweep_check"
-        ]
-      }
-    ],
+    "effect": [ { "run_eocs": [ "touhou_refresh_weapon_damage" ] }, { "run_eocs": [ "kokoro_backsweep_check" ] } ],
     "false_effect": [
       {
         "u_message": "You don't have any 2h weapons equipped.",
@@ -2084,9 +2013,7 @@
       },
       {
         "math": [
-          "u_val('mana')",
-          "+=",
-          "75"
+          "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (min(75, u_kokoro_paid, floor(( 133 * (1 - u_kokoro_discount) )))))"
         ]
       }
     ],
@@ -2234,13 +2161,7 @@
         }
       ]
     },
-    "effect": [
-      {
-        "run_eocs": [
-          "kokoro_quick_attack_check"
-        ]
-      }
-    ],
+    "effect": [ { "run_eocs": [ "touhou_refresh_weapon_damage" ] }, { "run_eocs": [ "kokoro_quick_attack_check" ] } ],
     "false_effect": [
       {
         "u_message": "You're not using any compatible weapons.",
@@ -2248,9 +2169,7 @@
       },
       {
         "math": [
-          "u_val('mana')",
-          "+=",
-          "75"
+          "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (min(75, u_kokoro_paid, floor(( 133 * (1 - u_kokoro_discount) )))))"
         ]
       }
     ],
@@ -2364,58 +2283,21 @@
     "id": "kokoro_spirit_naginata_eoc",
     "type": "effect_on_condition",
     "condition": {
-      "math": [
-        "var_spirit_naginata",
-        "<",
-        "1"
+      "or": [
+        { "not": { "math": [ "has_var(u_kokoro_naginata_until)" ] } },
+        { "math": [ "time('now') >= u_kokoro_naginata_until" ] }
       ]
     },
     "effect": [
-      {
-        "math": [
-          "var_spirit_naginata",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "u_message": "You materialize your spirit naginata.",
-        "type": "good"
-      },
-      {
-        "u_cast_spell": {
-          "id": "kokoro_spirit_naginata2"
-        }
-      },
-      {
-        "run_eocs": [
-          "kokoro_spirit_naginata_timer_eoc"
-        ],
-        "time_in_future": {
-          "math": [
-            "( ( ( (u_skill('stabbing') * 90 ) + (u_skill('melee') * 90 ) + 240 ) * var_kokoro_melancholy_mod ) / 100 ) - 1"
-          ]
-        }
-      }
+      { "math": [ "u_kokoro_naginata_until = time('now') + floor(kokoro_naginata_duration() / 100)" ] },
+      { "u_message": "You materialize your spirit naginata.", "type": "good" },
+      { "u_cast_spell": { "id": "kokoro_spirit_naginata2" } }
     ],
     "false_effect": [
-      {
-        "u_message": "Your naginata is already materialized.",
-        "type": "mixed"
-      }
-    ],
-    "//": "Simplified version of remilia_gungnir_eoc , to prevent Kokoro from summoning more than one spirit naginata",
-    "//2": "No dismiss spell as it lasts for very short and costs very little anyways"
-  },
-  {
-    "id": "kokoro_spirit_naginata_timer_eoc",
-    "type": "effect_on_condition",
-    "effect": [
+      { "u_message": "Your naginata is already materialized.", "type": "mixed" },
       {
         "math": [
-          "var_spirit_naginata",
-          "=",
-          "0"
+          "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (min(u_kokoro_paid, floor(66 * (1 - u_kokoro_discount)))))"
         ]
       }
     ]
@@ -2425,23 +2307,28 @@
     "type": "effect_on_condition",
     "condition": "u_has_weapon",
     "effect": [
+      { "run_eocs": [ "touhou_refresh_weapon_damage" ] },
       {
         "message": "Set target",
-        "range": { "math": [ "( min( ( max( u_skill('melee'), u_skill('dodge'), u_skill('throw') ) * 2 ), 24 ) * var_kokoro_deter_aoe_mod )" ] },
+        "range": {
+          "math": [
+            "( min( ( max( u_skill('melee'), u_skill('dodge'), u_skill('throw') ) * 2 ), 24 ) * (1 + (u_kokoro_determination == 2 ? 1/3 : u_kokoro_determination / 5)) )"
+          ]
+        },
         "u_query_tile": "line_of_sight",
         "target_var": { "context_val": "touhou_pick_kokoro_throw_weapon_loc" }
       },
       {
         "if": { "math": [ "has_var(_touhou_pick_kokoro_throw_weapon_loc)" ] },
-        "then": [
-          { "copy_var": { "context_val": "touhou_pick_kokoro_throw_weapon_loc" }, "target_var": { "global_val": "var_kokoro_throw_weapon_loc" } },
+        "then": [ { "run_eocs": [ "kokoro_throw_weapon_check_eoc" ] } ],
+        "else": [
           {
-            "run_eocs": [
-              "kokoro_throw_weapon_check_eoc"
+            "math": [
+              "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (min(75, u_kokoro_paid, floor(( 100 * (1 - u_kokoro_discount) )))))"
             ]
-          }
-        ],
-        "else": [ { "math": [ "u_val('mana')", "+=", "75" ] }, { "u_message": "Canceled" } ]
+          },
+          { "u_message": "Canceled" }
+        ]
       }
     ],
     "false_effect": [
@@ -2451,9 +2338,7 @@
       },
       {
         "math": [
-          "u_val('mana')",
-          "+=",
-          "75"
+          "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (min(75, u_kokoro_paid, floor(( 100 * (1 - u_kokoro_discount) )))))"
         ]
       }
     ],
@@ -2487,9 +2372,7 @@
         "u_cast_spell": {
           "id": "kokoro_throw_weapon2_bash"
         },
-        "loc": {
-          "global_val": "var_kokoro_throw_weapon_loc"
-        }
+        "loc": { "context_val": "touhou_pick_kokoro_throw_weapon_loc" }
       },
       {
         "run_eocs": [
@@ -2531,9 +2414,7 @@
         "u_cast_spell": {
           "id": "kokoro_throw_weapon2_cut"
         },
-        "loc": {
-          "global_val": "var_kokoro_throw_weapon_loc"
-        }
+        "loc": { "context_val": "touhou_pick_kokoro_throw_weapon_loc" }
       },
       {
         "run_eocs": [
@@ -2575,9 +2456,7 @@
         "u_cast_spell": {
           "id": "kokoro_throw_weapon2_stab"
         },
-        "loc": {
-          "global_val": "var_kokoro_throw_weapon_loc"
-        }
+        "loc": { "context_val": "touhou_pick_kokoro_throw_weapon_loc" }
       },
       {
         "run_eocs": [
@@ -2602,9 +2481,7 @@
             "id": "kokoro_throw_weapon_teleport_2_eoc",
             "effect": [
               {
-                "npc_teleport": {
-                  "global_val": "var_kokoro_throw_weapon_loc"
-                }
+                "npc_teleport": { "context_val": "touhou_pick_kokoro_throw_weapon_loc" }
               }
             ]
           }
@@ -2617,542 +2494,90 @@
   {
     "id": "kokoro_unleash_emotion_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        {
-          "not": {
-            "math": [
-              "var_kokoro_stance",
-              "==",
-              "0"
-            ]
-          }
-        },
-        {
-          "not": {
-            "math": [
-              "var_kokoro_stance",
-              "==",
-              "3"
-            ]
-          }
-        }
-      ]
-    },
+    "condition": { "math": [ "u_kokoro_stance == 0" ] },
     "effect": [
-      {
-        "run_eocs": [
-          {
-            "id": "kokoro_unleash_emotion_happiness",
-            "condition": {
-              "math": [
-                "var_kokoro_mask",
-                "==",
-                "0"
-              ]
-            },
-            "effect": [
-              {
-                "math": [
-                  "var_kokoro_instability",
-                  "-=",
-                  "60 + rand(60)"
-                ]
-              },
-              {
-                "u_cast_spell": {
-                  "id": "kokoro_unleash_emotion0"
-                },
-                "targeted": false
-              }
-            ]
-          },
-          {
-            "id": "kokoro_unleash_emotion_determination",
-            "condition": {
-              "math": [
-                "var_kokoro_mask",
-                "==",
-                "1"
-              ]
-            },
-            "effect": [
-              {
-                "math": [
-                  "var_kokoro_instability",
-                  "-=",
-                  "60 + rand(60)"
-                ]
-              },
-              {
-                "u_cast_spell": {
-                  "id": "kokoro_unleash_emotion1"
-                },
-                "targeted": false
-              }
-            ]
-          },
-          {
-            "id": "kokoro_unleash_emotion_melancholy",
-            "condition": {
-              "math": [
-                "var_kokoro_mask",
-                "==",
-                "2"
-              ]
-            },
-            "effect": [
-              {
-                "math": [
-                  "var_kokoro_instability",
-                  "-=",
-                  "60 + rand(60)"
-                ]
-              },
-              {
-                "u_cast_spell": {
-                  "id": "kokoro_unleash_emotion2"
-                },
-                "targeted": false
-              }
-            ]
-          },
-          {
-            "id": "kokoro_unleash_emotion_anger",
-            "condition": {
-              "math": [
-                "var_kokoro_mask",
-                "==",
-                "3"
-              ]
-            },
-            "effect": [
-              {
-                "math": [
-                  "var_kokoro_instability",
-                  "-=",
-                  "60 + rand(60)"
-                ]
-              },
-              {
-                "u_cast_spell": {
-                  "id": "kokoro_unleash_emotion3"
-                },
-                "targeted": false
-              }
-            ]
-          }
-        ]
-      }
+      { "u_message": "You have no mask equipped.", "type": "mixed" },
+      { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (min(u_kokoro_paid, 100)))" ] }
     ],
     "false_effect": [
       {
-        "run_eocs": [
-          "kokoro_unleash_emotion_check"
+        "if": { "math": [ "u_kokoro_stance == 3" ] },
+        "then": [
+          { "math": [ "u_kokoro_happiness = 1 + rand(1)" ] },
+          { "math": [ "u_kokoro_determination = 1 + rand(1)" ] },
+          { "math": [ "u_kokoro_melancholy = 1 + rand(1)" ] },
+          { "math": [ "u_kokoro_anger = 1 + rand(1)" ] },
+          { "run_eocs": [ "kokoro_mask_modifiers" ] },
+          { "math": [ "_mood = rand(3)" ] }
+        ],
+        "else": [
+          { "math": [ "u_kokoro_instability = max(0, u_kokoro_instability - 60 - rand(60))" ] },
+          { "math": [ "_mood = u_kokoro_mask" ] }
         ]
-      }
-    ],
-    "//": "EOC just checks if Kokoro isn't in her neutral or unstable stances, checks which mask she's wearing and casts the appropiate spell. Otherwise..."
-  },
-  {
-    "id": "kokoro_unleash_emotion_check",
-    "type": "effect_on_condition",
-    "effect": [
+      },
       {
-        "run_eocs": [
-          {
-            "id": "kokoro_unleash_emotion_neutral",
-            "condition": {
-              "math": [
-                "var_kokoro_stance",
-                "==",
-                "0"
-              ]
-            },
-            "effect": [
-              {
-                "u_message": "You have no mask equipped.",
-                "type": "mixed"
-              },
-              {
-                "math": [
-                  "u_val('mana')",
-                  "+=",
-                  "100"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "kokoro_unleash_emotion_unstable",
-            "condition": {
-              "math": [
-                "var_kokoro_stance",
-                "==",
-                "3"
-              ]
-            },
-            "effect": [
-              {
-                "run_eocs": [
-                  {
-                    "id": "kokoro_unleash_emotion_unstable_rand",
-                    "effect": [
-                      {
-                        "math": [
-                          "var_kokoro_happiness_rand",
-                          "=",
-                          "rand(1)"
-                        ]
-                      },
-                      {
-                        "math": [
-                          "var_kokoro_determination_rand",
-                          "=",
-                          "rand(1)"
-                        ]
-                      },
-                      {
-                        "math": [
-                          "var_kokoro_melancholy_rand",
-                          "=",
-                          "rand(1)"
-                        ]
-                      },
-                      {
-                        "math": [
-                          "var_kokoro_anger_rand",
-                          "=",
-                          "rand(1)"
-                        ]
-                      },
-                      {
-                        "math": [
-                          "var_kokoro_unleash_emotion",
-                          "=",
-                          "rand(3)"
-                        ]
-                      },
-                      {
-                        "run_eocs": [
-                          {
-                            "id": "kokoro_unleash_emotion_unstable_0",
-                            "condition": {
-                              "math": [
-                                "var_kokoro_happiness_rand",
-                                "==",
-                                "0"
-                              ]
-                            },
-                            "effect": [
-                              {
-                                "math": [
-                                  "var_kokoro_happiness",
-                                  "=",
-                                  "1"
-                                ]
-                              }
-                            ],
-                            "false_effect": [
-                              {
-                                "math": [
-                                  "var_kokoro_happiness_boost",
-                                  "=",
-                                  "1"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "id": "kokoro_unleash_emotion_unstable_1",
-                            "condition": {
-                              "math": [
-                                "var_kokoro_determination_rand",
-                                "==",
-                                "0"
-                              ]
-                            },
-                            "effect": [
-                              {
-                                "math": [
-                                  "var_kokoro_determination",
-                                  "=",
-                                  "1"
-                                ]
-                              }
-                            ],
-                            "false_effect": [
-                              {
-                                "math": [
-                                  "var_kokoro_determination_boost",
-                                  "=",
-                                  "1"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "id": "kokoro_unleash_emotion_unstable_2",
-                            "condition": {
-                              "math": [
-                                "var_kokoro_melancholy_rand",
-                                "==",
-                                "0"
-                              ]
-                            },
-                            "effect": [
-                              {
-                                "math": [
-                                  "var_kokoro_melancholy",
-                                  "=",
-                                  "1"
-                                ]
-                              }
-                            ],
-                            "false_effect": [
-                              {
-                                "math": [
-                                  "var_kokoro_melancholy_boost",
-                                  "=",
-                                  "1"
-                                ]
-                              }
-                            ]
-                          },
-                          {
-                            "id": "kokoro_unleash_emotion_unstable_3",
-                            "condition": {
-                              "math": [
-                                "var_kokoro_anger_rand",
-                                "==",
-                                "0"
-                              ]
-                            },
-                            "effect": [
-                              {
-                                "math": [
-                                  "var_kokoro_anger",
-                                  "=",
-                                  "1"
-                                ]
-                              }
-                            ],
-                            "false_effect": [
-                              {
-                                "math": [
-                                  "var_kokoro_anger_boost",
-                                  "=",
-                                  "1"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "id": "kokoro_unleash_emotion_unstable_cast",
-                    "effect": [
-                      {
-                        "switch": {
-                          "math": [
-                            "var_kokoro_unleash_emotion"
-                          ]
-                        },
-                        "cases": [
-                          {
-                            "case": 0,
-                            "effect": {
-                              "u_cast_spell": {
-                                "id": "kokoro_unleash_emotion0"
-                              }
-                            }
-                          },
-                          {
-                            "case": 1,
-                            "effect": {
-                              "u_cast_spell": {
-                                "id": "kokoro_unleash_emotion1"
-                              }
-                            }
-                          },
-                          {
-                            "case": 2,
-                            "effect": {
-                              "u_cast_spell": {
-                                "id": "kokoro_unleash_emotion2"
-                              }
-                            }
-                          },
-                          {
-                            "case": 3,
-                            "effect": {
-                              "u_cast_spell": {
-                                "id": "kokoro_unleash_emotion3"
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+        "switch": { "math": [ "_mood" ] },
+        "cases": [
+          { "case": 0, "effect": [ { "u_cast_spell": { "id": "kokoro_unleash_emotion0" } } ] },
+          { "case": 1, "effect": [ { "u_cast_spell": { "id": "kokoro_unleash_emotion1" } } ] },
+          { "case": 2, "effect": [ { "u_cast_spell": { "id": "kokoro_unleash_emotion2" } } ] },
+          { "case": 3, "effect": [ { "u_cast_spell": { "id": "kokoro_unleash_emotion3" } } ] }
         ]
       }
-    ],
-    "//": "This monstrosity runs. If Kokoro is in her neutral stance it refunds some mana",
-    "//2": "However, if she's at her unstable stance it randomizes vars for each mask (to select the base or boost effect), then randomizes the unleash_emotion",
-    "//3": "This causes her unleash_emotion spells while unstable to not just be random, but also have random mask mod effects, independent of the current mask she's wearing",
-    "//4": "Also, also this has the side effect of randomizing the mask mods until the next mask refresh, or until she recasts this"
+    ]
   },
   {
     "id": "meiling_mountainbreak_eoc",
     "type": "effect_on_condition",
+    "effect": [ { "u_add_effect": "parry_effect", "duration": "2 s" } ]
+  },
+  {
+    "id": "meiling_mountainbreak_counter",
+    "type": "effect_on_condition",
+    "condition": { "u_has_effect": "parry_effect" },
     "effect": [
-      {
-        "math": [
-          "u_var_mountainbreak",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "u_add_effect": "parry_effect",
-        "duration": "2 s"
-      },
-      {
-        "run_eocs": [
-          {
-            "id": "meiling_mountainbreak_timer",
-            "effect": [
-              {
-                "math": [
-                  "u_var_mountainbreak",
-                  "=",
-                  "0"
-                ]
-              },
-              {
-                "u_lose_effect": "parry_effect"
-              }
-            ]
-          }
-        ],
-        "time_in_future": "2 s"
-      }
-    ],
-    "//": "When the spell is cast, this sets the u_CASTED_PARRY var to 1, adds the 'protect yourself from any attack' effect, and prepares to reset the system after 2 s",
-    "//2": "The var is linked to meiling_mountainbreak_hit_eoc "
+      { "u_lose_effect": "parry_effect" },
+      { "u_cast_spell": { "id": "meiling_mountainbreak2", "message": "You strike back!" }, "targeted": true }
+    ]
+  },
+  {
+    "id": "meiling_bloodfm_eoc",
+    "type": "effect_on_condition",
+    "effect": [ { "u_lose_effect": "bleed" }, { "u_add_effect": "meiling_bloodfm_effect", "duration": "10 m" } ]
   },
   {
     "id": "meiling_tigerrelease_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "not": {
-        "u_has_effect": "aura_tigerrelease"
-      }
-    },
-    "effect": [
-      {
-        "math": [
-          "var_meiling_tigerrelease",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "run_eocs": [
-          "meiling_tigerrelease_cycle1"
-        ]
-      }
-    ],
+    "condition": { "u_has_effect": "aura_tigerrelease" },
+    "effect": [ { "u_lose_effect": "aura_tigerrelease" } ],
     "false_effect": [
       {
-        "math": [
-          "var_meiling_tigerrelease",
-          "=",
-          "0"
+        "if": { "not": "u_has_weapon" },
+        "then": [
+          { "math": [ "u_tiger_round += 1" ] },
+          { "math": [ "_tiger_round = u_tiger_round" ] },
+          { "u_add_effect": "aura_tigerrelease", "duration": "PERMANENT" },
+          { "run_eocs": [ "meiling_tigerrelease_cycle1" ], "time_in_future": "1 s" }
         ]
-      },
-      {
-        "u_lose_effect": "aura_tigerrelease"
       }
-    ],
-    "//": "This EOC is a simplified version of utsuho_fusionblade_eoc "
+    ]
   },
   {
     "id": "meiling_tigerrelease_cycle1",
     "type": "effect_on_condition",
     "condition": {
       "and": [
+        { "u_has_effect": "aura_tigerrelease" },
         {
-          "not": "u_has_weapon"
-        },
-        {
-          "math": [
-            "var_meiling_tigerrelease",
-            "<",
-            "2"
-          ]
+          "math": [ "_tiger_round == u_tiger_round" ]
         }
       ]
     },
     "effect": [
       {
-        "run_eocs": [
-          "meiling_tigerrelease_cycle2"
-        ]
-      }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_meiling_tigerrelease",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "aura_tigerrelease"
-      }
-    ]
-  },
-  {
-    "id": "meiling_tigerrelease_cycle2",
-    "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_meiling_tigerrelease",
-        ">",
-        "0"
-      ]
-    },
-    "effect": [
-      {
-        "u_add_effect": "aura_tigerrelease",
-        "duration": "2 s"
-      },
-      {
-        "run_eocs": [
-          "meiling_tigerrelease_cycle1"
-        ],
-        "time_in_future": "1 s"
-      }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_meiling_tigerrelease",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "aura_tigerrelease"
+        "if": "u_has_weapon",
+        "then": [ { "u_lose_effect": "aura_tigerrelease" } ],
+        "else": [ { "run_eocs": [ "meiling_tigerrelease_cycle1" ], "time_in_future": "1 s" } ]
       }
     ]
   },
