@@ -153,31 +153,7 @@
   {
     "id": "dash_youmu_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "or": [
-        {
-          "u_has_wielded_with_weapon_category": "SHORT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "MEDIUM_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "FENCING_WEAPONRY"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_THRUSTING_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "GREAT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "BIONIC_SWORDS"
-        }
-      ]
-    },
+    "condition": { "test_eoc": "youmu_wields_sword" },
     "effect": [
       {
         "u_location_variable": { "context_val": "youmu_start" }
@@ -1093,129 +1069,56 @@
   {
     "id": "kasen_calorieburn_eoc",
     "type": "effect_on_condition",
-    "effect": [
-      {
-        "math": [
-          "var_kasencalorieburn",
-          "+=",
-          "1"
-        ]
-      },
-      {
-        "run_eocs": [
-          "kasen_calorieburn_cycle1"
-        ]
-      }
-    ],
-    "//": "This EOC is a simplified version of udonge_waveinsight_eoc "
+    "condition": { "u_has_effect": "kasen_calorieburn" },
+    "effect": [ { "u_lose_effect": "kasen_calorieburn" } ],
+    "false_effect": [
+      { "math": [ "u_bigu_round += 1" ] },
+      { "math": [ "_bigu_round = u_bigu_round" ] },
+      { "run_eocs": [ "kasen_calorieburn_cycle2" ] }
+    ]
   },
   {
     "id": "kasen_calorieburn_cycle1",
     "type": "effect_on_condition",
-    "condition": {
-      "math": [
-        "var_kasencalorieburn",
-        "<",
-        "2"
-      ]
-    },
+    "condition": { "and": [ { "u_has_effect": "kasen_calorieburn" }, { "math": [ "_bigu_round == u_bigu_round" ] } ] },
     "effect": [
       {
         "run_eocs": [
           "kasen_calorieburn_cycle2"
         ]
       }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_kasencalorieburn",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "kasen_calorieburn"
-      }
     ]
   },
   {
     "id": "kasen_calorieburn_cycle2",
     "type": "effect_on_condition",
-    "condition": {
-      "and": [
-        {
-          "math": [
-            "u_val('mana')",
-            "<=",
-            "u_val('mana_max')"
-          ]
-        },
-        {
-          "math": [
-            "u_calories()",
-            ">=",
-            "5500"
-          ]
-        },
-        {
-          "math": [
-            "var_kasencalorieburn",
-            ">",
-            "0"
-          ]
-        },
-        {
-          "math": [
-            "var_kasencalorieburn",
-            "<",
-            "2"
-          ]
-        }
-      ]
-    },
     "effect": [
+      { "math": [ "_calories = 110 + rand(110)" ] },
       {
-        "math": [
-          "u_val('mana')",
-          "+=",
-          "6 + rand(8)"
-        ]
-      },
-      {
-        "math": [
-          "u_calories()",
-          "-=",
-          "110 + rand(110)"
-        ]
-      },
-      {
-        "u_add_effect": "kasen_calorieburn",
-        "duration": "5 s"
-      },
-      {
-        "run_eocs": [
-          "kasen_calorieburn_cycle1"
+        "if": {
+          "and": [
+            { "math": [ "u_val('mana') < u_val('mana_max')" ] },
+            { "math": [ "u_calories() - _calories >= 5500" ] }
+          ]
+        },
+        "then": [
+          { "math": [ "u_calories() -= _calories" ] },
+          { "math": [ "u_val('mana') = min(u_val('mana_max'), u_val('mana') + (6 + rand(8)))" ] },
+          {
+            "if": { "math": [ "u_val('mana') < u_val('mana_max')" ] },
+            "then": [
+              {
+                "if": { "not": { "u_has_effect": "kasen_calorieburn" } },
+                "then": [ { "u_add_effect": "kasen_calorieburn", "duration": "PERMANENT" } ]
+              },
+              { "run_eocs": [ "kasen_calorieburn_cycle1" ], "time_in_future": [ "2 s", "5 s" ] }
+            ],
+            "else": [ { "u_lose_effect": "kasen_calorieburn" } ]
+          }
         ],
-        "time_in_future": [
-          "2 s",
-          "5 s"
-        ]
+        "else": [ { "u_lose_effect": "kasen_calorieburn" } ]
       }
-    ],
-    "false_effect": [
-      {
-        "math": [
-          "var_kasencalorieburn",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_lose_effect": "kasen_calorieburn"
-      }
-    ],
-    "//": "Assuming a mana pool of 1000 and the default of 55000 cal, this burns 90% of the stored energy for ~3000 mana over (400 - 1000) s"
+    ]
   },
   {
     "id": "kasen_fangshu_selector_eoc",
@@ -1326,13 +1229,8 @@
     },
     "effect": [
       {
-        "u_teleport": {
-          "global_val": "var_kasen_fangshu_1"
-        }
-      },
-      {
-        "u_message": "You open a crack in space time, and walk through the exit point.",
-        "type": "mixed"
+        "u_teleport": { "u_val": "kasen_fangshu_1" },
+        "success_message": "You open a crack in space time, and walk through the exit point."
       }
     ],
     "false_effect": [
@@ -1354,13 +1252,8 @@
     },
     "effect": [
       {
-        "u_teleport": {
-          "global_val": "var_kasen_fangshu_2"
-        }
-      },
-      {
-        "u_message": "You open a crack in space time, and walk through the exit point.",
-        "type": "mixed"
+        "u_teleport": { "u_val": "kasen_fangshu_2" },
+        "success_message": "You open a crack in space time, and walk through the exit point."
       }
     ],
     "false_effect": [
@@ -1382,13 +1275,8 @@
     },
     "effect": [
       {
-        "u_teleport": {
-          "global_val": "var_kasen_fangshu_3"
-        }
-      },
-      {
-        "u_message": "You open a crack in space time, and walk through the exit point.",
-        "type": "mixed"
+        "u_teleport": { "u_val": "kasen_fangshu_3" },
+        "success_message": "You open a crack in space time, and walk through the exit point."
       }
     ],
     "false_effect": [
@@ -1401,6 +1289,7 @@
   {
     "id": "kasen_fangshu_set_eoc",
     "type": "effect_on_condition",
+    "condition": { "math": [ "u_val('mana') >= 133" ] },
     "effect": [
       {
         "run_eoc_selector": [
@@ -1427,7 +1316,8 @@
         "hide_failing": true,
         "allow_cancel": true
       }
-    ]
+    ],
+    "false_effect": [ { "u_message": "You don't have enough mana.", "type": "mixed" } ]
   },
   {
     "id": "kasen_fangshu_set_1",
@@ -1453,9 +1343,7 @@
         }
       },
       {
-        "u_location_variable": {
-          "global_val": "var_kasen_fangshu_1"
-        }
+        "u_location_variable": { "u_val": "kasen_fangshu_1" }
       },
       {
         "u_message": "You set an exit point at the location.",
@@ -1475,8 +1363,7 @@
           "133"
         ]
       }
-    ],
-    "//": "Not exaclty sure how, but thankfully the u_VAR_NAMEs get reset when kasen_fangshu_delete_eoc is run. I'm assuming it's because they're stored as u_ , but still why?"
+    ]
   },
   {
     "id": "kasen_fangshu_set_2",
@@ -1502,9 +1389,7 @@
         }
       },
       {
-        "u_location_variable": {
-          "global_val": "var_kasen_fangshu_2"
-        }
+        "u_location_variable": { "u_val": "kasen_fangshu_2" }
       },
       {
         "u_message": "You set an exit point at the location.",
@@ -1550,9 +1435,7 @@
         }
       },
       {
-        "u_location_variable": {
-          "global_val": "var_kasen_fangshu_3"
-        }
+        "u_location_variable": { "u_val": "kasen_fangshu_3" }
       },
       {
         "u_message": "You set an exit point at the location.",
@@ -1626,70 +1509,47 @@
     "id": "kasen_fangshu_delete_confirmed",
     "type": "effect_on_condition",
     "effect": [
-      {
-        "math": [
-          "u_var_kasen_fangshu_placed_1",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "u_var_kasen_fangshu_placed_2",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "math": [
-          "u_var_kasen_fangshu_placed_3",
-          "=",
-          "0"
-        ]
-      },
-      {
-        "u_message": "All exit points have been reset.",
-        "type": "mixed"
-      }
+      { "math": [ "u_var_kasen_fangshu_placed_1", "=", "0" ] },
+      { "math": [ "u_var_kasen_fangshu_placed_2", "=", "0" ] },
+      { "math": [ "u_var_kasen_fangshu_placed_3", "=", "0" ] },
+      { "u_lose_var": "kasen_fangshu_1" },
+      { "u_lose_var": "u_var_kasen_fangshu_1_name" },
+      { "u_lose_var": "kasen_fangshu_2" },
+      { "u_lose_var": "u_var_kasen_fangshu_2_name" },
+      { "u_lose_var": "kasen_fangshu_3" },
+      { "u_lose_var": "u_var_kasen_fangshu_3_name" },
+      { "u_message": "All exit points have been reset.", "type": "mixed" }
     ]
   },
   {
     "id": "kasen_parry_eoc",
     "type": "effect_on_condition",
+    "effect": [ { "u_add_effect": "parry_effect", "duration": "2 s" } ]
+  },
+  {
+    "id": "kasen_can_use_wraps",
+    "type": "effect_on_condition",
+    "//": "Use the two real parts, with the default attack vector thresholds (>10% HP after integer truncation, encumbrance <100).",
+    "condition": {
+      "and": [
+        { "u_has_body_part": "arm_r_kasen" },
+        { "u_has_body_part": "hand_r_kasen" },
+        { "math": [ "u_hp('arm_r_kasen') * 100 >= 11 * u_hp_max('arm_r_kasen')" ] },
+        { "math": [ "u_hp('hand_r_kasen') * 100 >= 11 * u_hp_max('hand_r_kasen')" ] },
+        { "math": [ "u_encumbrance('arm_r_kasen') < 100" ] },
+        { "math": [ "u_encumbrance('hand_r_kasen') < 100" ] }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
+    "id": "kasen_parry_counter",
+    "type": "effect_on_condition",
+    "condition": { "u_has_effect": "parry_effect" },
     "effect": [
-      {
-        "math": [
-          "u_var_kasenparry",
-          "=",
-          "1"
-        ]
-      },
-      {
-        "u_add_effect": "parry_effect",
-        "duration": "2 s"
-      },
-      {
-        "run_eocs": [
-          {
-            "id": "kasen_parry_timer",
-            "effect": [
-              {
-                "math": [
-                  "u_var_kasenparry",
-                  "=",
-                  "0"
-                ]
-              },
-              {
-                "u_lose_effect": "parry_effect"
-              }
-            ]
-          }
-        ],
-        "time_in_future": "2 s"
-      }
-    ],
-    "//": "This EOC is a the same as meiling_mountainbreak_eoc "
+      { "u_lose_effect": "parry_effect" },
+      { "u_cast_spell": { "id": "kasen_parry2", "message": "You parry!" }, "targeted": true }
+    ]
   },
   {
     "id": "kasen_rainboworb_eoc",
@@ -1711,36 +1571,13 @@
       {
         "if": { "math": [ "has_var(_touhou_pick_kasen_rainboworb_loc)" ] },
         "then": [
-          { "copy_var": { "context_val": "touhou_pick_kasen_rainboworb_loc" }, "target_var": { "global_val": "var_kasen_rainboworb_loc" } },
-          {
-            "u_cast_spell": {
-              "id": "kasen_rainboworb2"
-            },
-            "loc": {
-              "global_val": "var_kasen_rainboworb_loc"
-            }
-          },
-          {
-            "run_eocs": "kasen_rainboworb_delay",
-            "variables": {
-              "rainboworb_loc": "var_kasen_rainboworb_loc"
-            },
-            "time_in_future": "2 s"
-          },
-          {
-            "run_eocs": "kasen_rainboworb_delay",
-            "variables": {
-              "rainboworb_loc": "var_kasen_rainboworb_loc"
-            },
-            "time_in_future": "3 s"
-          },
-          {
-            "math": [
-              "u_val('mana')",
-              "-=",
-              "100"
-            ]
-          }
+          { "math": [ "u_val('mana') -= 100" ] },
+          { "math": [ "_orb_damage = ( (u_skill('unarmed') * 3.857 ) + (u_skill('dodge') * 3.857 ) + 12.857 )" ] },
+          { "math": [ "u_kasen_orb = _orb_damage" ] },
+          { "u_cast_spell": { "id": "kasen_rainboworb2" }, "loc": { "context_val": "touhou_pick_kasen_rainboworb_loc" } },
+          { "u_lose_var": "kasen_orb" },
+          { "run_eocs": [ "kasen_rainboworb_delay" ], "time_in_future": "2 s" },
+          { "run_eocs": [ "kasen_rainboworb_delay" ], "time_in_future": "3 s" }
         ],
         "else": { "u_message": "Canceled" }
       }
@@ -1755,20 +1592,10 @@
   {
     "id": "kasen_rainboworb_delay",
     "type": "effect_on_condition",
-    "condition": {
-      "expects_vars": [
-        "rainboworb_loc"
-      ]
-    },
     "effect": [
-      {
-        "u_cast_spell": {
-          "id": "kasen_rainboworb3"
-        },
-        "loc": {
-          "global_val": "var_kasen_rainboworb_loc"
-        }
-      }
+      { "math": [ "u_kasen_orb = _orb_damage" ] },
+      { "u_cast_spell": { "id": "kasen_rainboworb3" }, "loc": { "context_val": "touhou_pick_kasen_rainboworb_loc" } },
+      { "u_lose_var": "kasen_orb" }
     ]
   },
   {
@@ -4412,6 +4239,18 @@
     ]
   },
   {
+    "id": "tenko_ground_target",
+    "type": "effect_on_condition",
+    "//": "Shared by the initial attack, move loss and push. A monster with disabled flight can be hit.",
+    "condition": {
+      "and": [
+        { "and": [ { "not": { "npc_has_flag": "LEVITATION" } }, { "not": { "npc_has_flag": "CLIMB_FLYING" } } ] },
+        { "or": [ { "not": { "npc_has_flag": "FLIES" } }, { "npc_has_flag": "DISABLE_FLIGHT" } ] }
+      ]
+    },
+    "effect": [  ]
+  },
+  {
     "id": "udonge_barrierwave_eoc",
     "type": "effect_on_condition",
     "effect": [
@@ -6488,31 +6327,7 @@
   {
     "id": "youmu_insightfulsword_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "or": [
-        {
-          "u_has_wielded_with_weapon_category": "SHORT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "MEDIUM_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "FENCING_WEAPONRY"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_THRUSTING_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "GREAT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "BIONIC_SWORDS"
-        }
-      ]
-    },
+    "condition": { "test_eoc": "youmu_wields_sword" },
     "effect": [ { "u_add_effect": "parry_effect", "duration": "2 s" } ],
     "false_effect": [
       {
@@ -6529,6 +6344,23 @@
     ],
     "//": "Similar to meiling_mountainbreak_eoc , only checks if Youmu is wielding a weapon",
     "//2": "The var is linked to youmu_insightfulsword_hit "
+  },
+  {
+    "id": "youmu_wields_sword",
+    "type": "effect_on_condition",
+    "//": "Check the currently wielded weapon both on preparation and on a counter.",
+    "condition": {
+      "or": [
+        { "u_has_wielded_with_weapon_category": "SHORT_SWORDS" },
+        { "u_has_wielded_with_weapon_category": "MEDIUM_SWORDS" },
+        { "u_has_wielded_with_weapon_category": "LONG_SWORDS" },
+        { "u_has_wielded_with_weapon_category": "FENCING_WEAPONRY" },
+        { "u_has_wielded_with_weapon_category": "LONG_THRUSTING_SWORDS" },
+        { "u_has_wielded_with_weapon_category": "GREAT_SWORDS" },
+        { "u_has_wielded_with_weapon_category": "BIONIC_SWORDS" }
+      ]
+    },
+    "effect": [  ]
   },
   {
     "id": "youmu_insightfulsword_check",
@@ -6574,17 +6406,7 @@
     "effect": [
       { "u_lose_effect": "parry_effect" },
       {
-        "if": {
-          "or": [
-            { "u_has_wielded_with_weapon_category": "SHORT_SWORDS" },
-            { "u_has_wielded_with_weapon_category": "MEDIUM_SWORDS" },
-            { "u_has_wielded_with_weapon_category": "LONG_SWORDS" },
-            { "u_has_wielded_with_weapon_category": "FENCING_WEAPONRY" },
-            { "u_has_wielded_with_weapon_category": "LONG_THRUSTING_SWORDS" },
-            { "u_has_wielded_with_weapon_category": "GREAT_SWORDS" },
-            { "u_has_wielded_with_weapon_category": "BIONIC_SWORDS" }
-          ]
-        },
+        "if": { "test_eoc": "youmu_wields_sword" },
         "then": [ { "run_eocs": [ "touhou_refresh_weapon_damage" ] }, { "run_eocs": [ "youmu_insightfulsword_check" ] } ]
       }
     ]
@@ -6592,31 +6414,7 @@
   {
     "id": "youmu_reflectionslash_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "or": [
-        {
-          "u_has_wielded_with_weapon_category": "SHORT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "MEDIUM_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "FENCING_WEAPONRY"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_THRUSTING_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "GREAT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "BIONIC_SWORDS"
-        }
-      ]
-    },
+    "condition": { "test_eoc": "youmu_wields_sword" },
     "effect": [
       {
         "u_cast_spell": {
@@ -6642,31 +6440,7 @@
   {
     "id": "youmu_slasheternal_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "or": [
-        {
-          "u_has_wielded_with_weapon_category": "SHORT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "MEDIUM_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "FENCING_WEAPONRY"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_THRUSTING_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "GREAT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "BIONIC_SWORDS"
-        }
-      ]
-    },
+    "condition": { "test_eoc": "youmu_wields_sword" },
     "effect": [ { "run_eocs": [ "youmu_sword_values" ] }, { "run_eocs": [ "youmu_slasheternal_check" ] } ],
     "false_effect": [
       {
@@ -6710,31 +6484,7 @@
   {
     "id": "youmu_slashnether_eoc",
     "type": "effect_on_condition",
-    "condition": {
-      "or": [
-        {
-          "u_has_wielded_with_weapon_category": "SHORT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "MEDIUM_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "FENCING_WEAPONRY"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "LONG_THRUSTING_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "GREAT_SWORDS"
-        },
-        {
-          "u_has_wielded_with_weapon_category": "BIONIC_SWORDS"
-        }
-      ]
-    },
+    "condition": { "test_eoc": "youmu_wields_sword" },
     "effect": [
       { "run_eocs": [ "youmu_sword_values" ] },
       {

@@ -196,7 +196,9 @@
     "energy_source": "MANA",
     "flags": [ "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ],
     "//": "dmg is 27 - 81 ± 25% variance (skill scaling only)",
-    "//2": "The original technique knocks back, but she already has some knockback cc"
+    "//2": "The original technique knocks back, but she already has some knockback cc",
+    "caster_condition": { "test_eoc": "kasen_can_use_wraps" },
+    "caster_condition_fail_message": "You need to be able to use your bandaged right arm and hand."
   },
   {
     "id": "kasen_biting_strike2",
@@ -312,7 +314,9 @@
     "base_energy_cost": 100,
     "energy_source": "MANA",
     "flags": [ "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ],
-    "//": "Same as the tec version, castable at will by the player"
+    "//": "Same as the tec version, castable at will by the player",
+    "caster_condition": { "test_eoc": "kasen_can_use_wraps" },
+    "caster_condition_fail_message": "You need to be able to use your bandaged right arm and hand."
   },
   {
     "id": "kasen_palmfly3",
@@ -421,7 +425,9 @@
     "base_energy_cost": 100,
     "energy_source": "MANA",
     "flags": [ "NO_LEGS", "RANDOM_DAMAGE", "SOMATIC" ],
-    "//": "Same as the tec version, castable at will by the player"
+    "//": "Same as the tec version, castable at will by the player",
+    "caster_condition": { "test_eoc": "kasen_can_use_wraps" },
+    "caster_condition_fail_message": "You need to be able to use your bandaged right arm and hand."
   },
   {
     "id": "kasen_rainboworb",
@@ -454,7 +460,7 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "soul",
-    "min_damage": { "math": [ "var_rainboworb_dmg" ] },
+    "min_damage": { "math": [ "u_kasen_orb" ] },
     "max_damage": 90,
     "min_range": 5,
     "max_range": 5,
@@ -476,7 +482,7 @@
     "effect": "attack",
     "shape": "blast",
     "damage_type": "soul",
-    "min_damage": { "math": [ "( var_rainboworb_dmg / 3 )" ] },
+    "min_damage": { "math": [ "( u_kasen_orb / 3 )" ] },
     "max_damage": 30,
     "min_aoe": 1,
     "max_aoe": 1,
@@ -612,7 +618,9 @@
     "base_casting_time": 200,
     "base_energy_cost": 100,
     "energy_source": "MANA",
-    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "SILENT", "SOMATIC", "WONDER" ]
+    "flags": [ "NO_HANDS", "NO_LEGS", "RANDOM_DAMAGE", "SILENT", "SOMATIC", "WONDER" ],
+    "caster_condition": { "test_eoc": "kasen_can_use_wraps" },
+    "caster_condition_fail_message": "You need to be able to use your bandaged right arm and hand."
   },
   {
     "id": "kasen_unravel2",

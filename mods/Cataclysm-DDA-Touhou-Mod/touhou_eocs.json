@@ -167,14 +167,10 @@
     "required_event": "opens_spellbook",
     "condition": { "u_has_trait": "PROF_KASEN" },
     "effect": [
-      { "math": [ "var_kasen_pet_dmg", "=", "( ( u_skill('speech') ) * 2.4 + ( u_skill('dodge') ) * 2.4 + 24 )" ] },
-      {
-        "math": [ "var_rainboworb_dmg", "=", "( (u_skill('unarmed') * 3.857 ) + (u_skill('dodge') * 3.857 ) + 12.857 )" ]
-      }
+      { "math": [ "var_kasen_pet_dmg", "=", "( ( u_skill('speech') ) * 2.4 + ( u_skill('dodge') ) * 2.4 + 24 )" ] }
     ],
     "//": "This automatically sets the vars each time Kasen opens the 'cast spell' window",
-    "//4": "The var_kasen_pet_dmg is 36 - 72",
-    "//5": "The var_rainboworb_dmg is 36 - 90"
+    "//4": "The var_kasen_pet_dmg is 36 - 72"
   },
   {
     "id": "kokoro_opens_spellbook_eoc",
@@ -486,16 +482,10 @@
     "condition": {
       "and": [
         { "u_has_trait": "PROF_KASEN" },
-        { "math": [ "u_var_kasenparry", ">", "0" ] }
+        { "u_has_effect": "parry_effect" }
       ]
     },
-    "effect": [ 
-      { "u_lose_effect": "parry_effect" },
-      { "math": [ "u_var_kasenparry", "=", "0" ] },
-      { "u_cast_spell": { "id": "kasen_parry2", "message": "You parry!" }, "targeted": true }
-    ],
-    "//": "Similar to meiling_mountainbreak_hit_eoc . This should be above kasen_calorieburn_dmg so it can be run first",
-    "//2": "The dodge-detection component is at buff_kasen_ondodge_eoc "
+    "effect": [ { "run_eocs": [ "kasen_parry_counter" ] } ]
   },
   {
     "id": "kasen_calorieburn_dmg",
@@ -505,11 +495,11 @@
     "condition": {
       "and": [
         { "u_has_trait": "PROF_KASEN" },
-        { "math": [ "var_kasencalorieburn", ">", "0" ] }
+        { "u_has_effect": "kasen_calorieburn" }
       ]
     },
     "effect": [ 
-      { "math": [ "var_kasencalorieburn", "+=", "1" ] }
+      { "u_lose_effect": "kasen_calorieburn" }
     ]
   },
   {

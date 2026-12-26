@@ -417,6 +417,19 @@
     "//": "Based on tec_brawl_disarm_unarmed "
   },
   {
+    "type": "attack_vector",
+    "id": "kasen_right_arm",
+    "limbs": [ "arm_r_kasen" ],
+    "contact_area": [ "arm_upper_r", "arm_elbow_r", "arm_lower_r" ]
+  },
+  { "type": "attack_vector", "id": "kasen_right_palm", "limbs": [ "hand_r_kasen" ], "contact_area": [ "hand_palm_r" ] },
+  {
+    "type": "attack_vector",
+    "id": "kasen_right_punch",
+    "limbs": [ "hand_r_kasen" ],
+    "contact_area": [ "hand_fingers_r" ]
+  },
+  {
     "id": "tec_kasen_chop",
     "type": "technique",
     "name": "Downward chop",
@@ -426,7 +439,14 @@
     "condition": {
       "and": [
         { "u_has_effect": "mabuff:buff_kasen_static" },
-        { "math": [ "u_var_kasen_arm", "==", "0" ] }
+        {
+          "or": [
+            { "math": [ "u_var_kasen_arm == 0" ] },
+            {
+              "not": { "test_eoc": "kasen_can_use_wraps" }
+            }
+          ]
+        }
       ]
     },
     "mult_bonuses": [
@@ -435,14 +455,6 @@
       { "stat": "damage", "type": "cut", "scale": 0.75 },
       { "stat": "damage", "type": "stab", "scale": 0.75 },
       { "stat": "damage", "type": "soul", "scale": 0.75 }
-    ],
-    "eocs": [
-      {
-        "id": "tec_kasen_chop_eoc",
-        "effect": [ 
-          { "math": [ "u_var_kasen_arm", "=", "1" ] }
-        ]
-      }
     ],
     "attack_vectors": [ "vector_punch" ],
     "//": "Based on tec_boxing_rapid (and all other Jab techniques)"
@@ -491,7 +503,14 @@
     "condition": {
       "and": [
         { "u_has_effect": "mabuff:buff_kasen_static" },
-        { "math": [ "u_var_kasen_arm", ">=", "1" ] }
+        {
+          "or": [
+            { "math": [ "u_var_kasen_arm == 0" ] },
+            {
+              "not": { "test_eoc": "kasen_can_use_wraps" }
+            }
+          ]
+        }
       ]
     },
     "mult_bonuses": [
@@ -515,8 +534,7 @@
           { "u_message": "You palm strike the <npc_name> with your left hand!", "type": "good" },
           { "npc_message": "<npc_name> palm strikes %s with their left hand!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
-          { "u_cast_spell": { "id": "kasen_palm_left" }, "loc": { "context_val": "touhou_technique_target" } },
-          { "math": [ "u_var_kasen_arm", "=", "0" ] }
+          { "u_cast_spell": { "id": "kasen_palm_left" }, "loc": { "context_val": "touhou_technique_target" } }
         ]
       }
     ],
@@ -533,7 +551,8 @@
     "condition": {
       "and": [
         { "u_has_effect": "mabuff:buff_kasen_static" },
-        { "math": [ "u_var_kasen_arm", "==", "0" ] }
+        { "math": [ "u_var_kasen_arm == 1" ] },
+        { "test_eoc": "kasen_can_use_wraps" }
       ]
     },
     "mult_bonuses": [
@@ -557,12 +576,11 @@
           { "u_message": "You palm strike the <npc_name> with your right hand!", "type": "good" },
           { "npc_message": "<npc_name> palm strikes %s with their right hand!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
-          { "u_cast_spell": { "id": "kasen_palm_right" }, "loc": { "context_val": "touhou_technique_target" } },
-          { "math": [ "u_var_kasen_arm", "=", "1" ] }
+          { "u_cast_spell": { "id": "kasen_palm_right" }, "loc": { "context_val": "touhou_technique_target" } }
         ]
       }
     ],
-    "attack_vectors": [ "vector_palm" ]
+    "attack_vectors": [ "kasen_right_palm" ]
   },
   {
     "id": "tec_kasen_palmfly",
@@ -574,7 +592,8 @@
     "condition": {
       "and": [
         { "u_has_effect": "mabuff:buff_kasen_static" },
-        { "math": [ "u_var_kasen_arm", "==", "0" ] }
+        { "math": [ "u_var_kasen_arm == 1" ] },
+        { "test_eoc": "kasen_can_use_wraps" }
       ]
     },
     "mult_bonuses": [
@@ -598,12 +617,11 @@
           { "u_message": "You extend your wraps to hit the <npc_name>, sending them flying!", "type": "good" },
           { "npc_message": "<npc_name> extend their wraps to hit %s, sending them flying!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
-          { "u_cast_spell": { "id": "kasen_palmfly" }, "loc": { "context_val": "touhou_technique_target" } },
-          { "math": [ "u_var_kasen_arm", "=", "1" ] }
+          { "u_cast_spell": { "id": "kasen_palmfly" }, "loc": { "context_val": "touhou_technique_target" } }
         ]
       }
     ],
-    "attack_vectors": [ "vector_palm", "vector_punch" ],
+    "attack_vectors": [ "kasen_right_palm", "kasen_right_punch" ],
     "//": "This is the 'diagonal palm strike' attack that knocks enemies vertically"
   },
   {
@@ -616,7 +634,14 @@
     "condition": {
       "and": [
         { "u_has_effect": "mabuff:buff_kasen_static" },
-        { "math": [ "u_var_kasen_arm", ">=", "1" ] }
+        {
+          "or": [
+            { "math": [ "u_var_kasen_arm == 0" ] },
+            {
+              "not": { "test_eoc": "kasen_can_use_wraps" }
+            }
+          ]
+        }
       ]
     },
     "mult_bonuses": [
@@ -640,8 +665,7 @@
           { "u_message": "You punch the <npc_name> with your left hand!", "type": "good" },
           { "npc_message": "<npc_name> punches %s with their left hand!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
-          { "u_cast_spell": { "id": "kasen_punch_left" }, "loc": { "context_val": "touhou_technique_target" } },
-          { "math": [ "u_var_kasen_arm", "=", "0" ] }
+          { "u_cast_spell": { "id": "kasen_punch_left" }, "loc": { "context_val": "touhou_technique_target" } }
         ]
       }
     ],
@@ -659,7 +683,8 @@
     "condition": {
       "and": [
         { "u_has_effect": "mabuff:buff_kasen_static" },
-        { "math": [ "u_var_kasen_arm", "==", "0" ] }
+        { "math": [ "u_var_kasen_arm == 1" ] },
+        { "test_eoc": "kasen_can_use_wraps" }
       ]
     },
     "mult_bonuses": [
@@ -683,12 +708,11 @@
           { "u_message": "You punch the <npc_name> with your right hand!", "type": "good" },
           { "npc_message": "<npc_name> punches %s with their right hand!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
-          { "u_cast_spell": { "id": "kasen_punch_right" }, "loc": { "context_val": "touhou_technique_target" } },
-          { "math": [ "u_var_kasen_arm", "=", "1" ] }
+          { "u_cast_spell": { "id": "kasen_punch_right" }, "loc": { "context_val": "touhou_technique_target" } }
         ]
       }
     ],
-    "attack_vectors": [ "vector_punch" ]
+    "attack_vectors": [ "kasen_right_punch" ]
   },
   {
     "id": "tec_kasen_swipe",
@@ -700,7 +724,8 @@
     "condition": {
       "and": [
         { "u_has_effect": "mabuff:buff_kasen_static" },
-        { "math": [ "u_var_kasen_arm", "==", "0" ] }
+        { "math": [ "u_var_kasen_arm == 1" ] },
+        { "test_eoc": "kasen_can_use_wraps" }
       ]
     },
     "mult_bonuses": [
@@ -724,12 +749,11 @@
           { "u_message": "You unwrap your bandages and swipe towards the <npc_name>!", "type": "good" },
           { "npc_message": "<npc_name> unwraps their bandages and swipes towards %s!", "type": "good" },
           { "npc_location_variable": { "context_val": "touhou_technique_target" } },
-          { "u_cast_spell": { "id": "kasen_swipe" }, "loc": { "context_val": "touhou_technique_target" } },
-          { "math": [ "u_var_kasen_arm", "=", "1" ] }
+          { "u_cast_spell": { "id": "kasen_swipe" }, "loc": { "context_val": "touhou_technique_target" } }
         ]
       }
     ],
-    "attack_vectors": [ "vector_punch", "vector_arm" ]
+    "attack_vectors": [ "kasen_right_punch", "kasen_right_arm" ]
   },
   {
     "id": "tec_kokoro_grab_break",

@@ -1,5 +1,33 @@
 [
  {
+  "key": "b4d8e5ebdf908b0e722ae7e0f245e5f8",
+  "original": "Draw a nearby <color_dark_gray>keystone</color> from underground to form a solid wall.  It remains until destroyed or dismissed.",
+  "translation": "让一块<color_dark_gray>要石</color>从附近的地下升起，形成一道坚固的护墙。除非被破坏或解除召唤，否则它会一直留在原地。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · tenko_keystonepillar · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json#/10/description\nDescription of spell 'Pillar of earthen punishment'",
+  "stage": 0
+ },
+ {
+  "key": "6209bb8ebcaf15f16cfb24958c42a4e8",
+  "original": "Dismiss nearby summoned <color_dark_gray>keystones</color>.",
+  "translation": "解除附近<color_dark_gray>要石</color>的召唤。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 1 处\nSPELL · tenko_keystonedismiss · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json#/3/description\nDescription of spell 'Dismiss <color_dark_gray>keystones</color>'",
+  "stage": 0
+ },
+ {
+  "key": "19f53c3ae0becbf2d807d78938ef8b0f",
+  "original": "You need to be standing on solid ground.",
+  "translation": "你得脚踏实地才能施展这一招。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 2 处\nSPELL · tenko_earthquake · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json#/1/caster_condition_fail_message\nCaster condition failure message of spell 'Earthquake signs'\nSPELL · tenko_unletting_soil · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_tenko.json#/13/caster_condition_fail_message\nCaster condition failure message of spell 'Unletting soil'",
+  "stage": 0
+ },
+ {
+  "key": "9627ca1a312bd94662bf243b97776a60",
+  "original": "You need to be able to use your bandaged right arm and hand.",
+  "translation": "你得能活动缠着绷带的右臂和右手才能施展这一招。",
+  "context": "Mod Cataclysm-DDA-Touhou-Mod · 4 处\nSPELL · kasen_biting_strike · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json#/7/caster_condition_fail_message\nCaster condition failure message of spell 'Biting strike'\nSPELL · kasen_palmfly2 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json#/12/caster_condition_fail_message\nCaster condition failure message of spell 'Palm strike (Wrap)'\nSPELL · kasen_punch_right2 · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json#/17/caster_condition_fail_message\nCaster condition failure message of spell 'Punch (right hand)'\nSPELL · kasen_unravel · mods/Cataclysm-DDA-Touhou-Mod/spells/touhou_spells_kasen.json#/26/caster_condition_fail_message\nCaster condition failure message of spell 'Unravel arm'",
+  "stage": 0
+ },
+ {
   "key": "acc26172dd3a579ea1105bbdb2077b42",
   "original": "Concentrate to control your blood pressure and suppress blood loss for 10 minutes.  Your wounds still need treatment.",
   "translation": "凝神控制血压，抑制失血，持续 10 分钟。伤口仍需处理。",

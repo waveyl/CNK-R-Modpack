@@ -182,7 +182,7 @@
     "heading_multiple": "Kasen's right hands",
     "encumbrance_text": "Manual tasks are slowed.",
     "main_part": "hand_r_kasen",
-    "connected_to": "arm_r",
+    "connected_to": "arm_r_kasen",
     "opposite_part": "hand_l_kasen",
     "hit_size": 1.5,
     "hit_difficulty": 1.1,
