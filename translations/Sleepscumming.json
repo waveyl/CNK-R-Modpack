@@ -1,0 +1,135 @@
+[
+  {
+    "key": "32fc4e8996ba5316a3af1efdf2feef07",
+    "original": "<color_green>Sleepscumming</color>",
+    "translation": "<color_green>睡眠重生</color>",
+    "context": "Mod Sleepscumming · 1 处\nMOD_INFO · sleepscumming · mods/Sleepscumming/modinfo.json#/0/name\nMOD name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "2b22375f018b818979a8c4e6fb8e76c6",
+    "original": "After your first sleep, you respawn where you last fell asleep and drop your gear where you died.  Examine your gravestone to lift the 15% penalty to damage and maximum HP.",
+    "translation": "只要睡过一次，死后就会在上次入睡的地方复活。随身物品留在死亡地点。你造成的伤害和生命上限会降低 15%，查看自己的墓碑即可解除惩罚。",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/descriptions/3\nEOC option description for 'Soulslike penalty'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "896e60bf359b22786131729b1efb7c91",
+    "original": "After your first sleep, you respawn where you last fell asleep, with your gear.",
+    "translation": "只要睡过一次，死后就会带着随身物品在上次入睡的地方复活。",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/descriptions/1\nEOC option description for 'Soulslike penalty'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "967a916873813676fe41ae4df1946ddf",
+    "original": "After your first sleep, you respawn where you last fell asleep.  Your gear stays where you died.",
+    "translation": "只要睡过一次，死后就会在上次入睡的地方复活。随身物品留在死亡地点。",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/descriptions/2\nEOC option description for 'Soulslike penalty'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "5b49c9e7c989ddfa16dc4f2425221cd0",
+    "original": "An ebony-black slab wavers in and out of your vision here, alternately visible and not.",
+    "translation": "一块漆黑的石板在你眼前若隐若现。",
+    "context": "Mod Sleepscumming · 1 处\nfurniture · f_sleepscumming_grave_stone · mods/Sleepscumming/modinfo.json#/7/description\nDescription of furniture 'death location'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "8d78e8202a5f95bdeffdf920b5945227",
+    "original": "Choose a death penalty for this character.  You can only choose once.",
+    "translation": "为这个角色选择死亡惩罚。只能选一次。",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/title\nEOC selection title in EoC 'EOC_SLEEPSCUMMING_CHOOSE_MODE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "7e460715348253025dd74c4cb5b68d07",
+    "original": "Drop your items",
+    "translation": "掉落物品",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/names/2\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "904809134e6ffc23d3f295d91fc8af14",
+    "original": "Keep your items",
+    "translation": "保留物品",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/names/1\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "13e9a04b496e36162b74e0ddf5a00e0a",
+    "original": "Permadeath (vanilla)",
+    "translation": "永久死亡（原版）",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/names/0\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "2f111372ed6bb6569c55479f9b61dbac",
+    "original": "Permadeath forces you to save and reload.  What if you could come back to life?\nChoose a mode when you start a new character.  In the three respawn modes, you must sleep at least once.  You return to the last place you fell asleep.\nKeep your items — Bring your gear back with you.\nDrop your items — Leave your gear where you died.\nSoulslike penalty — Drop your gear.  Your damage and maximum HP fall by 15% until you examine your gravestone.",
+    "translation": "游戏的永久死亡机制强迫玩家SL，而如果能复活呢？\n开局可选以下三种复活模式。只要睡过一次，死后就会在上次入睡的地方复活。\n保留物品　带着随身物品复活。\n掉落物品　随身物品留在死亡地点。\n魂系惩罚　除了掉落物品，造成的伤害和生命上限还会降低 15%。回到死亡地点查看墓碑即可解除惩罚。",
+    "context": "Mod Sleepscumming · 1 处\nMOD_INFO · sleepscumming · mods/Sleepscumming/modinfo.json#/0/description\nDescription of MOD '<color_green>Sleepscumming</color>'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "735811f1a282b8f441cbc27335aa3fe0",
+    "original": "Reality warps and you are somewhere else.",
+    "translation": "现实一阵扭曲，转眼间你已身在别处。",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_RETURN · mods/Sleepscumming/modinfo.json#/2/effect/1/u_message\nPlayer message in EoC 'EOC_SLEEPSCUMMING_RETURN'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "dbfd2e4aea246780dab2294d0d5c0f03",
+    "original": "Soulslike penalty",
+    "translation": "魂系惩罚",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/names/3\nEOC option name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "967d3403f18c42ffcba7360b0babe3ab",
+    "original": "Split Soul",
+    "translation": "灵魂残缺",
+    "context": "Mod Sleepscumming · 1 处\neffect_type · effect_sleepscumming_soulslike_penalty · mods/Sleepscumming/modinfo.json#/6/name/0\nName of effect 'effect_sleepscumming_soulslike_penalty'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "726030e951af79915153e3ecc96c5dc0",
+    "original": "The normal rules of death apply.  Sleeping will not set a respawn point.",
+    "translation": "沿用原版的死亡规则。入睡时不会设置复活点。",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_CHOOSE_MODE · mods/Sleepscumming/mode.json#/0/effect/0/descriptions/0\nEOC option description for 'Soulslike penalty'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/mode.json",
+    "stage": 0
+  },
+  {
+    "key": "67892d5d6ab8f8a1dd08fc02b2b21c29",
+    "original": "You avoided death, but at what cost?  Your combat prowess and resilience are penalized until you return to the site of your death.",
+    "translation": "你逃过了死亡，可代价是什么？在回到死亡地点之前，你的战斗力会下降，身体也会变得更脆弱。",
+    "context": "Mod Sleepscumming · 1 处\neffect_type · effect_sleepscumming_soulslike_penalty · mods/Sleepscumming/modinfo.json#/6/desc/0\nDescription of effect 'Split Soul'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "ec3320b93ce9c7bb337f5c102bb505be",
+    "original": "You take in a shuddering breath as the metaphysical emptiness within you fades.  You are whole once again.",
+    "translation": "你颤抖着吸了口气，灵魂深处的空虚渐渐消散。你又完整了。",
+    "context": "Mod Sleepscumming · 1 处\neffect_on_condition · EOC_SLEEPSCUMMING_PENALTY_REMOVE · mods/Sleepscumming/modinfo.json#/8/effect/1/u_message\nPlayer message in EoC 'EOC_SLEEPSCUMMING_PENALTY_REMOVE'\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "7922ef2ab111e8fb6da8096231a941ee",
+    "original": "crash!",
+    "translation": "撞击声！",
+    "context": "Mod Sleepscumming · 1 处\nfurniture · f_sleepscumming_grave_stone · mods/Sleepscumming/modinfo.json#/7/bash/sound\nBashing sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "e59409df85fd1bfd663951e5678f5bcb",
+    "original": "death location",
+    "translation": "死亡地点",
+    "context": "Mod Sleepscumming · 1 处\nfurniture · f_sleepscumming_grave_stone · mods/Sleepscumming/modinfo.json#/7/name\nFurniture name\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  },
+  {
+    "key": "ed1e05b9a5f768a8b898ccd2184f0b5a",
+    "original": "thump!",
+    "translation": "嘭！",
+    "context": "Mod Sleepscumming · 1 处\nfurniture · f_sleepscumming_grave_stone · mods/Sleepscumming/modinfo.json#/7/bash/sound_fail\nBashing failed sound\nhttps://github.com/waveyl/CNK-R-Modpack/blob/e4fa9a1aa3dac51eac30c2c841a74b41a959c2af/mods/Sleepscumming/modinfo.json",
+    "stage": 0
+  }
+]
