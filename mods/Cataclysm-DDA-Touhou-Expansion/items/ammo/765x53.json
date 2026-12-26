@@ -9,7 +9,7 @@
       "str": "7.65x53mm Arg. ammunition with 154 gr iron (mild steel) core bullet.",
       "//NOLINT(cata-text-style)": "Original spacing is part of the ParaTranz key."
     },
-    "volume": "9 ml",
+    "volume": "45 ml",
     "weight": "22 g",
     "//": "8.61 ml as cylinder",
     "price": "120 cent",
@@ -73,7 +73,9 @@
     },
     "subtypes": [
       "AMMO"
-    ]
+    ],
+    "extend": { "effects": [ "RECYCLED" ] },
+    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
   },
   {
     "id": "bp_765x53_arg",

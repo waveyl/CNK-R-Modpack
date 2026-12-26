@@ -89,7 +89,9 @@
     },
     "subtypes": [
       "AMMO"
-    ]
+    ],
+    "extend": { "effects": [ "RECYCLED" ] },
+    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
   },
   {
     "id": "reloaded_20mm_v",
@@ -115,7 +117,9 @@
     },
     "subtypes": [
       "AMMO"
-    ]
+    ],
+    "extend": { "effects": [ "RECYCLED" ] },
+    "delete": { "flags": [ "IRREPLACEABLE_CONSUMABLE" ] }
   },
   {
     "id": "bp_20mm50",

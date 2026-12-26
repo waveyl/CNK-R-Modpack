@@ -34,7 +34,8 @@
         { "item": "wa2000mag10", "prob": 5 }
       ]
     },
-    "//2": "Chance for any of the mod's mags at ( 150 / 4 )"
+    "//2": "Chance for any of the mod's mags at ( 150 / 4 )",
+    "copy-from": "mags_surplus"
   },
   {
     "type": "item_group",

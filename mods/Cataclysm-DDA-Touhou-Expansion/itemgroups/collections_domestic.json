@@ -13,6 +13,7 @@
         { "item": "cheongsam_short", "prob": 5 },
         { "item": "socks_long", "prob": 35 }
       ]
-    }
+    },
+    "copy-from": "bedroom"
   }
 ]

@@ -113,7 +113,7 @@
     "name": {
       "str_sp": "kanabo (short, spiked)"
     },
-    "copy-from": "kanabo",
+    "copy-from": "kanabo_short",
     "description": "A legendary weapon.  Attributed to oni, it's reported it was used by strong soldiers to break the legs of enemy horses and perhaps to smash through armor too.  Looks like a short iron bat, the \"head\" is a hexagonal prism with metal spikes, while the handle has a thick iron ring attached at the end.  It's really heavy, so you need some strength to wield this.",
     "to_hit": {
       "grip": "weapon",
@@ -355,7 +355,7 @@
     "name": {
       "str_sp": "iron kanabo (two-handed, spiked)"
     },
-    "copy-from": "kanabo_2h",
+    "copy-from": "kanabo_oni_2h",
     "description": "A very large, dual kanabo.  Basically a long, black iron rod with two spiked kanabo heads on each end.  Extremely heavy, extremely brutish, extremely destructive.",
     "melee_damage": {
       "bash": 62,

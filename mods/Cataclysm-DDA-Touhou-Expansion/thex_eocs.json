@@ -299,7 +299,7 @@
       ]
     },
     "effect": [
-      { "npc_location_variable": { "global_val": "var_kill_drops_loc" } },
+      { "npc_location_variable": { "context_val": "var_kill_drops_loc" } },
       { "map_spawn_item": "thex_drops_placeholder", "loc": { "context_val": "var_kill_drops_loc" }, "use_item_group": true },
       { "message": "<color_light_cyan>!</color>" }
     ]
